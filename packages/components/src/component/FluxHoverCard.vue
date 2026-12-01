@@ -95,17 +95,20 @@
     let openerElement: HTMLElement | null = null;
     let describedElement: HTMLElement | null = null;
 
+    // Capture, so the card sees Escape before a dialog it sits in and closes on its own.
     useEventListener(dismissTarget, 'keydown', (evt: KeyboardEvent) => {
         if (evt.key !== 'Escape') {
             return;
         }
+
+        evt.preventDefault();
 
         if (isInsideCard(document.activeElement)) {
             openerElement?.focus();
         }
 
         close();
-    });
+    }, {capture: true});
 
     watch(disabled, value => value && close());
 

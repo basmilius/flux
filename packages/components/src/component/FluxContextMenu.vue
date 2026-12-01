@@ -107,11 +107,13 @@
         }
     }, {capture: true});
 
+    // Capture, so the menu sees Escape before a dialog it sits in and closes on its own.
     useEventListener(dismissTarget, 'keydown', (evt: KeyboardEvent) => {
         if (evt.key === 'Escape') {
+            evt.preventDefault();
             close();
         }
-    });
+    }, {capture: true});
 
     // Scroll closes the menu, except when scrolling inside the menu itself (the popup has its own
     // overflow), so a long list can be scrolled without dismissing the menu.

@@ -60,7 +60,9 @@ export default function (attrs: object, props: Props, emit: Emit, slots: Slots, 
     });
 
     function onKeyDown(evt: KeyboardEvent): void {
-        if (evt.key !== 'Escape' || !registration || !props.isCloseable || !registration.isCurrent()) {
+        // A popup inside the dialog (a select, a menu) that handled Escape itself marks it as
+        // handled, so the dialog leaves it alone and only that popup closes.
+        if (evt.key !== 'Escape' || evt.defaultPrevented || !registration || !props.isCloseable || !registration.isCurrent()) {
             return;
         }
 
