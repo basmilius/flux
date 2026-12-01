@@ -3,6 +3,7 @@
         ref="base"
         :class="[
             $style.table,
+            isColumnLinesHidden && $style.isColumnLinesHidden,
             isHoverable && $style.isHoverable,
             isSticky && $style.isSticky
         ]"
@@ -110,6 +111,7 @@
 
     const {
         captionSide = 'bottom',
+        isColumnLinesHidden = false,
         isFilled = false,
         isHoverable = false,
         isLoading = false,
@@ -117,6 +119,7 @@
     } = defineProps<{
         readonly ariaRowcount?: number;
         readonly captionSide?: 'top' | 'bottom';
+        readonly isColumnLinesHidden?: boolean;
         readonly isFilled?: boolean;
         readonly isHoverable?: boolean;
         readonly isLoading?: boolean;

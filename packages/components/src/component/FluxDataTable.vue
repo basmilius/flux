@@ -2,6 +2,7 @@
     <FluxTable
         ref="table"
         :aria-rowcount="ariaRowcount"
+        :is-column-lines-hidden="isColumnLinesHidden"
         :is-filled="limitedItems.length !== 0 && isFilled"
         :is-hoverable="isHoverable"
         :is-loading="isLoading"
@@ -268,6 +269,7 @@
         expandTrigger = 'button',
         groupBy,
         hasMore = false,
+        isColumnLinesHidden = false,
         isExpandLoading,
         isFilled = false,
         isHoverable = false,
@@ -292,6 +294,7 @@
         readonly expandTrigger?: 'button' | 'row';
         readonly groupBy?: (item: T) => SelectionId;
         readonly hasMore?: boolean;
+        readonly isColumnLinesHidden?: boolean;
         readonly isExpandLoading?: (item: T) => boolean;
         readonly isFilled?: boolean;
         readonly isHoverable?: boolean;

@@ -265,6 +265,14 @@
     border-left-width: 0;
 }
 
+.table.isColumnLinesHidden .tableCell + .tableCell {
+    border-left-width: 0;
+}
+
+.table.isColumnLinesHidden .tableCell.hasRowspan {
+    border-right-width: 0;
+}
+
 .tableBody .tableRow + .tableRow > .tableCell {
     border-top-width: 1px;
 }
@@ -334,6 +342,10 @@
 .table[data-scrollable-end] .tableCell.isPinnedEnd.isPinnedEdge {
     border-left-color: var(--surface-stroke-out);
     box-shadow: -6px 0 10px -6px var(--shadow-color);
+}
+
+.table.isColumnLinesHidden[data-scrollable-end] .tableCell.isPinnedEnd.isPinnedEdge {
+    box-shadow: -1px 0 0 var(--surface-stroke-out), -6px 0 10px -6px var(--shadow-color);
 }
 
 .tableFill {

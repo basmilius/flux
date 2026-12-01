@@ -13,6 +13,12 @@ props:
         optional: true
         default: bottom
 
+    -   name: is-column-lines-hidden
+        description: Hides the vertical lines between columns.
+        type: boolean
+        optional: true
+        default: false
+
     -   name: is-filled
         description: Renders a filler row that stretches to the bottom of the table, so the column dividers reach the bottom on full-height tables.
         type: boolean
@@ -96,6 +102,10 @@ example=../../code/components/table/sticky.vue
 
 ::: example Sticky with bar || A table where the bar and headers stick together.
 example=../../code/components/table/sticky-bar.vue
+:::
+
+::: example Without column lines || A table without the vertical lines between its columns.
+example=../../code/components/table/column-lines-hidden.vue
 :::
 
 ::: example Pinned columns || A wide table with multiple columns pinned to the left and right edges, and a footer built from spanning cells.

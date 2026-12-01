@@ -80,6 +80,12 @@ props:
         optional: true
         default: false
 
+    -   name: is-column-lines-hidden
+        description: Hides the vertical lines between columns, see the table.
+        type: boolean
+        optional: true
+        default: 'false'
+
     -   name: is-expand-loading
         description: A predicate that tells whether the detail of an expanded row is still loading. While it returns `true`, the row shows a spinner in place of the `expandable` slot.
         type: "(item: T) => boolean"
