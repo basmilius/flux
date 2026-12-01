@@ -73,9 +73,19 @@
     scroll-margin-top: var(--flux-table-head-height, 0px);
     cursor: pointer;
 
-    @include mixin.focus-outline;
+    // The ring is a layer above the cells: a linked or pinned cell is positioned and would
+    // paint over an outline on the row itself. It stays under the sticky header.
+    &::after {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        content: '';
+        pointer-events: none;
 
-    &:has(> .tableRowLink:focus-visible) {
+        @include mixin.focus-outline;
+    }
+
+    &:has(> .tableRowLink:focus-visible)::after {
         @include mixin.focus-outline-visible(-2px);
     }
 
