@@ -4,7 +4,8 @@
         v-show="!isHidden"
         :class="clsx(
             $style.tableRow,
-            isClickable && $style.isClickable,
+            isClickable && !isLinked && $style.isClickable,
+            isLinked && $style.isLinked,
             isSelected && $style.isSelected,
             color && $style.isColored,
             color === 'gray' && $style.tableRowGray,
@@ -14,11 +15,24 @@
             color === 'success' && $style.tableRowSuccess,
             color === 'warning' && $style.tableRowWarning
         )"
+        :data-flux-table-row-focus="isClickable && !isLinked ? '' : undefined"
         role="row"
-        :tabindex="tabindex"
+        :tabindex="isLinked ? undefined : tabindex"
         @click="onClick"
         @focusin="onFocusin"
         @keydown="onKeydown">
+        <FluxPressable
+            v-if="isLinked"
+            :class="$style.tableRowLink"
+            :component-type="to ? 'route' : 'link'"
+            data-flux-table-row-focus
+            :aria-label="linkLabel"
+            :href="href"
+            :rel="rel"
+            :tabindex="tabindex"
+            :target="target"
+            :to="to"/>
+
         <slot/>
     </div>
 </template>
@@ -26,11 +40,12 @@
 <script
     lang="ts"
     setup>
-    import type { FluxColor } from '@flux-ui/types';
+    import type { FluxColor, FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, onUnmounted, useTemplateRef, type VNode, watch } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
     import { resolveColumnIndex } from '~flux/components/composable/private';
+    import FluxPressable from '../FluxPressable.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
 
     const emit = defineEmits<{
@@ -38,13 +53,20 @@
     }>();
 
     const {
+        href,
         isClickable,
-        isHidden
+        isHidden,
+        to
     } = defineProps<{
         readonly color?: FluxColor;
+        readonly href?: string;
         readonly isClickable?: boolean;
         readonly isHidden?: boolean;
         readonly isSelected?: boolean;
+        readonly linkLabel?: string;
+        readonly rel?: string;
+        readonly target?: string;
+        readonly to?: FluxTo;
     }>();
 
     defineSlots<{
@@ -52,17 +74,23 @@
     }>();
 
     const INTERACTIVE_SELECTOR = 'a, button, input, label, select, textarea, [role="button"]';
+    const FOCUS_SELECTOR = '[data-flux-table-row-focus][tabindex]';
 
     const row = useTemplateRef('row');
 
     const {activeRow} = useTableInjection();
+
+    // A row with a link is a real link: an invisible anchor over the whole row, so modifier
+    // clicks, the context menu and the status bar URL work. The anchor takes the row's place
+    // as tab stop.
+    const isLinked = computed(() => to != null || (href != null && href !== ''));
 
     // Roving tabindex: before any row is focused, every clickable row is a
     // tab stop; afterwards only the last-focused row is, so Tab leaves the
     // table instead of walking every row. A hidden row (collapsed group kept
     // mounted) drops its tabindex so the roving query and Tab both skip it.
     const tabindex = computed(() => {
-        if (!isClickable || isHidden) {
+        if ((!isClickable && !isLinked.value) || isHidden) {
             return undefined;
         }
 
@@ -84,12 +112,18 @@
         }
     });
 
+    function isFocusTarget(target: EventTarget | null, row: HTMLElement): boolean {
+        return target instanceof HTMLElement && target.matches('[data-flux-table-row-focus]') && target.closest('[role="row"]') === row;
+    }
+
     function onFocusin(event: FocusEvent): void {
-        if (event.target !== event.currentTarget) {
+        const current = event.currentTarget as HTMLElement;
+
+        if (!isFocusTarget(event.target, current)) {
             return;
         }
 
-        activeRow.value = event.currentTarget as HTMLElement;
+        activeRow.value = current;
     }
 
     function onClick(event: MouseEvent): void {
@@ -105,13 +139,16 @@
     }
 
     function onKeydown(event: KeyboardEvent): void {
-        if (event.target !== event.currentTarget) {
+        const current = event.currentTarget as HTMLElement;
+
+        if (!isFocusTarget(event.target, current)) {
             return;
         }
 
-        if (event.key === 'Enter' || event.key === ' ') {
+        // A link follows itself on Enter; only a plain clickable row needs the click.
+        if ((event.key === 'Enter' || event.key === ' ') && !isLinked.value) {
             event.preventDefault();
-            (event.currentTarget as HTMLElement).click();
+            current.click();
             return;
         }
 
@@ -121,9 +158,8 @@
 
         event.preventDefault();
 
-        const current = event.currentTarget as HTMLElement;
-        const rows = Array.from(current.closest('[role="table"]')?.querySelectorAll<HTMLElement>('[role="row"][tabindex]') ?? []);
-        const index = rows.indexOf(current);
+        const targets = Array.from(current.closest('[role="table"]')?.querySelectorAll<HTMLElement>(FOCUS_SELECTOR) ?? []);
+        const index = targets.indexOf(event.target as HTMLElement);
 
         if (index === -1) {
             return;
@@ -131,19 +167,19 @@
 
         switch (event.key) {
             case 'ArrowUp':
-                rows[index - 1]?.focus();
+                targets[index - 1]?.focus();
                 break;
 
             case 'ArrowDown':
-                rows[index + 1]?.focus();
+                targets[index + 1]?.focus();
                 break;
 
             case 'Home':
-                rows[0]?.focus();
+                targets[0]?.focus();
                 break;
 
             case 'End':
-                rows[rows.length - 1]?.focus();
+                targets[targets.length - 1]?.focus();
                 break;
         }
     }

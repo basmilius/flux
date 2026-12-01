@@ -97,6 +97,8 @@
                     :is-clickable="rowStates.get(entry.key)?.isClickable"
                     :is-hidden="chunk.isCollapsed"
                     :is-selected="rowStates.get(entry.key)?.isSelected"
+                    :link-label="rowLinkLabel?.(entry.item)"
+                    :to="rowTo?.(entry.item)"
                     @focusin="emit('rowIntent', entry.item)"
                     @pointerenter="onRowPointerEnter(entry.item)"
                     @pointerleave="onRowPointerLeave"
@@ -199,7 +201,7 @@
     lang="ts"
     setup
     generic="T extends Record<string, any>">
-    import type { FluxColor } from '@flux-ui/types';
+    import type { FluxColor, FluxTo } from '@flux-ui/types';
     import { useInView } from '@basmilius/common';
     import { clsx } from 'clsx';
     import { computed, getCurrentInstance, onBeforeUnmount, Transition, unref, useTemplateRef, type VNode, watch } from 'vue';
@@ -278,6 +280,8 @@
         pagination = 'pages',
         perPage: perPageProp,
         rowColor,
+        rowLinkLabel,
+        rowTo,
         selectionMode,
         total: totalProp,
         uniqueKey
@@ -300,6 +304,8 @@
         readonly pagination?: 'pages' | 'infinite';
         readonly perPage?: number;
         readonly rowColor?: (item: T) => FluxColor | undefined;
+        readonly rowLinkLabel?: (item: T) => string | undefined;
+        readonly rowTo?: (item: T) => FluxTo | undefined;
         readonly selectionMode?: 'single' | 'multiple';
         readonly total?: number;
         readonly uniqueKey?: string;

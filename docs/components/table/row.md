@@ -12,14 +12,39 @@ props:
         type: FluxColor
         optional: true
 
+    -   name: href
+        description: Makes the whole row a link to this URL. See `to`.
+        type: string
+        optional: true
+
     -   name: is-clickable
-        description: Makes the row interactive by showing a pointer cursor and making it focusable so it can be activated with `Enter`/`Space`. Pair it with a `row-click` listener.
+        description: Makes the row interactive by showing a pointer cursor and making it focusable so it can be activated with `Enter`/`Space`. Pair it with a `row-click` listener. Not needed with `to` or `href`.
         type: boolean
         optional: true
 
     -   name: is-selected
         description: Marks the row as selected, applying the selected styling.
         type: boolean
+        optional: true
+
+    -   name: link-label
+        description: The accessible name of the row's link. The link itself has no text, so give it one whenever the row has `to` or `href`.
+        type: string
+        optional: true
+
+    -   name: rel
+        description: The `rel` of the row's link.
+        type: string
+        optional: true
+
+    -   name: target
+        description: The `target` of the row's link.
+        type: string
+        optional: true
+
+    -   name: to
+        description: Makes the whole row a link to this route. The row renders an invisible anchor under its cells, so a click, a modifier click (new tab), a middle click and the context menu all act on a real link, and the browser shows the URL. Buttons and links inside the row keep working. The anchor takes the row's place in the roving tab order.
+        type: FluxTo
         optional: true
 
 slots:
@@ -40,7 +65,7 @@ This component is best used within a [Table](../table).
 :::
 
 ::: info Keyboard
-Clickable rows form a single roving tab stop: `Tab` reaches the last-focused row, `ArrowUp`/`ArrowDown` move between clickable rows, `Home`/`End` jump to the first or last one, and `Enter`/`Space` activate the focused row. Interactive elements inside a row (buttons, links, inputs) keep their own place in the tab order.
+Clickable rows form a single roving tab stop: `Tab` reaches the last-focused row, `ArrowUp`/`ArrowDown` move between clickable rows, `Home`/`End` jump to the first or last one, and `Enter`/`Space` activate the focused row. Interactive elements inside a row (buttons, links, inputs) keep their own place in the tab order. A linked row (`to` or `href`) moves this tab stop to its link, and `Enter` follows the link.
 :::
 
 <FrontmatterDocs/>
@@ -53,6 +78,10 @@ example=../../code/components/table/row/basic.vue
 
 ::: example Clickable || A clickable row that emits `row-click`, while ignoring clicks on the button inside a cell.
 example=../../code/components/table/row/clickable.vue
+:::
+
+::: example Linked || Use `to` or `href` to make the whole row a link. A cell with its own `to` or `href` links somewhere else; the button keeps working.
+example=../../code/components/table/row/linked.vue
 :::
 
 ::: example Selected || Use `is-selected` to highlight a row as selected.

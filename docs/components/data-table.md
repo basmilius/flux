@@ -136,6 +136,16 @@ props:
         type: "(item: T) => FluxColor | undefined"
         optional: true
 
+    -   name: row-link-label
+        description: An accessor that returns the accessible name of each row's link. Use it together with `row-to`.
+        type: "(item: T) => string | undefined"
+        optional: true
+
+    -   name: row-to
+        description: An accessor that returns the route each row links to, so a row is a real link (new tab, context menu, the URL in the status bar). Return `undefined` to leave a row unlinked. A cell links elsewhere with its own `to`. See the `to` prop of the [table row](./table/row).
+        type: "(item: T) => FluxTo | undefined"
+        optional: true
+
     -   name: selection-mode
         description: Enables row selection. Use `single` for at most one selected row, or `multiple` for an array of selected rows. Requires `unique-key` to be set.
         type: "'single' | 'multiple'"

@@ -9,12 +9,23 @@
             rowspan && $style.hasRowspan,
             pinnedSide === 'start' && $style.isPinnedStart,
             pinnedSide === 'end' && $style.isPinnedEnd,
-            isPinnedEdge && $style.isPinnedEdge
+            isPinnedEdge && $style.isPinnedEdge,
+            isLinked && $style.isLinked
         )"
         role="cell"
         :aria-colspan="colspan"
         :aria-rowspan="rowspan"
         :style="cellStyle">
+        <FluxPressable
+            v-if="isLinked"
+            :class="$style.tableCellLink"
+            :component-type="to ? 'route' : 'link'"
+            :aria-label="linkLabel"
+            :href="href"
+            :rel="rel"
+            :target="target"
+            :to="to"/>
+
         <slot name="content">
             <slot/>
         </slot>
@@ -24,10 +35,12 @@
 <script
     lang="ts"
     setup>
+    import type { FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, unref, useTemplateRef, type VNode } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
     import { useTableColumnIndex } from '~flux/components/composable/private';
+    import FluxPressable from '../FluxPressable.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
 
     const {
@@ -35,20 +48,27 @@
         colspan,
         contentDirection = 'row',
         contentGap,
+        href,
         isNumeric,
         noWrap,
         pinned,
         rowspan,
+        to,
         verticalAlign
     } = defineProps<{
         readonly align?: 'start' | 'center' | 'end';
         readonly colspan?: number;
         readonly contentDirection?: 'column' | 'row';
         readonly contentGap?: number;
+        readonly href?: string;
         readonly isNumeric?: boolean;
+        readonly linkLabel?: string;
         readonly noWrap?: boolean;
         readonly pinned?: boolean | 'start' | 'end';
+        readonly rel?: string;
         readonly rowspan?: number;
+        readonly target?: string;
+        readonly to?: FluxTo;
         readonly verticalAlign?: 'start' | 'center' | 'end';
     }>();
 
@@ -68,6 +88,9 @@
     const columnIndex = useTableColumnIndex(cell, columns);
 
     const isRaw = computed(() => 'content' in slots);
+
+    // A cell can link somewhere else than its row, like a count that opens its own view.
+    const isLinked = computed(() => to != null || (href != null && href !== ''));
     const columnSpan = computed(() => Math.max(colspan ?? 1, 1));
 
     // Spanning cells cover multiple columns, so their column's definition

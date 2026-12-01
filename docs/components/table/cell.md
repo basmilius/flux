@@ -23,9 +23,19 @@ props:
         type: number
         optional: true
 
+    -   name: href
+        description: Makes the cell a link to this URL. See `to`.
+        type: string
+        optional: true
+
     -   name: is-numeric
         description: Renders the cell content with tabular (monospaced) figures. Use for numeric columns so digits align vertically. Combine with `align` set to `end` for right-aligned numbers. Also inherited from the column's header, which is preferred for whole columns.
         type: boolean
+        optional: true
+
+    -   name: link-label
+        description: The accessible name of the cell's link, which has no text of its own.
+        type: string
         optional: true
 
     -   name: no-wrap
@@ -38,9 +48,24 @@ props:
         type: [ 'boolean', '"start"', '"end"' ]
         optional: true
 
+    -   name: rel
+        description: The `rel` of the cell's link.
+        type: string
+        optional: true
+
     -   name: rowspan
         description: Number of rows the cell spans. Omit the covered cells in the following rows, like a spanning `<td rowspan>`. Not supported in tables with clickable rows, whose focusable row keeps a single-row box. Cells in the rows below a rowspan may not resolve their column's formatting or pinning; set `align` or `pinned` on them explicitly when needed.
         type: number
+        optional: true
+
+    -   name: target
+        description: The `target` of the cell's link.
+        type: string
+        optional: true
+
+    -   name: to
+        description: Makes the cell a link to this route, with an invisible anchor over the cell. In a row with its own `to` or `href`, the cell links somewhere else than the row, for example a count that opens its own view. Buttons and links inside the cell keep working.
+        type: FluxTo
         optional: true
 
     -   name: vertical-align

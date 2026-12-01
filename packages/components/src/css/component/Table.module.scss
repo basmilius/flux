@@ -61,6 +61,60 @@
     @include mixin.focus-ring(-2px);
 }
 
+// A linked row is a grid row like a clickable one, with an invisible anchor under its cells.
+// The cells let clicks through to that anchor, except for whatever is interactive in them,
+// so a modifier click or the context menu acts on a real link. The focus ring sits on the
+// row, since the cells paint over the anchor.
+.tableRow.isLinked {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    scroll-margin-top: var(--flux-table-head-height, 0px);
+    cursor: pointer;
+
+    @include mixin.focus-outline;
+
+    &:has(> .tableRowLink:focus-visible) {
+        @include mixin.focus-outline-visible(-2px);
+    }
+
+    > .tableCell {
+        pointer-events: none;
+    }
+
+    > .tableCell :where(a, button, input, label, select, textarea, [role="button"]) {
+        pointer-events: auto;
+    }
+}
+
+.tableRowLink,
+.tableCellLink {
+    position: absolute;
+    inset: 0;
+    outline: 0;
+}
+
+// A linked cell covers its own area with its anchor, above the row's. Interactive content
+// in it is positioned so it paints over that anchor.
+.tableCell.isLinked {
+    pointer-events: auto;
+    cursor: pointer;
+
+    :where(a, button, input, label, select, textarea, [role="button"]):not(.tableCellLink) {
+        position: relative;
+    }
+}
+
+// A pinned cell is sticky, which already contains the anchor.
+.tableCell.isLinked:not(.isPinnedStart, .isPinnedEnd) {
+    position: relative;
+}
+
+.tableCellLink {
+    @include mixin.focus-ring(-2px);
+}
+
 .tableCellBase {
     padding: 0;
     border: 0 solid var(--surface-stroke-muted);
@@ -490,7 +544,8 @@
     --table-spacing: var(--pane-padding);
 }
 
-.basePaneStructure > .table .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):first-child {
+// Of-type rather than first-child: a linked row's anchor comes before its first cell.
+.basePaneStructure > .table .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):first-of-type {
     padding-left: var(--table-spacing);
 }
 
