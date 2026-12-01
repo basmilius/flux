@@ -183,7 +183,7 @@ type FluxFormSelectOption = {
 type FluxFormSelectEntry = FluxFormSelectGroup | FluxFormSelectOption;
 ```
 
-The shape of items inside [Form select](../../components/form/select). `color` takes any CSS color and shows as a dot before the option and on its tag, for options with their own color such as labels. Use [`isFluxFormSelectGroup`](./helpers) and [`isFluxFormSelectOption`](./helpers) to narrow at runtime.
+The shape of items inside [Form select](../../components/form/select). `color` takes any CSS color; the option then shows as a tag in that color, in the list and once selected, for options with their own color such as labels. Use [`isFluxFormSelectGroup`](./helpers) and [`isFluxFormSelectOption`](./helpers) to narrow at runtime.
 
 ### `FluxFormSelectValue`
 

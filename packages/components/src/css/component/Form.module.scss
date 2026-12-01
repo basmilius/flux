@@ -675,14 +675,12 @@
     }
 }
 
-// An option's own color, as the same dot a tag shows.
-.formSelectColor {
-    display: block;
-    flex-shrink: 0;
-    height: 9px;
-    width: 9px;
-    margin-inline: 3px;
-    border-radius: var(--radius-full);
+// A colored option shows as its tag, which may wrap instead of being cut off.
+.formSelectTag {
+    height: auto;
+    min-height: 24px;
+    padding-block: 3px;
+    white-space: normal;
 }
 
 .formSelectPlaceholder {

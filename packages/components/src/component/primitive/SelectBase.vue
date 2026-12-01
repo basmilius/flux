@@ -43,14 +43,15 @@
                 :icon-leading="selected[0].icon"
                 :image-alt="selected[0].imageAlt"
                 :image-src="selected[0].imageSrc"
-                :label="selected[0].label"
+                :label="selected[0].color ? undefined : selected[0].label"
                 tabindex="-1">
                 <template
                     v-if="selected[0].color"
                     #before>
-                    <span
-                        :class="$style.formSelectColor"
-                        :style="{background: selected[0].color}"/>
+                    <FluxTag
+                        :class="$style.formSelectTag"
+                        :label="selected[0].label"
+                        :style="tagColorStyle(selected[0].color)"/>
                 </template>
             </FluxMenuItem>
         </template>
@@ -59,9 +60,8 @@
             <FluxTag
                 v-for="option of selected"
                 :key="option.value ?? 'null option'"
-                :dot="!!option.color"
                 :label="option.label"
-                :style="option.color ? {'--intent-muted': option.color} : undefined"
+                :style="tagColorStyle(option.color)"
                 is-deletable
                 @delete="deselect(option.value)"/>
         </template>
@@ -143,15 +143,16 @@
                                     :image-src="subItem.imageSrc"
                                     :is-active="!!selected.find(so => so.value === subItem.value)"
                                     :is-highlighted="highlightedId === subItem.value"
-                                    :label="subItem.label"
+                                    :label="subItem.color ? undefined : subItem.label"
                                     type="button"
                                     @click="select(subItem.value)">
                                     <template
                                         v-if="subItem.color"
                                         #before>
-                                        <span
-                                            :class="$style.formSelectColor"
-                                            :style="{background: subItem.color}"/>
+                                        <FluxTag
+                                            :class="$style.formSelectTag"
+                                            :label="subItem.label"
+                                            :style="tagColorStyle(subItem.color)"/>
                                     </template>
                                 </FluxMenuItem>
                             </template>
@@ -169,15 +170,16 @@
                             :image-src="item.imageSrc"
                             :is-active="!!selected.find(so => so.value === item.value)"
                             :is-highlighted="highlightedId === item.value"
-                            :label="item.label"
+                            :label="item.color ? undefined : item.label"
                             type="button"
                             @click="select(item.value)">
                             <template
                                 v-if="item.color"
                                 #before>
-                                <span
-                                    :class="$style.formSelectColor"
-                                    :style="{background: item.color}"/>
+                                <FluxTag
+                                    :class="$style.formSelectTag"
+                                    :label="item.label"
+                                    :style="tagColorStyle(item.color)"/>
                             </template>
                         </FluxMenuItem>
                     </template>
@@ -502,5 +504,19 @@
 
     function onKeyUp(): void {
         isKeyboardAction.value = false;
+    }
+
+    // An option's own color fills the tag's intent roles, so it reads like a colored badge.
+    // The text keeps the neutral intent: bright colors do not read on their own tint.
+    function tagColorStyle(color?: string): Record<string, string> | undefined {
+        if (!color) {
+            return undefined;
+        }
+
+        return {
+            '--intent-muted': color,
+            '--intent-soft': `color-mix(in oklab, ${color} 18%, var(--surface))`,
+            '--intent-border': `color-mix(in oklab, ${color} 45%, var(--surface-stroke))`
+        };
     }
 </script>
