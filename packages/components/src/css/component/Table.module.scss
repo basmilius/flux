@@ -98,6 +98,13 @@
     }
 }
 
+// The row anchor is positioned, so it paints over everything in the cells that is not. A
+// plain link or button in a cell is positioned too, so it lies above the anchor and takes
+// its own clicks. Without specificity, so content that positions itself keeps its own.
+:where(.tableRow.isLinked > .tableCell :is(a, button, input, label, select, textarea, [role="button"]):not(.tableCellLink)) {
+    position: relative;
+}
+
 .tableRowLink,
 .tableCellLink {
     position: absolute;
