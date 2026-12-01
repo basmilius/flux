@@ -14,7 +14,7 @@
                             :name="item.icon"
                             :size="16"/>
 
-                        <span>{{ formatPercentage(item.value) }} {{ item.label }}</span>
+                        <span>{{ item.displayValue ?? formatPercentage(item.share) }} {{ item.label }}</span>
                     </div>
                 </template>
 
@@ -49,9 +49,13 @@
 
     const legendContext = inject(FluxStatisticsChartLegendInjectionKey, null);
 
+    // Segments grow by their value, so a share is its part of the total: values do not have to add up to one.
+    const total = computed(() => props.items.reduce((sum, item) => sum + Math.max(0, item.value), 0));
+
     const normalizedItems = computed(() =>
         props.items.map(item => ({
             ...item,
+            share: total.value > 0 ? Math.max(0, item.value) / total.value : 0,
             value: Math.max(0, item.value)
         }))
     );
@@ -66,7 +70,7 @@
     );
 
     const ariaLabel = computed(() =>
-        props.items.map(item => `${formatPercentage(Math.max(0, item.value))} ${item.label}`).join(', ')
+        normalizedItems.value.map(item => `${item.displayValue ?? formatPercentage(item.share)} ${item.label}`).join(', ')
     );
 
     const hoveredIndex = computed<number | null>(() => legendContext?.hoveredIndex.value ?? null);
