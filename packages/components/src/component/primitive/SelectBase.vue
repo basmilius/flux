@@ -44,14 +44,24 @@
                 :image-alt="selected[0].imageAlt"
                 :image-src="selected[0].imageSrc"
                 :label="selected[0].label"
-                tabindex="-1"/>
+                tabindex="-1">
+                <template
+                    v-if="selected[0].color"
+                    #before>
+                    <span
+                        :class="$style.formSelectColor"
+                        :style="{background: selected[0].color}"/>
+                </template>
+            </FluxMenuItem>
         </template>
 
         <template v-else-if="isMultiple && selected[0]">
             <FluxTag
                 v-for="option of selected"
                 :key="option.value ?? 'null option'"
+                :dot="!!option.color"
                 :label="option.label"
+                :style="option.color ? {'--intent-muted': option.color} : undefined"
                 is-deletable
                 @delete="deselect(option.value)"/>
         </template>
@@ -135,7 +145,15 @@
                                     :is-highlighted="highlightedId === subItem.value"
                                     :label="subItem.label"
                                     type="button"
-                                    @click="select(subItem.value)"/>
+                                    @click="select(subItem.value)">
+                                    <template
+                                        v-if="subItem.color"
+                                        #before>
+                                        <span
+                                            :class="$style.formSelectColor"
+                                            :style="{background: subItem.color}"/>
+                                    </template>
+                                </FluxMenuItem>
                             </template>
                         </FluxMenuGroup>
 
@@ -153,7 +171,15 @@
                             :is-highlighted="highlightedId === item.value"
                             :label="item.label"
                             type="button"
-                            @click="select(item.value)"/>
+                            @click="select(item.value)">
+                            <template
+                                v-if="item.color"
+                                #before>
+                                <span
+                                    :class="$style.formSelectColor"
+                                    :style="{background: item.color}"/>
+                            </template>
+                        </FluxMenuItem>
                     </template>
                 </FluxMenu>
             </AnchorPopup>

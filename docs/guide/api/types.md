@@ -169,6 +169,7 @@ type FluxFormSelectGroup = {
 
 type FluxFormSelectOption = {
     readonly badge?: string;
+    readonly color?: string;
     readonly command?: string;
     readonly commandIcon?: FluxIconName;
     readonly icon?: FluxIconName;
@@ -182,7 +183,7 @@ type FluxFormSelectOption = {
 type FluxFormSelectEntry = FluxFormSelectGroup | FluxFormSelectOption;
 ```
 
-The shape of items inside [Form select](../../components/form/select). Use [`isFluxFormSelectGroup`](./helpers) and [`isFluxFormSelectOption`](./helpers) to narrow at runtime.
+The shape of items inside [Form select](../../components/form/select). `color` takes any CSS color and shows as a dot before the option and on its tag, for options with their own color such as labels. Use [`isFluxFormSelectGroup`](./helpers) and [`isFluxFormSelectOption`](./helpers) to narrow at runtime.
 
 ### `FluxFormSelectValue`
 

@@ -33,6 +33,11 @@ export type FluxFormSelectGroup = {
 
 export type FluxFormSelectOption = {
     readonly badge?: string;
+
+    /** Any CSS color, shown as a dot before the label, for options that carry their own color like labels. */
+    readonly color?: string;
+
+
     readonly command?: string;
     readonly commandIcon?: FluxIconName;
     readonly icon?: FluxIconName;

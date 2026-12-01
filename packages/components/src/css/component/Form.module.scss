@@ -675,6 +675,16 @@
     }
 }
 
+// An option's own color, as the same dot a tag shows.
+.formSelectColor {
+    display: block;
+    flex-shrink: 0;
+    height: 9px;
+    width: 9px;
+    margin-inline: 3px;
+    border-radius: var(--radius-full);
+}
+
 .formSelectPlaceholder {
     margin-inline: 3px;
     color: var(--foreground-secondary);
