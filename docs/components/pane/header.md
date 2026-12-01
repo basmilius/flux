@@ -23,6 +23,9 @@ slots:
 
     -   name: after
         description: The content to be displayed after the title and icon.
+
+    -   name: title-end
+        description: Content on the line of the title, right after its text, such as a status icon. Only rendered with a `title`.
 ---
 
 # Pane header

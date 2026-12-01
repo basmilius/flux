@@ -11,8 +11,12 @@
         <div
             v-if="title || subtitle"
             :class="$style.paneHeaderCaption">
-            <strong v-if="title">
+            <strong
+                v-if="title"
+                :class="slots.titleEnd && $style.paneHeaderTitle">
                 {{ title }}
+
+                <slot name="titleEnd"/>
             </strong>
 
             <span v-if="subtitle">
@@ -38,8 +42,9 @@
         readonly title?: string;
     }>();
 
-    defineSlots<{
+    const slots = defineSlots<{
         after(): VNode[];
         before(): VNode[];
+        titleEnd?(): VNode[];
     }>();
 </script>
