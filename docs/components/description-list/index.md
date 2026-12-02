@@ -13,6 +13,11 @@ props:
         type: boolean
         optional: true
 
+    -   name: is-separated
+        description: Draws a line between the rows and pads each row, so the list sits flush inside a pane. Combined with `label-width`, every row gets a label column of exactly that width. Only applies when `direction` is `vertical`.
+        type: boolean
+        optional: true
+
     -   name: label-width
         description: The maximum width of the label column. Setting this switches the vertical layout to aligned columns, where the label column shrinks to fit the widest label and values are aligned to the leading edge. A number is interpreted as pixels. Only applies when `direction` is `vertical`; `is-stacked` on items has no effect in this layout.
         type: [ number, string ]
@@ -57,6 +62,10 @@ example=../../code/components/description-list/order.vue
 
 ::: example Aligned labels || Values aligned to the leading edge next to a label column, using `label-width`.
 example=../../code/components/description-list/aligned.vue
+:::
+
+::: example Separated rows || Rows with a line between them inside a pane, using `is-separated` with `label-width`.
+example=../../code/components/description-list/separated.vue
 :::
 
 ::: example Columns || Items laid out as columns separated by dividers, using `direction="horizontal"`.

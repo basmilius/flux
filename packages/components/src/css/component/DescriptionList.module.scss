@@ -95,6 +95,34 @@
     }
 }
 
+// Rows with a line between them, padded to sit flush inside a pane.
+.descriptionListItems.isSeparated {
+    gap: 0;
+
+    .descriptionItem {
+        min-height: 48px;
+        padding: 9px 18px;
+        gap: 12px;
+    }
+
+    .descriptionItem + .descriptionItem {
+        border-top: 1px solid var(--surface-stroke-muted);
+    }
+}
+
+// Each row is its own grid, so a line can run under it; the label column
+// then takes the label width as is instead of fitting the widest label.
+.descriptionListItems.isSeparated.hasLabelWidth {
+    display: flex;
+    align-items: stretch;
+
+    .descriptionItem {
+        display: grid;
+        align-items: center;
+        grid-template-columns: var(--label-width) minmax(0, 1fr);
+    }
+}
+
 .descriptionListItems.isHorizontal {
     gap: 30px;
     flex-flow: row;

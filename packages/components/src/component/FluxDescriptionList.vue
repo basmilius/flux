@@ -11,7 +11,8 @@
                 $style.descriptionListItems,
                 direction === 'horizontal' && $style.isHorizontal,
                 isLabelSmall && $style.isLabelSmall,
-                isAligned && $style.hasLabelWidth
+                isAligned && $style.hasLabelWidth,
+                isSeparated && direction === 'vertical' && $style.isSeparated
             )"
             :style="isAligned ? {'--label-width': typeof labelWidth === 'number' ? `${labelWidth}px` : labelWidth} : undefined">
             <slot/>
@@ -32,6 +33,7 @@
     } = defineProps<{
         readonly direction?: 'horizontal' | 'vertical';
         readonly isLabelSmall?: boolean;
+        readonly isSeparated?: boolean;
         readonly labelWidth?: number | string;
         readonly title?: string;
     }>();
