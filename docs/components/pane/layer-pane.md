@@ -8,6 +8,12 @@ props:
         default: gray
         optional: true
 
+    -   name: is-inset
+        description: Places the panes inside the layer pane a little in from its edge, each with corners of its own, instead of flush against it.
+        type: boolean
+        default: false
+        optional: true
+
 slots:
     -   name: default
         description: The content of the layer pane.
@@ -51,6 +57,14 @@ example=../../code/components/layer-pane/with-items.vue
 
 ::: example With icon || A [Pane header](./header) with an icon for a prominent section heading.
 example=../../code/components/layer-pane/with-pane-header.vue
+:::
+
+::: example Inset || Set `is-inset` to place the panes a little in from the edge of the layer pane, each with corners of its own.
+example=../../code/components/layer-pane/inset.vue
+:::
+
+::: example Inset with stacked panes || Stacked panes stay joined to each other inside an inset layer pane.
+example=../../code/components/layer-pane/inset-stacked.vue
 :::
 
 ## Used components

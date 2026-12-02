@@ -6,7 +6,8 @@
             color === 'danger' && $style.layerPaneDanger,
             color === 'info' && $style.layerPaneInfo,
             color === 'success' && $style.layerPaneSuccess,
-            color === 'warning' && $style.layerPaneWarning
+            color === 'warning' && $style.layerPaneWarning,
+            isInset && $style.isInset
         )">
         <slot/>
     </div>
@@ -24,6 +25,7 @@
         color = 'gray'
     } = defineProps<{
         readonly color?: FluxColor;
+        readonly isInset?: boolean;
     }>();
 
     defineSlots<{
