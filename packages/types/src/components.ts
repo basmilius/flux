@@ -57,6 +57,13 @@ export type FluxKanbanSwimlaneMoveEvent = FluxKanbanMoveEvent & {
     readonly toSwimlaneId?: string | number;
 };
 
+// One field a table column can sort on, when the column shows more than one value.
+export type FluxTableSortOption = {
+    readonly value: string;
+    readonly label: string;
+    readonly dataType?: 'text' | 'numeric' | 'date';
+};
+
 export type FluxTreeViewOption = {
     readonly id: string | number;
     readonly label: string;

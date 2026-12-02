@@ -7,8 +7,8 @@ emits:
         type: [ 'number | null' ]
 
     -   name: sort
-        description: Triggered when the sorting type changes.
-        type: [ 'ascending | descending | null' ]
+        description: Triggered when the sorting type changes. With `sort-options` the second argument is the `value` of the field that was picked.
+        type: [ 'ascending | descending | null', 'string | undefined' ]
 
 props:
     -   name: align
@@ -65,6 +65,16 @@ props:
     -   name: sort
         description: The current sorting that is applied to the header.
         type: [ '"ascending"', '"descending"' ]
+        optional: true
+
+    -   name: sort-field
+        description: The `value` of the sort option that `sort` applies to. Only used together with `sort-options`.
+        type: string
+        optional: true
+
+    -   name: sort-options
+        description: The fields this column can sort on, for a column that shows more than one value. The flyout gets a group per field with ascending and descending, and still sorts on one field at a time. Each option has a `value`, a `label` and an optional `dataType` for its icons.
+        type: FluxTableSortOption[]
         optional: true
 
     -   name: vertical-align
@@ -142,6 +152,10 @@ example=../../code/components/table/header/shrinking.vue
 
 ::: example Sortable || A table header that can be sorted.
 example=../../code/components/table/header/sortable.vue
+:::
+
+::: example Sort options || A column that shows two values and sorts on either one, one at a time.
+example=../../code/components/table/header/sort-options.vue
 :::
 
 ::: example Data type || Sortable headers whose flyout icons match the column's data type.

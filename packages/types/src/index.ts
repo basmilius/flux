@@ -28,6 +28,7 @@ export type {
     FluxKanbanMoveColumnEvent,
     FluxKanbanMoveEvent,
     FluxKanbanSwimlaneMoveEvent,
+    FluxTableSortOption,
     FluxTreeViewOption
 } from './components';
 
