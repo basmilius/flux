@@ -54,7 +54,7 @@ slots:
         description: The slot for the table caption.
 
     -   name: empty
-        description: Renders a full-width row that stretches to the remaining height of the table, typically for an empty state. The content is vertically centered.
+        description: Renders a row with a single cell that spans every column and stretches to the remaining height of the table, typically for an empty state. The content is vertically centered.
 
     -   name: footer
         description: The slot for the table footer.
@@ -155,6 +155,10 @@ example=../../code/components/table/wrapping.vue
 
 ::: example Consistent height || A short table that keeps a fixed height with filler rows.
 example=../../code/components/table/fill.vue
+:::
+
+::: example Empty || A table without rows that shows an empty state across all columns.
+example=../../code/components/table/empty.vue
 :::
 
 ::: example Actions || A table with actions.

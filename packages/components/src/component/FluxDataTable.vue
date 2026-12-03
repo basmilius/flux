@@ -186,14 +186,9 @@
         <template
             v-if="!isLoading && limitedItems.length === 0"
             #empty>
-            <div
-                :class="$style.tableCellBase"
-                role="cell"
-                :style="{gridColumn: '1 / -1'}">
-                <slot name="empty">
-                    <div :class="$style.tableEmpty">{{ translate('flux.noItems') }}</div>
-                </slot>
-            </div>
+            <slot name="empty">
+                <div :class="$style.tableEmpty">{{ translate('flux.noItems') }}</div>
+            </slot>
         </template>
     </FluxTable>
 </template>

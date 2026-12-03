@@ -62,7 +62,12 @@
             <FluxTableRow
                 v-if="slots.empty"
                 :class="$style.tableEmptyFill">
-                <slot name="empty"/>
+                <div
+                    :class="$style.tableCellBase"
+                    role="cell"
+                    :style="{gridColumn: '1 / -1'}">
+                    <slot name="empty"/>
+                </div>
             </FluxTableRow>
 
             <div
