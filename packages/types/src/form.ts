@@ -1,4 +1,3 @@
-import type { DateTime } from 'luxon';
 import type { FluxColor, FluxIconName } from './common';
 
 export type FluxFormInputBaseProps = {
@@ -22,9 +21,6 @@ export type FluxFormTreeViewSelectOption = {
     readonly selectable?: boolean;
     readonly children?: FluxFormTreeViewSelectOption[];
 };
-
-/** The model of a time input. Clearing the input sets it to `null`. */
-export type FluxFormTimeValue<T extends DateTime | string = DateTime | string> = T | null;
 
 export type FluxFormTreeViewSelectValue = FluxFormTreeViewSelectValueSingle | FluxFormTreeViewSelectValueSingle[];
 export type FluxFormTreeViewSelectValueSingle = string | number | null;

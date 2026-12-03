@@ -200,14 +200,6 @@ type FluxFormSelectOptions = [FluxFormSelectEntry | null, FluxFormSelectOption[]
 
 One rendered group of a [Form select](../../components/form/select): its heading entry (or `null` for the ungrouped options) paired with the options that sit under it.
 
-### `FluxFormTimeValue`
-
-```ts
-type FluxFormTimeValue<T extends DateTime | string = DateTime | string> = T | null;
-```
-
-The model of a [Time](../../components/form/time) input. Clearing the input sets it to `null`, so type a string model as `string | null`.
-
 ### `FluxFormTreeViewSelectOption`
 
 ```ts

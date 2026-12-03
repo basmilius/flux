@@ -79,7 +79,7 @@
     lang="ts"
     setup
     generic="T extends DateTime | string">
-    import type { FluxAutoCompleteType, FluxFormInputBaseProps, FluxFormTimeValue } from '@flux-ui/types';
+    import type { FluxAutoCompleteType, FluxFormInputBaseProps } from '@flux-ui/types';
     import { DateTime } from 'luxon';
     import { computed, nextTick, toRef, unref, useTemplateRef, watch } from 'vue';
     import { useDisabled } from '~flux/components/composable';
@@ -98,17 +98,15 @@
         focus: [];
     }>();
 
-    // The model is hand-written, with the update listener as a prop. The library builds without
-    // strictNullChecks, so a defineModel or emit typed T | null reaches the published types as
-    // T, and a string model would not see the null that clearing the field sends. Props keep
-    // the FluxFormTimeValue alias, which consumers resolve with null.
+    const modelValue = defineModel<T | null>({
+        default: null
+    });
+
     const {
         disabled: componentDisabled,
         isDateTime,
         max,
         min,
-        modelValue = null,
-        'onUpdate:modelValue': onUpdateModelValue,
         step = 1
     } = defineProps<FluxFormInputBaseProps & {
         readonly ariaLabel?: string;
@@ -116,8 +114,6 @@
         readonly isDateTime?: boolean;
         readonly max?: DateTime | string;
         readonly min?: DateTime | string;
-        readonly modelValue?: FluxFormTimeValue<T>;
-        readonly 'onUpdate:modelValue'?: (value: FluxFormTimeValue<T>) => void;
         readonly step?: number;
     }>();
 
@@ -132,7 +128,7 @@
     // The date of the last DateTime model, so a cleared DateTime model gets a DateTime again.
     let lastDate: DateTime | null = null;
 
-    const parts = computed(() => parseTime(modelValue));
+    const parts = computed(() => parseTime(unref(modelValue)));
     const minParts = computed(() => parseTime(min));
     const maxParts = computed(() => parseTime(max));
 
@@ -143,7 +139,7 @@
         return Array.from({length: Math.ceil(60 / interval)}, (_, index) => index * interval);
     });
 
-    watch(() => modelValue, value => {
+    watch(modelValue, value => {
         if (DateTime.isDateTime(value) && value.isValid) {
             lastDate = value;
         }
@@ -179,12 +175,12 @@
     function setTime(next: FluxTimeParts): void {
         const date = lastDate ?? (isDateTime ? DateTime.now().startOf('day') : null);
 
-        onUpdateModelValue?.(applyTime(modelValue, next, date) as T);
+        modelValue.value = applyTime(unref(modelValue), next, date) as T;
     }
 
     function onInput(value: DateTime | object | string | number | null): void {
         if (value === null) {
-            onUpdateModelValue?.(null);
+            modelValue.value = null;
 
             return;
         }

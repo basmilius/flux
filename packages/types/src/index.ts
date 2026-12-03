@@ -66,7 +66,6 @@ export type {
     FluxFormSelectOptions,
     FluxFormSelectValue,
     FluxFormSelectValueSingle,
-    FluxFormTimeValue,
     FluxFormTreeViewSelectOption,
     FluxFormTreeViewSelectValue,
     FluxFormTreeViewSelectValueSingle

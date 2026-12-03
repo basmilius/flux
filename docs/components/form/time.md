@@ -4,7 +4,7 @@ outline: deep
 emits:
     -   name: update:model-value
         description: Triggered when the time changes, and with `null` when the input is cleared. A `DateTime` model gets a `DateTime` on the same date. Any other model gets an `HH:mm` string.
-        type: [ "FluxFormTimeValue<T>" ]
+        type: [ "T | null" ]
 
     -   name: blur
         description: Triggered when the input loses focus.
@@ -17,7 +17,7 @@ emits:
 props:
     -   name: model-value
         description: The time, as an `HH:mm` string or a `DateTime` whose date is kept. Type the model with `null`, since clearing the input sets it to `null`.
-        type: [ "FluxFormTimeValue<T>" ]
+        type: [ "T | null" ]
         optional: true
         default: 'null'
 
