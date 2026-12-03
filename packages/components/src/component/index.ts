@@ -102,6 +102,7 @@ export { default as FluxFormSlider } from './form/FluxFormSlider.vue';
 export { default as FluxFormStep } from './form/FluxFormStep.vue';
 export { default as FluxFormTagsInput } from './form/FluxFormTagsInput.vue';
 export { default as FluxFormTextArea } from './form/FluxFormTextArea.vue';
+export { default as FluxFormTime } from './form/FluxFormTime.vue';
 export { default as FluxFormTimeZonePicker } from './form/FluxFormTimeZonePicker.vue';
 export { default as FluxFormTreeViewSelect } from './form/FluxFormTreeViewSelect.vue';
 export { default as FluxGallery } from './FluxGallery.vue';

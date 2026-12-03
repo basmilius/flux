@@ -577,7 +577,7 @@
 
 .formDateTimeInput {
     > .formInput:last-child {
-        max-width: 99px;
+        max-width: 150px;
     }
 
     > .formInputGroup {
@@ -598,6 +598,39 @@
 
 .formTimeInput {
     composes: formDateInput;
+}
+
+.formTimePicker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 336px;
+}
+
+.formTimePickerHeader {
+    @include mixin.text(small);
+
+    padding: 12px 21px 9px;
+    color: var(--foreground-secondary);
+    border-bottom: 1px solid var(--surface-stroke-muted);
+
+    &:nth-child(2) {
+        border-left: 1px solid var(--surface-stroke-muted);
+    }
+}
+
+// The options carry their own focus ring, so the scrolling column does not need one.
+.formTimePickerColumn {
+    position: relative;
+    padding: 9px;
+    outline: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+
+    + .formTimePickerColumn {
+        border-left: 1px solid var(--surface-stroke-muted);
+    }
 }
 
 .formSelect {
@@ -1666,7 +1699,7 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
     }
 
     // The date part of a date and time field never ends the cell.
-    .formDateTimeInput > .formInputGroup .button {
+    .formDateTimeInput > .formInputGroup:not(:last-child) .button {
         margin-right: var(--flux-table-cell-button-inset);
     }
 

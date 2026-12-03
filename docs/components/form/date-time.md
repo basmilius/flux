@@ -80,6 +80,7 @@ requiredIcons:
     - angle-left
     - angle-right
     - calendar
+    - clock
 ---
 
 # Date time

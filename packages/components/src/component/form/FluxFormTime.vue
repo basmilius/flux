@@ -1,0 +1,197 @@
+<template>
+    <FluxFormInputGroup>
+        <FluxFormInput
+            :="{autoComplete, autoFocus, error, isCondensed, isLoading, isReadonly, isSecondary, name, placeholder}"
+            :class="$style.formTimeInput"
+            :disabled="disabled"
+            :max="formatTime(maxParts) ?? undefined"
+            :min="formatTime(minParts) ?? undefined"
+            :model-value="formatTime(parts)"
+            :step="step * 60"
+            type="time"
+            @blur="emit('blur')"
+            @focus="emit('focus')"
+            @update:model-value="onInput"/>
+
+        <FluxFlyout
+            ref="flyout"
+            :label="translate('flux.selectTime')"
+            :width="200"
+            @open="onOpen">
+            <template #opener="{open}">
+                <FluxSecondaryButton
+                    :class="$style.formDateInputButton"
+                    :aria-label="translate('flux.selectTime')"
+                    :disabled="disabled || isReadonly"
+                    icon-leading="clock"
+                    @click.prevent="open"/>
+            </template>
+
+            <div
+                ref="picker"
+                :class="$style.formTimePicker">
+                <span
+                    aria-hidden="true"
+                    :class="$style.formTimePickerHeader">
+                    {{ translate('flux.hours') }}
+                </span>
+
+                <span
+                    aria-hidden="true"
+                    :class="$style.formTimePickerHeader">
+                    {{ translate('flux.minutes') }}
+                </span>
+
+                <FluxMenu
+                    :aria-label="translate('flux.hours')"
+                    :class="$style.formTimePickerColumn"
+                    is-persistent>
+                    <FluxMenuItem
+                        v-for="hour of HOURS"
+                        :key="hour"
+                        :data-active="hour === parts?.hour ? true : undefined"
+                        :disabled="!isHourAvailable(hour)"
+                        :is-active="hour === parts?.hour"
+                        :label="hourLabel(hour)"
+                        type="button"
+                        @click="setHour(hour)"/>
+                </FluxMenu>
+
+                <FluxMenu
+                    :aria-label="translate('flux.minutes')"
+                    :class="$style.formTimePickerColumn">
+                    <FluxMenuItem
+                        v-for="minute of minutes"
+                        :key="minute"
+                        :data-active="minute === parts?.minute ? true : undefined"
+                        :disabled="!isMinuteAvailable(minute)"
+                        :is-active="minute === parts?.minute"
+                        :label="minuteLabel(minute)"
+                        type="button"
+                        @click="setMinute(minute)"/>
+                </FluxMenu>
+            </div>
+        </FluxFlyout>
+    </FluxFormInputGroup>
+</template>
+
+<script
+    lang="ts"
+    setup>
+    import type { FluxAutoCompleteType, FluxFormInputBaseProps } from '@flux-ui/types';
+    import { DateTime } from 'luxon';
+    import { computed, nextTick, toRef, unref, useTemplateRef } from 'vue';
+    import { useDisabled } from '~flux/components/composable';
+    import { useTranslate } from '~flux/components/composable/private';
+    import { applyTime, formatTime, isTimeWithin, parseTime } from '~flux/components/util';
+    import FluxFlyout from '../FluxFlyout.vue';
+    import FluxSecondaryButton from '../FluxSecondaryButton.vue';
+    import FluxMenu from '../menu/FluxMenu.vue';
+    import FluxMenuItem from '../menu/FluxMenuItem.vue';
+    import FluxFormInput from './FluxFormInput.vue';
+    import FluxFormInputGroup from './FluxFormInputGroup.vue';
+    import $style from '~flux/components/css/component/Form.module.scss';
+
+    const emit = defineEmits<{
+        blur: [];
+        focus: [];
+    }>();
+
+    const modelValue = defineModel<DateTime | string | null>({
+        default: null
+    });
+
+    const {
+        disabled: componentDisabled,
+        max,
+        min,
+        step = 1
+    } = defineProps<FluxFormInputBaseProps & {
+        readonly autoComplete?: FluxAutoCompleteType;
+        readonly max?: DateTime | string;
+        readonly min?: DateTime | string;
+        readonly step?: number;
+    }>();
+
+    const HOURS = Array.from({length: 24}, (_, hour) => hour);
+
+    const flyoutRef = useTemplateRef('flyout');
+    const pickerRef = useTemplateRef('picker');
+
+    const disabled = useDisabled(toRef(() => componentDisabled));
+    const translate = useTranslate();
+
+    const parts = computed(() => parseTime(modelValue.value));
+    const minParts = computed(() => parseTime(min));
+    const maxParts = computed(() => parseTime(max));
+
+    // Every minute is too long a list; the popup lists 5 minutes apart unless the step is coarser.
+    const minutes = computed(() => {
+        const interval = step >= 5 ? step : 5;
+
+        return Array.from({length: Math.ceil(60 / interval)}, (_, index) => index * interval);
+    });
+
+    function hourLabel(hour: number): string {
+        return DateTime.fromObject({hour}).toLocaleString({hour: 'numeric'});
+    }
+
+    function minuteLabel(minute: number): string {
+        return String(minute).padStart(2, '0');
+    }
+
+    function isHourAvailable(hour: number): boolean {
+        return isTimeWithin({hour, minute: 59}, unref(minParts), null) && isTimeWithin({hour, minute: 0}, null, unref(maxParts));
+    }
+
+    function isMinuteAvailable(minute: number): boolean {
+        return isTimeWithin({hour: unref(parts)?.hour ?? 0, minute}, unref(minParts), unref(maxParts));
+    }
+
+    function setHour(hour: number): void {
+        const minute = unref(parts)?.minute ?? 0;
+
+        modelValue.value = applyTime(modelValue.value, {hour, minute});
+    }
+
+    function setMinute(minute: number): void {
+        modelValue.value = applyTime(modelValue.value, {hour: unref(parts)?.hour ?? 0, minute});
+        unref(flyoutRef)?.close();
+    }
+
+    function onInput(value: DateTime | object | string | number | null): void {
+        if (value === null) {
+            modelValue.value = null;
+
+            return;
+        }
+
+        const next = parseTime(DateTime.isDateTime(value) || typeof value === 'string' ? value : null);
+
+        if (!next) {
+            return;
+        }
+
+        modelValue.value = applyTime(modelValue.value, next);
+    }
+
+    // Centers the selected hour and minute in their columns and focuses the hour. Each
+    // column scrolls itself, since scrollIntoView would scroll the page along.
+    async function onOpen(): Promise<void> {
+        await nextTick();
+
+        const items = unref(pickerRef)?.querySelectorAll<HTMLElement>('[data-active]') ?? [];
+
+        items.forEach(item => {
+            const column = item.parentElement;
+
+            if (!column) {
+                return;
+            }
+
+            column.scrollTop = item.offsetTop - (column.clientHeight - item.offsetHeight) / 2;
+        });
+
+        items[0]?.focus({preventScroll: true});
+    }
+</script>

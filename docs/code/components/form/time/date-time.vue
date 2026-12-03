@@ -1,0 +1,26 @@
+<template>
+    <FluxPane style="max-width: 390px">
+        <FluxForm>
+            <FluxPaneBody>
+                <FluxFormField label="Reminder at">
+                    <FluxFormTime v-model="value"/>
+                </FluxFormField>
+
+                <FluxText size="small">
+                    {{ value.toLocaleString(DateTime.DATETIME_MED) }}
+                </FluxText>
+            </FluxPaneBody>
+        </FluxForm>
+    </FluxPane>
+</template>
+
+<script
+    lang="ts"
+    setup>
+    import { FluxForm, FluxFormField, FluxFormTime, FluxPane, FluxPaneBody, FluxText } from '@flux-ui/components';
+    import { DateTime } from 'luxon';
+    import { ref } from 'vue';
+
+    // A DateTime model keeps its date; only the time changes.
+    const value = ref<DateTime>(DateTime.fromISO('2026-12-24T18:00'));
+</script>

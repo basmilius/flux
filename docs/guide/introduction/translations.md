@@ -111,12 +111,14 @@ flux:
   galleryPlaceholderTitle: "Gallery"
   goToPage: "Go to page {page}"
   grabbedAnnounce: "Item grabbed. Use arrow keys to move, Enter to drop, Escape to cancel."
+  hours: "Hours"
   hue: "Hue"
   increase: "Increase"
   justNow: "Just now"
   lowerBound: "Lower bound"
   max: "Max"
   min: "Min"
+  minutes: "Minutes"
   moreActions: "More actions"
   next: "Next"
   nextMonth: "Next month"
@@ -152,6 +154,7 @@ flux:
   search: "Search..."
   selectDate: "Select date"
   selectMonth: "Select month"
+  selectTime: "Select time"
   selectYear: "Select year"
   sheetGrabber: "Resize or close the sheet"
   showN: "Show {n}"
@@ -219,12 +222,14 @@ flux:
     "galleryPlaceholderTitle": "Gallery",
     "goToPage": "Go to page {page}",
     "grabbedAnnounce": "Item grabbed. Use arrow keys to move, Enter to drop, Escape to cancel.",
+    "hours": "Hours",
     "hue": "Hue",
     "increase": "Increase",
     "justNow": "Just now",
     "lowerBound": "Lower bound",
     "max": "Max",
     "min": "Min",
+    "minutes": "Minutes",
     "moreActions": "More actions",
     "next": "Next",
     "nextMonth": "Next month",
@@ -260,6 +265,7 @@ flux:
     "search": "Search...",
     "selectDate": "Select date",
     "selectMonth": "Select month",
+    "selectTime": "Select time",
     "selectYear": "Select year",
     "sheetGrabber": "Resize or close the sheet",
     "showN": "Show {n}",
@@ -334,12 +340,14 @@ flux:
   galleryPlaceholderTitle: "Afbeeldingen"
   goToPage: "Ga naar pagina {page}"
   grabbedAnnounce: "Item vastgepakt. Gebruik de pijltjestoetsen om te verplaatsen, Enter om los te laten, Escape om te annuleren."
+  hours: "Uren"
   hue: "Tint"
   increase: "Verhogen"
   justNow: "Zojuist"
   lowerBound: "Ondergrens"
   max: "Maximaal"
   min: "Minimaal"
+  minutes: "Minuten"
   moreActions: "Meer acties"
   next: "Volgende"
   nextMonth: "Volgende maand"
@@ -375,6 +383,7 @@ flux:
   search: "Zoeken..."
   selectDate: "Selecteer datum"
   selectMonth: "Selecteer maand"
+  selectTime: "Selecteer tijd"
   selectYear: "Selecteer jaar"
   sheetGrabber: "Formaat aanpassen of het paneel sluiten"
   showN: "Toon {n}"
@@ -442,12 +451,14 @@ flux:
     "galleryPlaceholderTitle": "Afbeeldingen",
     "goToPage": "Ga naar pagina {page}",
     "grabbedAnnounce": "Item vastgepakt. Gebruik de pijltjestoetsen om te verplaatsen, Enter om los te laten, Escape om te annuleren.",
+    "hours": "Uren",
     "hue": "Tint",
     "increase": "Verhogen",
     "justNow": "Zojuist",
     "lowerBound": "Ondergrens",
     "max": "Maximaal",
     "min": "Minimaal",
+    "minutes": "Minuten",
     "moreActions": "Meer acties",
     "next": "Volgende",
     "nextMonth": "Volgende maand",
@@ -483,6 +494,7 @@ flux:
     "search": "Zoeken...",
     "selectDate": "Selecteer datum",
     "selectMonth": "Selecteer maand",
+    "selectTime": "Selecteer tijd",
     "selectYear": "Selecteer jaar",
     "sheetGrabber": "Formaat aanpassen of het paneel sluiten",
     "showN": "Toon {n}",
@@ -557,12 +569,14 @@ flux:
   galleryPlaceholderTitle: "Galerie"
   goToPage: "Aller à la page {page}"
   grabbedAnnounce: "Élément saisi. Utilisez les touches fléchées pour déplacer, Entrée pour déposer, Échap pour annuler."
+  hours: "Heures"
   hue: "Teinte"
   increase: "Augmenter"
   justNow: "À l'instant"
   lowerBound: "Borne inférieure"
   max: "Max"
   min: "Min"
+  minutes: "Minutes"
   moreActions: "Plus d'actions"
   next: "Suivant"
   nextMonth: "Mois suivant"
@@ -598,6 +612,7 @@ flux:
   search: "Recherche..."
   selectDate: "Sélectionner la date"
   selectMonth: "Sélectionner le mois"
+  selectTime: "Sélectionner l’heure"
   selectYear: "Sélectionner l'année"
   sheetGrabber: "Redimensionner ou fermer la feuille"
   showN: "Afficher {n}"
@@ -665,12 +680,14 @@ flux:
     "galleryPlaceholderTitle": "Galerie",
     "goToPage": "Aller à la page {page}",
     "grabbedAnnounce": "Élément saisi. Utilisez les touches fléchées pour déplacer, Entrée pour déposer, Échap pour annuler.",
+    "hours": "Heures",
     "hue": "Teinte",
     "increase": "Augmenter",
     "justNow": "À l'instant",
     "lowerBound": "Borne inférieure",
     "max": "Max",
     "min": "Min",
+    "minutes": "Minutes",
     "moreActions": "Plus d'actions",
     "next": "Suivant",
     "nextMonth": "Mois suivant",
@@ -706,6 +723,7 @@ flux:
     "search": "Recherche...",
     "selectDate": "Sélectionner la date",
     "selectMonth": "Sélectionner le mois",
+    "selectTime": "Sélectionner l’heure",
     "selectYear": "Sélectionner l'année",
     "sheetGrabber": "Redimensionner ou fermer la feuille",
     "showN": "Afficher {n}",
@@ -780,12 +798,14 @@ flux:
   galleryPlaceholderTitle: "Galerie"
   goToPage: "Zu Seite {page}"
   grabbedAnnounce: "Element aufgenommen. Mit den Pfeiltasten verschieben, Enter zum Ablegen, Escape zum Abbrechen."
+  hours: "Stunden"
   hue: "Farbton"
   increase: "Erhöhen"
   justNow: "Gerade eben"
   lowerBound: "Untergrenze"
   max: "Max"
   min: "Min"
+  minutes: "Minuten"
   moreActions: "Weitere Aktionen"
   next: "Weiter"
   nextMonth: "Nächster Monat"
@@ -821,6 +841,7 @@ flux:
   search: "Suchen..."
   selectDate: "Datum auswählen"
   selectMonth: "Monat auswählen"
+  selectTime: "Uhrzeit auswählen"
   selectYear: "Jahr auswählen"
   sheetGrabber: "Ansicht anpassen oder schließen"
   showN: "{n} anzeigen"
@@ -888,12 +909,14 @@ flux:
     "galleryPlaceholderTitle": "Galerie",
     "goToPage": "Zu Seite {page}",
     "grabbedAnnounce": "Element aufgenommen. Mit den Pfeiltasten verschieben, Enter zum Ablegen, Escape zum Abbrechen.",
+    "hours": "Stunden",
     "hue": "Farbton",
     "increase": "Erhöhen",
     "justNow": "Gerade eben",
     "lowerBound": "Untergrenze",
     "max": "Max",
     "min": "Min",
+    "minutes": "Minuten",
     "moreActions": "Weitere Aktionen",
     "next": "Weiter",
     "nextMonth": "Nächster Monat",
@@ -929,6 +952,7 @@ flux:
     "search": "Suchen...",
     "selectDate": "Datum auswählen",
     "selectMonth": "Monat auswählen",
+    "selectTime": "Uhrzeit auswählen",
     "selectYear": "Jahr auswählen",
     "sheetGrabber": "Ansicht anpassen oder schließen",
     "showN": "{n} anzeigen",
@@ -1003,12 +1027,14 @@ flux:
   galleryPlaceholderTitle: "Galleri"
   goToPage: "Gå till sida {page}"
   grabbedAnnounce: "Objektet är taget. Använd piltangenterna för att flytta, Enter för att släppa, Escape för att avbryta."
+  hours: "Timmar"
   hue: "Nyans"
   increase: "Öka"
   justNow: "Just nu"
   lowerBound: "Undre gräns"
   max: "Max"
   min: "Min"
+  minutes: "Minuter"
   moreActions: "Fler åtgärder"
   next: "Nästa"
   nextMonth: "Nästa månad"
@@ -1044,6 +1070,7 @@ flux:
   search: "Sök..."
   selectDate: "Välj datum"
   selectMonth: "Välj månad"
+  selectTime: "Välj tid"
   selectYear: "Välj år"
   sheetGrabber: "Ändra storlek eller stäng panelen"
   showN: "Visa {n}"
@@ -1111,12 +1138,14 @@ flux:
     "galleryPlaceholderTitle": "Galleri",
     "goToPage": "Gå till sida {page}",
     "grabbedAnnounce": "Objektet är taget. Använd piltangenterna för att flytta, Enter för att släppa, Escape för att avbryta.",
+    "hours": "Timmar",
     "hue": "Nyans",
     "increase": "Öka",
     "justNow": "Just nu",
     "lowerBound": "Undre gräns",
     "max": "Max",
     "min": "Min",
+    "minutes": "Minuter",
     "moreActions": "Fler åtgärder",
     "next": "Nästa",
     "nextMonth": "Nästa månad",
@@ -1152,6 +1181,7 @@ flux:
     "search": "Sök...",
     "selectDate": "Välj datum",
     "selectMonth": "Välj månad",
+    "selectTime": "Välj tid",
     "selectYear": "Välj år",
     "sheetGrabber": "Ändra storlek eller stäng panelen",
     "showN": "Visa {n}",

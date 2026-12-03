@@ -32,13 +32,12 @@
             </FluxFlyout>
         </FluxFormInputGroup>
 
-        <FluxFormInput
+        <FluxFormTime
             :="{error, isCondensed, isLoading, isReadonly, isSecondary, placeholder}"
-            :class="$style.formTimeInput"
             :disabled="disabled"
             :name="name ? `${name}-time` : undefined"
-            type="time"
             :model-value="localValue"
+            :step="isHourOnly ? 60 : 1"
             @update:model-value="setTime"/>
     </FluxFlex>
 </template>
@@ -51,12 +50,14 @@
     import { toRef, unref, useTemplateRef, watch } from 'vue';
     import { useDisabled } from '~flux/components/composable';
     import { useDateFlyout } from '~flux/components/composable/private';
+    import { parseTime } from '~flux/components/util';
     import FluxDatePicker from '../FluxDatePicker.vue';
     import FluxFlex from '../FluxFlex.vue';
     import FluxFlyout from '../FluxFlyout.vue';
     import FluxSecondaryButton from '../FluxSecondaryButton.vue';
     import FluxFormInput from './FluxFormInput.vue';
     import FluxFormInputGroup from './FluxFormInputGroup.vue';
+    import FluxFormTime from './FluxFormTime.vue';
     import $style from '~flux/components/css/component/Form.module.scss';
 
     const modelValue = defineModel<DateTime | null>({
@@ -102,16 +103,18 @@
         });
     }
 
-    function setTime(dateTime: DateTime | string | number | object | null): void {
-        if (!DateTime.isDateTime(dateTime)) {
+    function setTime(time: DateTime | string | null): void {
+        const parts = parseTime(time);
+
+        if (!parts) {
             return;
         }
 
         const value: DateTime = (localValue.value ?? DateTime.now().startOf('day'));
         localValue.value = value.set({
-            hour: dateTime.hour,
-            minute: isHourOnly ? 0 : dateTime.minute,
-            second: isHourOnly ? 0 : dateTime.second
+            hour: parts.hour,
+            minute: isHourOnly ? 0 : parts.minute,
+            second: 0
         });
     }
 </script>
