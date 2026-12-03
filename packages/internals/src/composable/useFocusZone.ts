@@ -9,6 +9,11 @@ export default function <TElement extends EligibleElement>(containerRef: Ref<TEl
 
     function findInitialIndex(): number {
         const container = unwrapElement(containerRef);
+
+        if (!container) {
+            return 0;
+        }
+
         const elements = getFocusableElements(container, ignore);
         const isActiveIndex = elements.findIndex(elm => isActiveElement(elm) && !elm.hasAttribute('aria-disabled'));
         const notDisabledIndex = elements.findIndex(elm => !elm.hasAttribute('aria-disabled'));
@@ -25,7 +30,12 @@ export default function <TElement extends EligibleElement>(containerRef: Ref<TEl
     }
 
     function updateFocus(elementIndex: number, doFocus: boolean = true): void {
-        const container = unwrapElement(containerRef)!;
+        const container = unwrapElement(containerRef);
+
+        if (!container) {
+            return;
+        }
+
         const elements = getFocusableElements(container, ignore);
         elements.forEach((elm, index) => elm.tabIndex = index === elementIndex ? 0 : -1);
 
@@ -33,7 +43,12 @@ export default function <TElement extends EligibleElement>(containerRef: Ref<TEl
     }
 
     function onKeyDown(evt: KeyboardEvent): void {
-        const container = unwrapElement(containerRef)!;
+        const container = unwrapElement(containerRef);
+
+        if (!container) {
+            return;
+        }
+
         const elements = getFocusableElements(container, ignore);
 
         if (['Enter', ' '].includes(evt.key)) {

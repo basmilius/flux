@@ -29,14 +29,14 @@
     const mergedOptions = computed<EChartsOption>(() => {
         themeVersion.value;
 
-        const merged = merge({}, defaults, options) as EChartsOption & { color?: unknown; series?: unknown };
+        const merged: EChartsOption = merge({}, defaults, options);
 
-        if (options && (options as { color?: unknown }).color !== undefined) {
-            merged.color = (options as { color: unknown }).color;
+        if (options.color !== undefined) {
+            merged.color = options.color;
         }
 
-        if (options && (options as { series?: unknown }).series !== undefined) {
-            merged.series = (options as { series: unknown }).series;
+        if (options.series !== undefined) {
+            merged.series = options.series;
         }
 
         return deepResolveCssVars(merged, chart.value);

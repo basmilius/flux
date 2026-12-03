@@ -10,7 +10,7 @@
         </div>
 
         <ul
-            v-if="attachments?.length > 0"
+            v-if="attachments && attachments.length > 0"
             :class="$style.aiPromptInputAttachments"
             role="list"
             :aria-label="translate('flux.ai.attachments')">

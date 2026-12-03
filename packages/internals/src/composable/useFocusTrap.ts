@@ -15,7 +15,7 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
     useFocusTrapReturn(containerRef, disableReturn);
 
     watch(containerRef, (_, __, onCleanup) => {
-        const container = unwrapElement(containerRef);
+        const container = unwrapElement<HTMLElement>(containerRef);
         const attach = attachTo || document;
 
         if (enabled.value && container && document.activeElement && !container.contains(document.activeElement) && !container.querySelector('[autofocus]')) {
@@ -93,7 +93,7 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
     }, {immediate: true});
 
     watch(disable, disabled => {
-        const container = unwrapElement(containerRef);
+        const container = unwrapElement<HTMLElement>(containerRef);
         enabled.value = !disabled;
 
         if (disabled || !container) {

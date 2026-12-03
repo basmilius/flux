@@ -112,7 +112,7 @@ export default function useFlowTrunkLayout(nodes: readonly FluxFlowLayoutNode[],
         // step marker sits under the middle of the pill above it rather than
         // against the left edge of the column and the line between them runs
         // straight down. The branches keep their own columns.
-        const trunkX = previous ? previous.x + (previous.width - size.width) / 2 : x;
+        const trunkX: number = previous ? previous.x + (previous.width - size.width) / 2 : x;
 
         positions[id] = {x: trunkX, y: cursor};
         depths.set(id, 0);
