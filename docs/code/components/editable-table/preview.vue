@@ -45,7 +45,14 @@
     import { FluxEditableTable, FluxFormInput, FluxFormTime, FluxPane, FluxTableCell, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    const sessions = ref([
+    type Session = {
+        readonly id: number;
+        name: string;
+        startsAt: string | null;
+        isPublic: boolean;
+    };
+
+    const sessions = ref<Session[]>([
         {id: 1, name: 'Opening keynote', startsAt: '09:00', isPublic: true},
         {id: 2, name: 'Hands-on workshop', startsAt: '11:00', isPublic: false},
         {id: 3, name: '', startsAt: '14:30', isPublic: true}

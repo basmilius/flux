@@ -5,7 +5,7 @@
         :aria-disabled="disabled ? true : undefined">
         <FluxFormInputGroup>
             <FluxFormInput
-                :="{autoComplete, autoFocus, error, isCondensed, isLoading, isReadonly, isSecondary, name, placeholder}"
+                :="{ariaLabel, autoComplete, autoFocus, error, isCondensed, isLoading, isReadonly, isSecondary, name, placeholder}"
                 :class="$style.formDateInput"
                 :disabled="disabled"
                 :model-value="localValue"
@@ -33,7 +33,7 @@
         </FluxFormInputGroup>
 
         <FluxFormTime
-            :="{error, isCondensed, isLoading, isReadonly, isSecondary, placeholder}"
+            :="{ariaLabel, error, isCondensed, isLoading, isReadonly, isSecondary, placeholder}"
             :disabled="disabled"
             :name="name ? `${name}-time` : undefined"
             :model-value="localValue"
@@ -68,6 +68,7 @@
         disabled: componentDisabled,
         isHourOnly
     } = defineProps<FluxFormInputBaseProps & {
+        readonly ariaLabel?: string;
         readonly autoComplete?: FluxAutoCompleteType;
         readonly isHourOnly?: boolean;
         readonly max?: DateTime;

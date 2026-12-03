@@ -3,8 +3,8 @@ outline: deep
 
 emits:
     -   name: update:model-value
-        description: Triggered when the time changes. A `DateTime` model gets a `DateTime` on the same date; any other model gets an `HH:mm` string.
-        type: [ DateTime | string | null ]
+        description: Triggered when the time changes, and with `null` when the input is cleared. A `DateTime` model gets a `DateTime` on the same date. Any other model gets an `HH:mm` string.
+        type: [ "FluxFormTimeValue<T>" ]
 
     -   name: blur
         description: Triggered when the input loses focus.
@@ -16,10 +16,15 @@ emits:
 
 props:
     -   name: model-value
-        description: The time, as an `HH:mm` string or a `DateTime` whose date is kept.
-        type: [ string, DateTime, null ]
+        description: The time, as an `HH:mm` string or a `DateTime` whose date is kept. Type the model with `null`, since clearing the input sets it to `null`.
+        type: [ "FluxFormTimeValue<T>" ]
         optional: true
         default: 'null'
+
+    -   name: aria-label
+        description: The accessible name of the input. Without it, the input takes the label of its form field or the header of its table column.
+        type: string
+        optional: true
 
     -   name: auto-complete
         description: Please refer to the HTMLInputElement documentation for examples of values that can be given here.
@@ -39,6 +44,11 @@ props:
     -   name: error
         description: Error message describing why the input is invalid. Sets aria-invalid and a red border.
         type: [ string, null ]
+        optional: true
+
+    -   name: is-date-time
+        description: Makes an empty model a `DateTime` on today's date when a time is picked. A model that held a `DateTime` before stays one without it.
+        type: boolean
         optional: true
 
     -   name: is-condensed
@@ -99,7 +109,7 @@ An input for a time of day. Type the time, or open the popup next to it and pick
 render=../../code/components/form/time/preview.vue
 :::
 
-The value is an `HH:mm` string. Bind a `DateTime` to change only the time of that date. An empty model gets a string.
+The value is an `HH:mm` string. Bind a `DateTime` to change only the time of that date. Clearing the input sets the model to `null`, and the next time you pick goes on the date the model had. Set `is-date-time` when the model starts empty and must become a `DateTime`; it then gets today's date.
 
 ::: info Keyboard
 The input is a native time input, so the arrow keys change the part under the caret. In the popup the arrow keys move through the hours or the minutes, Tab moves between both lists, and picking a minute closes the popup.

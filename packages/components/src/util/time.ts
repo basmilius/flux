@@ -42,16 +42,19 @@ export function formatTime(parts: FluxTimeParts | null): string | null {
 }
 
 /**
- * Sets a time on the current model value and keeps its type: a `DateTime` keeps its date,
- * anything else becomes an `HH:mm` string.
+ * Sets a time on the current model value. A `DateTime` keeps its date. Without one, the time
+ * goes on `date` when given, so a cleared `DateTime` model stays a `DateTime`, and otherwise
+ * becomes an `HH:mm` string.
  */
-export function applyTime(current: FluxTimeValue | undefined, parts: FluxTimeParts | null): FluxTimeValue {
+export function applyTime(current: FluxTimeValue | undefined, parts: FluxTimeParts | null, date: DateTime | null = null): FluxTimeValue {
     if (!parts) {
         return null;
     }
 
-    if (DateTime.isDateTime(current) && current.isValid) {
-        return current.set({hour: parts.hour, minute: parts.minute, second: 0, millisecond: 0});
+    const base = DateTime.isDateTime(current) && current.isValid ? current : date;
+
+    if (base) {
+        return base.set({hour: parts.hour, minute: parts.minute, second: 0, millisecond: 0});
     }
 
     return formatTime(parts);

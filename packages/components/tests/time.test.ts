@@ -32,6 +32,17 @@ describe('time', () => {
         expect((next as DateTime).toISO({includeOffset: false})).toBe('2026-12-03T19:30:00.000');
     });
 
+    test('puts the time on the given date when the model holds no DateTime', () => {
+        const date = DateTime.fromISO('2026-12-24T00:00');
+        const fromEmpty = applyTime(null, {hour: 18, minute: 15}, date);
+        const fromString = applyTime('08:00', {hour: 9, minute: 0}, date);
+        const fromModel = applyTime(DateTime.fromISO('2026-01-02T08:00'), {hour: 9, minute: 0}, date);
+
+        expect((fromEmpty as DateTime).toISO({includeOffset: false})).toBe('2026-12-24T18:15:00.000');
+        expect((fromString as DateTime).toISODate()).toBe('2026-12-24');
+        expect((fromModel as DateTime).toISODate()).toBe('2026-01-02');
+    });
+
     test('writes a string for a string or empty model and null without a time', () => {
         expect(applyTime('08:00', {hour: 19, minute: 30})).toBe('19:30');
         expect(applyTime(null, {hour: 6, minute: 0})).toBe('06:00');

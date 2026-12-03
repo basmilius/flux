@@ -100,7 +100,7 @@
         name: string;
         room: string;
         date: DateTime | null;
-        startsAt: string;
+        startsAt: string | null;
         seats: number | null;
         isPublic: boolean;
     };

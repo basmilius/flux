@@ -11,6 +11,11 @@ props:
         description: The value.
         type: [ DateTime, null ]
 
+    -   name: aria-label
+        description: The accessible name of the date and the time input. Without it, they take the label of their form field or the header of their table column.
+        type: string
+        optional: true
+
     -   name: auto-complete
         description: Please refer to the HTMLInputElement documentation for examples of values that can be given here.
         type: FluxAutoCompleteType

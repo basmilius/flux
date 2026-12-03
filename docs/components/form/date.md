@@ -21,6 +21,11 @@ props:
         optional: true
         default: 'null'
 
+    -   name: aria-label
+        description: The accessible name of the input. Without it, the input takes the label of its form field or the header of its table column.
+        type: string
+        optional: true
+
     -   name: auto-complete
         description: Please refer to the HTMLInputElement documentation for examples of values that can be given here.
         type: FluxAutoCompleteType

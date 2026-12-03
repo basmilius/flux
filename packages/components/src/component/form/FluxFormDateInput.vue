@@ -1,7 +1,7 @@
 <template>
     <FluxFormInputGroup>
         <FluxFormInput
-            :="{autoComplete, autoFocus, error, isCondensed, isLoading, isReadonly, isSecondary, name, placeholder}"
+            :="{ariaLabel, autoComplete, autoFocus, error, isCondensed, isLoading, isReadonly, isSecondary, name, placeholder}"
             v-model="localValue"
             :class="$style.formDateInput"
             :disabled="disabled"
@@ -58,6 +58,7 @@
     const {
         disabled: componentDisabled
     } = defineProps<FluxFormInputBaseProps & {
+        readonly ariaLabel?: string;
         readonly autoComplete?: FluxAutoCompleteType;
         readonly max?: DateTime;
         readonly min?: DateTime;

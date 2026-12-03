@@ -3,11 +3,13 @@
         <FluxForm>
             <FluxPaneBody>
                 <FluxFormField label="Reminder at">
-                    <FluxFormTime v-model="value"/>
+                    <FluxFormTime
+                        v-model="value"
+                        is-date-time/>
                 </FluxFormField>
 
                 <FluxText size="small">
-                    {{ value.toLocaleString(DateTime.DATETIME_MED) }}
+                    {{ value?.toLocaleString(DateTime.DATETIME_MED) ?? 'No time set' }}
                 </FluxText>
             </FluxPaneBody>
         </FluxForm>
@@ -21,6 +23,6 @@
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 
-    // A DateTime model keeps its date; only the time changes.
-    const value = ref<DateTime>(DateTime.fromISO('2026-12-24T18:00'));
+    // A DateTime model keeps its date, also after the input is cleared.
+    const value = ref<DateTime | null>(DateTime.fromISO('2026-12-24T18:00'));
 </script>

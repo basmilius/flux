@@ -21,7 +21,8 @@
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
             :aria-invalid="error || isInvalid ? true : undefined"
-            :aria-labelledby="labelledBy"
+            :aria-label="ariaLabel"
+            :aria-labelledby="ariaLabel ? undefined : labelledBy"
             :disabled="disabled"
             :max="max"
             :maxlength="maxLength"
@@ -101,6 +102,7 @@
         pattern,
         type = 'text'
     } = defineProps<FluxFormInputBaseProps & {
+        readonly ariaLabel?: string;
         readonly autoComplete?: FluxAutoCompleteType;
         readonly iconLeading?: FluxIconName;
         readonly iconTrailing?: FluxIconName;
