@@ -125,7 +125,7 @@
     const effectiveAlign = computed(() => align ?? column.value?.align);
     const effectiveIsNumeric = computed(() => isNumeric || (column.value?.isNumeric ?? false));
     const effectiveNoWrap = computed(() => noWrap || (column.value?.noWrap ?? false));
-    const effectiveVerticalAlign = computed(() => verticalAlign ?? column.value?.verticalAlign ?? (isEditable.value ? 'center' : undefined));
+    const effectiveVerticalAlign = computed(() => verticalAlign ?? column.value?.verticalAlign);
 
     const errorId = computed(() => error ? errorBaseId : undefined);
     const isInvalid = computed(() => !!error);

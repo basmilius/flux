@@ -3,6 +3,8 @@
 .table {
     --flux-table-cell-padding-block: 9px;
     --flux-table-cell-padding-inline: 15px;
+    --flux-table-cell-button-size: var(--control-height-small);
+    --flux-table-cell-button-inset: calc((var(--control-height-large) - var(--flux-table-cell-button-size)) / 2);
 
     composes: basePaneElement from './base/Pane.module.scss';
 
@@ -577,12 +579,16 @@
 }
 
 // Of-type rather than first-child: a linked row's anchor comes before its first cell.
+// A cell that a form field fills sets --flux-table-cell-edge-padding to 0 and moves the
+// start padding into the field.
 .basePaneStructure > .table .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):first-of-type {
-    padding-left: var(--table-spacing);
+    --flux-table-cell-padding-start: var(--table-spacing);
+
+    padding-left: var(--flux-table-cell-edge-padding, var(--table-spacing));
 }
 
 .basePaneStructure > .table .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):last-child {
-    padding-right: var(--table-spacing);
+    padding-right: var(--flux-table-cell-edge-padding, var(--table-spacing));
 }
 
 .basePaneStructure > .table :is(.tableBarContent, .tableGroupContent) {

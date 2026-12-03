@@ -18,6 +18,12 @@
                         Public
                     </FluxTableHeader>
 
+                    <FluxTableHeader
+                        align="center"
+                        :width="100">
+                        Featured
+                    </FluxTableHeader>
+
                     <FluxTableHeader :width="54"/>
                 </FluxTableRow>
             </template>
@@ -63,6 +69,13 @@
                 </FluxTableCell>
 
                 <FluxTableCell>
+                    <FluxFormRadio
+                        v-model="featuredId"
+                        name="featured-session"
+                        :value="session.id"/>
+                </FluxTableCell>
+
+                <FluxTableCell>
                     <FluxTableActions>
                         <FluxAction
                             :aria-label="`Remove ${session.name || 'session'}`"
@@ -79,7 +92,7 @@
 <script
     setup
     lang="ts">
-    import { FluxAction, FluxFormDateInput, FluxFormInput, FluxFormNumberInput, FluxFormSelect, FluxPane, FluxTable, FluxTableActions, FluxTableCell, FluxTableDragHandle, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
+    import { FluxAction, FluxFormDateInput, FluxFormInput, FluxFormNumberInput, FluxFormRadio, FluxFormSelect, FluxPane, FluxTable, FluxTableActions, FluxTableCell, FluxTableDragHandle, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
     import type { FluxTableMoveEvent } from '@flux-ui/types';
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
@@ -107,6 +120,8 @@
         {id: 'workshop', name: 'Hands-on workshop', room: 'workshop', date: today, startsAt: '11:00', seats: 24, isPublic: false},
         {id: 'panel', name: '', room: 'studio', date: today.plus({days: 1}), startsAt: '14:30', seats: 60, isPublic: true}
     ]);
+
+    const featuredId = ref<string>('keynote');
 
     function move({rowId, beforeRowId}: FluxTableMoveEvent): void {
         const next = sessions.value.filter(session => session.id !== rowId);

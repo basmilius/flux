@@ -19,7 +19,8 @@
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
             :aria-readonly="isReadonly ? true : undefined"
-            :aria-invalid="error ? true : undefined"
+            :aria-invalid="error || isInvalid ? true : undefined"
+            :aria-labelledby="label || $slots.default || $slots.label ? undefined : labelledBy"
             @change="onChange"
             @click="onClick">
 
@@ -55,18 +56,22 @@
     lang="ts"
     setup>
     import { clsx } from 'clsx';
-    import { computed, inject, toRef, unref } from 'vue';
-    import { useDisabled, useFormFieldInjection, useFormRadioGroupInjection } from '~flux/components/composable';
-    import { type FluxFormRadioGroupValue, FluxItemControlInjectionKey } from '~flux/components/data';
+    import { computed, inject, ref, toRef, unref, useId } from 'vue';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
+    import { FluxFormRadioGroupInjectionKey, type FluxFormRadioGroupValue, FluxItemControlInjectionKey } from '~flux/components/data';
     import $style from '~flux/components/css/component/Form.module.scss';
+
+    const modelValue = defineModel<FluxFormRadioGroupValue>();
 
     const {
         disabled: componentDisabled,
+        name,
         value
     } = defineProps<{
         readonly value: FluxFormRadioGroupValue;
         readonly disabled?: boolean;
         readonly label?: string;
+        readonly name?: string;
         readonly subLabel?: string;
     }>();
 
@@ -75,9 +80,24 @@
         label?(): any;
     }>();
 
-    const group = useFormRadioGroupInjection();
+    const generatedName = useId();
+
+    // Without a group, radios that share a name and model form one group, also across
+    // table rows where a group element cannot wrap them.
+    const group = inject(FluxFormRadioGroupInjectionKey, null) ?? {
+        get name() {
+            return name ?? generatedName;
+        },
+        modelValue,
+        disabled: ref(false),
+        isReadonly: ref(false),
+        error: ref<string | null | undefined>(undefined),
+        select(selected: FluxFormRadioGroupValue) {
+            modelValue.value = selected;
+        }
+    };
     const itemControl = inject(FluxItemControlInjectionKey, null);
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const disabled = useDisabled(toRef(() => componentDisabled || unref(group.disabled)));
 
     const isBareControl = computed(() => itemControl?.isControl.value ?? false);

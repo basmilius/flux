@@ -25,7 +25,7 @@ props:
         default: false
 
     -   name: is-editable
-        description: Turns each cell into a form field. A form control that is the direct child of a cell fills it borderless, takes its column header as its label and shows the `error` of its cell. Toggles, checkboxes and other compact content are centered vertically.
+        description: Turns each cell into a form field. A form control that is the direct child of a cell fills it borderless, takes its column header as its label and shows the `error` of its cell. Buttons inside a field sit inset at 30 by 30 pixels. Toggles, checkboxes, radios and other compact content stay at the top like in any cell, centered on the first line, so they sit in the middle of a single-line row.
         type: boolean
         optional: true
         default: false
@@ -163,11 +163,11 @@ example=../../code/components/table/wrapping.vue
 example=../../code/components/table/fill.vue
 :::
 
-::: example Editable || A table whose cells are form fields, with reorderable rows and an invalid cell.
+::: example Editable || A table whose cells are form fields, with reorderable rows, an invalid cell and one radio per row that picks the featured session.
 example=../../code/components/table/editable.vue
 :::
 
-::: example Editable controls || The other controls that fill or sit centered in an editable cell.
+::: example Editable controls || The other controls that fill an editable cell or sit on its first line.
 example=../../code/components/table/editable-controls.vue
 :::
 

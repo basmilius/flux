@@ -23,6 +23,15 @@
             </FluxTableRow>
 
             <FluxTableRow>
+                <FluxTableCell>Number input</FluxTableCell>
+                <FluxTableCell>
+                    <FluxFormNumberInput
+                        v-model="capacity"
+                        :min="0"/>
+                </FluxTableCell>
+            </FluxTableRow>
+
+            <FluxTableRow>
                 <FluxTableCell>Combobox</FluxTableCell>
                 <FluxTableCell>
                     <FluxFormCombobox
@@ -136,7 +145,7 @@
 <script
     setup
     lang="ts">
-    import { FluxAvatar, FluxBadge, FluxFormCheckbox, FluxFormCombobox, FluxFormDateRangeInput, FluxFormDateTimeInput, FluxFormRating, FluxFormSlider, FluxFormTagsInput, FluxFormTextArea, FluxFormTimeZonePicker, FluxFormTreeViewSelect, FluxLink, FluxPane, FluxQuantitySelector, FluxSecondaryButton, FluxSegmentedControl, FluxSegmentedControlItem, FluxTable, FluxTableCell, FluxTableHeader, FluxTableRow } from '@flux-ui/components';
+    import { FluxAvatar, FluxBadge, FluxFormCheckbox, FluxFormCombobox, FluxFormDateRangeInput, FluxFormDateTimeInput, FluxFormNumberInput, FluxFormRating, FluxFormSlider, FluxFormTagsInput, FluxFormTextArea, FluxFormTimeZonePicker, FluxFormTreeViewSelect, FluxLink, FluxPane, FluxQuantitySelector, FluxSecondaryButton, FluxSegmentedControl, FluxSegmentedControlItem, FluxTable, FluxTableCell, FluxTableHeader, FluxTableRow } from '@flux-ui/components';
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 
@@ -155,6 +164,7 @@
 
     const notes = ref('Doors open half an hour early.');
     const tags = ref(['vip', 'press']);
+    const capacity = ref<number | null>(120);
     const color = ref<string | null>('green');
     const category = ref<number | null>(2);
     const timeZone = ref<string | null>('Europe/Amsterdam');

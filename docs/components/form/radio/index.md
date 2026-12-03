@@ -1,10 +1,25 @@
 ---
 outline: deep
 
+emits:
+    -   name: update:model-value
+        description: Triggered when a standalone radio is selected.
+        type: [ string, number, boolean ]
+
 props:
     -   name: value
         description: The value of the radio, bound to the radio group's model.
         type: [ string, number, boolean ]
+
+    -   name: model-value
+        description: The selected value. Used when the radio is standalone; inside a radio group the group's model wins.
+        type: [ string, number, boolean ]
+        optional: true
+
+    -   name: name
+        description: The name of a standalone radio. Radios with the same name and model form one group, for example one radio per table row.
+        type: string
+        optional: true
 
     -   name: label
         description: The label of the radio.
@@ -38,7 +53,7 @@ render=../../../code/components/form/radio/preview.vue
 :::
 
 ::: warning
-This component is best used within a [Radio group](./group).
+This component is best used within a [Radio group](./group). Where a group element cannot wrap the radios, such as one radio per row of an [editable table](../../table/), give them the same `name` and `v-model`; the browser then moves between them with the arrow keys.
 :::
 
 <FrontmatterDocs/>
