@@ -5,20 +5,76 @@ import { computed, nextTick, ref, type Ref, shallowReactive } from 'vue';
 type DragRowRegistration = {
     readonly element: Readonly<Ref<HTMLElement | null>>;
     readonly id: Readonly<Ref<string | number | undefined>>;
+    readonly group: Readonly<Ref<string | number | undefined>>;
 };
 
-type DragBlock = {
+export type DragRow<T> = {
+    readonly row: T;
+    readonly id?: string | number;
+    readonly group?: string | number;
+};
+
+export type DragBlock<T> = {
     readonly id: string | number;
-    readonly rows: HTMLElement[];
+    readonly group: string | number | undefined;
+    readonly parent: DragBlock<T> | null;
+    readonly rows: T[];
 };
 
 const DRAGGING_ATTRIBUTE = 'data-flux-table-dragging';
 
 /**
+ * Splits rows into the blocks that move together. A row with a drag id starts
+ * a block that runs until the next row of its own group or of a group above
+ * it. A group that is not open yet nests under the block before it, so the
+ * order of the rows defines the nesting. Blocks of the same group under the
+ * same parent are siblings.
+ */
+export function buildDragBlocks<T>(rows: Iterable<DragRow<T>>): DragBlock<T>[] {
+    const blocks: DragBlock<T>[] = [];
+    const open: DragBlock<T>[] = [];
+
+    for (const {row, id, group} of rows) {
+        if (id !== undefined) {
+            const sibling = open.findLastIndex(block => block.group === group);
+
+            if (sibling !== -1) {
+                open.length = sibling;
+            }
+
+            const block: DragBlock<T> = {id, group, parent: open.at(-1) ?? null, rows: []};
+
+            blocks.push(block);
+            open.push(block);
+        }
+
+        for (const block of open) {
+            block.rows.push(row);
+        }
+    }
+
+    return blocks;
+}
+
+/**
+ * Returns the blocks the block with this id can move among, itself included.
+ */
+export function siblingBlocks<T>(blocks: readonly DragBlock<T>[], id: string | number | null): DragBlock<T>[] {
+    const block = blocks.find(candidate => candidate.id === id);
+
+    if (!block) {
+        return [];
+    }
+
+    return blocks.filter(candidate => candidate.parent === block.parent && candidate.group === block.group);
+}
+
+/**
  * Lets the rows of a table be reordered by a drag handle, with the pointer or
  * with the keyboard. A row with a drag id starts a block; the rows after it
  * without one, such as the children of a tree node, belong to that block. A
- * block moves as a whole, and a drop anywhere on it lands before or after it.
+ * block moves as a whole among its siblings, and a drop anywhere on a sibling
+ * lands before or after it. See {@link buildDragBlocks} for drag groups.
  *
  * The table renders slots, so it never owns the rows: it only reports the move
  * and leaves the reordering to the data behind them.
@@ -40,10 +96,10 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         return false;
     });
 
-    // A pointer drag never changes the rows while it runs, so the blocks are read
-    // once at its start instead of on every dragover.
-    let blocks: DragBlock[] = [];
-    let blockOfRow = new Map<Element, number>();
+    // A pointer drag never changes the rows while it runs, so the siblings of the
+    // dragged block are read once at its start instead of on every dragover.
+    let siblings: DragBlock<HTMLElement>[] = [];
+    let siblingOfRow = new Map<Element, number>();
     let dropIndex: number | null = null;
     let markedRows: HTMLElement[] = [];
 
@@ -63,7 +119,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
                 return;
             }
 
-            const ids = collectBlocks().map(block => block.id);
+            const ids = siblingIds(rowId);
             const index = ids.indexOf(rowId);
 
             const isAtEdge = direction === 'up' ? index <= 0 : index === -1 || index === ids.length - 1;
@@ -91,8 +147,8 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         }
     });
 
-    function registerDragRow(element: Readonly<Ref<HTMLElement | null>>, id: Readonly<Ref<string | number | undefined>>): () => void {
-        const registration: DragRowRegistration = {element, id};
+    function registerDragRow(element: Readonly<Ref<HTMLElement | null>>, id: Readonly<Ref<string | number | undefined>>, group: Readonly<Ref<string | number | undefined>>): () => void {
+        const registration: DragRowRegistration = {element, id, group};
 
         registrations.add(registration);
 
@@ -101,39 +157,38 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         };
     }
 
-    function collectBlocks(): DragBlock[] {
-        const ids = new Map<Element, string | number>();
+    function collectBlocks(): DragBlock<HTMLElement>[] {
+        const registered = new Map<Element, DragRowRegistration>();
 
         for (const registration of registrations) {
             const element = registration.element.value;
-            const id = registration.id.value;
 
-            if (element && id !== undefined) {
-                ids.set(element, id);
+            if (element && registration.id.value !== undefined) {
+                registered.set(element, registration);
             }
         }
 
-        const collected: DragBlock[] = [];
+        const rows: DragRow<HTMLElement>[] = [];
 
         for (const child of body.value?.children ?? []) {
             if (child.getAttribute('role') !== 'row') {
                 continue;
             }
 
-            const id = ids.get(child);
+            const registration = registered.get(child);
 
-            if (id !== undefined) {
-                collected.push({id, rows: [child as HTMLElement]});
-            } else {
-                collected[collected.length - 1]?.rows.push(child as HTMLElement);
-            }
+            rows.push({row: child as HTMLElement, id: registration?.id.value, group: registration?.group.value});
         }
 
-        return collected;
+        return buildDragBlocks(rows);
+    }
+
+    function siblingIds(id: string | number | null): (string | number)[] {
+        return siblingBlocks(collectBlocks(), id).map(block => block.id);
     }
 
     function nextBlockId(id: string | number | null): string | number | null {
-        const ids = collectBlocks().map(block => block.id);
+        const ids = siblingIds(id);
         const index = ids.indexOf(id as string | number);
 
         return index === -1 ? null : ids[index + 1] ?? null;
@@ -165,7 +220,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         return cellRect && cellRect.height > 0 ? cellRect : null;
     }
 
-    function blockBounds(block: DragBlock): { readonly top: number; readonly bottom: number } | null {
+    function blockBounds(block: DragBlock<HTMLElement>):{ readonly top: number; readonly bottom: number } | null {
         let top: number | null = null;
         let bottom: number | null = null;
 
@@ -204,10 +259,10 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         grabbedRowId.value = null;
         release();
 
-        blocks = collectBlocks();
-        blockOfRow = new Map(blocks.flatMap((block, index) => block.rows.map(row => [row, index] as const)));
+        siblings = siblingBlocks(collectBlocks(), id);
+        siblingOfRow = new Map(siblings.flatMap((block, index) => block.rows.map(row => [row, index] as const)));
 
-        const block = blocks.find(candidate => candidate.id === id);
+        const block = siblings.find(candidate => candidate.id === id);
 
         if (!block) {
             evt.preventDefault();
@@ -242,8 +297,8 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
 
     function onHandleDragEnd(): void {
         draggedRowId.value = null;
-        blocks = [];
-        blockOfRow = new Map();
+        siblings = [];
+        siblingOfRow = new Map();
         clearDropTarget();
         setDragging([]);
     }
@@ -258,9 +313,12 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
             return;
         }
 
-        const index = blockOfRow.get(row);
+        const index = siblingOfRow.get(row);
 
+        // Outside the siblings the drop is refused, so the browser shows it can't land there.
         if (index === undefined) {
+            clearDropTarget();
+
             return;
         }
 
@@ -270,7 +328,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
             evt.dataTransfer.dropEffect = 'move';
         }
 
-        const bounds = blockBounds(blocks[index]);
+        const bounds = blockBounds(siblings[index]);
         const bodyTop = body.value?.getBoundingClientRect().top;
 
         if (!bounds || bodyTop === undefined) {
@@ -279,7 +337,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
 
         const isBefore = evt.clientY < (bounds.top + bounds.bottom) / 2;
         const target = isBefore ? index : index + 1;
-        const from = blocks.findIndex(block => block.id === draggedRowId.value);
+        const from = siblings.findIndex(block => block.id === draggedRowId.value);
 
         // Dropping right before or right after itself leaves the block where it is.
         if (target === from || target === from + 1) {
@@ -302,7 +360,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         evt.preventDefault();
 
         const target = dropIndex;
-        const beforeRowId = target !== null ? blocks[target]?.id : undefined;
+        const beforeRowId = target !== null ? siblings[target]?.id : undefined;
 
         onHandleDragEnd();
 

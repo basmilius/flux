@@ -3,7 +3,7 @@ outline: deep
 
 emits:
     -   name: move
-        description: Triggered when a row with a `drag-id` moves to a new position, by pointer or keyboard. `beforeRowId` is the drag id of the row it now sits before, and is absent when it moved to the end. The table does not reorder its rows, so move the item in your own data.
+        description: Triggered when a row with a `drag-id` moves to a new position, by pointer or keyboard. `beforeRowId` is the drag id of the row it now sits before, and is absent when it moved to the end. With a `drag-group` on the row, both refer to its siblings, so the end is the end of its group. The table does not reorder its rows, so move the item in your own data.
         type: [ FluxTableMoveEvent ]
 
 props:

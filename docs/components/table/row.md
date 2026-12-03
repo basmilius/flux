@@ -12,8 +12,13 @@ props:
         type: FluxColor
         optional: true
 
+    -   name: drag-group
+        description: Nests the row's `drag-id` in a level of its own. The row moves only among rows of the same group under the same parent, and the row above it takes it along. A group that isn't open yet nests under the draggable row above it. See [Drag handle](./drag-handle).
+        type: "string | number"
+        optional: true
+
     -   name: drag-id
-        description: Lets the row be reordered with a [Drag handle](./drag-handle). The rows below it without a drag id, such as the children of a tree node, move along with it. The table emits `move` with this id.
+        description: Lets the row be reordered with a [Drag handle](./drag-handle). The rows below it without a drag id, such as the children of a tree node, move along with it. So do the rows of a `drag-group` nested under it. The table emits `move` with this id.
         type: "string | number"
         optional: true
 

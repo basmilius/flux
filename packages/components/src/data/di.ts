@@ -343,7 +343,7 @@ export type FluxTableInjection = {
     readonly hasDragRows: Readonly<Ref<boolean>>;
 
     registerColumn(element: Readonly<Ref<HTMLElement | null>>, column: Readonly<Ref<FluxTableColumnDef>>): () => void;
-    registerDragRow(element: Readonly<Ref<HTMLElement | null>>, id: Readonly<Ref<string | number | undefined>>): () => void;
+    registerDragRow(element: Readonly<Ref<HTMLElement | null>>, id: Readonly<Ref<string | number | undefined>>, group: Readonly<Ref<string | number | undefined>>): () => void;
     registerTreeNode(element: Readonly<Ref<HTMLElement | null>>, level: Readonly<Ref<number>>): () => void;
     onHandleDragStart(id: string | number, evt: DragEvent): void;
     onHandleDragEnd(): void;

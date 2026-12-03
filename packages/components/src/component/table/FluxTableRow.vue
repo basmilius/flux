@@ -56,6 +56,7 @@
     }>();
 
     const {
+        dragGroup,
         dragId,
         href,
         isClickable,
@@ -63,6 +64,7 @@
         to
     } = defineProps<{
         readonly color?: FluxColor;
+        readonly dragGroup?: string | number;
         readonly dragId?: string | number;
         readonly href?: string;
         readonly isClickable?: boolean;
@@ -89,7 +91,8 @@
 
     // The rows after a draggable row that carry no drag id of their own, such as
     // the children of a tree node, belong to it: they move along and take its drop.
-    onUnmounted(registerDragRow(row, dragIdRef));
+    // So do the rows of a group nested under it.
+    onUnmounted(registerDragRow(row, dragIdRef, toRef(() => dragGroup)));
 
     provide(FluxTableRowInjectionKey, {
         dragId: dragIdRef
