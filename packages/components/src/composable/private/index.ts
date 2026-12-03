@@ -10,6 +10,7 @@ export { default as useMenuFlyout, useMenuFlyoutContext, useMenuFlyoutProvider, 
 export { MENU_PANE_SELECTOR, onMenuPaneKeydown } from './useMenuPane';
 export { useSplitView, type SplitViewPane, type UseSplitViewOptions, type UseSplitViewReturn } from './useSplitView';
 export { countColumns, getColumnSpan, resolveColumnIndex, useTableColumnIndex } from './useTableColumnIndex';
+export { useTableDrag } from './useTableDrag';
 export { useTableTree, TREE_STEP, TREE_MARKER_SIZE } from './useTableTree';
 export { useTimeline } from './useTimeline';
 export { default as useTranslate } from './useTranslate';

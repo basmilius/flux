@@ -696,6 +696,81 @@
     rotate: 90deg;
 }
 
+// The grip sits at the start of a cell, before its content. Its hover square is
+// wider than the icon, so it reaches into the padding and the icon itself lines
+// up with the cell's edge.
+.tableDragHandle {
+    display: flex;
+    height: 24px;
+    width: 24px;
+    flex-shrink: 0;
+    margin-block: 0;
+    margin-inline: -4px 11px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background: unset;
+    border: 0;
+    border-radius: var(--radius);
+    color: var(--foreground-secondary);
+    cursor: grab;
+    transition: var(--transition-default);
+    transition-property: background, color, mixin.focus-ring-transition-properties();
+
+    @include mixin.focus-ring(2px);
+
+    @include mixin.hover {
+        background: var(--surface-hover);
+        color: var(--foreground);
+    }
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    &.isGrabbed {
+        background: var(--surface-hover);
+        color: var(--primary-solid);
+    }
+}
+
+// The space after the grip matches the cell padding before it. In a tree cell
+// the marker already sits a few pixels into its branch, so less is added there.
+.tableDragHandleSpacer {
+    width: 16px;
+    flex-shrink: 0;
+    margin-inline-end: 15px;
+}
+
+.tableTreeCell > .tableDragHandle {
+    margin-inline-end: 8px;
+}
+
+.tableTreeCell > .tableDragHandleSpacer {
+    margin-inline-end: 12px;
+}
+
+.tableRow[data-flux-table-dragging] > * {
+    opacity: .4;
+}
+
+.tableDropIndicator {
+    position: absolute;
+    inset-inline: 0;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--primary-solid);
+    border-radius: var(--radius-full);
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tableDragHandle {
+        transition: none;
+    }
+}
+
 .tableEmpty {
     display: flex;
     padding: 45px 15px;

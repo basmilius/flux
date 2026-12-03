@@ -12,6 +12,11 @@ props:
         type: FluxColor
         optional: true
 
+    -   name: drag-id
+        description: Lets the row be reordered with a [Drag handle](./drag-handle). The rows below it without a drag id, such as the children of a tree node, move along with it. The table emits `move` with this id.
+        type: "string | number"
+        optional: true
+
     -   name: href
         description: Makes the whole row a link to this URL. See `to`.
         type: string

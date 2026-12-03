@@ -7,9 +7,23 @@ export default function () {
         columns: ref([]),
         pinnedEdges: ref({end: -1, start: -1}),
         pinnedOffsets: ref(new Map<number, number>()),
+        grabbedRowId: ref(null),
+        hasDragRows: ref(false),
         registerColumn: () => () => {
         },
+        registerDragRow: () => () => {
+        },
         registerTreeNode: () => () => {
+        },
+        onHandleDragStart: () => {
+        },
+        onHandleDragEnd: () => {
+        },
+        onHandleKeyDown: () => {
+        },
+        onRowDragOver: () => {
+        },
+        onRowDrop: () => {
         }
     }), true);
 }

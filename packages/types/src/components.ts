@@ -52,6 +52,11 @@ export type FluxKanbanMoveColumnEvent = {
     readonly beforeColumnId?: string | number;
 };
 
+export type FluxTableMoveEvent = {
+    readonly rowId: string | number;
+    readonly beforeRowId?: string | number;
+};
+
 export type FluxKanbanSwimlaneMoveEvent = FluxKanbanMoveEvent & {
     readonly fromSwimlaneId?: string | number;
     readonly toSwimlaneId?: string | number;

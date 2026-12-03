@@ -2,6 +2,8 @@
     <div
         :class="$style.tableTreeCell"
         role="cell">
+        <FluxTableDragHandle/>
+
         <div
             ref="branch"
             :class="$style.treeBranch"
@@ -38,6 +40,7 @@
     import { useTableInjection } from '~flux/components/composable';
     import { FLUX_COLORS, TREE_MARKER_SIZE, TREE_STEP, useTranslate } from '~flux/components/composable/private';
     import FluxIcon from '../FluxIcon.vue';
+    import FluxTableDragHandle from './FluxTableDragHandle.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
 
     const emit = defineEmits<{

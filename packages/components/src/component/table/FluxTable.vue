@@ -28,7 +28,8 @@
                 v-if="slots.default || slots.loading"
                 ref="body"
                 :class="$style.tableBody"
-                role="rowgroup">
+                role="rowgroup"
+                @dragleave="onBodyDragLeave">
                 <slot
                     v-if="isLoading && slots.loading"
                     name="loading"/>
@@ -41,6 +42,12 @@
                     aria-hidden="true">
                     <path :d="treeLines"/>
                 </svg>
+
+                <div
+                    v-if="dropIndicatorTop !== null"
+                    :class="$style.tableDropIndicator"
+                    :style="{top: `${dropIndicatorTop}px`}"
+                    aria-hidden="true"/>
             </div>
 
             <FluxTableRow
@@ -95,7 +102,8 @@
     import { useScrollPosition } from '@basmilius/common';
     import { animationFrameDebounce } from '@basmilius/utils';
     import { computed, onMounted, onScopeDispose, provide, type Ref, ref, shallowReactive, shallowRef, unref, useId, useTemplateRef, type VNode, watch, watchEffect } from 'vue';
-    import { countColumns, getColumnSpan, useTableTree } from '~flux/components/composable/private';
+    import type { FluxTableMoveEvent } from '@flux-ui/types';
+    import { countColumns, getColumnSpan, useTableDrag, useTableTree } from '~flux/components/composable/private';
     import { type FluxTableColumnDef, FluxTableInjectionKey, type FluxTablePinnedEdges } from '~flux/components/data';
     import { subscribeToRootFontSize } from '~flux/components/util';
     import FluxPaneBody from '../FluxPaneBody.vue';
@@ -108,6 +116,10 @@
         readonly column: Readonly<Ref<FluxTableColumnDef>>;
         readonly element: Readonly<Ref<HTMLElement | null>>;
     };
+
+    const emit = defineEmits<{
+        move: [FluxTableMoveEvent];
+    }>();
 
     const {
         captionSide = 'bottom',
@@ -155,7 +167,8 @@
     const pinnedOffsets = shallowRef(new Map<number, number>());
     const columnRegistrations = shallowReactive(new Set<ColumnRegistration>());
 
-    const {registerTreeNode, treeLines} = useTableTree(bodyRef);
+    const {measureTree, registerTreeNode, treeLines} = useTableTree(bodyRef);
+    const {dropIndicatorTop, grabbedRowId, hasDragRows, onBodyDragLeave, onHandleDragEnd, onHandleDragStart, onHandleKeyDown, onRowDragOver, onRowDrop, registerDragRow} = useTableDrag(bodyRef, event => emit('move', event));
 
     const isScrolledStart = computed(() => x.value > 0);
     const isScrollableEnd = computed(() => x.value < maxScrollLeft.value - 1);
@@ -205,6 +218,9 @@
             })
             .join(' ');
     });
+
+    // The grips push the tree markers aside without resizing anything.
+    watch(hasDragRows, () => measureTree(), {flush: 'post'});
 
     watchEffect(() => {
         const baseEl = unref(base);
@@ -483,8 +499,16 @@
         columns: sortedColumns,
         pinnedEdges,
         pinnedOffsets,
+        grabbedRowId,
+        hasDragRows,
         registerColumn,
-        registerTreeNode
+        registerDragRow,
+        registerTreeNode,
+        onHandleDragEnd,
+        onHandleDragStart,
+        onHandleKeyDown,
+        onRowDragOver,
+        onRowDrop
     });
 
     defineExpose({

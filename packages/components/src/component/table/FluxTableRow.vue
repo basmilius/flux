@@ -19,6 +19,8 @@
         role="row"
         :tabindex="isLinked ? undefined : tabindex"
         @click="onClick"
+        @dragover="onDragOver"
+        @drop="onRowDrop"
         @focusin="onFocusin"
         @keydown="onKeydown">
         <FluxPressable
@@ -42,9 +44,10 @@
     setup>
     import type { FluxColor, FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, onUnmounted, useTemplateRef, type VNode, watch } from 'vue';
+    import { computed, onUnmounted, provide, toRef, useTemplateRef, type VNode, watch } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
     import { resolveColumnIndex } from '~flux/components/composable/private';
+    import { FluxTableRowInjectionKey } from '~flux/components/data';
     import FluxPressable from '../FluxPressable.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
 
@@ -53,12 +56,14 @@
     }>();
 
     const {
+        dragId,
         href,
         isClickable,
         isHidden,
         to
     } = defineProps<{
         readonly color?: FluxColor;
+        readonly dragId?: string | number;
         readonly href?: string;
         readonly isClickable?: boolean;
         readonly isHidden?: boolean;
@@ -78,7 +83,17 @@
 
     const row = useTemplateRef('row');
 
-    const {activeRow} = useTableInjection();
+    const {activeRow, onRowDragOver, onRowDrop, registerDragRow} = useTableInjection();
+
+    const dragIdRef = toRef(() => dragId);
+
+    // The rows after a draggable row that carry no drag id of their own, such as
+    // the children of a tree node, belong to it: they move along and take its drop.
+    onUnmounted(registerDragRow(row, dragIdRef));
+
+    provide(FluxTableRowInjectionKey, {
+        dragId: dragIdRef
+    });
 
     // A row with a link is a real link: an invisible anchor over the whole row, so modifier
     // clicks, the context menu and the status bar URL work. The anchor takes the row's place
@@ -114,6 +129,10 @@
 
     function isFocusTarget(target: EventTarget | null, row: HTMLElement): boolean {
         return target instanceof HTMLElement && target.matches('[data-flux-table-row-focus]') && target.closest('[role="row"]') === row;
+    }
+
+    function onDragOver(event: DragEvent): void {
+        onRowDragOver(event.currentTarget as HTMLElement, event);
     }
 
     function onFocusin(event: FocusEvent): void {

@@ -192,6 +192,7 @@ export { default as FluxTable } from './table/FluxTable.vue';
 export { default as FluxTableActions } from './table/FluxTableActions.vue';
 export { default as FluxTableBar } from './table/FluxTableBar.vue';
 export { default as FluxTableCell } from './table/FluxTableCell.vue';
+export { default as FluxTableDragHandle } from './table/FluxTableDragHandle.vue';
 export { default as FluxTableGroup } from './table/FluxTableGroup.vue';
 export { default as FluxTableHeader } from './table/FluxTableHeader.vue';
 export { default as FluxTableRow } from './table/FluxTableRow.vue';

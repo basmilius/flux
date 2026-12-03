@@ -56,6 +56,7 @@ export type {
     FluxTableColumnDef,
     FluxTableInjection,
     FluxTablePinnedEdges,
+    FluxTableRowInjection,
     FluxTooltipInjection,
     FluxState,
     FluxStore

@@ -109,6 +109,10 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
 
     let observer: ResizeObserver | null = null;
 
+    // Reordering rows moves cells without resizing the row group, so the
+    // resize observer alone would leave the lines where the rows used to be.
+    let mutationObserver: MutationObserver | null = null;
+
     onMounted(() => {
         if (typeof ResizeObserver !== 'undefined') {
             observer = new ResizeObserver(measure);
@@ -118,20 +122,36 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
             }
         }
 
+        if (typeof MutationObserver !== 'undefined') {
+            mutationObserver = new MutationObserver(measure);
+
+            if (container.value) {
+                mutationObserver.observe(container.value, {childList: true});
+            }
+        }
+
         measure();
     });
 
-    onUnmounted(() => observer?.disconnect());
+    onUnmounted(() => {
+        observer?.disconnect();
+        mutationObserver?.disconnect();
+    });
 
     watch(container, element => {
         observer?.disconnect();
+        mutationObserver?.disconnect();
 
         if (observer && element) {
             observer.observe(element);
         }
+
+        if (mutationObserver && element) {
+            mutationObserver.observe(element, {childList: true});
+        }
     });
 
-    return {registerTreeNode, treeLines};
+    return {measureTree: measure, registerTreeNode, treeLines};
 }
 
 // offsetTop/offsetLeft are relative to the offsetParent, which is normally the row

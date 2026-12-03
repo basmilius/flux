@@ -48,6 +48,10 @@ render=../../code/components/table/tree-cell/preview.vue
 The tree cell holds no expansion state. It only draws the marker and emits `toggle` when an expandable marker is clicked. Keep your own expanded/collapsed state, flatten your tree into the rows you want to render, and pass each node its `level` and `is-expanded`. Collapsing a node simply means rendering fewer rows.
 :::
 
+::: tip Reordering
+Give a row a `drag-id` and the tree cell shows a [Drag handle](./drag-handle) before its marker. The other rows leave an empty space of the same width, so their markers and lines stay aligned.
+:::
+
 ::: warning
 This component is best used within a [Row](./row), as the first cell of a column that has a matching [Header](./header).
 :::

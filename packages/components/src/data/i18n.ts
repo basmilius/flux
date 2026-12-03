@@ -85,6 +85,7 @@ export const english = {
     'flux.submenu': 'Submenu',
     'flux.swipeActionsLeading': 'Leading actions',
     'flux.swipeActionsTrailing': 'Trailing actions',
+    'flux.tableReorderRow': 'Reorder row',
     'flux.timezoneAfrica': 'Africa',
     'flux.timezoneAmerica': 'America',
     'flux.timezoneAntarctica': 'Antarctica',

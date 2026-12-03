@@ -23,6 +23,7 @@ export const FluxMenuPersistentInjectionKey: InjectionKey<Readonly<Ref<boolean>>
 export const FluxSegmentedControlInjectionKey: InjectionKey<FluxSegmentedControlInjection> = Symbol();
 export const FluxTabBarInjectionKey: InjectionKey<FluxTabBarInjection> = Symbol();
 export const FluxTableInjectionKey: InjectionKey<FluxTableInjection> = Symbol();
+export const FluxTableRowInjectionKey: InjectionKey<FluxTableRowInjection> = Symbol();
 export const FluxTimelineInjectionKey: InjectionKey<FluxTimelineInjection> = Symbol();
 export const FluxTooltipInjectionKey: InjectionKey<FluxTooltipInjection> = Symbol();
 
@@ -332,8 +333,21 @@ export type FluxTableInjection = {
     readonly pinnedEdges: Ref<FluxTablePinnedEdges>;
     readonly pinnedOffsets: Ref<Map<number, number>>;
 
+    readonly grabbedRowId: Readonly<Ref<string | number | null>>;
+    readonly hasDragRows: Readonly<Ref<boolean>>;
+
     registerColumn(element: Readonly<Ref<HTMLElement | null>>, column: Readonly<Ref<FluxTableColumnDef>>): () => void;
+    registerDragRow(element: Readonly<Ref<HTMLElement | null>>, id: Readonly<Ref<string | number | undefined>>): () => void;
     registerTreeNode(element: Readonly<Ref<HTMLElement | null>>, level: Readonly<Ref<number>>): () => void;
+    onHandleDragStart(id: string | number, evt: DragEvent): void;
+    onHandleDragEnd(): void;
+    onHandleKeyDown(id: string | number, evt: KeyboardEvent): void;
+    onRowDragOver(row: HTMLElement, evt: DragEvent): void;
+    onRowDrop(evt: DragEvent): void;
+};
+
+export type FluxTableRowInjection = {
+    readonly dragId: Readonly<Ref<string | number | undefined>>;
 };
 
 export type FluxTimelineInjection = {

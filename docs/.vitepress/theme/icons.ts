@@ -139,6 +139,7 @@ export {
     faThumbsDown,
     faThumbsUp,
     faGrip,
+    faGripLines,
     faGripVertical,
     faListCheck,
     faWifiSlash,
