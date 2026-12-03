@@ -2,8 +2,8 @@ import { unwrapElement, useClickOutside } from '@basmilius/common';
 import { type ComponentPublicInstance, nextTick, ref, type Ref, unref, watch } from 'vue';
 
 export type UseDropdownPopupOptions = {
-    readonly anchorRef: Readonly<Ref<ComponentPublicInstance | null | undefined>>;
-    readonly popupRef: Readonly<Ref<ComponentPublicInstance | null | undefined>>;
+    readonly anchorRef: Readonly<Ref<ComponentPublicInstance | null>>;
+    readonly popupRef: Readonly<Ref<ComponentPublicInstance | null>>;
     readonly focusElement: Readonly<Ref<HTMLElement | null | undefined>>;
     readonly disabled?: Readonly<Ref<boolean>>;
     readonly readonly?: Readonly<Ref<boolean>>;

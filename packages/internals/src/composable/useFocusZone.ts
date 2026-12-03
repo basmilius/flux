@@ -4,7 +4,7 @@ import { getBidirectionalFocusElement, getFocusableElement, getFocusableElements
 
 type EligibleElement = ComponentPublicInstance | HTMLElement;
 
-export default function <TElement extends EligibleElement>(containerRef: Ref<TElement>, {cycle = true, direction = 'bidirectional', ignore}: UseFocusZoneOptions = {}): void {
+export default function <TElement extends EligibleElement>(containerRef: Ref<TElement | null>, {cycle = true, direction = 'bidirectional', ignore}: UseFocusZoneOptions = {}): void {
     useMutationObserver(containerRef, () => updateFocus(findInitialIndex(), false), {childList: true, subtree: true});
 
     function findInitialIndex(): number {

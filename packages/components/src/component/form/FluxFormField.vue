@@ -89,7 +89,7 @@
             readonly error?: string;
             readonly hint?: string;
             readonly isOptional?: boolean;
-            readonly label: string;
+            readonly label?: string;
             readonly maxLength?: number;
         }): VNode[];
 
@@ -98,7 +98,7 @@
             readonly error?: string;
             readonly hint?: string;
             readonly isOptional?: boolean;
-            readonly label: string;
+            readonly label?: string;
             readonly maxLength?: number;
         }): VNode[];
     }>();

@@ -279,7 +279,7 @@
         const value = unref(modelValue);
 
         if (Array.isArray(value)) {
-            return new Set(value);
+            return new Set(value.filter((id): id is string | number => id != null));
         }
 
         return new Set<string | number>(value != null ? [value] : []);

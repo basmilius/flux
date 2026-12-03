@@ -102,7 +102,7 @@
                 <FluxWindowTransition :is-back="isTransitioningBack">
                     <div
                         :id="listboxId"
-                        :key="activeTab"
+                        :key="activeTab ?? undefined"
                         :class="$style.commandPaletteResults"
                         role="listbox"
                         :aria-label="translate('flux.search')">

@@ -69,7 +69,7 @@
     const visibleItems = ref(0);
 
     const hiddenItems = computed(() => unref(items).slice(unref(visibleItems)));
-    const items = computed(() => flattenVNodeTree(slots.default?.()));
+    const items = computed(() => flattenVNodeTree(slots.default?.() ?? []));
 
     const reflow = animationFrameDebounce(() => {
         const bar = unref(barRef);
