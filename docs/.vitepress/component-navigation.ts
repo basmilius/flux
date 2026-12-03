@@ -278,6 +278,7 @@ const navigation: SidebarItem[] = [
                     {text: 'Item', link: '/components/description-list/item'}
                 ]
             },
+            {text: 'Editable table', link: '/components/editable-table'},
             {
                 text: 'Filter',
                 link: '/components/filter/',

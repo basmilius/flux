@@ -67,13 +67,7 @@
     }
 
     > :local(.table) {
-        :local(.tableCell):not(:local(.tableBar)):not(:local(.tableGroup)):not(:local(.isRaw)):first-child {
-            padding-left: 18px;
-        }
-
-        :local(.tableCell):not(:local(.tableBar)):not(:local(.tableGroup)):not(:local(.isRaw)):last-child {
-            padding-right: 18px;
-        }
+        --flux-table-edge-padding: 18px;
 
         :is(:local(.tableBarContent), :local(.tableGroupContent)) {
             padding-inline: 18px;
@@ -107,13 +101,7 @@
         }
 
         > .table {
-            .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):first-child {
-                padding-left: 12px;
-            }
-
-            .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):last-child {
-                padding-right: 12px;
-            }
+            --flux-table-edge-padding: 12px;
 
             :is(.tableBarContent, .tableGroupContent) {
                 padding-inline: 12px;

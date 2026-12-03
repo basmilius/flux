@@ -142,13 +142,29 @@
     border: 0 solid var(--surface-stroke-muted);
 }
 
+// The edge columns take --flux-table-edge-padding, which a pane or an application layout
+// sets on its table. A cell that a form field fills hands these paddings to the field.
 .tableCell {
     composes: tableCellBase;
 
+    --flux-table-cell-padding-start: var(--flux-table-cell-padding-inline);
+    --flux-table-cell-padding-end: var(--flux-table-cell-padding-inline);
+
     display: flex;
     align-items: flex-start;
-    padding: var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-inline);
+    padding: var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-end) var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-start);
     word-break: break-word;
+
+    // Of-type rather than first-child: a linked row's anchor comes before its first cell.
+    &:not(.tableBar):not(.tableGroup):not(.isRaw) {
+        &:first-of-type {
+            --flux-table-cell-padding-start: var(--flux-table-edge-padding, var(--flux-table-cell-padding-inline));
+        }
+
+        &:last-child {
+            --flux-table-cell-padding-end: var(--flux-table-edge-padding, var(--flux-table-cell-padding-inline));
+        }
+    }
 
     :global(p):only-child {
         margin: 0;
@@ -578,17 +594,8 @@
     --table-spacing: var(--pane-padding);
 }
 
-// Of-type rather than first-child: a linked row's anchor comes before its first cell.
-// A cell that a form field fills sets --flux-table-cell-edge-padding to 0 and moves the
-// start padding into the field.
-.basePaneStructure > .table .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):first-of-type {
-    --flux-table-cell-padding-start: var(--table-spacing);
-
-    padding-left: var(--flux-table-cell-edge-padding, var(--table-spacing));
-}
-
-.basePaneStructure > .table .tableCell:not(.tableBar):not(.tableGroup):not(.isRaw):last-child {
-    padding-right: var(--flux-table-cell-edge-padding, var(--table-spacing));
+.basePaneStructure > .table {
+    --flux-table-edge-padding: var(--table-spacing);
 }
 
 .basePaneStructure > .table :is(.tableBarContent, .tableGroupContent) {

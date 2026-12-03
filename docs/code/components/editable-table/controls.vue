@@ -1,6 +1,6 @@
 <template>
     <FluxPane>
-        <FluxTable is-editable>
+        <FluxEditableTable>
             <template #header>
                 <FluxTableRow>
                     <FluxTableHeader :width="180">Control</FluxTableHeader>
@@ -138,14 +138,14 @@
                         :min="0"/>
                 </FluxTableCell>
             </FluxTableRow>
-        </FluxTable>
+        </FluxEditableTable>
     </FluxPane>
 </template>
 
 <script
     setup
     lang="ts">
-    import { FluxAvatar, FluxBadge, FluxFormCheckbox, FluxFormCombobox, FluxFormDateRangeInput, FluxFormDateTimeInput, FluxFormNumberInput, FluxFormRating, FluxFormSlider, FluxFormTagsInput, FluxFormTextArea, FluxFormTimeZonePicker, FluxFormTreeViewSelect, FluxLink, FluxPane, FluxQuantitySelector, FluxSecondaryButton, FluxSegmentedControl, FluxSegmentedControlItem, FluxTable, FluxTableCell, FluxTableHeader, FluxTableRow } from '@flux-ui/components';
+    import { FluxAvatar, FluxBadge, FluxEditableTable, FluxFormCheckbox, FluxFormCombobox, FluxFormDateRangeInput, FluxFormDateTimeInput, FluxFormNumberInput, FluxFormRating, FluxFormSlider, FluxFormTagsInput, FluxFormTextArea, FluxFormTimeZonePicker, FluxFormTreeViewSelect, FluxLink, FluxPane, FluxQuantitySelector, FluxSecondaryButton, FluxSegmentedControl, FluxSegmentedControlItem, FluxTableCell, FluxTableHeader, FluxTableRow } from '@flux-ui/components';
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 

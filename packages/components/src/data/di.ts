@@ -8,6 +8,7 @@ export const FluxBreadcrumbSeparatorInjectionKey: InjectionKey<Ref<FluxIconName>
 export const FluxCalendarInjectionKey: InjectionKey<FluxCalendarInjection> = Symbol();
 export const FluxCardListInjectionKey: InjectionKey<FluxCardListInjection> = Symbol();
 export const FluxDisabledInjectionKey: InjectionKey<Ref<boolean>> = Symbol();
+export const FluxEditableTableInjectionKey: InjectionKey<boolean> = Symbol();
 export const FluxKanbanInjectionKey: InjectionKey<FluxKanbanInjection> = Symbol();
 export const FluxKanbanLayoutInjectionKey: InjectionKey<FluxKanbanLayoutInjection> = Symbol();
 export const FluxKanbanSwimlaneInjectionKey: InjectionKey<FluxKanbanSwimlaneInjection> = Symbol();

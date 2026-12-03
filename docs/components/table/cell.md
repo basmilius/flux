@@ -24,7 +24,7 @@ props:
         optional: true
 
     -   name: error
-        description: The validation error of the control in the cell, in a table with `is-editable`. The cell turns red, shows the error in a tooltip on hover and focus, and describes its control with it for assistive technologies.
+        description: The validation error of the control in the cell, in an [Editable table](../editable-table). The cell turns red, shows the error in a tooltip on hover and focus, and describes its control with it for assistive technologies.
         type: [ 'string | null' ]
         optional: true
 

@@ -1,8 +1,6 @@
 <template>
     <FluxPane>
-        <FluxTable
-            is-editable
-            @move="move">
+        <FluxEditableTable @move="move">
             <template #header>
                 <FluxTableRow>
                     <FluxTableHeader :width="48"/>
@@ -85,14 +83,14 @@
                     </FluxTableActions>
                 </FluxTableCell>
             </FluxTableRow>
-        </FluxTable>
+        </FluxEditableTable>
     </FluxPane>
 </template>
 
 <script
     setup
     lang="ts">
-    import { FluxAction, FluxFormDateInput, FluxFormInput, FluxFormNumberInput, FluxFormRadio, FluxFormSelect, FluxPane, FluxTable, FluxTableActions, FluxTableCell, FluxTableDragHandle, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
+    import { FluxAction, FluxEditableTable, FluxFormDateInput, FluxFormInput, FluxFormNumberInput, FluxFormRadio, FluxFormSelect, FluxPane, FluxTableActions, FluxTableCell, FluxTableDragHandle, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
     import type { FluxTableMoveEvent } from '@flux-ui/types';
     import { DateTime } from 'luxon';
     import { ref } from 'vue';

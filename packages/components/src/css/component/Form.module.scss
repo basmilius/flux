@@ -1577,13 +1577,14 @@
 // lines become its border. Only direct children, so controls in popups keep their look.
 $-cell-controls: '> .formInput, > .flyout > .formInput, > .formDateTimeInput > .formInput';
 
-// The first column of a table in a pane starts at the pane padding, so does the field's text.
-$-cell-padding-start: var(--flux-table-cell-padding-start, var(--flux-table-cell-padding-inline));
+// The field takes over the cell's inline padding, which is larger in the edge columns of a
+// table in a pane or an application layout. Its text lines up with the header that way, and
+// the parts at its end move in by what the last column has extra.
+$-cell-padding-start: var(--flux-table-cell-padding-start);
+$-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-table-cell-padding-inline));
 
 .formCell {
     &:has(#{$-cell-controls}) {
-        --flux-table-cell-edge-padding: 0px;
-
         padding: 0;
     }
 
@@ -1599,8 +1600,8 @@ $-cell-padding-start: var(--flux-table-cell-padding-start, var(--flux-table-cell
     }
 
     // Compact controls center on the 24px first line, which centers them in a 42px row
-    // and keeps them at the top when a text area grows the row.
-    // The 18px box sits 2px down in its 20px line.
+    // and keeps them at the top when a text area grows the row. The 18px box of a
+    // checkbox or radio sits 2px down in its 20px line.
     > :is(.formCheckbox, .formRadio) {
         margin-block: 1px 3px;
     }
@@ -1649,8 +1650,7 @@ $-cell-padding-start: var(--flux-table-cell-padding-start, var(--flux-table-cell
         align-self: flex-start;
         height: var(--flux-table-cell-button-size);
         min-width: var(--flux-table-cell-button-size);
-        margin: var(--flux-table-cell-button-inset);
-        margin-left: 0;
+        margin: var(--flux-table-cell-button-inset) calc(var(--flux-table-cell-button-inset) + #{$-cell-padding-end-extra}) var(--flux-table-cell-button-inset) 0;
         background: var(--surface);
         border: 1px solid var(--surface-stroke);
         border-radius: var(--radius-half);
@@ -1665,9 +1665,14 @@ $-cell-padding-start: var(--flux-table-cell-padding-start, var(--flux-table-cell
         padding: 0;
     }
 
+    // The date part of a date and time field never ends the cell.
+    .formDateTimeInput > .formInputGroup .button {
+        margin-right: var(--flux-table-cell-button-inset);
+    }
+
     .formNumberInputButtons {
         top: var(--flux-table-cell-button-inset);
-        right: var(--flux-table-cell-button-inset);
+        right: calc(var(--flux-table-cell-button-inset) + #{$-cell-padding-end-extra});
         bottom: auto;
         height: var(--flux-table-cell-button-size);
         width: var(--flux-table-cell-button-size);
@@ -1679,10 +1684,22 @@ $-cell-padding-start: var(--flux-table-cell-padding-start, var(--flux-table-cell
         padding-left: $-cell-padding-start;
     }
 
+    .formInputNative:not(.formInputNativeHasIconTrailing, .formNumberInputNative) {
+        padding-right: calc(9px + #{$-cell-padding-end-extra});
+    }
+
     // The placeholder and tags keep their own 3px inline margin.
     .formSelect,
     .formTagsInput {
         padding-inline-start: calc(#{$-cell-padding-start} - 3px);
+    }
+
+    .formSelect {
+        padding-inline-end: calc(36px + #{$-cell-padding-end-extra});
+    }
+
+    .formSelectIcon {
+        right: calc(9px + #{$-cell-padding-end-extra});
     }
 
     .formSelectSelected {

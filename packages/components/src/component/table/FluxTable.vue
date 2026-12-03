@@ -106,10 +106,10 @@
     setup>
     import { useScrollPosition } from '@basmilius/common';
     import { animationFrameDebounce } from '@basmilius/utils';
-    import { computed, onMounted, onScopeDispose, provide, type Ref, ref, shallowReactive, shallowRef, unref, useId, useTemplateRef, type VNode, watch, watchEffect } from 'vue';
+    import { computed, inject, onMounted, onScopeDispose, provide, type Ref, ref, shallowReactive, shallowRef, unref, useId, useTemplateRef, type VNode, watch, watchEffect } from 'vue';
     import type { FluxTableMoveEvent } from '@flux-ui/types';
     import { countColumns, getColumnSpan, useTableDrag, useTableTree } from '~flux/components/composable/private';
-    import { type FluxTableColumnDef, FluxTableInjectionKey, type FluxTablePinnedEdges } from '~flux/components/data';
+    import { FluxEditableTableInjectionKey, type FluxTableColumnDef, FluxTableInjectionKey, type FluxTablePinnedEdges } from '~flux/components/data';
     import { subscribeToRootFontSize } from '~flux/components/util';
     import FluxPaneBody from '../FluxPaneBody.vue';
     import FluxSpinner from '../FluxSpinner.vue';
@@ -129,7 +129,6 @@
     const {
         captionSide = 'bottom',
         isColumnLinesHidden = false,
-        isEditable = false,
         isFilled = false,
         isHoverable = false,
         isLoading = false,
@@ -138,7 +137,6 @@
         readonly ariaRowcount?: number;
         readonly captionSide?: 'top' | 'bottom';
         readonly isColumnLinesHidden?: boolean;
-        readonly isEditable?: boolean;
         readonly isFilled?: boolean;
         readonly isHoverable?: boolean;
         readonly isLoading?: boolean;
@@ -500,6 +498,12 @@
     }, {immediate: true});
 
     onScopeDispose(subscribeToRootFontSize(measure));
+
+    // FluxEditableTable and FluxEditableDataTable mark the table below them; a table nested
+    // in one of its cells is a normal table again.
+    const isEditable = inject(FluxEditableTableInjectionKey, false);
+
+    provide(FluxEditableTableInjectionKey, false);
 
     provide(FluxTableInjectionKey, {
         activeRow,
