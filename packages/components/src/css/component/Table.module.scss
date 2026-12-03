@@ -768,7 +768,23 @@
     margin-inline-end: 15px;
 }
 
-.tableTreeCell > .tableDragHandle {
+// The slot stretches with the content next to the grip up to a number of lines, so the
+// grip centers on a thumbnail or a two-line name and stays with the first lines of
+// anything taller. It never gets shorter than the grip, so a single line keeps it in place.
+.tableDragHandleSlot {
+    display: flex;
+    align-self: stretch;
+    flex-shrink: 0;
+    max-height: max(24px, var(--flux-table-drag-handle-rows, 2) * 1lh);
+    align-items: center;
+}
+
+// A tree cell centers its content in the row, so the grip centers with it.
+.tableTreeCell > .tableDragHandleSlot {
+    align-self: center;
+}
+
+.tableTreeCell > .tableDragHandleSlot > .tableDragHandle {
     margin-inline-end: 8px;
 }
 

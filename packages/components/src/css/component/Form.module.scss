@@ -1643,6 +1643,10 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         margin-block: 3px;
     }
 
+    > .tableDragHandleSlot {
+        align-self: flex-start;
+    }
+
     // Actions match the buttons inside fields, 6px from the top of the row.
     > .tableActions {
         margin-block: calc(var(--flux-table-cell-button-inset) - var(--flux-table-cell-padding-block));

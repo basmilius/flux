@@ -1,6 +1,13 @@
 ---
 outline: deep
 
+props:
+    -   name: rows
+        description: The number of content lines the grip centers on. Content up to this height centers the grip against itself, taller content keeps it in the middle of its first lines. In an editable table the grip stays on the first line.
+        type: number
+        optional: true
+        default: 2
+
 requiredIcons:
     - grip-lines
 ---
@@ -10,6 +17,8 @@ requiredIcons:
 The table drag handle is a grip that reorders its row. Give the row a `drag-id`, put the handle at the start of its first cell and listen to `move` on the [Table](./). A [Tree cell](./tree-cell) adds the handle itself, before its marker.
 
 In a row without a `drag-id`, the handle leaves an empty space as wide as the grip. The content after it lines up with the rows that can move. A table without any draggable row gets no space at all.
+
+The grip centers on the content next to it, up to two lines high. A single line keeps it at the top of the cell, and a thumbnail or a name with a second line puts it in the middle. Taller content keeps it in the middle of the first two lines. Set `rows` to change that limit. A [Tree cell](./tree-cell) centers its content in the row, so its grip follows.
 
 Rows without a `drag-id` belong to the draggable row above them and move with it. In a tree, give only the top-level rows a drag id. Each one moves with its children, and a drop on a child lands before or after the whole branch.
 
