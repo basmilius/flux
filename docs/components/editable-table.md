@@ -22,7 +22,7 @@ Set `error` on the [cell](./table/cell) to mark its control invalid. The cell tu
 
 A row is 42 pixels high. A text area, or a tags input with many tags, makes it taller.
 
-Buttons inside a field are 30 by 30 pixels with a border, 6 pixels from the edges of the cell. The calendar of a date field, the clock of a time field and the stepper of a number input all work this way.
+Buttons inside a field are 30 by 30 pixels with a border, 6 pixels from the top and bottom of the row. They end where the content of a normal cell ends, and so does the arrow of a select. The calendar of a date field, the clock of a time field and the stepper of a number input all work this way.
 
 Toggles, checkboxes and other compact controls sit at the top of the cell, like any cell content. Each one is centered on the first line of 24 pixels, which puts it in the middle of a single-line row.
 

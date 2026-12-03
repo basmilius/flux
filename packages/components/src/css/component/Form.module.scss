@@ -1611,10 +1611,10 @@
 $-cell-controls: '> .formInput, > .flyout > .formInput, > .formDateTimeInput > .formInput';
 
 // The field takes over the cell's inline padding, which is larger in the edge columns of a
-// table in a pane or an application layout. Its text lines up with the header that way, and
-// the parts at its end move in by what the last column has extra.
+// table in a pane or an application layout. Its text starts and its buttons and icons end
+// where the content of a normal cell would.
 $-cell-padding-start: var(--flux-table-cell-padding-start);
-$-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-table-cell-padding-inline));
+$-cell-padding-end: var(--flux-table-cell-padding-end);
 
 .formCell {
     &:has(#{$-cell-controls}) {
@@ -1708,7 +1708,7 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
         align-self: flex-start;
         height: var(--flux-table-cell-button-size);
         min-width: var(--flux-table-cell-button-size);
-        margin: var(--flux-table-cell-button-inset) calc(var(--flux-table-cell-button-inset) + #{$-cell-padding-end-extra}) var(--flux-table-cell-button-inset) 0;
+        margin: var(--flux-table-cell-button-inset) $-cell-padding-end var(--flux-table-cell-button-inset) 0;
         background: var(--surface);
         border: 1px solid var(--surface-stroke);
         border-radius: var(--radius-half);
@@ -1723,14 +1723,18 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
         padding: 0;
     }
 
-    // The date part of a date and time field never ends the cell.
+    // The divider between the date and the time part is an inner edge with the normal padding.
     .formDateTimeInput > .formInputGroup:not(:last-child) .button {
-        margin-right: var(--flux-table-cell-button-inset);
+        margin-right: var(--flux-table-cell-padding-inline);
+    }
+
+    .formDateTimeInput > .formInput + .formInput .formInputNative {
+        padding-left: var(--flux-table-cell-padding-inline);
     }
 
     .formNumberInputButtons {
         top: var(--flux-table-cell-button-inset);
-        right: calc(var(--flux-table-cell-button-inset) + #{$-cell-padding-end-extra});
+        right: $-cell-padding-end;
         bottom: auto;
         height: var(--flux-table-cell-button-size);
         width: var(--flux-table-cell-button-size);
@@ -1743,7 +1747,11 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
     }
 
     .formInputNative:not(.formInputNativeHasIconTrailing, .formNumberInputNative) {
-        padding-right: calc(9px + #{$-cell-padding-end-extra});
+        padding-right: $-cell-padding-end;
+    }
+
+    .formNumberInputNative {
+        padding-right: calc(#{$-cell-padding-end} + var(--flux-table-cell-button-size) + 9px);
     }
 
     // The placeholder and tags keep their own 3px inline margin.
@@ -1753,11 +1761,11 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
     }
 
     .formSelect {
-        padding-inline-end: calc(36px + #{$-cell-padding-end-extra});
+        padding-inline-end: calc(#{$-cell-padding-end} + 27px);
     }
 
     .formSelectIcon {
-        right: calc(9px + #{$-cell-padding-end-extra});
+        right: $-cell-padding-end;
     }
 
     .formSelectSelected {
