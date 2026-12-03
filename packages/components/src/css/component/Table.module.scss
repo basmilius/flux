@@ -598,6 +598,16 @@
     --flux-table-edge-padding: var(--table-spacing);
 }
 
+// A table that ends its pane gets the pane's bottom corners, and so do the fields in its
+// corner cells.
+.basePane > .table,
+.basePane > :local(.form) > .table {
+    &:last-child,
+    &:nth-last-child(1 of .basePaneElement) {
+        --flux-table-corner-radius: calc(var(--radius) - 1px);
+    }
+}
+
 .basePaneStructure > .table :is(.tableBarContent, .tableGroupContent) {
     padding-inline: var(--table-spacing);
 }

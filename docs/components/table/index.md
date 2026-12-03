@@ -157,7 +157,7 @@ example=../../code/components/table/wrapping.vue
 example=../../code/components/table/fill.vue
 :::
 
-::: example Empty || A table without rows that shows an empty state across all columns.
+::: example Empty || An empty state that spans all columns of a table with no data.
 example=../../code/components/table/empty.vue
 :::
 

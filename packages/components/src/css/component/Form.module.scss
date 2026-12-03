@@ -1643,8 +1643,14 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
         margin-block: 3px;
     }
 
+    // Actions match the buttons inside fields, 6px from the top of the row.
     > .tableActions {
-        margin-block: -1.5px;
+        margin-block: calc(var(--flux-table-cell-button-inset) - var(--flux-table-cell-padding-block));
+
+        .action {
+            height: var(--flux-table-cell-button-size);
+            width: var(--flux-table-cell-button-size);
+        }
     }
 
     > .formDateTimeInput {
@@ -1673,6 +1679,25 @@ $-cell-padding-end-extra: calc(var(--flux-table-cell-padding-end) - var(--flux-t
     .formInputGroup > :is(.formInput, .formSelect) {
         border-radius: 0;
         background: transparent;
+    }
+
+    // The fill, focus ring and error border of a field in a corner follow the table's corner.
+    @at-root .tableBody > .tableRow:last-child > & {
+        &:first-of-type {
+            > .formInput,
+            > .flyout > .formInput,
+            > .formDateTimeInput > .formInput:first-child {
+                border-bottom-left-radius: var(--flux-table-corner-radius, 0);
+            }
+        }
+
+        &:last-child {
+            > .formInput,
+            > .flyout > .formInput,
+            > .formDateTimeInput > .formInput:last-child {
+                border-bottom-right-radius: var(--flux-table-corner-radius, 0);
+            }
+        }
     }
 
     // Buttons sit inset in the top row of the cell, at the size of the other cell buttons,
