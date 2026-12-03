@@ -308,8 +308,8 @@
     }));
 
     watch(highlightedIndex, highlightedIndex => {
-        const options = unref(optionElementRefs)!;
-        options[highlightedIndex]?.$el.scrollIntoView({
+        // The highlight moves before the popup renders its options, so the refs can still be null.
+        unref(optionElementRefs)?.[highlightedIndex]?.$el.scrollIntoView({
             block: 'center'
         });
     });
