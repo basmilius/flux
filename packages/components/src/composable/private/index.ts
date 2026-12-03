@@ -14,7 +14,6 @@ export { useTableDrag } from './useTableDrag';
 export { useTableTree, TREE_STEP, TREE_MARKER_SIZE } from './useTableTree';
 export { useTimeline } from './useTimeline';
 export { default as useTranslate } from './useTranslate';
-export { FLUX_COLORS } from './useTreeView';
 export { useCommandPalette, type CommandPaletteGroup, type CommandPaletteResultItem } from './useCommandPalette';
 export { useFilterOptionMulti, useFilterOptionSingle, type FilterOptionMulti, type FilterOptionSingle } from './useFilterOption';
 export { useFilterValueLabel } from './useFilterValueLabel';

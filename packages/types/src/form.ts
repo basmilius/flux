@@ -34,8 +34,8 @@ export type FluxFormSelectGroup = {
 export type FluxFormSelectOption = {
     readonly badge?: string;
 
-    /** Any CSS color. The option then shows as a tag in that color, in the list and once selected, like a label. */
-    readonly color?: string;
+    /** A `FluxColor` name or any CSS color. The option then shows as a tag in that color, in the list and once selected, like a label. */
+    readonly color?: FluxColor | string;
 
 
     readonly command?: string;

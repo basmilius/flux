@@ -53,7 +53,7 @@
                     <FluxTag
                         :class="$style.formSelectTag"
                         :label="selected[0].label"
-                        :style="tagColorStyle(selected[0].color)"/>
+                        v-bind="tagColor(selected[0].color)"/>
                 </template>
             </FluxMenuItem>
         </template>
@@ -63,7 +63,7 @@
                 v-for="option of selected"
                 :key="option.value ?? 'null option'"
                 :label="option.label"
-                :style="tagColorStyle(option.color)"
+                v-bind="tagColor(option.color)"
                 is-deletable
                 @delete="deselect(option.value)"/>
         </template>
@@ -154,7 +154,7 @@
                                         <FluxTag
                                             :class="$style.formSelectTag"
                                             :label="subItem.label"
-                                            :style="tagColorStyle(subItem.color)"/>
+                                            v-bind="tagColor(subItem.color)"/>
                                     </template>
                                 </FluxMenuItem>
                             </template>
@@ -181,7 +181,7 @@
                                 <FluxTag
                                     :class="$style.formSelectTag"
                                     :label="item.label"
-                                    :style="tagColorStyle(item.color)"/>
+                                    v-bind="tagColor(item.color)"/>
                             </template>
                         </FluxMenuItem>
                     </template>
@@ -202,6 +202,7 @@
     import { INITIAL_HIGHLIGHTED_INDEX, useDropdownPopup, useTranslate } from '~flux/components/composable/private';
     import { isFluxFormSelectGroup, isFluxFormSelectOption } from '~flux/components/data';
     import { FluxFadeTransition } from '~flux/components/transition';
+    import { tagColor } from '~flux/components/util';
     import FluxIcon from '../FluxIcon.vue';
     import FluxMenu from '../menu/FluxMenu.vue';
     import FluxMenuGroup from '../menu/FluxMenuGroup.vue';
@@ -507,19 +508,5 @@
 
     function onKeyUp(): void {
         isKeyboardAction.value = false;
-    }
-
-    // An option's own color fills the tag's intent roles, so it reads like a colored badge.
-    // The text keeps the neutral intent: bright colors do not read on their own tint.
-    function tagColorStyle(color?: string): Record<string, string> | undefined {
-        if (!color) {
-            return undefined;
-        }
-
-        return {
-            '--intent-muted': color,
-            '--intent-soft': `color-mix(in oklab, ${color} 18%, var(--surface))`,
-            '--intent-border': `color-mix(in oklab, ${color} 45%, var(--surface-stroke))`
-        };
     }
 </script>

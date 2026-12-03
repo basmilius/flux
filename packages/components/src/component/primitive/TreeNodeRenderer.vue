@@ -51,7 +51,8 @@
     import type { FluxColor } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, type CSSProperties } from 'vue';
-    import { FLUX_COLORS, type TreeBaseOption, type TreeFlatNode, useTranslate } from '~flux/components/composable/private';
+    import { type TreeBaseOption, type TreeFlatNode, useTranslate } from '~flux/components/composable/private';
+    import { isFluxColor } from '~flux/components/util';
     import FluxIcon from '../FluxIcon.vue';
     import $style from '~flux/components/css/component/primitive/TreeNode.module.scss';
 
@@ -92,9 +93,8 @@
     const lineAreaStyle = computed(() => ({'--tree-marker-column': node.lineGuides.length + (node.depth > 0 ? 1 : 0)}) as CSSProperties);
 
     const colorValue = computed(() => node.color ?? levelColors?.[node.depth]);
-    const isFluxColor = computed(() => FLUX_COLORS.includes(colorValue.value as FluxColor));
-    const markerColorClass = computed(() => isFluxColor.value ? MARKER_COLOR_CLASS[colorValue.value as FluxColor] : undefined);
-    const markerStyle = computed(() => (!isFluxColor.value && colorValue.value != null ? {'--tree-marker-color': colorValue.value} : undefined) as CSSProperties | undefined);
+    const markerColorClass = computed(() => isFluxColor(colorValue.value) ? MARKER_COLOR_CLASS[colorValue.value] : undefined);
+    const markerStyle = computed(() => (!isFluxColor(colorValue.value) && colorValue.value != null ? {'--tree-marker-color': colorValue.value} : undefined) as CSSProperties | undefined);
 
     function onExpandClick(evt: MouseEvent): void {
         emit('expandClick', evt);

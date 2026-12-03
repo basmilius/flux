@@ -7,7 +7,7 @@
             )">
             <span
                 :class="clsx($style.treeItemMarker, markerColorClass)"
-                :style="isFluxColor ? undefined : {'--tree-marker-color': color}"
+                :style="isFluxColor(color) ? undefined : {'--tree-marker-color': color}"
                 aria-hidden="true"/>
 
             <span :class="$style.treeItemLabel">
@@ -29,8 +29,8 @@
     setup>
     import type { FluxColor } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, unref, type VNode } from 'vue';
-    import { FLUX_COLORS } from '~flux/components/composable/private';
+    import { computed, type VNode } from 'vue';
+    import { isFluxColor } from '~flux/components/util';
     import $style from '~flux/components/css/component/Tree.module.scss';
 
     const {
@@ -55,6 +55,5 @@
         warning: $style.treeItemMarkerWarning
     } as const;
 
-    const isFluxColor = computed(() => FLUX_COLORS.includes(color as FluxColor));
-    const markerColorClass = computed(() => unref(isFluxColor) ? MARKER_COLOR_CLASS[color as FluxColor] : undefined);
+    const markerColorClass = computed(() => isFluxColor(color) ? MARKER_COLOR_CLASS[color] : undefined);
 </script>

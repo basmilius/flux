@@ -18,7 +18,6 @@ export type TreeFlatNode<TOption extends TreeBaseOption = TreeBaseOption> = TOpt
     readonly ancestorIds: (string | number)[];
 };
 
-export const FLUX_COLORS: FluxColor[] = ['gray', 'primary', 'danger', 'info', 'success', 'warning'];
 export const INITIAL_HIGHLIGHTED_INDEX = -1;
 
 // Guides cover the levels *above* a node's direct parent — the parent link itself is drawn by the

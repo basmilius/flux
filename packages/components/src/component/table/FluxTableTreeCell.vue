@@ -38,7 +38,8 @@
     import { clsx } from 'clsx';
     import { computed, onUnmounted, toRef, useTemplateRef, type VNode } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
-    import { FLUX_COLORS, TREE_MARKER_SIZE, TREE_STEP, useTranslate } from '~flux/components/composable/private';
+    import { TREE_MARKER_SIZE, TREE_STEP, useTranslate } from '~flux/components/composable/private';
+    import { isFluxColor } from '~flux/components/util';
     import FluxIcon from '../FluxIcon.vue';
     import FluxTableDragHandle from './FluxTableDragHandle.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
@@ -77,14 +78,13 @@
 
     const {registerTreeNode} = useTableInjection();
 
-    const isFluxColor = computed(() => FLUX_COLORS.includes(color as FluxColor));
-    const markerColorClass = computed(() => isFluxColor.value ? MARKER_COLOR_CLASS[color as FluxColor] : undefined);
+    const markerColorClass = computed(() => isFluxColor(color) ? MARKER_COLOR_CLASS[color] : undefined);
 
     const branchWidth = computed(() => `${(level + 1) * TREE_STEP}px`);
 
     const markerStyle = computed(() => ({
         left: `${level * TREE_STEP + (TREE_STEP - TREE_MARKER_SIZE) / 2}px`,
-        ...(isFluxColor.value ? {} : {'--tree-marker-color': color})
+        ...(isFluxColor(color) ? {} : {'--tree-marker-color': color})
     }));
 
     // Register the branch so the table can measure it and draw this node's guide

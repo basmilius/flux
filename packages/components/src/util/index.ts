@@ -1,3 +1,4 @@
+export { isFluxColor, tagColor, type FluxTagColor } from './color';
 export { default as createDialogRenderer, FluxDialogInjectionKey, type FluxDialogContext, type FluxDialogRenderer } from './createDialogRenderer';
 export { default as createLabelForDateRange } from './createLabelForDateRange';
 export { createDateScrubber, type DateScrubber, type DateScrubberClasses, type DateScrubberOptions } from './dateScrubber';

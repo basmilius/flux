@@ -114,6 +114,10 @@ example=../../../code/components/form/select/searchable.vue
 example=../../../code/components/form/select/multiple.vue
 :::
 
+::: example Colors || Options with a `color` show as tags. The color is a `FluxColor` name or any CSS color.
+example=../../../code/components/form/select/colors.vue
+:::
+
 ::: example Read-only || A read-only select that shows its value but cannot be opened or changed.
 example=../../../code/components/form/select/readonly.vue
 :::
