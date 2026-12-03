@@ -1,0 +1,11 @@
+{
+    "version": 1,
+    "launches": [
+        {
+            "id": "docs-dev",
+            "name": "Docs: Dev",
+            "kind": "task",
+            "command": "bun --cwd docs dev"
+        }
+    ]
+}
