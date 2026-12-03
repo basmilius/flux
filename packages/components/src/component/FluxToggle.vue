@@ -32,7 +32,8 @@
             :aria-checked="modelValue"
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
-            :aria-invalid="error ? true : undefined"
+            :aria-invalid="error || isInvalid ? true : undefined"
+            :aria-labelledby="labelledBy"
             :aria-readonly="isReadonly ? true : undefined"
             @click="onClick"
             @input="toggle"/>
@@ -64,7 +65,7 @@
 
     const itemControl = inject(FluxItemControlInjectionKey, null);
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
 
     const isBareControl = computed(() => itemControl?.isControl.value ?? false);
 

@@ -264,6 +264,9 @@ export type FluxFormFieldInjection = {
     readonly errorId?: Readonly<Ref<string | undefined>>;
     readonly hintId?: Readonly<Ref<string | undefined>>;
     readonly isGroup?: boolean;
+    readonly isInvalid?: Readonly<Ref<boolean>>;
+    // The label is an element elsewhere, like a column header, not a <label for>.
+    readonly isLabelledBy?: boolean;
 
     registerControl?(): string;
 };
@@ -314,6 +317,7 @@ export type FluxTableColumnDef = {
     readonly align?: 'start' | 'center' | 'end';
     readonly isNumeric?: boolean;
     readonly isShrinking?: boolean;
+    readonly labelId?: string;
     readonly maxWidth?: number;
     readonly minWidth?: number;
     readonly noWrap?: boolean;
@@ -330,6 +334,7 @@ export type FluxTablePinnedEdges = {
 export type FluxTableInjection = {
     readonly activeRow: Ref<HTMLElement | null>;
     readonly columns: Readonly<Ref<readonly FluxTableColumnDef[]>>;
+    readonly isEditable: Readonly<Ref<boolean>>;
     readonly pinnedEdges: Ref<FluxTablePinnedEdges>;
     readonly pinnedOffsets: Ref<Map<number, number>>;
 

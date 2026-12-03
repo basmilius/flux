@@ -24,6 +24,12 @@ props:
         optional: true
         default: false
 
+    -   name: is-editable
+        description: Turns each cell into a form field. A form control that is the direct child of a cell fills it borderless, takes its column header as its label and shows the `error` of its cell. Toggles, checkboxes and other compact content are centered vertically.
+        type: boolean
+        optional: true
+        default: false
+
     -   name: is-filled
         description: Renders a filler row that stretches to the bottom of the table, so the column dividers reach the bottom on full-height tables.
         type: boolean
@@ -155,6 +161,14 @@ example=../../code/components/table/wrapping.vue
 
 ::: example Consistent height || A short table that keeps a fixed height with filler rows.
 example=../../code/components/table/fill.vue
+:::
+
+::: example Editable || A table whose cells are form fields, with reorderable rows and an invalid cell.
+example=../../code/components/table/editable.vue
+:::
+
+::: example Editable controls || The other controls that fill or sit centered in an editable cell.
+example=../../code/components/table/editable-controls.vue
 :::
 
 ::: example Empty || A table without rows that shows an empty state across all columns.

@@ -23,6 +23,11 @@ props:
         type: number
         optional: true
 
+    -   name: error
+        description: The validation error of the control in the cell, in a table with `is-editable`. The cell turns red, shows the error in a tooltip on hover and focus, and describes its control with it for assistive technologies.
+        type: [ 'string | null' ]
+        optional: true
+
     -   name: href
         description: Makes the cell a link to this URL. See `to`.
         type: string

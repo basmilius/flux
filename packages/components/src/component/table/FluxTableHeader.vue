@@ -9,6 +9,7 @@
             pinnedSide === 'end' && $style.isPinnedEnd,
             isPinnedEdge && $style.isPinnedEdge
         )"
+        :id="labelId"
         role="columnheader"
         :aria-sort="isSortable ? (sort ?? 'none') : undefined"
         :style="headerStyle">
@@ -99,7 +100,7 @@
     import { clamp } from '@basmilius/utils';
     import type { FluxIconName, FluxTableSortOption } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, onUnmounted, ref, unref, useTemplateRef, type VNode, watch } from 'vue';
+    import { computed, onUnmounted, ref, unref, useId, useTemplateRef, type VNode, watch } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
     import { useTableColumnIndex, useTranslate } from '~flux/components/composable/private';
     import type { FluxTableColumnDef } from '~flux/components/data';
@@ -163,6 +164,8 @@
 
     const resizedWidth = ref<number | null>(null);
 
+    const labelId = useId();
+
     const {
         columns,
         pinnedEdges,
@@ -212,6 +215,7 @@
         align,
         isNumeric,
         isShrinking,
+        labelId,
         maxWidth,
         minWidth,
         noWrap,

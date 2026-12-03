@@ -1572,3 +1572,108 @@
 .formTagsInputPopup {
     composes: formSelectPopup;
 }
+
+// A cell of an editable table is the field: its control fills the cell and the table
+// lines become its border. Only direct children, so controls in popups keep their look.
+$-cell-controls: '> .formInput, > .flyout > .formInput, > .formDateTimeInput > .formInput';
+
+.formCell {
+    &:has(#{$-cell-controls}) {
+        padding: 0;
+    }
+
+    // Medium buttons and button groups fit the 42px row without growing it.
+    &:has(> :is(.button, .buttonGroup, .formQuantitySelector, .segmentedControl)) {
+        padding-block: 3px;
+    }
+
+    > .slider {
+        flex: 1 1 auto;
+    }
+
+    > .formDateTimeInput {
+        align-self: stretch;
+        flex: 1 1 auto;
+        gap: 0;
+
+        > .formInput + .formInput {
+            border-left: 1px solid var(--surface-stroke-muted);
+        }
+    }
+
+    #{$-cell-controls} {
+        align-self: stretch;
+        flex: 1 1 auto;
+        height: auto;
+        min-height: var(--control-height-large);
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+
+        @include mixin.focus-ring(-2px, true);
+    }
+
+    .formInputGroup > :is(.formInput, .formSelect, .button),
+    .formInputGroup > .buttonGroup > .button,
+    .formDateInputButton {
+        border-radius: 0;
+    }
+
+    // Transparent, so the stepper does not paint over the focus ring.
+    .formInputGroup > .formInput,
+    .formNumberInputButton {
+        background: transparent;
+    }
+
+    .formInputNative:not(.formInputNativeHasIconLeading) {
+        padding-left: var(--flux-table-cell-padding-inline);
+    }
+
+    // The placeholder and tags keep their own 3px inline margin.
+    .formSelect,
+    .formTagsInput {
+        padding-inline-start: calc(var(--flux-table-cell-padding-inline) - 3px);
+    }
+
+    .formSelectSelected {
+        inset: 0;
+        padding-inline-start: var(--flux-table-cell-padding-inline);
+    }
+
+    .formDateRangeInput,
+    .formTextArea {
+        padding-inline-start: var(--flux-table-cell-padding-inline);
+    }
+
+    .formTextArea {
+        min-height: calc(18px + var(--rows, 1) * 1lh);
+        resize: none;
+    }
+
+    .formSelect.isDisabled .formSelectSelected {
+        background: transparent;
+        border: 0;
+    }
+
+    &.isInvalid,
+    &:has(.isInvalid) {
+        #{$-cell-controls} {
+            background: var(--danger-soft);
+            box-shadow: inset 0 0 0 1px var(--danger-solid);
+        }
+    }
+}
+
+.formCellError {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+

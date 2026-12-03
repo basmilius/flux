@@ -17,7 +17,8 @@
             type="number"
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
-            :aria-invalid="error ? true : undefined"
+            :aria-invalid="error || isInvalid ? true : undefined"
+            :aria-labelledby="labelledBy"
             :disabled="disabled"
             :max="max"
             :min="min"
@@ -92,7 +93,7 @@
 
     const inputRef = useTemplateRef<HTMLInputElement>('input');
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
 
     const atMax = computed(() => max !== undefined && modelValue.value !== null && modelValue.value >= max);
     const atMin = computed(() => min !== undefined && modelValue.value !== null && modelValue.value <= min);

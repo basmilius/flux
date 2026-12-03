@@ -18,7 +18,8 @@
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
             :aria-readonly="isReadonlyResolved ? true : undefined"
-            :aria-invalid="errorResolved ? true : undefined"
+            :aria-invalid="errorResolved || isInvalid ? true : undefined"
+            :aria-labelledby="label || $slots.label ? undefined : labelledBy"
             @change="onChange"
             @click="onClick"/>
 
@@ -90,7 +91,7 @@
 
     const group = useFormCheckboxGroupInjection();
     const itemControl = inject(FluxItemControlInjectionKey, null);
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const disabled = useDisabled(toRef(() => componentDisabled || (group?.disabled.value ?? false)));
 
     itemControl?.register(id);

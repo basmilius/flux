@@ -20,7 +20,8 @@
             :autofocus="autoFocus"
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
-            :aria-invalid="error ? true : undefined"
+            :aria-invalid="error || isInvalid ? true : undefined"
+            :aria-labelledby="labelledBy"
             :disabled="disabled"
             :max="max"
             :maxlength="maxLength"
@@ -120,7 +121,7 @@
     const disabled = useDisabled(toRef(() => componentDisabled));
     const instance = getCurrentInstance();
     const translate = useTranslate();
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
 
     watch([modelValue, () => type], ([modelValue, type]) => {
         if (!modelValue && modelValue !== 0) {

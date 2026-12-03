@@ -15,6 +15,8 @@
         :aria-disabled="disabled ? true : undefined"
         :aria-expanded="isSearchOpen ? undefined : isPopupOpen"
         :aria-haspopup="isSearchOpen ? undefined : 'menu'"
+        :aria-invalid="$attrs['aria-invalid'] || isInvalid ? true : undefined"
+        :aria-labelledby="labelledBy"
         :aria-readonly="isReadonly ? true : undefined"
         :tabindex="disabled ? -1 : 0"
         tag-name="div"
@@ -262,7 +264,7 @@
     const navigatedValue = ref<string | number | null>();
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const translate = useTranslate();
     const popupId = useId();
 
@@ -304,7 +306,8 @@
         'aria-autocomplete': 'list',
         'aria-controls': popupId,
         'aria-describedby': unref(describedBy),
-        'aria-expanded': true
+        'aria-expanded': true,
+        'aria-labelledby': unref(labelledBy)
     }));
 
     watch(highlightedIndex, highlightedIndex => {

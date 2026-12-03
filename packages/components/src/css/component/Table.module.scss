@@ -1,6 +1,9 @@
 @use '~flux/components/css/mixin';
 
 .table {
+    --flux-table-cell-padding-block: 9px;
+    --flux-table-cell-padding-inline: 15px;
+
     composes: basePaneElement from './base/Pane.module.scss';
 
     position: relative;
@@ -142,7 +145,7 @@
 
     display: flex;
     align-items: flex-start;
-    padding: 9px 15px;
+    padding: var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-inline);
     word-break: break-word;
 
     :global(p):only-child {

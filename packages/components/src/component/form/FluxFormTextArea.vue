@@ -22,7 +22,8 @@
         :aria-describedby="describedBy"
         :aria-disabled="disabled ? true : undefined"
         :aria-readonly="isReadonly || undefined"
-        :aria-invalid="error ? true : undefined"
+        :aria-invalid="error || isInvalid ? true : undefined"
+        :aria-labelledby="labelledBy"
         @blur="emit('blur')"
         @focus="emit('focus')"/>
 </template>
@@ -59,7 +60,7 @@
     const inputRef = useTemplateRef<HTMLTextAreaElement>('input');
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
 
     function blur(): void {
         unwrapElement(inputRef)?.blur();

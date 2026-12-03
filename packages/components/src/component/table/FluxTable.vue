@@ -129,6 +129,7 @@
     const {
         captionSide = 'bottom',
         isColumnLinesHidden = false,
+        isEditable = false,
         isFilled = false,
         isHoverable = false,
         isLoading = false,
@@ -137,6 +138,7 @@
         readonly ariaRowcount?: number;
         readonly captionSide?: 'top' | 'bottom';
         readonly isColumnLinesHidden?: boolean;
+        readonly isEditable?: boolean;
         readonly isFilled?: boolean;
         readonly isHoverable?: boolean;
         readonly isLoading?: boolean;
@@ -502,6 +504,7 @@
     provide(FluxTableInjectionKey, {
         activeRow,
         columns: sortedColumns,
+        isEditable: computed(() => isEditable),
         pinnedEdges,
         pinnedOffsets,
         grabbedRowId,

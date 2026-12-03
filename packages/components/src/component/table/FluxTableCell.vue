@@ -10,12 +10,18 @@
             pinnedSide === 'start' && $style.isPinnedStart,
             pinnedSide === 'end' && $style.isPinnedEnd,
             isPinnedEdge && $style.isPinnedEdge,
-            isLinked && $style.isLinked
+            isLinked && $style.isLinked,
+            isEditable && $formStyle.formCell,
+            isEditable && error && $formStyle.isInvalid
         )"
         role="cell"
         :aria-colspan="colspan"
         :aria-rowspan="rowspan"
-        :style="cellStyle">
+        :style="cellStyle"
+        @focusin="isFocused = true"
+        @focusout="onFocusOut"
+        @mouseenter="isHovered = true"
+        @mouseleave="isHovered = false">
         <FluxPressable
             v-if="isLinked"
             :class="$style.tableCellLink"
@@ -29,6 +35,13 @@
         <slot name="content">
             <slot/>
         </slot>
+
+        <span
+            v-if="isEditable && error"
+            :id="errorId"
+            :class="$formStyle.formCellError">
+            {{ error }}
+        </span>
     </div>
 </template>
 
@@ -37,10 +50,12 @@
     setup>
     import type { FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, unref, useTemplateRef, type VNode } from 'vue';
+    import { computed, onUnmounted, provide, ref, unref, useId, useTemplateRef, type VNode, watch } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
     import { useTableColumnIndex } from '~flux/components/composable/private';
+    import { addTooltip, FluxFormFieldInjectionKey, removeTooltip, updateTooltip } from '~flux/components/data';
     import FluxPressable from '../FluxPressable.vue';
+    import $formStyle from '~flux/components/css/component/Form.module.scss';
     import $style from '~flux/components/css/component/Table.module.scss';
 
     const {
@@ -48,6 +63,7 @@
         colspan,
         contentDirection = 'row',
         contentGap,
+        error,
         href,
         isNumeric,
         noWrap,
@@ -60,6 +76,7 @@
         readonly colspan?: number;
         readonly contentDirection?: 'column' | 'row';
         readonly contentGap?: number;
+        readonly error?: string | null;
         readonly href?: string;
         readonly isNumeric?: boolean;
         readonly linkLabel?: string;
@@ -79,13 +96,21 @@
 
     const cell = useTemplateRef('cell');
 
+    const isFocused = ref(false);
+    const isHovered = ref(false);
+
+    let tooltipId: number | null = null;
+
     const {
         columns,
+        isEditable,
         pinnedEdges,
         pinnedOffsets
     } = useTableInjection();
 
     const columnIndex = useTableColumnIndex(cell, columns);
+    const id = useId();
+    const errorBaseId = useId();
 
     const isRaw = computed(() => 'content' in slots);
 
@@ -100,7 +125,11 @@
     const effectiveAlign = computed(() => align ?? column.value?.align);
     const effectiveIsNumeric = computed(() => isNumeric || (column.value?.isNumeric ?? false));
     const effectiveNoWrap = computed(() => noWrap || (column.value?.noWrap ?? false));
-    const effectiveVerticalAlign = computed(() => verticalAlign ?? column.value?.verticalAlign);
+    const effectiveVerticalAlign = computed(() => verticalAlign ?? column.value?.verticalAlign ?? (isEditable.value ? 'center' : undefined));
+
+    const errorId = computed(() => error ? errorBaseId : undefined);
+    const isInvalid = computed(() => !!error);
+    const tooltipContent = computed(() => isEditable.value && error && (isFocused.value || isHovered.value) ? error : null);
 
     const pinnedSide = computed<'start' | 'end' | null>(() => {
         if (pinned === true || pinned === 'start') {
@@ -178,4 +207,54 @@
 
         return style;
     });
+
+    // In an editable table the cell is the field: the column header labels its
+    // control, and its error marks the control invalid.
+    if (isEditable.value) {
+        let controlCount = 0;
+
+        provide(FluxFormFieldInjectionKey, {
+            id,
+            errorId,
+            isInvalid,
+            isLabelledBy: true,
+            get labelId() {
+                return column.value?.labelId;
+            },
+            registerControl: () => controlCount++ === 0 ? id : `${id}-${controlCount - 1}`
+        });
+    }
+
+    watch(tooltipContent, content => {
+        if (!content) {
+            hideTooltip();
+            return;
+        }
+
+        if (tooltipId !== null) {
+            updateTooltip(tooltipId, {content});
+            return;
+        }
+
+        tooltipId = addTooltip({
+            content,
+            direction: 'vertical',
+            origin: unref(cell) ?? undefined
+        });
+    });
+
+    onUnmounted(hideTooltip);
+
+    function hideTooltip(): void {
+        if (tooltipId === null) {
+            return;
+        }
+
+        removeTooltip(tooltipId);
+        tooltipId = null;
+    }
+
+    function onFocusOut(evt: FocusEvent): void {
+        isFocused.value = unref(cell)?.contains(evt.relatedTarget as Node | null) ?? false;
+    }
 </script>

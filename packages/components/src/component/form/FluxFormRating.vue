@@ -13,7 +13,8 @@
         role="slider"
         :aria-describedby="describedBy"
         :aria-disabled="disabled ? true : undefined"
-        :aria-invalid="error ? true : undefined"
+        :aria-invalid="error || isInvalid ? true : undefined"
+        :aria-labelledby="labelledBy"
         :aria-readonly="isReadonly ? true : undefined"
         :aria-valuemin="0"
         :aria-valuemax="count"
@@ -93,7 +94,7 @@
     const hoverValue = ref<number | null>(null);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
 
     const isInteractive = computed(() => !disabled.value && !isReadonly);
     const displayValue = computed(() => hoverValue.value ?? modelValue.value ?? 0);

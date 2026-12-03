@@ -18,8 +18,9 @@
         :aria-expanded="isSearchOpen ? undefined : isPopupOpen"
         :aria-haspopup="isSearchOpen ? undefined : 'listbox'"
         :aria-readonly="isReadonly ? true : undefined"
-        :aria-invalid="error ? true : undefined"
+        :aria-invalid="error || isInvalid ? true : undefined"
         :aria-describedby="describedBy"
+        :aria-labelledby="labelledBy"
         :tabindex="disabled ? -1 : 0"
         tag-name="div"
         @click="toggle()"
@@ -211,7 +212,7 @@
     const searchQuery = ref('');
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const translate = useTranslate();
     const listId = useId();
     const radioName = useId();
@@ -270,7 +271,8 @@
         'aria-autocomplete': 'list',
         'aria-controls': listId,
         'aria-describedby': unref(describedBy),
-        'aria-expanded': true
+        'aria-expanded': true,
+        'aria-labelledby': unref(labelledBy)
     }));
 
     const selectedIds = computed(() => {

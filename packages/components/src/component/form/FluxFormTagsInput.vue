@@ -36,6 +36,8 @@
             :aria-describedby="describedBy"
             :aria-expanded="isOpen"
             aria-haspopup="menu"
+            :aria-invalid="error || isInvalid ? true : undefined"
+            :aria-labelledby="labelledBy"
             @input="onInput"
             @keydown="onKeyDown"
             @paste="onPaste">
@@ -122,7 +124,7 @@
     const highlightedIndex = ref(-1);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const popupId = useId();
 
     if (typeof window !== 'undefined') {
