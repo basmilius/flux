@@ -738,7 +738,7 @@
     background: unset;
     border: 0;
     border-radius: var(--radius);
-    color: var(--foreground-secondary);
+    color: var(--foreground-subtle);
     cursor: grab;
     transition: var(--transition-default);
     transition-property: background, color, mixin.focus-ring-transition-properties();
@@ -750,7 +750,12 @@
         color: var(--foreground);
     }
 
+    &:focus-visible {
+        color: var(--foreground);
+    }
+
     &:active {
+        color: var(--foreground);
         cursor: grabbing;
     }
 
