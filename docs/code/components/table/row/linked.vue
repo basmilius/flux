@@ -7,7 +7,20 @@
                 :href="`#person-${person.id}`"
                 :link-label="person.name">
                 <FluxTableCell content-direction="column">
-                    <strong>{{ person.name }}</strong>
+                    <FluxFlex
+                        is-inline
+                        align="center"
+                        :gap="9">
+                        <strong>{{ person.name }}</strong>
+
+                        <FluxTooltip content="Prefers email over phone">
+                            <FluxIcon
+                                color="gray"
+                                name="message"
+                                :size="16"/>
+                        </FluxTooltip>
+                    </FluxFlex>
+
                     <small>{{ person.email }}</small>
                 </FluxTableCell>
 
@@ -33,7 +46,7 @@
     lang="ts"
     setup>
     import { faker } from '@faker-js/faker';
-    import { FluxPane, FluxSecondaryButton, FluxTable, FluxTableActions, FluxTableCell, FluxTableRow, showSnackbar } from '@flux-ui/components';
+    import { FluxFlex, FluxIcon, FluxPane, FluxSecondaryButton, FluxTable, FluxTableActions, FluxTableCell, FluxTableRow, FluxTooltip, showSnackbar } from '@flux-ui/components';
     import { computed } from 'vue';
 
     type Person = {

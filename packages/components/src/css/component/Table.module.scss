@@ -67,9 +67,9 @@
 }
 
 // A linked row is a grid row like a clickable one, with an invisible anchor under its cells.
-// The cells let clicks through to that anchor, except for whatever is interactive in them,
-// so a modifier click or the context menu acts on a real link. The focus ring sits on the
-// row, since the cells paint over the anchor.
+// Until the row is mounted, the cells let clicks through to that anchor, except for whatever
+// is interactive in them, so a server-rendered row is a link from the start. The focus ring
+// sits on the row, since the cells paint over the anchor.
 .tableRow.isLinked {
     position: relative;
     display: grid;
@@ -94,13 +94,30 @@
         @include mixin.focus-outline-visible(-2px);
     }
 
-    > .tableCell {
+    &:not(.isLinkWrapped) > .tableCell {
         pointer-events: none;
     }
 
     > .tableCell :where(a, button, input, label, select, textarea, [role="button"]) {
         pointer-events: auto;
     }
+}
+
+// Once mounted, the link wraps the cells through a shadow root (useShadowLink): they are part
+// of it and take the pointer themselves, so hover reaches their content. The anchor in the
+// light tree only serves the keyboard and assistive technology from then on.
+.tableRow.isLinkWrapped > .tableRowLink {
+    pointer-events: none;
+}
+
+// The empty space of a cell is the cell's own box, which the wrapping link has no hold on.
+// There the cell's anchor still takes the click, from under the content.
+.tableCell.isLinkWrapped {
+    isolation: isolate;
+}
+
+.tableCell.isLinkWrapped > .tableCellLink {
+    z-index: -1;
 }
 
 // The row anchor is positioned, so it paints over everything in the cells that is not. A

@@ -11,6 +11,7 @@
             pinnedSide === 'end' && $style.isPinnedEnd,
             isPinnedEdge && $style.isPinnedEdge,
             isLinked && $style.isLinked,
+            isLinkWrapped && $style.isLinkWrapped,
             isEditable && $formStyle.formCell,
             isEditable && error && $formStyle.isInvalid
         )"
@@ -24,8 +25,10 @@
         @mouseleave="isHovered = false">
         <FluxPressable
             v-if="isLinked"
+            ref="link"
             :class="$style.tableCellLink"
             :component-type="to ? 'route' : 'link'"
+            slot="link"
             :aria-label="linkLabel"
             :href="href"
             :rel="rel"
@@ -50,9 +53,9 @@
     setup>
     import type { FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, onUnmounted, provide, ref, unref, useId, useTemplateRef, type VNode, watch } from 'vue';
+    import { type ComponentPublicInstance, computed, onUnmounted, provide, ref, unref, useId, useTemplateRef, type VNode, watch } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
-    import { useTableColumnIndex } from '~flux/components/composable/private';
+    import { useShadowLink, useTableColumnIndex } from '~flux/components/composable/private';
     import { addTooltip, FluxFormFieldInjectionKey, removeTooltip, updateTooltip } from '~flux/components/data';
     import FluxPressable from '../FluxPressable.vue';
     import $formStyle from '~flux/components/css/component/Form.module.scss';
@@ -95,6 +98,7 @@
     }>();
 
     const cell = useTemplateRef('cell');
+    const link = useTemplateRef<ComponentPublicInstance>('link');
 
     const isFocused = ref(false);
     const isHovered = ref(false);
@@ -109,6 +113,7 @@
     } = useTableInjection();
 
     const columnIndex = useTableColumnIndex(cell, columns);
+    const isLinkWrapped = useShadowLink(cell, link, () => to != null);
     const id = useId();
     const errorBaseId = useId();
 

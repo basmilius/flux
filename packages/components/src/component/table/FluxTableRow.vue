@@ -6,6 +6,7 @@
             $style.tableRow,
             isClickable && !isLinked && $style.isClickable,
             isLinked && $style.isLinked,
+            isLinkWrapped && $style.isLinkWrapped,
             isSelected && $style.isSelected,
             color && $style.isColored,
             color === 'gray' && $style.tableRowGray,
@@ -25,9 +26,11 @@
         @keydown="onKeydown">
         <FluxPressable
             v-if="isLinked"
+            ref="link"
             :class="$style.tableRowLink"
             :component-type="to ? 'route' : 'link'"
             data-flux-table-row-focus
+            slot="link"
             :aria-label="linkLabel"
             :href="href"
             :rel="rel"
@@ -44,9 +47,9 @@
     setup>
     import type { FluxColor, FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, onUnmounted, provide, toRef, useTemplateRef, type VNode, watch } from 'vue';
+    import { type ComponentPublicInstance, computed, onUnmounted, provide, toRef, useTemplateRef, type VNode, watch } from 'vue';
     import { useTableInjection } from '~flux/components/composable';
-    import { resolveColumnIndex } from '~flux/components/composable/private';
+    import { resolveColumnIndex, useShadowLink } from '~flux/components/composable/private';
     import { FluxTableRowInjectionKey } from '~flux/components/data';
     import FluxPressable from '../FluxPressable.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
@@ -83,9 +86,11 @@
     const INTERACTIVE_SELECTOR = 'a, button, input, label, select, textarea, [role="button"]';
     const FOCUS_SELECTOR = '[data-flux-table-row-focus][tabindex]';
 
+    const link = useTemplateRef<ComponentPublicInstance>('link');
     const row = useTemplateRef('row');
 
     const {activeRow, onRowDragOver, onRowDrop, registerDragRow} = useTableInjection();
+    const isLinkWrapped = useShadowLink(row, link, () => to != null);
 
     const dragIdRef = toRef(() => dragId);
 
@@ -149,6 +154,11 @@
     }
 
     function onClick(event: MouseEvent): void {
+        // A linked row is followed, not clicked.
+        if (isLinked.value) {
+            return;
+        }
+
         const target = event.target as HTMLElement | null;
 
         if (target?.closest(INTERACTIVE_SELECTOR)) {

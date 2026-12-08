@@ -53,7 +53,7 @@ props:
         optional: true
 
     -   name: to
-        description: Makes the whole row a link to this route. The row renders an invisible anchor under its cells, so a click, a modifier click (new tab), a middle click and the context menu all act on a real link, and the browser shows the URL. Buttons and links inside the row keep working. The anchor takes the row's place in the roving tab order.
+        description: Makes the whole row a link to this route. The cells are part of a real anchor, so a click, a modifier click (new tab), a middle click and the context menu all act on a link, and the browser shows the URL. Content in the cells still takes hover, so a tooltip on an icon shows. Buttons, inputs and links inside the row keep working and do not follow the row. A linked row is followed instead of clicked, so it does not emit `row-click`. A second, invisible anchor takes the row's place in the roving tab order.
         type: FluxTo
         optional: true
 
@@ -90,7 +90,7 @@ example=../../code/components/table/row/basic.vue
 example=../../code/components/table/row/clickable.vue
 :::
 
-::: example Linked || Use `to` or `href` to make the whole row a link. A cell with its own `to` or `href` links somewhere else; the button keeps working.
+::: example Linked || Use `to` or `href` to make the whole row a link. A cell with its own `to` or `href` links somewhere else. The button and the tooltip on the icon keep working.
 example=../../code/components/table/row/linked.vue
 :::
 

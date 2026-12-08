@@ -8,6 +8,7 @@ export { useKanban } from './useKanban';
 export { findKanbanSwimlaneTarget, toKanbanCellId, useKanbanLayout, useKanbanLayoutInjection, useKanbanSwimlaneInjection, type FluxKanbanSwimlaneTarget } from './useKanbanSwimlane';
 export { default as useMenuFlyout, useMenuFlyoutContext, useMenuFlyoutProvider, type UseMenuFlyoutOptions, type UseMenuFlyoutProviderOptions, type UseMenuFlyoutReturn } from './useMenuFlyout';
 export { MENU_PANE_SELECTOR, onMenuPaneKeydown } from './useMenuPane';
+export { useShadowLink } from './useShadowLink';
 export { useSplitView, type SplitViewPane, type UseSplitViewOptions, type UseSplitViewReturn } from './useSplitView';
 export { countColumns, getColumnSpan, resolveColumnIndex, useTableColumnIndex } from './useTableColumnIndex';
 export { useTableDrag } from './useTableDrag';

@@ -69,7 +69,7 @@ props:
         optional: true
 
     -   name: to
-        description: Makes the cell a link to this route, with an invisible anchor over the cell. In a row with its own `to` or `href`, the cell links somewhere else than the row, for example a count that opens its own view. Buttons and links inside the cell keep working.
+        description: Makes the cell a link to this route. In a row with its own `to` or `href`, the cell links somewhere else than the row, for example a count that opens its own view. Content in the cell still takes hover, and buttons and links inside it keep working.
         type: FluxTo
         optional: true
 
