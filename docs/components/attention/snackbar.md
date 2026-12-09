@@ -3,8 +3,8 @@ outline: deep
 
 emits:
     -   name: action
-        description: Triggered when an action is clicked.
-        type: [ string ]
+        description: Triggered when an action is clicked. The second argument closes the snackbar the same way its close button does.
+        type: [ string, () => void ]
 
     -   name: close
         description: Triggered when the snackbar is closed.
@@ -81,6 +81,13 @@ props:
         type: string
         optional: true
 
+slots:
+    -   name: icon
+        description: Custom content in place of the icon. A loading snackbar shows its spinner instead.
+
+    -   name: message
+        description: Custom content in place of the plain-text message.
+
 requiredIcons:
     - xmark
 ---
@@ -145,14 +152,34 @@ export type FluxSnackbarObject = {
     readonly subMessage?: string;
     readonly title?: string;
 
-    onAction?(actionKey: string): void;
+    onAction?(actionKey: string, close: () => void): void;
     onClose?(): void;
+
+    renderIcon?(): unknown;
+    renderMessage?(): unknown;
 };
 ```
 
 :::
 
 By default a snackbar dismisses itself after `duration` milliseconds (6000 by default). Hovering the snackbar pauses this timer and moving the pointer away resumes it, so the message stays readable while the user is interacting with it.
+
+## Custom content
+
+The `icon` and `message` slots replace the icon and the plain-text message with your own content. The functional API takes the same content as `renderIcon` and `renderMessage`: functions that return what a Vue render function returns, such as the result of `h()`.
+
+Clicking an action does not close the snackbar. The `action` event and `onAction` receive a `close` function as their second argument, which closes the snackbar the same way its close button does.
+
+```ts
+showSnackbar({
+    actions: {open: 'Open'},
+    renderIcon: () => h(FluxAvatar, {fallbackInitials: 'BM', size: 30}),
+    renderMessage: () => [h('strong', 'Bas'), ' mentioned you in ', h('strong', 'Quarterly report')],
+    onAction(actionKey, close): void {
+        close();
+    }
+});
+```
 
 ## Accessibility
 
@@ -166,6 +193,14 @@ example=../../code/components/attention/snackbar/global.vue
 
 ::: example Actions || Actions can be added to the snackbar to request for input.
 example=../../code/components/attention/snackbar/actions.vue
+:::
+
+::: example Custom content || The icon and message slots render your own content, and the action closes the snackbar.
+example=../../code/components/attention/snackbar/slots.vue
+:::
+
+::: example Custom content (functional) || renderIcon and renderMessage do the same for showSnackbar.
+example=../../code/components/attention/snackbar/custom-content.vue
 :::
 
 ## Used components

@@ -18,6 +18,10 @@
                 v-if="isLoading"
                 :size="18"/>
 
+            <slot
+                v-else-if="slots.icon"
+                name="icon"/>
+
             <FluxIcon
                 v-else-if="icon"
                 :size="18"
@@ -31,9 +35,11 @@
                 </div>
 
                 <div
-                    v-if="message"
+                    v-if="message || slots.message"
                     :class="$style.snackbarMessage">
-                    {{ message }}
+                    <slot name="message">
+                        {{ message }}
+                    </slot>
                 </div>
 
                 <FluxProgressBar
@@ -86,7 +92,7 @@
     import $style from '~flux/components/css/component/Snackbar.module.scss';
 
     const emit = defineEmits<{
-        action: [string];
+        action: [actionKey: string, close: () => void];
         close: [];
     }>();
 
@@ -122,6 +128,11 @@
         readonly progressValue?: number;
         readonly subMessage?: string;
         readonly title?: string;
+    }>();
+
+    const slots = defineSlots<{
+        icon?(): any;
+        message?(): any;
     }>();
 
     const id = ref<number | null>(null);
@@ -167,7 +178,7 @@
     }
 
     function onAction(actionKey: string): void {
-        emit('action', actionKey);
+        emit('action', actionKey, onClose);
     }
 
     function onClose(): void {
@@ -191,7 +202,9 @@
             subMessage,
             title,
             onAction,
-            onClose
+            onClose,
+            renderIcon: slots.icon && (() => slots.icon?.()),
+            renderMessage: slots.message && (() => slots.message?.())
         };
     }
 </script>

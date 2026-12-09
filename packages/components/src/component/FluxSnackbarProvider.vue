@@ -9,10 +9,22 @@
         :leave-to-class="$style.snackbarsLeaveTo"
         :move-class="$style.snackbarsMove">
         <FluxSnackbar
-            v-for="snackbar of reversedSnackbars"
+            v-for="{renderIcon, renderMessage, ...snackbar} of reversedSnackbars"
             :key="snackbar.id"
             :="snackbar"
-            is-rendered/>
+            is-rendered>
+            <template
+                v-if="renderIcon"
+                #icon>
+                <component :is="renderIcon"/>
+            </template>
+
+            <template
+                v-if="renderMessage"
+                #message>
+                <component :is="renderMessage"/>
+            </template>
+        </FluxSnackbar>
     </TransitionGroup>
 </template>
 

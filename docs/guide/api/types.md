@@ -396,8 +396,11 @@ type FluxSnackbarObject = {
     readonly subMessage?: string;
     readonly title?: string;
 
-    onAction?(actionKey: string): void;
+    onAction?(actionKey: string, close: () => void): void;
     onClose?(): void;
+
+    renderIcon?(): unknown;
+    renderMessage?(): unknown;
 };
 ```
 

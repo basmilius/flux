@@ -39,6 +39,8 @@
     align-self: stretch;
     flex-flow: column;
     flex-grow: 1;
+    // A custom icon can be taller than one line of text; a single line then centers on it.
+    justify-content: center;
 }
 
 .snackbarMessage {
