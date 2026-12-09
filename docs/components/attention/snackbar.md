@@ -130,7 +130,7 @@ showSnackbar({
 ```
 
 ```ts [Declaration]
-declare function showSnackbar(options: FluxSnackbarObject): Promise<void>;
+declare function showSnackbar(options: FluxSnackbarObject & { readonly signal?: AbortSignal; }): Promise<void>;
 ```
 
 ```ts [Options]
@@ -163,6 +163,20 @@ export type FluxSnackbarObject = {
 :::
 
 By default a snackbar dismisses itself after `duration` milliseconds (6000 by default). Hovering the snackbar pauses this timer and moving the pointer away resumes it, so the message stays readable while the user is interacting with it.
+
+Pass a `signal` to close a snackbar from outside, for example when the context it belongs to goes away. Aborting it closes the snackbar the same way its close button does; a signal that is already aborted shows nothing.
+
+```ts
+const controller = new AbortController();
+
+showSnackbar({
+    message: 'Syncing your workspace…',
+    signal: controller.signal
+});
+
+// Later, when the snackbar no longer applies.
+controller.abort();
+```
 
 ## Custom content
 

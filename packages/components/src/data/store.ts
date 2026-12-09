@@ -308,9 +308,13 @@ export function resumeSnackbar(id: number): void {
     timer.timeout = setTimeout(timer.finish, timer.remaining);
 }
 
-export function showSnackbar({duration, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; }): void;
+export function showSnackbar({duration, signal, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; readonly signal?: AbortSignal; }): void;
 
-export async function showSnackbar({duration, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; }): Promise<void> {
+export async function showSnackbar({duration, signal, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; readonly signal?: AbortSignal; }): Promise<void> {
+    if (signal?.aborted) {
+        return;
+    }
+
     await new Promise<void>(resolve => {
         let isResolved = false;
 
@@ -320,6 +324,7 @@ export async function showSnackbar({duration, ...spec}: Omit<FluxSnackbarObject,
             }
 
             isResolved = true;
+            signal?.removeEventListener('abort', finish);
             snackbarTimers.delete(id);
             removeSnackbar(id);
             resolve();
@@ -344,6 +349,9 @@ export async function showSnackbar({duration, ...spec}: Omit<FluxSnackbarObject,
 
         snackbarTimers.set(id, timer);
         timer.timeout = setTimeout(finish, totalDuration);
+
+        // Aborting the signal closes the snackbar from outside, like its close button does.
+        signal?.addEventListener('abort', finish, {once: true});
     });
 }
 
