@@ -99,7 +99,7 @@ $ring-colors: (
     sunset: ((255, 80, 50), (255, 160, 40), (255, 120, 60), (255, 200, 50), (255, 100, 80), (255, 180, 60), (255, 60, 60), (255, 140, 50), (255, 90, 70))
 );
 
-$sm-geometry: (
+$small-geometry: (
     (x: 2%, y: 68%, w: 9, h: 18),
     (x: 2%, y: 68%, w: 4, h: 8),
     (x: 72%, y: -3%, w: 59, h: 9),
@@ -110,14 +110,14 @@ $sm-geometry: (
     (x: 100%, y: 27%, w: 11, h: 12)
 );
 
-$sm-colors: (
+$small-colors: (
     colorful: ((50, 200, 80), (30, 185, 170), (255, 120, 40), (100, 70, 255), (240, 50, 180), (180, 40, 240), (40, 140, 255), (255, 50, 100)),
     mono: ((160, 160, 160), (140, 140, 140), (180, 180, 180), (150, 150, 150), (170, 170, 170), (155, 155, 155), (145, 145, 145), (165, 165, 165)),
     ocean: ((60, 140, 200), (50, 120, 180), (100, 80, 220), (80, 100, 255), (120, 70, 240), (90, 80, 220), (70, 110, 255), (110, 90, 230)),
     sunset: ((255, 180, 50), (255, 150, 40), (255, 80, 60), (255, 100, 80), (255, 60, 80), (255, 120, 60), (255, 200, 50), (255, 90, 70))
 );
 
-$sm-inner-alphas: (
+$small-inner-alphas: (
     colorful: (.5, .45, .35, .35, .3, .4, .3, .3),
     mono: (.25, .22, .17, .17, .15, .2, .15, .15),
     ocean: (.5, .45, .35, .35, .3, .4, .3, .3),
@@ -278,7 +278,7 @@ $pulse-outer-bloom: (
     @return ' + #{$value}px';
 }
 
-// Static blobs around the perimeter (md & sm stroke/inner layers).
+// Static blobs around the perimeter (medium & small stroke/inner layers).
 @function blobs($colors, $geometry, $alphas: null, $scale: 1) {
     $grads: ();
     @for $i from 1 through list.length($geometry) {
@@ -492,24 +492,51 @@ $pulse-outer-bloom: (
     @return $grads;
 }
 
+// A conic window around the perimeter. Every stop maps its position to a
+// (light, dark) alpha: black on a light surface, white on a dark one.
+@function rotate-window($start, $stops, $end) {
+    $result: 'conic-gradient(from var(--beam-angle), transparent 0%, transparent #{$start}';
+
+    @each $position, $alphas in $stops {
+        $result: '#{$result}, light-dark(rgba(0, 0, 0, #{list.nth($alphas, 1)}), rgba(255, 255, 255, #{list.nth($alphas, 2)})) #{$position}';
+    }
+
+    @return string.unquote('#{$result}, transparent #{$end})');
+}
+
+// Blends a numeric value between the light and the dark theme. Only colors can
+// go through light-dark(), so opacities, filters and blurs read --visual-is-dark.
+@function themed($light, $dark) {
+    @return calc(#{$light} * (1 - var(--visual-is-dark)) + #{$dark} * var(--visual-is-dark));
+}
+
 // Gradients that reference animated custom properties (--beam-angle, --beam-x,
 // --beam-w, ...) must be declared directly on the layer that paints them.
 // Routing them through an intermediate custom property breaks per-frame
 // updates of the dependent value in Chromium and WebKit, which makes the
 // animation stutter.
-$rotate-highlight-light: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 54%, rgba(0, 0, 0, 0.08) 57%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0.4) 63%, rgba(0, 0, 0, 0.55) 66%, rgba(0, 0, 0, 0.4) 69%, rgba(0, 0, 0, 0.2) 72%, rgba(0, 0, 0, 0.08) 75%, transparent 78%, transparent 100%)');
-$rotate-highlight-dark: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 54%, rgba(255, 255, 255, 0.1) 57%, rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0.6) 63%, rgba(255, 255, 255, 0.75) 66%, rgba(255, 255, 255, 0.6) 69%, rgba(255, 255, 255, 0.3) 72%, rgba(255, 255, 255, 0.1) 75%, transparent 78%, transparent 100%)');
-$rotate-bloom-light: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 58%, rgba(0, 0, 0, 0.02) 62%, rgba(0, 0, 0, 0.08) 65%, rgba(0, 0, 0, 0.2) 67%, rgba(0, 0, 0, 0.4) 69%, rgba(0, 0, 0, 0.6) 70%, rgba(0, 0, 0, 0.6) 70.5%, rgba(0, 0, 0, 0.4) 71.5%, rgba(0, 0, 0, 0.2) 73%, rgba(0, 0, 0, 0.08) 75%, rgba(0, 0, 0, 0.02) 78%, transparent 82%)');
-$rotate-bloom-dark: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 58%, rgba(255, 255, 255, 0.03) 62%, rgba(255, 255, 255, 0.08) 65%, rgba(255, 255, 255, 0.2) 67%, rgba(255, 255, 255, 0.45) 69%, rgba(255, 255, 255, 0.85) 70%, rgba(255, 255, 255, 0.85) 70.5%, rgba(255, 255, 255, 0.45) 71.5%, rgba(255, 255, 255, 0.2) 73%, rgba(255, 255, 255, 0.08) 75%, rgba(255, 255, 255, 0.03) 78%, transparent 82%)');
+$rotate-highlight: rotate-window(54%, (57%: (.08, .1), 60%: (.2, .3), 63%: (.4, .6), 66%: (.55, .75), 69%: (.4, .6), 72%: (.2, .3), 75%: (.08, .1)), 78%);
+$rotate-bloom: rotate-window(58%, (62%: (.02, .03), 65%: (.08, .08), 67%: (.2, .2), 69%: (.4, .45), 70%: (.6, .85), 70.5%: (.6, .85), 71.5%: (.4, .45), 73%: (.2, .2), 75%: (.08, .08), 78%: (.02, .03)), 82%);
 $line-highlight-light: string.unquote('radial-gradient(ellipse calc(35px * var(--beam-w)) calc(28px * var(--beam-h)) at calc(var(--beam-x) * 100%) calc(100% + 2px), rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 35%, transparent 70%)');
 $line-highlight-dark: string.unquote('radial-gradient(ellipse calc(24px * var(--beam-w)) calc(28px * var(--beam-h)) at calc(var(--beam-x) * 100%) calc(100% + 2px), rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 30%, transparent 65%)');
 $ring-mask: string.unquote('linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)');
 $edge-fade-y: string.unquote('linear-gradient(white, transparent 28px, transparent calc(100% - 28px), white)');
 $edge-fade-x: string.unquote('linear-gradient(to right, white, transparent 28px, transparent calc(100% - 28px), white)');
-$md-window: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 30%, rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%, white 52%, white 80%, rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%, transparent 95%, transparent 100%)');
-$sm-window: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 22%, rgba(255, 255, 255, 0.12) 28%, rgba(255, 255, 255, 0.4) 36%, white 46%, white 82%, rgba(255, 255, 255, 0.4) 88%, rgba(255, 255, 255, 0.12) 94%, transparent 97%, transparent 100%)');
+$medium-window: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 30%, rgba(255, 255, 255, 0.1) 36%, rgba(255, 255, 255, 0.35) 44%, white 52%, white 80%, rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.1) 92%, transparent 95%, transparent 100%)');
+$small-window: string.unquote('conic-gradient(from var(--beam-angle), transparent 0%, transparent 22%, rgba(255, 255, 255, 0.12) 28%, rgba(255, 255, 255, 0.4) 36%, white 46%, white 82%, rgba(255, 255, 255, 0.4) 88%, rgba(255, 255, 255, 0.12) 94%, transparent 97%, transparent 100%)');
 $line-window: string.unquote('radial-gradient(ellipse calc(78px * var(--beam-w)) calc(60px * var(--beam-h)) at calc(var(--beam-x) * 100%) 100%, white 0%, rgba(255, 255, 255, 0.5) 45%, transparent 100%)');
 $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--beam-w)) calc(110px * var(--beam-h)) at calc(var(--beam-x) * 100%) 100%, white 0%, rgba(255, 255, 255, 0.5) 35%, transparent 100%)');
+
+// Follows the nearest [light] or [dark] ancestor, like color-scheme does, so a
+// light island inside a dark tree gets the light values.
+:root,
+[light] {
+    --visual-is-dark: 0;
+}
+
+[dark] {
+    --visual-is-dark: 1;
+}
 
 .borderBeam {
     position: relative;
@@ -546,8 +573,8 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
     .#{$palette} {
         --beam-rotate-blobs: #{blobs(map.get($ring-colors, $palette), $ring-geometry)};
         --beam-rotate-inner: #{blobs(map.get($ring-colors, $palette), $ring-geometry, $inner-alpha, .9)};
-        --beam-sm-blobs: #{blobs(map.get($sm-colors, $palette), $sm-geometry)};
-        --beam-sm-inner: #{blobs(map.get($sm-colors, $palette), $sm-geometry, map.get($sm-inner-alphas, $palette))};
+        --beam-small-blobs: #{blobs(map.get($small-colors, $palette), $small-geometry)};
+        --beam-small-inner: #{blobs(map.get($small-colors, $palette), $small-geometry, map.get($small-inner-alphas, $palette))};
         --beam-pulse-ring: #{pulse-blobs(pulse-ring($palette))};
         --beam-pulse-inner-ring: #{pulse-blobs(pulse-ring-resized($palette))};
         --beam-pulse-inner-bloom: #{pulse-blobs-frozen(pulse-table($palette, $pulse-inner-bloom))};
@@ -565,12 +592,16 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
         &.line > .bloom {
             background: #{line-bloom($palette, light)};
         }
+    }
 
-        [dark] &.line::after {
+    // The dark line layers differ in geometry, not only in color, so they
+    // cannot go through light-dark().
+    @container style(--visual-is-dark: 1) {
+        .#{$palette}.line::after {
             background: #{$line-highlight-dark}, #{line-blobs(map.get($line-colors, $palette, dark), $line-geometry-dark)};
         }
 
-        [dark] &.line > .bloom {
+        .#{$palette}.line > .bloom {
             background: #{line-bloom($palette, dark)};
         }
     }
@@ -581,16 +612,16 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
  * the colorful blobs, with a hot highlight inside the window.
  */
 
-.md,
-.sm {
+.medium,
+.small {
     overflow: hidden;
 
     &.isActive {
-        animation: borderBeamSpin calc(var(--beam-duration) * 1s) linear infinite, borderBeamFadeIn .6s ease forwards;
+        animation: borderBeamSpin calc(var(--beam-duration) * 1ms) linear infinite, borderBeamFadeIn .6s ease forwards;
     }
 
     &.isFading {
-        animation: borderBeamSpin calc(var(--beam-duration) * 1s) linear infinite, borderBeamFadeOut .5s ease forwards;
+        animation: borderBeamSpin calc(var(--beam-duration) * 1ms) linear infinite, borderBeamFadeOut .5s ease forwards;
     }
 
     &.isActive::after,
@@ -626,17 +657,13 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
         z-index: 3;
         inset: 0;
         padding: 1px;
-        background: #{$rotate-bloom-light};
+        background: #{$rotate-bloom};
         border-radius: calc(var(--beam-radius) - 1px);
         opacity: 0;
         filter: blur(8px) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
         clip-path: inset(0 round var(--beam-radius));
         mask: #{$ring-mask};
         mask-composite: exclude;
-    }
-
-    [dark] & > .bloom {
-        background: #{$rotate-bloom-dark};
     }
 
     &.isActive > .bloom,
@@ -646,32 +673,19 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
     }
 }
 
-.md {
-    --beam-bloom-opacity: .34;
+.medium {
+    --beam-bloom-opacity: #{themed(.34, .24)};
     --beam-brightness: 1.3;
-    --beam-inner-opacity: .26;
-    --beam-inner-shadow: rgba(0, 0, 0, .14);
-    --beam-saturation: 1.5;
-    --beam-stroke-opacity: .12;
-
-    [dark] & {
-        --beam-bloom-opacity: .24;
-        --beam-inner-opacity: .42;
-        --beam-inner-shadow: rgba(255, 255, 255, .27);
-        --beam-saturation: 1.2;
-        --beam-stroke-opacity: .26;
-    }
+    --beam-inner-opacity: #{themed(.26, .42)};
+    --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .27));
+    --beam-saturation: #{themed(1.5, 1.2)};
+    --beam-stroke-opacity: #{themed(.12, .26)};
 
     &.isActive::after,
     &.isFading::after {
-        background: #{$rotate-highlight-light}, var(--beam-rotate-blobs);
-        mask: #{$md-window}, #{$ring-mask};
+        background: #{$rotate-highlight}, var(--beam-rotate-blobs);
+        mask: #{$medium-window}, #{$ring-mask};
         mask-composite: intersect, exclude;
-    }
-
-    [dark] &.isActive::after,
-    [dark] &.isFading::after {
-        background: #{$rotate-highlight-dark}, var(--beam-rotate-blobs);
     }
 
     &.isActive::before,
@@ -679,45 +693,32 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
         background: var(--beam-rotate-inner);
         border-radius: var(--beam-radius);
         box-shadow: inset 0 0 9px 1px var(--beam-inner-shadow);
-        mask: #{$md-window}, #{$edge-fade-y}, #{$edge-fade-x};
+        mask: #{$medium-window}, #{$edge-fade-y}, #{$edge-fade-x};
         mask-composite: intersect, add;
     }
 }
 
-.sm {
-    --beam-bloom-opacity: .16;
+.small {
+    --beam-bloom-opacity: #{themed(.16, .38)};
     --beam-brightness: 1.3;
-    --beam-inner-opacity: .3;
-    --beam-inner-shadow: rgba(0, 0, 0, .14);
-    --beam-saturation: 1.8;
-    --beam-stroke-opacity: .12;
-
-    [dark] & {
-        --beam-bloom-opacity: .38;
-        --beam-inner-opacity: .24;
-        --beam-inner-shadow: rgba(255, 255, 255, .3);
-        --beam-saturation: 1.2;
-        --beam-stroke-opacity: .46;
-    }
+    --beam-inner-opacity: #{themed(.3, .24)};
+    --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .3));
+    --beam-saturation: #{themed(1.8, 1.2)};
+    --beam-stroke-opacity: #{themed(.12, .46)};
 
     &.isActive::after,
     &.isFading::after {
-        background: #{$rotate-highlight-light}, var(--beam-sm-blobs);
-        mask: #{$sm-window}, #{$ring-mask};
+        background: #{$rotate-highlight}, var(--beam-small-blobs);
+        mask: #{$small-window}, #{$ring-mask};
         mask-composite: intersect, exclude;
-    }
-
-    [dark] &.isActive::after,
-    [dark] &.isFading::after {
-        background: #{$rotate-highlight-dark}, var(--beam-sm-blobs);
     }
 
     &.isActive::before,
     &.isFading::before {
-        background: var(--beam-sm-inner);
+        background: var(--beam-small-inner);
         border-radius: var(--beam-radius);
         box-shadow: inset 0 0 5px 1px var(--beam-inner-shadow);
-        mask: #{$sm-window};
+        mask: #{$small-window};
         mask-composite: add;
     }
 }
@@ -730,27 +731,19 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
 .line {
     overflow: hidden;
 
-    --beam-bloom-opacity: .3;
+    --beam-bloom-opacity: #{themed(.3, .8)};
     --beam-brightness: 1.3;
-    --beam-inner-opacity: .32;
-    --beam-inner-shadow: rgba(0, 0, 0, .14);
-    --beam-saturation: 1.95;
-    --beam-stroke-opacity: .16;
-
-    [dark] & {
-        --beam-bloom-opacity: .8;
-        --beam-inner-opacity: .7;
-        --beam-inner-shadow: rgba(255, 255, 255, .1);
-        --beam-saturation: 1.2;
-        --beam-stroke-opacity: 1.14;
-    }
+    --beam-inner-opacity: #{themed(.32, .7)};
+    --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .1));
+    --beam-saturation: #{themed(1.95, 1.2)};
+    --beam-stroke-opacity: #{themed(.16, 1.14)};
 
     &.isActive {
-        animation: borderBeamTravel calc(var(--beam-duration) * 1s) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1s) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3s) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33s) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7s) ease-in-out infinite, borderBeamFadeIn .6s ease forwards;
+        animation: borderBeamTravel calc(var(--beam-duration) * 1ms) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1ms) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3ms) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33ms) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7ms) ease-in-out infinite, borderBeamFadeIn .6s ease forwards;
     }
 
     &.isFading {
-        animation: borderBeamTravel calc(var(--beam-duration) * 1s) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1s) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3s) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33s) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7s) ease-in-out infinite, borderBeamFadeOut .5s ease forwards;
+        animation: borderBeamTravel calc(var(--beam-duration) * 1ms) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1ms) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3ms) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33ms) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7ms) ease-in-out infinite, borderBeamFadeOut .5s ease forwards;
     }
 
     &.isActive::after,
@@ -835,25 +828,14 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
 .pulseInner {
     overflow: hidden;
 
-    --beam-bloom-opacity: .8;
-    --beam-brightness: 1.3;
-    --beam-inner-opacity: .4;
-    --beam-pulse-corner: 0, 0, 0;
-    --beam-pulse-corner-alpha: .08;
-    --beam-pulse-frozen: .775;
-    --beam-saturation: .75;
-    --beam-stroke-opacity: .32;
-
-    [dark] & {
-        --beam-bloom-opacity: .66;
-        --beam-brightness: .75;
-        --beam-inner-opacity: .44;
-        --beam-pulse-corner: 255, 255, 255;
-        --beam-pulse-corner-alpha: .18;
-        --beam-pulse-frozen: .76;
-        --beam-saturation: 1.2;
-        --beam-stroke-opacity: 1.54;
-    }
+    --beam-bloom-opacity: #{themed(.8, .66)};
+    --beam-brightness: #{themed(1.3, .75)};
+    --beam-inner-opacity: #{themed(.4, .44)};
+    --beam-pulse-corner: light-dark(black, white);
+    --beam-pulse-corner-alpha: #{themed(.08, .18)};
+    --beam-pulse-frozen: #{themed(.775, .76)};
+    --beam-saturation: #{themed(.75, 1.2)};
+    --beam-stroke-opacity: #{themed(.32, 1.54)};
 
     &.isActive::after,
     &.isFading::after {
@@ -880,10 +862,10 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
         content: '';
         background:
             var(--beam-pulse-inner-ring),
-            radial-gradient(ellipse 60px 60px at 0% 0%, rgba(var(--beam-pulse-corner), calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tl))), transparent 70%),
-            radial-gradient(ellipse 60px 60px at 100% 0%, rgba(var(--beam-pulse-corner), calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tr))), transparent 70%),
-            radial-gradient(ellipse 60px 60px at 0% 100%, rgba(var(--beam-pulse-corner), calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-bl))), transparent 70%),
-            radial-gradient(ellipse 60px 60px at 100% 100%, rgba(var(--beam-pulse-corner), calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-br))), transparent 70%);
+            radial-gradient(ellipse 60px 60px at 0% 0%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tl) * 100%), transparent), transparent 70%),
+            radial-gradient(ellipse 60px 60px at 100% 0%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tr) * 100%), transparent), transparent 70%),
+            radial-gradient(ellipse 60px 60px at 0% 100%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-bl) * 100%), transparent), transparent 70%),
+            radial-gradient(ellipse 60px 60px at 100% 100%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-br) * 100%), transparent), transparent 70%);
         border-radius: var(--beam-radius);
         opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
         will-change: opacity, filter;
@@ -917,25 +899,14 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
 .pulseOutside {
     overflow: visible;
 
-    --beam-bloom-opacity: .42;
-    --beam-brightness: 1.7;
-    --beam-inner-opacity: 1.04;
-    --beam-pulse-bloom-blur: 15px;
-    --beam-pulse-frozen: 1;
-    --beam-pulse-glow-blur: 6px;
-    --beam-saturation: .6;
-    --beam-stroke-opacity: 1.96;
-
-    [dark] & {
-        --beam-bloom-opacity: .3;
-        --beam-brightness: 1.9;
-        --beam-inner-opacity: .34;
-        --beam-pulse-bloom-blur: 22.5px;
-        --beam-pulse-frozen: .77;
-        --beam-pulse-glow-blur: 3px;
-        --beam-saturation: 1.2;
-        --beam-stroke-opacity: .94;
-    }
+    --beam-bloom-opacity: #{themed(.42, .3)};
+    --beam-brightness: #{themed(1.7, 1.9)};
+    --beam-inner-opacity: #{themed(1.04, .34)};
+    --beam-pulse-bloom-blur: #{themed(15px, 22.5px)};
+    --beam-pulse-frozen: #{themed(1, .77)};
+    --beam-pulse-glow-blur: #{themed(6px, 3px)};
+    --beam-saturation: #{themed(.6, 1.2)};
+    --beam-stroke-opacity: #{themed(1.96, .94)};
 
     &.isActive::after,
     &.isFading::after {
@@ -994,15 +965,17 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pulseInner,
-    .pulseOutside,
-    .pulseInner::before,
-    .pulseInner::after,
-    .pulseOutside::before,
-    .pulseOutside::after,
-    .pulseInner > .bloom,
-    .pulseOutside > .bloom {
+    .borderBeam,
+    .borderBeam::before,
+    .borderBeam::after,
+    .borderBeam > .bloom {
         animation: none !important;
+    }
+
+    // Without the fade-in the beam would stay invisible, so an active beam
+    // holds still at full strength instead.
+    .borderBeam.isActive {
+        --beam-opacity: 1;
     }
 }
 

@@ -8,7 +8,7 @@
         inheritAttrs: false,
         props: {
             colors: {default: [purple600, 'transparent', orange600, 'transparent', pink600, 'transparent', purple600], type: Array as PropType<string[]>},
-            duration: {default: 9, type: Number},
+            duration: {default: 9000, type: Number},
             offset: {default: 1, type: Number},
             radius: {default: undefined, type: [String, Number] as PropType<string | number>},
             width: {default: 2, type: Number}

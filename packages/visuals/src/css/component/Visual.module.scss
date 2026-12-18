@@ -53,10 +53,16 @@
         background: conic-gradient(from var(--shine-degrees), #{var(--shine-colors)});
         border-radius: var(--shine-radius);
         pointer-events: none;
-        animation: borderShinePosition calc(var(--shine-duration) * 1s) linear infinite;
+        animation: borderShinePosition calc(var(--shine-duration) * 1ms) linear infinite;
         mask: var(--shine-mask);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .borderShine::before {
+        animation: none;
     }
 }
 

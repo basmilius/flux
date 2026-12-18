@@ -43,7 +43,7 @@
             return [0, 0, 0];
         }
 
-        context.fillStyle = color;
+        context.fillStyle = resolveColor(color);
         context.fillRect(0, 0, 1, 1);
 
         return context.getImageData(0, 0, 1, 1).data;
@@ -66,22 +66,24 @@
 
         const reducedMotion = prefersReducedMotion();
 
-        const onResize = () => {
+        const observer = new ResizeObserver(() => {
+            if (canvas.clientWidth === width && canvas.clientHeight === height) {
+                return;
+            }
+
             ({width, height, columns, rows, squares, dpr} = setup(canvas));
 
             if (reducedMotion) {
                 draw(context, width, height, columns, rows, squares, dpr);
             }
-        };
+        });
 
-        window.addEventListener('resize', onResize, {passive: true});
+        observer.observe(canvas);
 
         if (reducedMotion) {
             draw(context, width, height, columns, rows, squares, dpr);
 
-            onCleanup(() => {
-                window.removeEventListener('resize', onResize);
-            });
+            onCleanup(() => observer.disconnect());
 
             return;
         }
@@ -98,7 +100,7 @@
         frame = requestAnimationFrame(animate);
 
         onCleanup(() => {
-            window.removeEventListener('resize', onResize);
+            observer.disconnect();
             cancelAnimationFrame(frame);
         });
     }, {immediate: true});
@@ -128,8 +130,6 @@
         const dpr = window.devicePixelRatio || 1;
         canvas.width = width * dpr;
         canvas.height = height * dpr;
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
 
         const columns = Math.ceil(width / (size + gap));
         const rows = Math.ceil(height / (size + gap));
@@ -147,6 +147,22 @@
             squares,
             dpr
         };
+    }
+
+    // A canvas cannot read custom properties, so a value like var(--primary-solid)
+    // is resolved to a literal color through the element first.
+    function resolveColor(value: string): string {
+        const canvas = unref(canvasRef);
+
+        if (!canvas) {
+            return value;
+        }
+
+        canvas.style.color = value;
+        const resolved = getComputedStyle(canvas).color;
+        canvas.style.removeProperty('color');
+
+        return resolved;
     }
 
     function tick(squares: Float32Array, delta: number): void {

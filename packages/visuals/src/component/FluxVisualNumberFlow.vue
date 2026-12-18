@@ -22,7 +22,7 @@
         value,
         animateOnMount = true,
         duration = 800,
-        // The default matches the --swift-out custom property from @flux-ui/components
+        // The default matches the --swift-out-curve custom property from @flux-ui/components
         // (packages/components/src/css/variables.scss). Keep these control points in
         // sync with that variable so the tween matches the rest of the design system.
         easing = 'cubic-bezier(0.55, 0, 0.1, 1)',
@@ -48,7 +48,7 @@
 
     const CUBIC_BEZIER_PATTERN = /^cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)$/;
 
-    // Fallback for an unrecognized easing value, matching the --swift-out default.
+    // Fallback for an unrecognized easing value, matching the --swift-out-curve default.
     const swiftOutEasing = cubicBezier(0.55, 0, 0.1, 1);
 
     const labelRef = useTemplateRef('label');

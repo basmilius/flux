@@ -14,13 +14,13 @@
     position: absolute;
     inset: 0;
     content: '';
-    animation: visualPing calc(var(--ping-duration) * 1s) cubic-bezier(0, 0, .2, 1) infinite;
+    animation: visualPing calc(var(--ping-duration) * 1ms) cubic-bezier(0, 0, .2, 1) infinite;
     border-radius: 50%;
     background: currentColor;
 }
 
 .ping::after {
-    animation-delay: calc(var(--ping-duration) * -.5s);
+    animation-delay: calc(var(--ping-duration) * -.5ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

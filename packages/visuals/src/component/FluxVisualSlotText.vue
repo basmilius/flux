@@ -42,7 +42,6 @@
     const {
         text,
         bounce = .6,
-        chromatic = false,
         color,
         colorFade = 280,
         direction = 'down',
@@ -50,12 +49,12 @@
         easing = 'cubic-bezier(0.34, 1.56, 0.64, 1)',
         exitOffset = 50,
         interrupt = true,
+        isChromatic = false,
         skipUnchanged = true,
         stagger = 45
     } = defineProps<{
         readonly text: string;
         readonly bounce?: number;
-        readonly chromatic?: boolean;
         readonly color?: string;
         readonly colorFade?: number;
         readonly direction?: SlotTextDirection;
@@ -63,6 +62,7 @@
         readonly easing?: string;
         readonly exitOffset?: number;
         readonly interrupt?: boolean;
+        readonly isChromatic?: boolean;
         readonly skipUnchanged?: boolean;
         readonly stagger?: number;
     }>();
@@ -120,7 +120,7 @@
             exitOffset,
             easing,
             bounce,
-            color: chromatic ? chromaticColor : color,
+            color: isChromatic ? chromaticColor : color,
             colorFade,
             skipUnchanged,
             interrupt

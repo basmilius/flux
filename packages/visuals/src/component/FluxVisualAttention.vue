@@ -15,7 +15,7 @@
             trigger: {default: undefined, type: null as unknown as PropType<unknown>}
         },
         emits: {
-            finished: () => true
+            finish: () => true
         },
         setup(props, {attrs, emit, expose, slots}) {
             const EFFECT_CLASSES: Record<AttentionEffect, string> = {
@@ -33,7 +33,7 @@
             // restarts cleanly, even when the same effect is played back to back.
             function play(): void {
                 if (prefersReducedMotion()) {
-                    emit('finished');
+                    emit('finish');
                     return;
                 }
 
@@ -53,7 +53,7 @@
                 }
 
                 isPlaying.value = false;
-                emit('finished');
+                emit('finish');
             }
 
             watch(() => props.trigger, () => {

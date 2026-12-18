@@ -1,7 +1,7 @@
 <template>
     <div
         aria-hidden="true"
-        :class="clsx($style.noise, animated && $style.animated)"
+        :class="clsx($style.noise, isAnimated && $style.animated)"
         :style="style"/>
 </template>
 
@@ -15,12 +15,12 @@
     type NoiseBlendMode = 'normal' | 'multiply' | 'screen' | 'overlay' | 'soft-light' | 'plus-lighter';
 
     const {
-        animated = false,
         blend = 'overlay',
+        isAnimated = false,
         opacity = 0.05
     } = defineProps<{
-        readonly animated?: boolean;
         readonly blend?: NoiseBlendMode;
+        readonly isAnimated?: boolean;
         readonly opacity?: number;
     }>();
 

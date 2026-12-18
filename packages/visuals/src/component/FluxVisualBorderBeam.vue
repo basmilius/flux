@@ -5,10 +5,10 @@
             $style.borderBeam,
             VARIANT_CLASSES[variant],
             $style[colorVariant],
-            isActive && !isFading && $style.isActive,
+            isRunning && !isFading && $style.isActive,
             isFading && $style.isFading,
             isPaused && $style.isPaused,
-            isStatic && $style.isStatic
+            isStaticColor && $style.isStatic
         )"
         :style="style"
         @animationend="onAnimationEnd">
@@ -37,25 +37,25 @@
     }>();
 
     const {
-        active = true,
         brightness,
         colorVariant = 'colorful',
         duration,
+        hasStaticColors = false,
         hueRange = 30,
+        isActive = true,
         radius,
         saturation,
-        staticColors = false,
         strength = 1,
-        variant = 'md'
+        variant = 'medium'
     } = defineProps<{
-        readonly active?: boolean;
         readonly brightness?: number;
         readonly colorVariant?: 'colorful' | 'mono' | 'ocean' | 'sunset';
         readonly duration?: number;
+        readonly hasStaticColors?: boolean;
         readonly hueRange?: number;
+        readonly isActive?: boolean;
         readonly radius?: string | number;
         readonly saturation?: number;
-        readonly staticColors?: boolean;
         readonly strength?: number;
         readonly variant?: FluxVisualBorderBeamVariant;
     }>();
@@ -65,24 +65,24 @@
     }>();
 
     const VARIANT_CLASSES: Record<FluxVisualBorderBeamVariant, string> = {
-        'sm': $style.sm,
-        'md': $style.md,
+        'small': $style.small,
+        'medium': $style.medium,
         'line': $style.line,
         'pulse-inner': $style.pulseInner,
         'pulse-outside': $style.pulseOutside
     };
 
     const wrapperRef = useTemplateRef('wrapper');
-    const isActive = ref(active);
+    const isRunning = ref(isActive);
     const isFading = ref(false);
     const glowScale = ref<{ x: number; y: number; } | null>(null);
 
     const inView = useInView(wrapperRef, {initial: true, rootMargin: '256px'});
 
     const isPulse = computed(() => variant === 'pulse-inner' || variant === 'pulse-outside');
-    const isStatic = computed(() => staticColors || colorVariant === 'mono');
-    const isPaused = computed(() => isActive.value && !isFading.value && !inView.value);
-    const resolvedDuration = computed(() => duration ?? (variant === 'line' ? 3.1 : isPulse.value ? 2.3 : 1.96));
+    const isStaticColor = computed(() => hasStaticColors || colorVariant === 'mono');
+    const isPaused = computed(() => isRunning.value && !isFading.value && !inView.value);
+    const resolvedDuration = computed(() => duration ?? (variant === 'line' ? 3100 : isPulse.value ? 2300 : 1960));
 
     const style = computed(() => ({
         '--beam-brightness': brightness,
@@ -98,18 +98,18 @@
     useBorderBeamPulse({
         duration: resolvedDuration,
         elementRef: wrapperRef,
-        enabled: computed(() => (isActive.value || isFading.value) && inView.value),
-        staticColors: isStatic,
+        enabled: computed(() => (isRunning.value || isFading.value) && inView.value),
+        staticColors: isStaticColor,
         variant: computed(() => variant)
     });
 
-    watch(() => active, value => {
+    watch(() => isActive, value => {
         if (value) {
             // Also covers re-activating while the fade-out is still running: cancel the
             // fade, otherwise its animationend would turn the beam off for good.
             isFading.value = false;
-            isActive.value = true;
-        } else if (isActive.value && !isFading.value) {
+            isRunning.value = true;
+        } else if (isRunning.value && !isFading.value) {
             isFading.value = true;
         }
     });
@@ -161,10 +161,10 @@
         }
 
         if (isFading.value) {
-            isActive.value = false;
+            isRunning.value = false;
             isFading.value = false;
             emit('deactivate');
-        } else if (isActive.value) {
+        } else if (isRunning.value) {
             emit('activate');
         }
     }

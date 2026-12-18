@@ -18,8 +18,8 @@
     import $style from '~flux/visuals/css/component/Highlighter.module.scss';
 
     const emit = defineEmits<{
-        hidden: [];
-        shown: [];
+        hide: [];
+        show: [];
     }>();
 
     // The annotation props deliberately have no destructure defaults: an unset
@@ -32,7 +32,7 @@
         animationDuration,
         iterations,
         padding,
-        multiline,
+        isMultiline,
         whenInView = false
     } = defineProps<{
         readonly variant?: FluxVisualHighlighterVariant;
@@ -41,7 +41,7 @@
         readonly animationDuration?: number;
         readonly iterations?: number;
         readonly padding?: number;
-        readonly multiline?: boolean;
+        readonly isMultiline?: boolean;
         readonly whenInView?: boolean;
     }>();
 
@@ -63,7 +63,7 @@
     const effectiveAnimationDuration = computed(() => animationDuration ?? group?.defaults.animationDuration ?? 500);
     const effectiveIterations = computed(() => iterations ?? group?.defaults.iterations ?? 2);
     const effectivePadding = computed(() => padding ?? group?.defaults.padding ?? 2);
-    const effectiveMultiline = computed(() => multiline ?? group?.defaults.multiline ?? true);
+    const effectiveMultiline = computed(() => isMultiline ?? group?.defaults.isMultiline ?? true);
 
     let annotation: ReturnType<typeof annotate> | null = null;
     let entry: HighlighterGroupEntry | null = null;
@@ -111,11 +111,11 @@
         window.clearTimeout(shownTimer);
 
         if (prefersReducedMotion()) {
-            emit('shown');
+            emit('show');
             return;
         }
 
-        shownTimer = window.setTimeout(() => emit('shown'), effectiveAnimationDuration.value);
+        shownTimer = window.setTimeout(() => emit('show'), effectiveAnimationDuration.value);
     }
 
     function show(): void {
@@ -136,7 +136,7 @@
 
         window.clearTimeout(shownTimer);
         annotation.hide();
-        emit('hidden');
+        emit('hide');
     }
 
     function replay(): void {

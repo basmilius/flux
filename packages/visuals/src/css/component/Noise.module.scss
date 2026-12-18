@@ -1,10 +1,23 @@
+// Follows the nearest [light] or [dark] ancestor, like color-scheme does, so a
+// light island inside a dark tree gets the light values.
+:root,
+[light] {
+    --visual-is-dark: 0;
+}
+
+[dark] {
+    --visual-is-dark: 1;
+}
+
 .noise {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    opacity: var(--noise-opacity, .05);
+    // The overlay blend has little to bite into on a dark surface, so the grain
+    // is lifted by half to stay perceptible.
+    opacity: calc(var(--noise-opacity, .05) * (1 + .5 * var(--visual-is-dark)));
     // Raw feTurbulence emits four independent noise channels, so the alpha is
     // also noise and the grain is a faint, half-transparent colored static that
     // washes out to nothing under a low opacity. The filter runs in sRGB (so the
@@ -14,12 +27,6 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
     background-repeat: repeat;
     mix-blend-mode: var(--noise-blend, overlay);
-
-    // The overlay blend has little to bite into on a dark surface, so the grain
-    // is lifted to stay perceptible.
-    [dark] & {
-        opacity: calc(var(--noise-opacity, .05) * 1.5);
-    }
 }
 
 .animated {

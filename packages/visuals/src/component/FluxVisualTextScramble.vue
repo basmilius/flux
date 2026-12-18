@@ -23,7 +23,7 @@
     };
 
     const emit = defineEmits<{
-        finished: [];
+        finish: [];
     }>();
 
     const {
@@ -77,7 +77,7 @@
         // Reduced motion or no duration: swap straight to the final text.
         if (duration <= 0 || prefersReducedMotion()) {
             element.textContent = toText;
-            emit('finished');
+            emit('finish');
             return;
         }
 
@@ -127,7 +127,7 @@
 
             if (done === cells.length) {
                 frame = 0;
-                emit('finished');
+                emit('finish');
                 return;
             }
 

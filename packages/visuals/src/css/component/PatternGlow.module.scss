@@ -6,7 +6,7 @@
     mask: radial-gradient(circle var(--pattern-glow-size, 120px) at var(--pattern-glow-x, 50%) var(--pattern-glow-y, 50%), #000 0%, transparent 100%);
 }
 
-.isActive {
+.glowLayer.isActive {
     opacity: 1;
 }
 

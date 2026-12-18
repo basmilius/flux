@@ -19,7 +19,7 @@
             </pattern>
 
             <pattern
-                v-if="glow"
+                v-if="hasGlow"
                 :id="glowId"
                 :width="width"
                 :height="height"
@@ -42,7 +42,7 @@
             :fill="`url(#${id})`"/>
 
         <rect
-            v-if="glow"
+            v-if="hasGlow"
             :class="[$glow.glowLayer, active && $glow.isActive]"
             width="100%"
             height="100%"
@@ -64,14 +64,14 @@
         cr = 1,
         cx = 1,
         cy = 1,
-        glow = false
+        hasGlow = false
     } = defineProps<{
         readonly width?: number;
         readonly height?: number;
         readonly cr?: number;
         readonly cx?: number;
         readonly cy?: number;
-        readonly glow?: boolean;
+        readonly hasGlow?: boolean;
     }>();
 
     const rootRef = useTemplateRef<SVGSVGElement>('root');
@@ -83,10 +83,10 @@
     // The pattern svg has pointer-events: none, so the cursor is tracked on the
     // parent scroll/overflow container instead. The position is written straight
     // to CSS custom properties to avoid a re-render on every pointermove.
-    watch([rootRef, () => glow], (_, __, onCleanup) => {
+    watch([rootRef, () => hasGlow], (_, __, onCleanup) => {
         const root = unref(rootRef);
 
-        if (!glow || !root || !root.parentElement) {
+        if (!hasGlow ||!root || !root.parentElement) {
             return;
         }
 

@@ -2,7 +2,7 @@
     <span
         :class="$style.textShimmer"
         :style="{
-            '--shimmer-duration': `${duration}s`,
+            '--shimmer-duration': `${duration}ms`,
             '--shimmer-spread': `${spread}`,
             '--shimmer-base': color,
             '--shimmer-color': shimmerColor
@@ -18,7 +18,7 @@
 
     const {
         color,
-        duration = 2,
+        duration = 2000,
         shimmerColor,
         spread = 15
     } = defineProps<{

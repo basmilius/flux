@@ -35,7 +35,6 @@
 <script
     lang="ts"
     setup>
-    import { hexToRGB } from '@basmilius/utils';
     import { computed, type VNode } from 'vue';
     import FluxVisualAnimatedColors from './FluxVisualAnimatedColors.vue';
     import FluxVisualGridPattern from './FluxVisualGridPattern.vue';
@@ -62,8 +61,6 @@
             return 'transparent';
         }
 
-        const [r, g, b] = hexToRGB(animatedColors[0]);
-
-        return `rgb(${r} ${g} ${b} / .15)`;
+        return `color-mix(in srgb, ${animatedColors[0]} 15%, transparent)`;
     });
 </script>

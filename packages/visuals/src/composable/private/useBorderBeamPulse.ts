@@ -115,14 +115,14 @@ function registerPulseInstance(element: HTMLElement, config: PulseConfig): () =>
  *
  * @param variant The pulse variant.
  * @param isDark Whether the instance is rendered within a dark themed tree.
- * @param duration The breathing duration in seconds.
+ * @param duration The breathing duration in milliseconds.
  * @param staticColors Whether the hue drift is disabled.
  *
  * @author Bas Milius <bas@mili.us>
  * @since 1.0.0
  */
 function createPulseConfig(variant: 'pulse-inner' | 'pulse-outside', isDark: boolean, duration: number, staticColors: boolean): PulseConfig {
-    const durScale = duration / 2.3;
+    const durScale = duration / 2300;
     const isInner = variant === 'pulse-inner';
 
     const sp = isInner ? .28 : (isDark ? .28 : .36);
@@ -169,7 +169,7 @@ type UseBorderBeamPulseOptions = {
 /**
  * Drives the breathing of a pulse border beam from the shared, frame-rate-capped
  * animation loop while the instance is enabled. Respects prefers-reduced-motion
- * and resolves the theme from the nearest `[dark]` ancestor.
+ * and resolves the theme from the `--visual-is-dark` token.
  *
  * @param options The reactive instance options.
  *
@@ -194,7 +194,7 @@ export default function useBorderBeamPulse(options: UseBorderBeamPulseOptions): 
             return;
         }
 
-        const isDark = element.closest('[dark]') !== null;
+        const isDark = getComputedStyle(element).getPropertyValue('--visual-is-dark').trim() === '1';
         const config = createPulseConfig(variant, isDark, unref(options.duration), unref(options.staticColors));
 
         onCleanup(registerPulseInstance(element, config));

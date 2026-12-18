@@ -17,7 +17,7 @@
     const {
         color = 'success',
         size = 9,
-        duration = 1.4
+        duration = 1400
     } = defineProps<{
         readonly color?: 'gray' | 'primary' | 'danger' | 'info' | 'success' | 'warning';
         readonly size?: number;

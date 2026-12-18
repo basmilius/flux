@@ -19,15 +19,15 @@
     const {
         colors,
         incrementor = 1,
+        isStatic,
         opacity = .5,
-        seed,
-        static: isStatic
+        seed
     } = defineProps<{
         readonly colors?: string[];
         readonly incrementor?: number;
+        readonly isStatic?: boolean;
         readonly opacity?: number;
         readonly seed?: number;
-        readonly static?: boolean;
     }>();
 
     const canvasRef = useTemplateRef('canvas');
@@ -45,6 +45,7 @@
             return [];
         }
 
+        const canvas = unref(canvasRef);
         const mulberry = mulberry32(seed ?? hashId(instanceId));
         const polygons: Polygon[] = [];
 
@@ -64,7 +65,7 @@
                 ]);
             }
 
-            polygons.push([x, y, color, points]);
+            polygons.push([x, y, canvas ? resolveColor(canvas, color) : color, points]);
         }
 
         return polygons;
@@ -181,6 +182,16 @@
         }
 
         schedule();
+    }
+
+    // A canvas cannot read custom properties, so a value like var(--primary-solid)
+    // is resolved to a literal color through the element first.
+    function resolveColor(canvas: HTMLCanvasElement, value: string): string {
+        canvas.style.color = value;
+        const resolved = getComputedStyle(canvas).color;
+        canvas.style.removeProperty('color');
+
+        return resolved;
     }
 
     // mulberry32 seeds on a number, so the id becomes one.
