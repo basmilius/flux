@@ -2,6 +2,8 @@ name: Pull Request
 
 on:
     pull_request:
+    push:
+        branches: [ main ]
 
 concurrency:
     cancel-in-progress: true
@@ -25,10 +27,10 @@ jobs:
             -   name: 🍞 Setup Bun
                 uses: oven-sh/setup-bun@v2
 
-            -   name: ✨ Setup node 25.x
+            -   name: ✨ Setup node 24.x
                 uses: actions/setup-node@v6
                 with:
-                    node-version: '25.x'
+                    node-version: '24.x'
                     registry-url: https://registry.npmjs.org
 
             -   name: 📦️ Install dependencies
@@ -58,9 +60,16 @@ jobs:
             -   name: 🌍 Check translations
                 run: bun scripts/generate-translations.ts --check
 
+            -   name: 🧪 Test
+                run: |
+                    bun run --cwd packages/internals test
+                    bun run --cwd packages/components test
+                    bun run --cwd packages/flow test
+
             -   name: 🚀 Publish Docs
                 uses: cloudflare/wrangler-action@v3
                 id: publish
+                if: ${{ github.event_name == 'pull_request' }}
                 with:
                     accountId: 5e565cf9fa55b0eae1f8131903da2ca9
                     apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -69,5 +78,6 @@ jobs:
                     wranglerVersion: "4.69.0"
 
             -   name: ⭐️ Output
+                if: ${{ github.event_name == 'pull_request' }}
                 run: |
                     echo "Deployed on ${{ steps.publish.outputs.deployment-url }}"

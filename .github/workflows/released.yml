@@ -41,10 +41,10 @@ jobs:
             -   name: 🍞 Setup Bun
                 uses: oven-sh/setup-bun@v2
 
-            -   name: ✨ Setup node 25.x
+            -   name: ✨ Setup node 24.x
                 uses: actions/setup-node@v6
                 with:
-                    node-version: '25.x'
+                    node-version: '24.x'
                     registry-url: https://registry.npmjs.org
 
             -   name: ✏️ Tag v${{ env.RELEASE_VERSION }}
@@ -83,6 +83,20 @@ jobs:
                     bun --cwd packages/ai build
                     node scripts/transform-dts.mjs
                     bun --cwd docs build
+
+            -   name: 🎨 Check color contract
+                run: |
+                    bun scripts/check-contrast.ts
+                    bun scripts/check-palette-refs.ts
+
+            -   name: 🌍 Check translations
+                run: bun scripts/generate-translations.ts --check
+
+            -   name: 🧪 Test
+                run: |
+                    bun run --cwd packages/internals test
+                    bun run --cwd packages/components test
+                    bun run --cwd packages/flow test
 
             -   name: 🚀 Publish v${{ env.RELEASE_VERSION }}
                 run: |
