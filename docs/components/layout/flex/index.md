@@ -62,18 +62,9 @@ For controlling individual children inside a `FluxFlex` container (like making o
 
 ## Available variants
 
-- [Item](./item) (for controlling individual children inside a flex container)
+Item controls a single child inside a flex container. The Stack variants are flex containers made for one kind of content.
 
-### Stack
-
-Specialised flex containers for stacking specific kinds of content:
-
-- [Action](./action)
-- [Badge](./badge)
-- [Button](./button)
-- [Info](./info)
-- [Notice](./notice)
-- [Tag](./tag)
+<ComponentGridIndex parent="/components/layout/flex/"/>
 
 ## Examples
 

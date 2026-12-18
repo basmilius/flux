@@ -8,10 +8,4 @@ The button is a clickable element that triggers an action, such as starting a ne
 
 ## Available buttons
 
-- [Primary](./primary)
-- [Secondary](./secondary)
-- [Destructive](./destructive)
-- [Group](./group)
-- [Split](./split)
-- [Primary link](./primary-link)
-- [Secondary link](./secondary-link)
+<ComponentGridIndex parent="/components/button/"/>

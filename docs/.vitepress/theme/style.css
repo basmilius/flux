@@ -24,6 +24,30 @@
     --vp-c-text-1: var(--foreground-prominent);
     --vp-c-text-2: var(--foreground);
     --vp-c-text-3: var(--foreground-secondary);
+
+    /* The component previews in theme/previews read only these. */
+    --pv-canvas: var(--surface-canvas);
+    --pv-surface: var(--surface);
+    --pv-stroke: var(--surface-stroke);
+    --pv-stroke-muted: var(--surface-stroke-muted);
+    --pv-fg: var(--foreground-prominent);
+    --pv-fg-2: var(--foreground-secondary);
+    --pv-line: var(--gray-border);
+    --pv-gray-soft: var(--gray-soft);
+    --pv-accent: var(--primary-solid);
+    --pv-accent-fg: var(--primary-on-solid);
+    --pv-accent-soft: var(--primary-soft);
+    --pv-accent-border: var(--primary-border);
+    --pv-accent-text: var(--primary-text);
+    --pv-success: var(--success-solid);
+    --pv-danger: var(--danger-solid);
+    --pv-warning: var(--warning-solid);
+    --pv-shadow: rgba(26, 31, 45, .08);
+}
+
+/* No Flux token for the preview shadow, so it needs its own dark value. */
+.dark {
+    --pv-shadow: rgba(0, 0, 0, .35);
 }
 
 button:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)) {

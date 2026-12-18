@@ -70,9 +70,7 @@ example=../../code/components/item/downloads.vue
 
 ## Available sub-components
 
-- [Content](./content)
-- [Media](./media)
-- [Actions](./actions)
+<ComponentGridIndex parent="/components/item/"/>
 
 ## Used components
 

@@ -5,7 +5,7 @@ const navigation: SidebarItem[] = [
         link: '/components/buttons-actions/',
         collapsed: false,
         items: [
-            {text: 'Action', link: '/components/action', image: '/assets/components/action.svg'},
+            {text: 'Action', link: '/components/action'},
             {text: 'Action bar', link: '/components/action-bar'},
             {text: 'Action pane', link: '/components/action-pane'},
             {
@@ -222,7 +222,6 @@ const navigation: SidebarItem[] = [
             {
                 text: 'Stepper',
                 link: '/components/stepper/',
-                image: '/assets/components/stepper.svg',
                 collapsed: true,
                 items: [
                     {text: 'Steps', link: '/components/stepper/steps'},
@@ -268,7 +267,7 @@ const navigation: SidebarItem[] = [
                     {text: 'Item', link: '/components/calendar/item'}
                 ]
             },
-            {text: 'Comment', link: '/components/comment', image: '/assets/components/comment.svg'},
+            {text: 'Comment', link: '/components/comment'},
             {text: 'Data table', link: '/components/data-table'},
             {
                 text: 'Description list',
@@ -348,7 +347,7 @@ const navigation: SidebarItem[] = [
         link: '/components/media/',
         collapsed: false,
         items: [
-            {text: 'Avatar', link: '/components/avatar', image: '/assets/components/avatar.svg'},
+            {text: 'Avatar', link: '/components/avatar'},
             {text: 'Avatar group', link: '/components/avatar-group'},
             {
                 text: 'Focal point',
@@ -376,8 +375,8 @@ const navigation: SidebarItem[] = [
         items: [
             {text: 'Adaptive group', link: '/components/adaptive-group'},
             {text: 'Adaptive slot', link: '/components/adaptive-slot'},
-            {text: 'Aspect ratio', link: '/components/layout/aspect-ratio', image: '/assets/components/layout-aspect-ratio.svg'},
-            {text: 'Container', link: '/components/layout/container', image: '/assets/components/layout-container.svg'},
+            {text: 'Aspect ratio', link: '/components/layout/aspect-ratio'},
+            {text: 'Container', link: '/components/layout/container'},
             {text: 'Divider', link: '/components/divider'},
             {
                 text: 'Fader',
@@ -410,7 +409,6 @@ const navigation: SidebarItem[] = [
             {
                 text: 'Grid',
                 link: '/components/layout/grid/',
-                image: '/assets/components/layout-grid.svg',
                 collapsed: true,
                 items: [
                     {text: 'Column', link: '/components/layout/grid/column'}
@@ -430,8 +428,8 @@ const navigation: SidebarItem[] = [
             {text: 'Masonry', link: '/components/layout/masonry'},
             {text: 'Overflow bar', link: '/components/overflow-bar'},
             {text: 'Separator', link: '/components/separator'},
-            {text: 'Spacer', link: '/components/layout/spacer', image: '/assets/components/layout-spacer.svg'},
-            {text: 'Spacing', link: '/components/layout/spacing', image: '/assets/components/layout-spacing.svg'},
+            {text: 'Spacer', link: '/components/layout/spacer'},
+            {text: 'Spacing', link: '/components/layout/spacing'},
             {
                 text: 'Split view',
                 link: '/components/layout/split-view/',
@@ -476,12 +474,12 @@ const navigation: SidebarItem[] = [
         link: '/components/feedback/',
         collapsed: false,
         items: [
-            {text: 'Alert', link: '/components/attention/alert', image: '/assets/components/attention-alert.svg'},
-            {text: 'Confirm', link: '/components/attention/confirm', image: '/assets/components/attention-confirm.svg'},
+            {text: 'Alert', link: '/components/attention/alert'},
+            {text: 'Confirm', link: '/components/attention/confirm'},
             {text: 'Info', link: '/components/info'},
-            {text: 'Notice', link: '/components/attention/notice', image: '/assets/components/attention-notice.svg'},
-            {text: 'Prompt', link: '/components/attention/prompt', image: '/assets/components/attention-prompt.svg'},
-            {text: 'Snackbar', link: '/components/attention/snackbar', image: '/assets/components/attention-snackbar.svg'},
+            {text: 'Notice', link: '/components/attention/notice'},
+            {text: 'Prompt', link: '/components/attention/prompt'},
+            {text: 'Snackbar', link: '/components/attention/snackbar'},
             {text: 'Tooltip', link: '/components/tooltip'},
             {text: 'Tour', link: '/components/tour'}
         ]
@@ -491,9 +489,9 @@ const navigation: SidebarItem[] = [
         link: '/components/primitives/',
         collapsed: false,
         items: [
-            {text: 'Boxed icon', link: '/components/boxed-icon', image: '/assets/components/boxed-icon.svg'},
-            {text: 'Icon', link: '/components/icon', image: '/assets/components/icon.svg'},
-            {text: 'Link', link: '/components/link', image: '/assets/components/link.svg'},
+            {text: 'Boxed icon', link: '/components/boxed-icon'},
+            {text: 'Icon', link: '/components/icon'},
+            {text: 'Link', link: '/components/link'},
             {text: 'Pressable', link: '/components/pressable'},
             {text: 'Prose', link: '/components/prose'},
             {text: 'Root', link: '/components/root'},
@@ -534,7 +532,6 @@ export default navigation;
 export type SidebarItem = {
     readonly text?: string;
     readonly link?: string;
-    readonly image?: string;
     readonly items?: SidebarItem[];
     readonly collapsed?: boolean;
     readonly base?: string;

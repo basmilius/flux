@@ -50,13 +50,7 @@ Looking for a toolbar-style filter with a search input? See [Filter bar](./bar).
 
 ## Available filters
 
-- [Date](./date)
-- [Date range](./date-range)
-- [Option](./option)
-- [Options](./options)
-- [Range](./range)
-- [Async option](./async-option)
-- [Async options](./async-options)
+<ComponentGridIndex parent="/components/filter/"/>
 
 Building custom filters? Use [Search](./search) for a sticky search input.
 
