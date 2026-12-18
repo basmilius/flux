@@ -1,111 +1,114 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.tour {
-    position: fixed;
-    inset: 0;
-    pointer-events: auto;
-    z-index: 9999;
-}
-
-.tourSpotlight {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: var(--w);
-    height: var(--h);
-    border-radius: 8px;
-
-    box-shadow: 0 0 0 9999px var(--overlay);
-    pointer-events: none;
-    translate: var(--x) var(--y);
-    transition: translate .25s var(--swift-out-curve), width .25s var(--swift-out-curve), height .25s var(--swift-out-curve);
-}
-
-.tourPopover {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 321px;
-    max-width: calc(100vw - 24px);
-    translate: var(--x) var(--y);
-    z-index: 1;
-
-    &.isStepping {
-        transition: translate .25s var(--swift-out-curve);
+@layer flux-component {
+    .tour {
+        position: fixed;
+        inset: 0;
+        pointer-events: auto;
+        z-index: 9999;
     }
-}
 
-.tourPane {
-    overflow: hidden;
-}
-
-.tourBodyViewport {
-    position: relative;
-    overflow: hidden;
-    transition: height .25s var(--swift-out-curve);
-}
-
-.tourBody {
-    display: flex;
-    padding: var(--pane-padding);
-    flex-flow: column;
-    gap: 6px;
-    transition: opacity .15s var(--swift-out-curve);
-
-    &:global(.v-leave-active) {
-        position: absolute;
+    .tourSpotlight {
+        position: fixed;
         top: 0;
         left: 0;
-        width: 100%;
+        width: var(--w);
+        height: var(--h);
+        border-radius: 8px;
+
+        box-shadow: 0 0 0 9999px var(--overlay);
+        pointer-events: none;
+        translate: var(--x) var(--y);
+        transition: translate .25s var(--swift-out-curve), width .25s var(--swift-out-curve), height .25s var(--swift-out-curve);
     }
 
-    &:global(.v-enter-from),
-    &:global(.v-leave-to) {
-        opacity: 0;
+    .tourPopover {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 321px;
+        max-width: calc(100vw - 24px);
+        translate: var(--x) var(--y);
+        z-index: 1;
+
+        &.isStepping {
+            transition: translate .25s var(--swift-out-curve);
+        }
     }
-}
 
-.tourTitle {
-    @include mixin.text(default);
+    .tourPane {
+        overflow: hidden;
+    }
 
-    color: var(--foreground-prominent);
-    font-weight: 600;
-}
+    .tourBodyViewport {
+        position: relative;
+        overflow: hidden;
+        transition: height .25s var(--swift-out-curve);
+    }
 
-.tourContent {
-    @include mixin.text(small);
+    .tourBody {
+        display: flex;
+        padding: var(--pane-padding);
+        flex-flow: column;
+        gap: 6px;
+        transition: opacity .15s var(--swift-out-curve);
 
-    color: var(--foreground);
-}
+        &:global(.v-leave-active) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
 
-.tourFooter {
-    display: flex;
-    padding: var(--pane-padding);
-    gap: 6px;
-    align-items: center;
-    border-top: 1px solid var(--surface-stroke);
-}
+        &:global(.v-enter-from),
+        &:global(.v-leave-to) {
+            opacity: 0;
+        }
+    }
 
-.tourProgress {
-    @include mixin.text(xsmall);
+    .tourTitle {
+        @include mixin.text(default);
 
-    color: var(--foreground-secondary);
-}
+        color: var(--foreground-prominent);
+        font-weight: 600;
+    }
 
-.tourSkip {
-    @include mixin.text(xsmall);
+    .tourContent {
+        @include mixin.text(small);
 
-    margin-right: 12px;
-    padding: 0;
-    cursor: pointer;
-    transition: color .15s var(--swift-out-curve);
-    color: var(--foreground-secondary);
-    border: 0;
-    background: none;
-
-    @include mixin.hover {
         color: var(--foreground);
     }
 
-    @include mixin.focus-ring(2px);
+    .tourFooter {
+        display: flex;
+        padding: var(--pane-padding);
+        gap: 6px;
+        align-items: center;
+        border-top: 1px solid var(--surface-stroke);
+    }
+
+    .tourProgress {
+        @include mixin.text(xsmall);
+
+        color: var(--foreground-secondary);
+    }
+
+    .tourSkip {
+        @include mixin.text(xsmall);
+
+        margin-right: 12px;
+        padding: 0;
+        cursor: pointer;
+        transition: color .15s var(--swift-out-curve);
+        color: var(--foreground-secondary);
+        border: 0;
+        background: none;
+
+        @include mixin.hover {
+            color: var(--foreground);
+        }
+
+        @include mixin.focus-ring(2px);
+    }
 }

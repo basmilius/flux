@@ -1,167 +1,171 @@
+@use '~flux/components/css/layers';
+
 // Every rule is anchored to a direct child of .prose, so a foreign component dropped into
 // an article keeps its own styling while still flowing in the vertical rhythm.
 $text: ':where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, table)';
 
-// Named proseContainer rather than container: Layout.module.scss already owns that name,
-// and the two must not collide in a flat class namespace.
-.proseContainer {
-    --_gutter: var(--flux-prose-gutter, 24px);
-    --_measure: var(--flux-prose-container, 90ch);
-    --_wide: var(--flux-prose-wide, 12ch);
+@layer flux-component {
+    // Named proseContainer rather than container: Layout.module.scss already owns that name,
+    // and the two must not collide in a flat class namespace.
+    .proseContainer {
+        --_gutter: var(--flux-prose-gutter, 24px);
+        --_measure: var(--flux-prose-container, 90ch);
+        --_wide: var(--flux-prose-wide, 12ch);
 
-    display: grid;
-    grid-template-columns:
-        [full-start] minmax(var(--_gutter), 1fr)
-        [wide-start] minmax(0, var(--_wide))
-        [content-start] min(var(--_measure), 100% - var(--_gutter) * 2) [content-end]
-        minmax(0, var(--_wide)) [wide-end]
-        minmax(var(--_gutter), 1fr) [full-end];
+        display: grid;
+        grid-template-columns:
+            [full-start] minmax(var(--_gutter), 1fr)
+            [wide-start] minmax(0, var(--_wide))
+            [content-start] min(var(--_measure), 100% - var(--_gutter) * 2) [content-end]
+            minmax(0, var(--_wide)) [wide-end]
+            minmax(var(--_gutter), 1fr) [full-end];
 
-    > * {
-        grid-column: content;
+        > * {
+            grid-column: content;
+        }
+
+        > [data-prose-wide] {
+            grid-column: wide;
+        }
+
+        > [data-prose-full] {
+            grid-column: full;
+        }
+
+        // A break-out element reads as a section break, so it gets more room than the rhythm.
+        > :is([data-prose-wide], [data-prose-full]):not(:first-child),
+        > :is([data-prose-wide], [data-prose-full]) + * {
+            margin-top: 33px;
+        }
     }
 
-    > [data-prose-wide] {
-        grid-column: wide;
-    }
+    .prose {
+        font-size: var(--font-size-default);
+        line-height: var(--line-height-default);
+        color: var(--foreground);
 
-    > [data-prose-full] {
-        grid-column: full;
-    }
+        > * + * {
+            margin-top: 18px;
+        }
 
-    // A break-out element reads as a section break, so it gets more room than the rhythm.
-    > :is([data-prose-wide], [data-prose-full]):not(:first-child),
-    > :is([data-prose-wide], [data-prose-full]) + * {
-        margin-top: 33px;
-    }
-}
+        > * + :where(h1, h2, h3) {
+            margin-top: 42px;
+        }
 
-.prose {
-    font-size: var(--font-size-default);
-    line-height: var(--line-height-default);
-    color: var(--foreground);
+        > h2 {
+            padding-bottom: 9px;
+            border-bottom: 1px solid var(--surface-stroke);
+        }
 
-    > * + * {
-        margin-top: 18px;
-    }
+        > :where(ul, ol),
+        > :where(ul, ol) :where(ul, ol) {
+            padding-left: 24px;
+        }
 
-    > * + :where(h1, h2, h3) {
-        margin-top: 42px;
-    }
+        > ul {
+            list-style: disc;
+        }
 
-    > h2 {
-        padding-bottom: 9px;
-        border-bottom: 1px solid var(--surface-stroke);
-    }
+        > ol {
+            list-style: decimal;
+        }
 
-    > :where(ul, ol),
-    > :where(ul, ol) :where(ul, ol) {
-        padding-left: 24px;
-    }
+        > :where(ul, ol) ul {
+            list-style: circle;
+        }
 
-    > ul {
-        list-style: disc;
-    }
+        > :where(ul, ol) ol {
+            list-style: lower-alpha;
+        }
 
-    > ol {
-        list-style: decimal;
-    }
+        > :where(ul, ol) li + li,
+        > :where(ul, ol) li > :where(ul, ol) {
+            margin-top: 6px;
+        }
 
-    > :where(ul, ol) ul {
-        list-style: circle;
-    }
+        > blockquote {
+            font-style: italic;
+            padding-left: 18px;
+            color: var(--foreground-secondary);
+            border-left: 3px solid var(--surface-stroke);
+        }
 
-    > :where(ul, ol) ol {
-        list-style: lower-alpha;
-    }
+        > #{$text} :where(code, samp) {
+            font-size: var(--font-size-xsmall);
+            padding: 3px 6px;
+            border-radius: var(--radius-half);
+            background: var(--surface-sunken);
+        }
 
-    > :where(ul, ol) li + li,
-    > :where(ul, ol) li > :where(ul, ol) {
-        margin-top: 6px;
-    }
+        > #{$text} kbd {
+            font-size: var(--font-size-2xsmall);
+            padding: 3px 6px;
+            border: 1px solid var(--surface-stroke);
+            border-radius: var(--radius-half);
+            box-shadow: 0 1px 0 var(--surface-stroke);
+        }
 
-    > blockquote {
-        font-style: italic;
-        padding-left: 18px;
-        color: var(--foreground-secondary);
-        border-left: 3px solid var(--surface-stroke);
-    }
+        > #{$text} :local(.badge) {
+            vertical-align: middle;
+        }
 
-    > #{$text} :where(code, samp) {
-        font-size: var(--font-size-xsmall);
-        padding: 3px 6px;
-        border-radius: var(--radius-half);
-        background: var(--surface-sunken);
-    }
+        > pre {
+            overflow-x: auto;
+            padding: 15px 18px;
+            border-radius: var(--radius);
+            background: var(--surface-sunken);
+        }
 
-    > #{$text} kbd {
-        font-size: var(--font-size-2xsmall);
-        padding: 3px 6px;
-        border: 1px solid var(--surface-stroke);
-        border-radius: var(--radius-half);
-        box-shadow: 0 1px 0 var(--surface-stroke);
-    }
+        > pre code {
+            font-size: inherit;
+            padding: 0;
+            background: none;
+        }
 
-    > #{$text} :local(.badge) {
-        vertical-align: middle;
-    }
+        > * + hr,
+        > hr + * {
+            margin-top: 33px;
+        }
 
-    > pre {
-        overflow-x: auto;
-        padding: 15px 18px;
-        border-radius: var(--radius);
-        background: var(--surface-sunken);
-    }
+        > hr {
+            border: 0;
+            border-top: 1px solid var(--surface-stroke);
+        }
 
-    > pre code {
-        font-size: inherit;
-        padding: 0;
-        background: none;
-    }
+        > table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: start;
+        }
 
-    > * + hr,
-    > hr + * {
-        margin-top: 33px;
-    }
+        > table :where(th, td) {
+            padding: 12px 15px;
+            vertical-align: top;
+            text-align: start;
+            overflow-wrap: break-word;
+        }
 
-    > hr {
-        border: 0;
-        border-top: 1px solid var(--surface-stroke);
-    }
+        > table :where(th, td) + :where(th, td) {
+            border-left: 1px solid var(--surface-stroke-muted);
+        }
 
-    > table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: start;
-    }
+        > table tr + tr > :where(th, td) {
+            border-top: 1px solid var(--surface-stroke-muted);
+        }
 
-    > table :where(th, td) {
-        padding: 12px 15px;
-        vertical-align: top;
-        text-align: start;
-        overflow-wrap: break-word;
-    }
+        > table thead th {
+            font-size: var(--font-size-small);
+            font-weight: 700;
+            color: var(--foreground-prominent);
+            border-bottom: 2px solid var(--surface-stroke-muted);
+            background: var(--surface-sunken);
+        }
 
-    > table :where(th, td) + :where(th, td) {
-        border-left: 1px solid var(--surface-stroke-muted);
-    }
-
-    > table tr + tr > :where(th, td) {
-        border-top: 1px solid var(--surface-stroke-muted);
-    }
-
-    > table thead th {
-        font-size: var(--font-size-small);
-        font-weight: 700;
-        color: var(--foreground-prominent);
-        border-bottom: 2px solid var(--surface-stroke-muted);
-        background: var(--surface-sunken);
-    }
-
-    > img {
-        height: unset;
-        border-radius: var(--radius-half);
-        outline: 1px solid var(--surface-stroke-out);
-        outline-offset: -1px;
+        > img {
+            height: unset;
+            border-radius: var(--radius-half);
+            outline: 1px solid var(--surface-stroke-out);
+            outline-offset: -1px;
+        }
     }
 }

@@ -1,162 +1,165 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.slider {
-    position: relative;
-    display: flex;
-    margin: 6px;
-    flex-flow: column;
-    gap: 6px;
-    touch-action: pan-y;
-
-    &.isDisabled {
-        cursor: not-allowed;
-    }
-
-    &.isDragging {
-        cursor: grabbing;
-    }
-}
-
-.sliderThumb {
-    position: absolute;
-    top: 50%;
-    height: 18px;
-    width: 18px;
-    padding: 0;
-    background: var(--surface);
-    background-clip: padding-box;
-    border: 1px solid var(--surface-stroke-out);
-    border-radius: var(--radius-full);
-    box-shadow: var(--shadow-sm);
-    cursor: grab;
-    outline: 0;
-    translate: -50% -50%;
-    // Undo the track's overdrag stretch, so the thumb rides the stretched edge without deforming.
-    transform: scaleX(calc(1 / var(--slider-overdrag-scale, 1)));
-
-    @include mixin.focus-ring-transition(2px);
-
-    @include mixin.hover {
-        background-color: var(--surface-hover);
-    }
-
-    &.isDisabled {
-        background-color: var(--surface-disabled);
-        box-shadow: none;
-        pointer-events: none;
-    }
-
-    &.isDragging {
-        box-shadow: var(--shadow-md);
-        cursor: grabbing;
-    }
-}
-
-.sliderTrack {
-    position: relative;
-    height: 6px;
-    background: var(--surface-sunken);
-    background-clip: padding-box;
-    border-radius: var(--radius-half);
-    box-shadow: inset 0 0 0 1px var(--surface-stroke-out);
-    transform: scaleX(var(--slider-overdrag-scale, 1));
-    transform-origin: var(--slider-overdrag-origin, 0% 50%);
-    will-change: transform;
-}
-
-.sliderTrackValue {
-    position: absolute;
-    display: block;
-    top: 0;
-    height: inherit;
-    background: var(--primary-solid);
-    border-radius: inherit;
-}
-
-.slider.isDisabled .sliderTrackValue {
-    background: var(--surface-stroke-hover);
-}
-
-.tick {
-    @include mixin.text(2xsmall);
-
-    position: absolute;
-    left: calc(var(--position) * 100% - .5px);
-    bottom: 0;
-    height: 9px;
-    width: 1px;
-    background: var(--surface-stroke-hover);
-    border-radius: var(--radius-full);
-    color: var(--foreground-prominent);
-    font-weight: 600;
-    pointer-events: none;
-}
-
-.tickLarge {
-    composes: tick;
-
-    :is(span) {
+@layer flux-component {
+    .slider {
         position: relative;
-        display: inline-block;
-        translate: -50% -100%;
-    }
-}
+        display: flex;
+        margin: 6px;
+        flex-flow: column;
+        gap: 6px;
+        touch-action: pan-y;
 
-.tickSmall {
-    composes: tick;
+        &.isDisabled {
+            cursor: not-allowed;
+        }
 
-    height: 6px;
-    background: var(--surface-stroke);
-}
-
-.ticks {
-    position: relative;
-    display: block;
-    height: 21px;
-}
-
-.slider.isVertical {
-    flex-flow: row;
-    height: var(--flux-form-slider-length, 210px);
-    width: max-content;
-    touch-action: pan-x;
-
-    .sliderTrack {
-        height: auto;
-        width: 6px;
-        transform: scaleY(var(--slider-overdrag-scale, 1));
+        &.isDragging {
+            cursor: grabbing;
+        }
     }
 
     .sliderThumb {
-        top: auto;
-        left: 50%;
-        translate: -50% 50%;
-        transform: scaleY(calc(1 / var(--slider-overdrag-scale, 1)));
+        position: absolute;
+        top: 50%;
+        height: 18px;
+        width: 18px;
+        padding: 0;
+        background: var(--surface);
+        background-clip: padding-box;
+        border: 1px solid var(--surface-stroke-out);
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-sm);
+        cursor: grab;
+        outline: 0;
+        translate: -50% -50%;
+        // Undo the track's overdrag stretch, so the thumb rides the stretched edge without deforming.
+        transform: scaleX(calc(1 / var(--slider-overdrag-scale, 1)));
+
+        @include mixin.focus-ring-transition(2px);
+
+        @include mixin.hover {
+            background-color: var(--surface-hover);
+        }
+
+        &.isDisabled {
+            background-color: var(--surface-disabled);
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        &.isDragging {
+            box-shadow: var(--shadow-md);
+            cursor: grabbing;
+        }
+    }
+
+    .sliderTrack {
+        position: relative;
+        height: 6px;
+        background: var(--surface-sunken);
+        background-clip: padding-box;
+        border-radius: var(--radius-half);
+        box-shadow: inset 0 0 0 1px var(--surface-stroke-out);
+        transform: scaleX(var(--slider-overdrag-scale, 1));
+        transform-origin: var(--slider-overdrag-origin, 0% 50%);
+        will-change: transform;
     }
 
     .sliderTrackValue {
-        top: auto;
-        inset-inline: 0;
+        position: absolute;
+        display: block;
+        top: 0;
+        height: inherit;
+        background: var(--primary-solid);
+        border-radius: inherit;
     }
 
-    .ticks {
-        height: auto;
-        width: 21px;
+    .slider.isDisabled .sliderTrackValue {
+        background: var(--surface-stroke-hover);
     }
 
     .tick {
-        inset-inline: auto 0;
-        bottom: calc(var(--position) * 100% - .5px);
-        height: 1px;
-        width: 9px;
+        @include mixin.text(2xsmall);
+
+        position: absolute;
+        left: calc(var(--position) * 100% - .5px);
+        bottom: 0;
+        height: 9px;
+        width: 1px;
+        background: var(--surface-stroke-hover);
+        border-radius: var(--radius-full);
+        color: var(--foreground-prominent);
+        font-weight: 600;
+        pointer-events: none;
+    }
+
+    .tickLarge {
+        composes: tick;
+
+        :is(span) {
+            position: relative;
+            display: inline-block;
+            translate: -50% -100%;
+        }
     }
 
     .tickSmall {
-        height: 1px;
-        width: 6px;
+        composes: tick;
+
+        height: 6px;
+        background: var(--surface-stroke);
     }
 
-    .tickLarge :is(span) {
-        translate: -100% -50%;
+    .ticks {
+        position: relative;
+        display: block;
+        height: 21px;
+    }
+
+    .slider.isVertical {
+        flex-flow: row;
+        height: var(--flux-form-slider-length, 210px);
+        width: max-content;
+        touch-action: pan-x;
+
+        .sliderTrack {
+            height: auto;
+            width: 6px;
+            transform: scaleY(var(--slider-overdrag-scale, 1));
+        }
+
+        .sliderThumb {
+            top: auto;
+            left: 50%;
+            translate: -50% 50%;
+            transform: scaleY(calc(1 / var(--slider-overdrag-scale, 1)));
+        }
+
+        .sliderTrackValue {
+            top: auto;
+            inset-inline: 0;
+        }
+
+        .ticks {
+            height: auto;
+            width: 21px;
+        }
+
+        .tick {
+            inset-inline: auto 0;
+            bottom: calc(var(--position) * 100% - .5px);
+            height: 1px;
+            width: 9px;
+        }
+
+        .tickSmall {
+            height: 1px;
+            width: 6px;
+        }
+
+        .tickLarge :is(span) {
+            translate: -100% -50%;
+        }
     }
 }

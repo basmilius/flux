@@ -1,184 +1,187 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.datePicker {
-    display: flex;
-    max-height: 420px;
-    flex-flow: column;
-    border-radius: inherit;
-    overflow: auto;
-    user-select: none;
-    z-index: 0;
-}
-
-.datePickerDates,
-.datePickerMonths,
-.datePickerYears,
-.datePickerHeader {
-    padding: var(--pane-padding);
-}
-
-.datePickerHeader {
-    position: sticky;
-    display: flex;
-    top: 0;
-    align-items: center;
-    background: var(--surface-sunken);
-    border-bottom: 1px solid var(--surface-stroke);
-    z-index: 1;
-}
-
-.datePickerHeaderView {
-    @include mixin.text(large);
-
-    display: flex;
-    height: 42px;
-    margin-inline: auto;
-    align-items: center;
-    gap: 9px;
-    font-weight: 600;
-}
-
-.datePickerHeaderViewButton {
-    padding: 0;
-    background: unset;
-    border: 0;
-    cursor: pointer;
-    text-transform: capitalize;
-
-    &:first-child {
-        color: var(--foreground-prominent);
+@layer flux-component {
+    .datePicker {
+        display: flex;
+        max-height: 420px;
+        flex-flow: column;
+        border-radius: inherit;
+        overflow: auto;
+        user-select: none;
+        z-index: 0;
     }
 
-    &:last-child {
-        color: var(--foreground-secondary);
+    .datePickerDates,
+    .datePickerMonths,
+    .datePickerYears,
+    .datePickerHeader {
+        padding: var(--pane-padding);
     }
 
-    @include mixin.hover {
-        color: var(--primary-text);
-    }
-}
-
-.datePickerDate {
-    @include mixin.text(small);
-
-    display: flex;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    background: unset;
-    border: 0;
-    border-radius: var(--radius);
-    color: var(--foreground-prominent);
-    cursor: pointer;
-    transition: var(--transition-default);
-    transition-property: background, border-radius, color, mixin.focus-ring-transition-properties();
-
-    @include mixin.focus-ring;
-
-    @include mixin.hover {
-        background: var(--surface-active);
-        color: var(--foreground-prominent);
+    .datePickerHeader {
+        position: sticky;
+        display: flex;
+        top: 0;
+        align-items: center;
+        background: var(--surface-sunken);
+        border-bottom: 1px solid var(--surface-stroke);
+        z-index: 1;
     }
 
-    &.isDisabled:not(.isRangeEntry, .isRangeEnd, .isRangeStart, .isSelectionEntry, .isSelectionEnd, .isSelectionStart) {
-        color: var(--foreground-disabled);
-        pointer-events: none;
+    .datePickerHeaderView {
+        @include mixin.text(large);
+
+        display: flex;
+        height: 42px;
+        margin-inline: auto;
+        align-items: center;
+        gap: 9px;
+        font-weight: 600;
     }
 
-    &:not(.isDisabled) {
-        font-weight: 500;
-    }
-
-    &.isSelected {
-        background: var(--primary-solid);
-        color: var(--primary-on-solid);
-        font-weight: 700;
-    }
-
-    &.isRangeEntry {
-        background: var(--primary-soft-hover);
-        border-radius: 0;
-        color: var(--primary-text);
-    }
-
-    &.isRangeEnd,
-    &.isRangeStart {
-        background: var(--primary-solid);
-        color: var(--primary-on-solid);
-        font-weight: 700;
-    }
-
-    &.isRangeEntry:nth-child(7n + 8),
-    &.isRangeStart {
-        border-top-left-radius: var(--radius);
-        border-bottom-left-radius: var(--radius);
-    }
-
-    &.isRangeEntry:nth-child(7n),
-    &.isRangeEnd {
-        border-top-right-radius: var(--radius);
-        border-bottom-right-radius: var(--radius);
-    }
-
-    &.isSelectionEntry {
-        background: var(--gray-soft-hover);
-        border-radius: 0;
-        color: var(--foreground-prominent);
-    }
-
-    &.isSelectionEnd,
-    &.isSelectionStart {
-        background: var(--gray-border);
-        font-weight: 700;
-    }
-
-    &.isSelectionEntry:nth-child(7n + 8),
-    &.isSelectionStart {
-        border-top-left-radius: var(--radius);
-        border-bottom-left-radius: var(--radius);
-    }
-
-    &.isSelectionEntry:nth-child(7n),
-    &.isSelectionEnd {
-        border-top-right-radius: var(--radius);
-        border-bottom-right-radius: var(--radius);
-    }
-}
-
-.datePickerDates {
-    position: relative;
-}
-
-.datePickerDatesGrid {
-    display: grid;
-    gap: 3px 0;
-    grid-template-columns: repeat(7, 1fr);
-}
-
-.datePickerDay {
-    @include mixin.text(2xsmall);
-
-    margin-bottom: 6px;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    text-align: center;
-    text-transform: uppercase;
-}
-
-.datePickerMonths,
-.datePickerYears {
-    display: grid;
-    margin-inline: auto;
-    max-width: 300px;
-    width: 100%;
-    gap: 9px;
-    grid-template-columns: repeat(3, 1fr);
-
-    .button {
-        contain: size layout;
-        contain-intrinsic-size: 0 42px;
-        content-visibility: auto;
+    .datePickerHeaderViewButton {
+        padding: 0;
+        background: unset;
+        border: 0;
+        cursor: pointer;
         text-transform: capitalize;
+
+        &:first-child {
+            color: var(--foreground-prominent);
+        }
+
+        &:last-child {
+            color: var(--foreground-secondary);
+        }
+
+        @include mixin.hover {
+            color: var(--primary-text);
+        }
+    }
+
+    .datePickerDate {
+        @include mixin.text(small);
+
+        display: flex;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1;
+        background: unset;
+        border: 0;
+        border-radius: var(--radius);
+        color: var(--foreground-prominent);
+        cursor: pointer;
+        transition: var(--transition-default);
+        transition-property: background, border-radius, color, mixin.focus-ring-transition-properties();
+
+        @include mixin.focus-ring;
+
+        @include mixin.hover {
+            background: var(--surface-active);
+            color: var(--foreground-prominent);
+        }
+
+        &.isDisabled:not(.isRangeEntry, .isRangeEnd, .isRangeStart, .isSelectionEntry, .isSelectionEnd, .isSelectionStart) {
+            color: var(--foreground-disabled);
+            pointer-events: none;
+        }
+
+        &:not(.isDisabled) {
+            font-weight: 500;
+        }
+
+        &.isSelected {
+            background: var(--primary-solid);
+            color: var(--primary-on-solid);
+            font-weight: 700;
+        }
+
+        &.isRangeEntry {
+            background: var(--primary-soft-hover);
+            border-radius: 0;
+            color: var(--primary-text);
+        }
+
+        &.isRangeEnd,
+        &.isRangeStart {
+            background: var(--primary-solid);
+            color: var(--primary-on-solid);
+            font-weight: 700;
+        }
+
+        &.isRangeEntry:nth-child(7n + 8),
+        &.isRangeStart {
+            border-top-left-radius: var(--radius);
+            border-bottom-left-radius: var(--radius);
+        }
+
+        &.isRangeEntry:nth-child(7n),
+        &.isRangeEnd {
+            border-top-right-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+        }
+
+        &.isSelectionEntry {
+            background: var(--gray-soft-hover);
+            border-radius: 0;
+            color: var(--foreground-prominent);
+        }
+
+        &.isSelectionEnd,
+        &.isSelectionStart {
+            background: var(--gray-border);
+            font-weight: 700;
+        }
+
+        &.isSelectionEntry:nth-child(7n + 8),
+        &.isSelectionStart {
+            border-top-left-radius: var(--radius);
+            border-bottom-left-radius: var(--radius);
+        }
+
+        &.isSelectionEntry:nth-child(7n),
+        &.isSelectionEnd {
+            border-top-right-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+        }
+    }
+
+    .datePickerDates {
+        position: relative;
+    }
+
+    .datePickerDatesGrid {
+        display: grid;
+        gap: 3px 0;
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .datePickerDay {
+        @include mixin.text(2xsmall);
+
+        margin-bottom: 6px;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .datePickerMonths,
+    .datePickerYears {
+        display: grid;
+        margin-inline: auto;
+        max-width: 300px;
+        width: 100%;
+        gap: 9px;
+        grid-template-columns: repeat(3, 1fr);
+
+        .button {
+            contain: size layout;
+            contain-intrinsic-size: 0 42px;
+            content-visibility: auto;
+            text-transform: capitalize;
+        }
     }
 }

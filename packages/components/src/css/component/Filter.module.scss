@@ -1,130 +1,133 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.filter {
-    @include mixin.hide-scrollbar;
+@layer flux-component {
+    .filter {
+        @include mixin.hide-scrollbar;
 
-    --filter-header-offset: calc(var(--control-height-medium) + 9px);
-    --filter-search-height: calc(var(--control-height-medium) + 18px);
+        --filter-header-offset: calc(var(--control-height-medium) + 9px);
+        --filter-search-height: calc(var(--control-height-medium) + 18px);
 
-    max-height: 50dvh;
-    max-width: 100%;
-    padding: 9px;
-    width: 300px;
-    overflow: auto;
-    overscroll-behavior: contain;
-    transition: height 150ms var(--deceleration-curve);
-    z-index: 0;
+        max-height: 50dvh;
+        max-width: 100%;
+        padding: 9px;
+        width: 300px;
+        overflow: auto;
+        overscroll-behavior: contain;
+        transition: height 150ms var(--deceleration-curve);
+        z-index: 0;
 
-    .menu {
-        > :where(.divider, .separator) {
-            margin: 3px -9px;
+        .menu {
+            > :where(.divider, .separator) {
+                margin: 3px -9px;
+            }
+
+            > .menuGroup > .menuSubHeader {
+                top: var(--filter-header-offset);
+            }
+
+            > .menuGroup:has(.filterSearch) > .menuSubHeader {
+                top: calc(var(--filter-header-offset) + var(--filter-search-height));
+            }
+
+            .menuItemLabel {
+                @include mixin.truncate;
+
+                min-width: 0;
+            }
         }
 
-        > .menuGroup > .menuSubHeader {
-            top: var(--filter-header-offset);
-        }
-
-        > .menuGroup:has(.filterSearch) > .menuSubHeader {
-            top: calc(var(--filter-header-offset) + var(--filter-search-height));
-        }
-
-        .menuItemLabel {
-            @include mixin.truncate;
-
-            min-width: 0;
+        .paneBody {
+            margin: -9px;
         }
     }
 
-    .paneBody {
+    .filterBadge {
+        padding-inline: 6px;
+        background: var(--primary-soft);
+        border: 1px dashed var(--primary-border);
+        border-radius: var(--radius-half);
+        font-weight: 500;
+
+        :local(.badgeLabel) {
+            color: var(--primary-text);
+        }
+    }
+
+    .filterButton {
+        box-shadow: none;
+
+        :local(.buttonIcon) {
+            color: var(--primary-text);
+            font-size: 16px;
+        }
+    }
+
+    .filterHeader {
+        position: sticky;
+        margin: -9px -9px 3px;
+        padding: 9px;
+        top: -9px;
+        background: var(--surface-current);
+        border-bottom: 1px solid var(--surface-stroke);
+        z-index: 2;
+
+        &:first-child {
+            border-top-left-radius: var(--radius);
+            border-top-right-radius: var(--radius);
+        }
+    }
+
+    .filterFooter {
+        position: sticky;
+        margin: 3px -9px -9px;
+        padding: 9px;
+        bottom: -9px;
+        background: var(--surface-current);
+        border-top: 1px solid var(--surface-stroke);
+        z-index: 2;
+
+        &:last-child {
+            border-bottom-left-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+        }
+    }
+
+    .filterBack {
+        flex-grow: 1;
+    }
+
+    .filterHeader.menuGroup .filterAction {
+        min-width: 42px;
+        flex: 0 0 42px;
+        justify-content: center;
+    }
+
+    .filterDatePicker {
         margin: -9px;
     }
-}
 
-.filterBadge {
-    padding-inline: 6px;
-    background: var(--primary-soft);
-    border: 1px dashed var(--primary-border);
-    border-radius: var(--radius-half);
-    font-weight: 500;
-
-    :local(.badgeLabel) {
-        color: var(--primary-text);
+    .filterSearch {
+        position: sticky;
+        top: -9px;
+        margin: -9px -9px 0;
+        padding: 9px;
+        background: linear-gradient(to bottom, var(--surface-current) calc(100% - 9px), transparent);
+        z-index: 1;
     }
-}
 
-.filterButton {
-    box-shadow: none;
-
-    :local(.buttonIcon) {
-        color: var(--primary-text);
-        font-size: 16px;
+    .filterHeader + .menuGroup .filterSearch {
+        top: calc(var(--filter-header-offset) + 1px);
     }
-}
 
-.filterHeader {
-    position: sticky;
-    margin: -9px -9px 3px;
-    padding: 9px;
-    top: -9px;
-    background: var(--surface-current);
-    border-bottom: 1px solid var(--surface-stroke);
-    z-index: 2;
-
-    &:first-child {
-        border-top-left-radius: var(--radius);
-        border-top-right-radius: var(--radius);
+    .filterBar {
+        display: flex;
+        flex-flow: row nowrap;
+        flex-grow: 1;
+        gap: 15px;
     }
-}
 
-.filterFooter {
-    position: sticky;
-    margin: 3px -9px -9px;
-    padding: 9px;
-    bottom: -9px;
-    background: var(--surface-current);
-    border-top: 1px solid var(--surface-stroke);
-    z-index: 2;
-
-    &:last-child {
-        border-bottom-left-radius: var(--radius);
-        border-bottom-right-radius: var(--radius);
+    .filterBarSearch {
+        max-width: 300px;
     }
-}
-
-.filterBack {
-    flex-grow: 1;
-}
-
-.filterHeader.menuGroup .filterAction {
-    min-width: 42px;
-    flex: 0 0 42px;
-    justify-content: center;
-}
-
-.filterDatePicker {
-    margin: -9px;
-}
-
-.filterSearch {
-    position: sticky;
-    top: -9px;
-    margin: -9px -9px 0;
-    padding: 9px;
-    background: linear-gradient(to bottom, var(--surface-current) calc(100% - 9px), transparent);
-    z-index: 1;
-}
-
-.filterHeader + .menuGroup .filterSearch {
-    top: calc(var(--filter-header-offset) + 1px);
-}
-
-.filterBar {
-    display: flex;
-    flex-flow: row nowrap;
-    flex-grow: 1;
-    gap: 15px;
-}
-
-.filterBarSearch {
-    max-width: 300px;
 }

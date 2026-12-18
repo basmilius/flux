@@ -1,12 +1,16 @@
-.masonry {
-    display: grid;
-    align-items: start;
-    gap: var(--gap);
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-}
+@use '~flux/components/css/layers';
 
-.masonry.isPacked {
-    margin-bottom: calc(var(--gap) * -1);
-    grid-auto-rows: 1px;
-    row-gap: 0;
+@layer flux-component {
+    .masonry {
+        display: grid;
+        align-items: start;
+        gap: var(--gap);
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    .masonry.isPacked {
+        margin-bottom: calc(var(--gap) * -1);
+        grid-auto-rows: 1px;
+        row-gap: 0;
+    }
 }

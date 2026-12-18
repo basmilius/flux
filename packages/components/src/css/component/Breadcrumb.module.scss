@@ -1,121 +1,124 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.breadcrumb {
-    display: block;
-    max-width: 100%;
-}
+@layer flux-component {
+    .breadcrumb {
+        display: block;
+        max-width: 100%;
+    }
 
-.breadcrumbList {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    gap: 3px;
-    list-style: none;
+    .breadcrumbList {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+        gap: 3px;
+        list-style: none;
+
+        .breadcrumbItem {
+            margin: 0;
+        }
+    }
+
+    .breadcrumbList.isCollapsible {
+        flex-wrap: nowrap;
+        min-width: 0;
+        overflow: hidden;
+    }
 
     .breadcrumbItem {
-        margin: 0;
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+        gap: 3px;
+
+        &:last-child .breadcrumbSeparator {
+            display: none;
+        }
     }
-}
 
-.breadcrumbList.isCollapsible {
-    flex-wrap: nowrap;
-    min-width: 0;
-    overflow: hidden;
-}
+    .breadcrumbLink {
+        @include mixin.text(small, $line-height: 1);
 
-.breadcrumbItem {
-    display: inline-flex;
-    min-width: 0;
-    align-items: center;
-    gap: 3px;
+        display: inline-flex;
+        height: 30px;
+        max-width: 100%;
+        padding: 0 9px;
+        align-items: center;
+        gap: 9px;
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius);
+        color: var(--foreground);
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: var(--transition-default);
+        transition-property: background, color, mixin.focus-ring-transition-properties();
 
-    &:last-child .breadcrumbSeparator {
-        display: none;
-    }
-}
+        @include mixin.focus-ring(2px, true);
 
-.breadcrumbLink {
-    @include mixin.text(small, $line-height: 1);
+        &:not(.isCurrent) {
+            @include mixin.hover {
+                background: var(--surface-hover);
+                color: var(--foreground);
+            }
+        }
 
-    display: inline-flex;
-    height: 30px;
-    max-width: 100%;
-    padding: 0 9px;
-    align-items: center;
-    gap: 9px;
-    background: transparent;
-    border: 0;
-    border-radius: var(--radius);
-    color: var(--foreground);
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: var(--transition-default);
-    transition-property: background, color, mixin.focus-ring-transition-properties();
+        &.isCurrent {
+            color: var(--foreground-prominent);
+            font-weight: 600;
+            cursor: default;
+            pointer-events: none;
+        }
 
-    @include mixin.focus-ring(2px, true);
-
-    &:not(.isCurrent) {
-        @include mixin.hover {
-            background: var(--surface-hover);
+        &.isOpen {
+            background: var(--surface-active);
             color: var(--foreground);
         }
     }
 
-    &.isCurrent {
-        color: var(--foreground-prominent);
-        font-weight: 600;
-        cursor: default;
+    .breadcrumbCollapse {
+        padding: 0 6px;
+    }
+
+    .breadcrumbFlyoutTrigger {
+        cursor: pointer;
+    }
+
+    .breadcrumbChevron {
+        flex-shrink: 0;
+        margin-left: -3px;
+        color: var(--foreground-secondary);
+        opacity: .7;
+    }
+
+    .breadcrumbIcon {
+        margin-block: -1px;
+        flex-shrink: 0;
+    }
+
+    .breadcrumbLabel {
+        @include mixin.truncate;
+    }
+
+    .breadcrumbSeparator {
+        flex-shrink: 0;
+        color: var(--foreground-secondary);
+        opacity: .5;
         pointer-events: none;
     }
 
-    &.isOpen {
-        background: var(--surface-active);
-        color: var(--foreground);
+    .breadcrumbMeasurer {
+        position: absolute;
+        display: flex;
+        margin: 0;
+        padding: 0;
+        flex-flow: row nowrap;
+        align-items: center;
+        list-style: none;
+        pointer-events: none;
+        visibility: hidden;
     }
-}
-
-.breadcrumbCollapse {
-    padding: 0 6px;
-}
-
-.breadcrumbFlyoutTrigger {
-    cursor: pointer;
-}
-
-.breadcrumbChevron {
-    flex-shrink: 0;
-    margin-left: -3px;
-    color: var(--foreground-secondary);
-    opacity: .7;
-}
-
-.breadcrumbIcon {
-    margin-block: -1px;
-    flex-shrink: 0;
-}
-
-.breadcrumbLabel {
-    @include mixin.truncate;
-}
-
-.breadcrumbSeparator {
-    flex-shrink: 0;
-    color: var(--foreground-secondary);
-    opacity: .5;
-    pointer-events: none;
-}
-
-.breadcrumbMeasurer {
-    position: absolute;
-    display: flex;
-    margin: 0;
-    padding: 0;
-    flex-flow: row nowrap;
-    align-items: center;
-    list-style: none;
-    pointer-events: none;
-    visibility: hidden;
 }

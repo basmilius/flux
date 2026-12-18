@@ -1,91 +1,94 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.focalPointImage {
-    object-fit: cover;
-}
+@layer flux-component {
+    .focalPointImage {
+        object-fit: cover;
+    }
 
-.focalPointEditor {
-    position: relative;
-    margin-inline: auto;
-    max-height: 210px;
-    max-width: 100%;
-    aspect-ratio: var(--aspect-ratio);
-    border-radius: var(--radius);
-    touch-action: none;
-    user-select: none;
-
-    @include mixin.focus-ring(3px);
-}
-
-.focalPointEditorArea {
-    position: absolute;
-    height: 42px;
-    width: 42px;
-    background: rgb(0 0 0 / .1);
-    border: 4px solid white;
-    border-radius: var(--radius-full);
-    box-shadow: var(--shadow-md);
-    cursor: move;
-    transform: translate3d(-50%, -50%, 0);
-}
-
-.focalPointEditorImage {
-    position: relative;
-    display: block;
-    height: 100%;
-    width: 100%;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
-    pointer-events: none;
-}
-
-.focalPointPreview {
-    position: relative;
-    height: 210px;
-    width: 100%;
-    margin-inline: auto;
-}
-
-.focalPointPreviewImage {
-    position: absolute;
-    inset-block: 50% -50%;
-    inset-inline: 50% -50%;
-    max-height: 210px;
-    max-width: 100%;
-    background-size: cover;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
-    transform: translate3d(-50%, -50%, 0);
-    animation: fluxFocalPointPreview 6s var(--swift-out-curve) infinite;
-
-    @media (prefers-reduced-motion: reduce) {
+    .focalPointEditor {
+        position: relative;
+        margin-inline: auto;
+        max-height: 210px;
+        max-width: 100%;
         aspect-ratio: var(--aspect-ratio);
-        animation: none;
-    }
-}
+        border-radius: var(--radius);
+        touch-action: none;
+        user-select: none;
 
-@keyframes fluxFocalPointPreview {
-    0% {
-        aspect-ratio: var(--aspect-ratio);
+        @include mixin.focus-ring(3px);
     }
 
-    20% {
-        aspect-ratio: 1;
+    .focalPointEditorArea {
+        position: absolute;
+        height: 42px;
+        width: 42px;
+        background: rgb(0 0 0 / .1);
+        border: 4px solid white;
+        border-radius: var(--radius-full);
+        box-shadow: var(--shadow-md);
+        cursor: move;
+        transform: translate3d(-50%, -50%, 0);
     }
 
-    40% {
-        aspect-ratio: 16 / 9;
+    .focalPointEditorImage {
+        position: relative;
+        display: block;
+        height: 100%;
+        width: 100%;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        pointer-events: none;
     }
 
-    60% {
-        aspect-ratio: 3 / 4;
+    .focalPointPreview {
+        position: relative;
+        height: 210px;
+        width: 100%;
+        margin-inline: auto;
     }
 
-    80% {
-        aspect-ratio: 3 / 1;
+    .focalPointPreviewImage {
+        position: absolute;
+        inset-block: 50% -50%;
+        inset-inline: 50% -50%;
+        max-height: 210px;
+        max-width: 100%;
+        background-size: cover;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        transform: translate3d(-50%, -50%, 0);
+        animation: fluxFocalPointPreview 6s var(--swift-out-curve) infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            aspect-ratio: var(--aspect-ratio);
+            animation: none;
+        }
     }
 
-    100% {
-        aspect-ratio: var(--aspect-ratio);
+    @keyframes fluxFocalPointPreview {
+        0% {
+            aspect-ratio: var(--aspect-ratio);
+        }
+
+        20% {
+            aspect-ratio: 1;
+        }
+
+        40% {
+            aspect-ratio: 16 / 9;
+        }
+
+        60% {
+            aspect-ratio: 3 / 4;
+        }
+
+        80% {
+            aspect-ratio: 3 / 1;
+        }
+
+        100% {
+            aspect-ratio: var(--aspect-ratio);
+        }
     }
 }

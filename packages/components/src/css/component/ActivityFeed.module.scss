@@ -1,118 +1,121 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.activityFeed {
-    display: flex;
-    flex-flow: column;
-    gap: 30px;
-}
-
-.activityFeedGroup {
-    display: flex;
-    flex-flow: column;
-    gap: 6px;
-}
-
-.activityFeedList {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    flex-flow: column;
-    gap: 15px;
-    // Safari drops the list semantics when the marker is removed, hence role="list" in the template.
-    list-style: none;
-}
-
-.activityFeedDay {
-    @include mixin.text(xsmall);
-
-    display: flex;
-    margin: 0;
-    padding-inline-start: 39px;
-    align-items: center;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-}
-
-.activityFeedItem {
-    position: relative;
-    display: grid;
-    margin: 0;
-    align-items: start;
-    gap: 15px;
-    grid-template-columns: 24px minmax(0, 1fr);
-}
-
-.activityFeedItemAvatar {
-    justify-self: center;
-}
-
-.activityFeedItemIcon {
-    display: flex;
-    height: 24px;
-    width: 24px;
-    align-items: center;
-    justify-content: center;
-    justify-self: center;
-}
-
-.activityFeedItemDot {
-    height: 12px;
-    width: 12px;
-    margin-block-start: 6px;
-    justify-self: center;
-    border-radius: var(--radius-full);
-}
-
-.activityFeedItemBody {
-    display: flex;
-    min-width: 0;
-    flex-flow: column;
-    gap: 6px;
-}
-
-.activityFeedItemAction {
-    @include mixin.text(small);
-
-    display: flex;
-    padding-block: max(0px, calc((24px - var(--line-height-small)) / 2));
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0 6px;
-
-    :is(strong) {
-        color: var(--foreground-prominent);
+@layer flux-component {
+    .activityFeed {
+        display: flex;
+        flex-flow: column;
+        gap: 30px;
     }
-}
 
-.activityFeedItemWhen {
-    @include mixin.text(xsmall);
+    .activityFeedGroup {
+        display: flex;
+        flex-flow: column;
+        gap: 6px;
+    }
 
-    color: var(--foreground-secondary);
-    white-space: nowrap;
-}
+    .activityFeedList {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        flex-flow: column;
+        gap: 15px;
+        // Safari drops the list semantics when the marker is removed, hence role="list" in the template.
+        list-style: none;
+    }
 
-.activityFeedItemWhen.isDateBelow {
-    flex-basis: 100%;
-}
+    .activityFeedDay {
+        @include mixin.text(xsmall);
 
-.activityFeedItemDetails {
-    @include mixin.elevation('sunken');
-    @include mixin.text(small);
+        display: flex;
+        margin: 0;
+        padding-inline-start: 39px;
+        align-items: center;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+    }
 
-    padding: 9px 12px;
-    color: var(--foreground-secondary);
-}
+    .activityFeedItem {
+        position: relative;
+        display: grid;
+        margin: 0;
+        align-items: start;
+        gap: 15px;
+        grid-template-columns: 24px minmax(0, 1fr);
+    }
 
-@include mixin.color-variants(activityFeedItem) using ($color) {
-    composes: activityFeedItem;
-
-    @include mixin.intent($color);
+    .activityFeedItemAvatar {
+        justify-self: center;
+    }
 
     .activityFeedItemIcon {
-        color: var(--intent-text);
+        display: flex;
+        height: 24px;
+        width: 24px;
+        align-items: center;
+        justify-content: center;
+        justify-self: center;
     }
 
     .activityFeedItemDot {
-        background: var(--intent-muted);
+        height: 12px;
+        width: 12px;
+        margin-block-start: 6px;
+        justify-self: center;
+        border-radius: var(--radius-full);
+    }
+
+    .activityFeedItemBody {
+        display: flex;
+        min-width: 0;
+        flex-flow: column;
+        gap: 6px;
+    }
+
+    .activityFeedItemAction {
+        @include mixin.text(small);
+
+        display: flex;
+        padding-block: max(0px, calc((24px - var(--line-height-small)) / 2));
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0 6px;
+
+        :is(strong) {
+            color: var(--foreground-prominent);
+        }
+    }
+
+    .activityFeedItemWhen {
+        @include mixin.text(xsmall);
+
+        color: var(--foreground-secondary);
+        white-space: nowrap;
+    }
+
+    .activityFeedItemWhen.isDateBelow {
+        flex-basis: 100%;
+    }
+
+    .activityFeedItemDetails {
+        @include mixin.elevation('sunken');
+        @include mixin.text(small);
+
+        padding: 9px 12px;
+        color: var(--foreground-secondary);
+    }
+
+    @include mixin.color-variants(activityFeedItem) using ($color) {
+        composes: activityFeedItem;
+
+        @include mixin.intent($color);
+
+        .activityFeedItemIcon {
+            color: var(--intent-text);
+        }
+
+        .activityFeedItemDot {
+            background: var(--intent-muted);
+        }
     }
 }

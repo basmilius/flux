@@ -1,167 +1,170 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.avatar {
-    position: relative;
-    display: inline-flex;
-    height: 1em;
-    width: 1em;
-    flex: 0 0 1em;
-    border-radius: var(--radius-full);
-    user-select: none;
+@layer flux-component {
+    .avatar {
+        position: relative;
+        display: inline-flex;
+        height: 1em;
+        width: 1em;
+        flex: 0 0 1em;
+        border-radius: var(--radius-full);
+        user-select: none;
 
-    &:is(button) {
-        padding: 0;
+        &:is(button) {
+            padding: 0;
+            border: 0;
+        }
+    }
+
+    .avatarImage {
+        display: block;
+        height: inherit;
+        width: inherit;
+        background: var(--gray-soft);
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px var(--surface-stroke-muted);
+    }
+
+    .avatarFallback {
+        position: absolute;
+        display: flex;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: inherit;
+
+        .icon {
+            font-size: .5em;
+        }
+
+        :is(span) {
+            font-size: .4em;
+            font-weight: 600;
+            line-height: 1;
+        }
+    }
+
+    .avatarFallbackColorized {
+        composes: avatarFallback;
+
+        background: light-dark(color-mix(in srgb, var(--color), var(--surface) 80%), color-mix(in srgb, var(--color), var(--surface) 70%));
+        color: var(--color);
+    }
+
+    .avatarFallbackNeutral {
+        composes: avatarFallback;
+
+        background: var(--gray-soft-hover);
+        color: var(--foreground-secondary);
+    }
+
+    .avatarLoading {
+        position: absolute;
+        display: flex;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface-loader);
+        box-shadow: inset 0 0 0 1px var(--surface-stroke-muted);
+        border-radius: inherit;
+        backdrop-filter: blur(3px) saturate(180%);
+
+        :local(.spinner) {
+            --track: color-mix(in srgb, var(--foreground-prominent) 12%, transparent);
+        }
+    }
+
+    .avatarStatus {
+        position: absolute;
+        display: block;
+        right: .03em;
+        bottom: .03em;
+        height: .27em;
+        width: .27em;
+        border-radius: var(--radius-full);
+    }
+
+    @include mixin.color-variants(avatarStatus) using ($color) {
+        composes: avatarStatus;
+
+        @include mixin.intent($color);
+
+        background: var(--intent-muted);
+    }
+
+    .avatarStatusIcon {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+    }
+
+    .avatarClickable {
+        cursor: pointer;
+        transition: filter 150ms var(--swift-out-curve);
+
+        @include mixin.hover {
+            filter: brightness(110%);
+        }
+    }
+
+    .statusAvatar {
+        composes: avatar;
+    }
+
+    .statusAvatar .avatarFallback,
+    .statusAvatar .avatarImage {
+        mask: radial-gradient(circle .18em at calc(100% - 0.17em) calc(100% - 0.17em), transparent 100%, #000 100%);
+        -webkit-mask: radial-gradient(circle .18em at calc(100% - 0.17em) calc(100% - 0.17em), transparent 100%, #000 100%);
+    }
+
+    .statusIconAvatar {
+        composes: avatar;
+    }
+
+    .statusIconAvatar .avatarFallback,
+    .statusIconAvatar .avatarImage {
+        mask: radial-gradient(circle .3em at calc(100% - 0.195em) calc(100% - 0.195em), transparent 100%, #000 100%);
+        -webkit-mask: radial-gradient(circle .3em at calc(100% - 0.195em) calc(100% - 0.195em), transparent 100%, #000 100%);
+    }
+
+    .persona {
+        display: flex;
+        padding: 6px;
+        align-items: center;
+        gap: 12px;
+        background: unset;
         border: 0;
-    }
-}
+        border-radius: var(--radius);
+        cursor: pointer;
+        text-align: left;
+        transition: var(--transition-default);
+        transition-property: background, mixin.focus-ring-transition-properties();
 
-.avatarImage {
-    display: block;
-    height: inherit;
-    width: inherit;
-    background: var(--gray-soft);
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px var(--surface-stroke-muted);
-}
+        @include mixin.focus-ring(2px);
 
-.avatarFallback {
-    position: absolute;
-    display: flex;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: inherit;
-
-    .icon {
-        font-size: .5em;
+        @include mixin.hover {
+            background: var(--surface-hover);
+        }
     }
 
-    :is(span) {
-        font-size: .4em;
-        font-weight: 600;
-        line-height: 1;
-    }
-}
+    .personaDetails {
+        display: flex;
+        margin-right: 9px;
+        flex-flow: column;
+        gap: 3px;
 
-.avatarFallbackColorized {
-    composes: avatarFallback;
+        :is(strong) {
+            @include mixin.text(default, $line-height: 18px);
 
-    background: light-dark(color-mix(in srgb, var(--color), var(--surface) 80%), color-mix(in srgb, var(--color), var(--surface) 70%));
-    color: var(--color);
-}
+            width: max-content;
+            color: var(--foreground-prominent);
+        }
 
-.avatarFallbackNeutral {
-    composes: avatarFallback;
+        :is(span) {
+            @include mixin.text(small, $line-height: 18px);
 
-    background: var(--gray-soft-hover);
-    color: var(--foreground-secondary);
-}
-
-.avatarLoading {
-    position: absolute;
-    display: flex;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface-loader);
-    box-shadow: inset 0 0 0 1px var(--surface-stroke-muted);
-    border-radius: inherit;
-    backdrop-filter: blur(3px) saturate(180%);
-
-    :local(.spinner) {
-        --track: color-mix(in srgb, var(--foreground-prominent) 12%, transparent);
-    }
-}
-
-.avatarStatus {
-    position: absolute;
-    display: block;
-    right: .03em;
-    bottom: .03em;
-    height: .27em;
-    width: .27em;
-    border-radius: var(--radius-full);
-}
-
-@include mixin.color-variants(avatarStatus) using ($color) {
-    composes: avatarStatus;
-
-    @include mixin.intent($color);
-
-    background: var(--intent-muted);
-}
-
-.avatarStatusIcon {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-}
-
-.avatarClickable {
-    cursor: pointer;
-    transition: filter 150ms var(--swift-out-curve);
-
-    @include mixin.hover {
-        filter: brightness(110%);
-    }
-}
-
-.statusAvatar {
-    composes: avatar;
-}
-
-.statusAvatar .avatarFallback,
-.statusAvatar .avatarImage {
-    mask: radial-gradient(circle .18em at calc(100% - 0.17em) calc(100% - 0.17em), transparent 100%, #000 100%);
-    -webkit-mask: radial-gradient(circle .18em at calc(100% - 0.17em) calc(100% - 0.17em), transparent 100%, #000 100%);
-}
-
-.statusIconAvatar {
-    composes: avatar;
-}
-
-.statusIconAvatar .avatarFallback,
-.statusIconAvatar .avatarImage {
-    mask: radial-gradient(circle .3em at calc(100% - 0.195em) calc(100% - 0.195em), transparent 100%, #000 100%);
-    -webkit-mask: radial-gradient(circle .3em at calc(100% - 0.195em) calc(100% - 0.195em), transparent 100%, #000 100%);
-}
-
-.persona {
-    display: flex;
-    padding: 6px;
-    align-items: center;
-    gap: 12px;
-    background: unset;
-    border: 0;
-    border-radius: var(--radius);
-    cursor: pointer;
-    text-align: left;
-    transition: var(--transition-default);
-    transition-property: background, mixin.focus-ring-transition-properties();
-
-    @include mixin.focus-ring(2px);
-
-    @include mixin.hover {
-        background: var(--surface-hover);
-    }
-}
-
-.personaDetails {
-    display: flex;
-    margin-right: 9px;
-    flex-flow: column;
-    gap: 3px;
-
-    :is(strong) {
-        @include mixin.text(default, $line-height: 18px);
-
-        width: max-content;
-        color: var(--foreground-prominent);
-    }
-
-    :is(span) {
-        @include mixin.text(small, $line-height: 18px);
-
-        color: var(--foreground);
+            color: var(--foreground);
+        }
     }
 }

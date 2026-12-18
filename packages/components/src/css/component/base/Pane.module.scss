@@ -1,58 +1,61 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.basePane {
-    @include mixin.elevation('surface');
-}
-
-// Longhand on purpose: the `background` shorthand also resets the padding-box clip the
-// level painted with, and the fill then runs under the stroke.
-.basePaneRaised {
-    composes: basePane;
-
-    --surface-current: var(--surface-raised);
-
-    background-color: var(--surface-current);
-}
-
-.basePaneLoader {
-    position: absolute;
-    display: flex;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(3px) saturate(180%);
-    background: var(--surface-loader);
-    border-radius: inherit;
-    z-index: 100;
-}
-
-.basePaneStructure {
-    composes: basePane;
-
-    position: relative;
-    display: block;
-}
-
-.basePaneStructure:not(.layerPane) > .basePaneStructure {
-    background-color: unset;
-    border: 0;
-    box-shadow: none;
-}
-
-.basePane > .basePaneElement,
-.basePane > :local(.form) > .basePaneElement {
-    &:first-child {
-        border-top-left-radius: calc(var(--radius) - 1px);
-        border-top-right-radius: calc(var(--radius) - 1px);
+@layer flux-component {
+    .basePane {
+        @include mixin.elevation('surface');
     }
 
-    &:last-child,
-    &:not(.paneHeader):nth-last-child(1 of .basePaneElement) {
-        border-bottom-left-radius: calc(var(--radius) - 1px);
-        border-bottom-right-radius: calc(var(--radius) - 1px);
+    // Longhand on purpose: the `background` shorthand also resets the padding-box clip the
+    // level painted with, and the fill then runs under the stroke.
+    .basePaneRaised {
+        composes: basePane;
+
+        --surface-current: var(--surface-raised);
+
+        background-color: var(--surface-current);
     }
 
-    &:only-child {
+    .basePaneLoader {
+        position: absolute;
+        display: flex;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(3px) saturate(180%);
+        background: var(--surface-loader);
+        border-radius: inherit;
+        z-index: 100;
+    }
+
+    .basePaneStructure {
+        composes: basePane;
+
+        position: relative;
+        display: block;
+    }
+
+    .basePaneStructure:not(.layerPane) > .basePaneStructure {
+        background-color: unset;
         border: 0;
+        box-shadow: none;
+    }
+
+    .basePane > .basePaneElement,
+    .basePane > :local(.form) > .basePaneElement {
+        &:first-child {
+            border-top-left-radius: calc(var(--radius) - 1px);
+            border-top-right-radius: calc(var(--radius) - 1px);
+        }
+
+        &:last-child,
+        &:not(.paneHeader):nth-last-child(1 of .basePaneElement) {
+            border-bottom-left-radius: calc(var(--radius) - 1px);
+            border-bottom-right-radius: calc(var(--radius) - 1px);
+        }
+
+        &:only-child {
+            border: 0;
+        }
     }
 }

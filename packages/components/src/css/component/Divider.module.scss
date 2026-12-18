@@ -1,77 +1,81 @@
-.divider {
-    position: relative;
-    display: grid;
-    contain: paint;
-    margin-block: 18px;
-    align-items: center;
-    flex-shrink: 0;
-}
+@use '~flux/components/css/layers';
 
-.dividerContentStart {
-    composes: divider;
-
-    justify-items: start;
-}
-
-.dividerContentCenter {
-    composes: divider;
-
-    justify-items: center;
-}
-
-.dividerContentEnd {
-    composes: divider;
-
-    justify-items: end;
-}
-
-.dividerContent {
-    position: relative;
-    display: flex;
-
-    &::before,
-    &::after {
-        position: absolute;
-        display: block;
-        top: 50%;
-        translate: 0 -50%;
+@layer flux-component {
+    .divider {
+        position: relative;
+        display: grid;
+        contain: paint;
+        margin-block: 18px;
+        align-items: center;
+        flex-shrink: 0;
     }
 
-    &::before {
-        inset-inline: -100dvh calc(100% + 15px);
+    .dividerContentStart {
+        composes: divider;
+
+        justify-items: start;
     }
 
-    &::after {
-        inset-inline: calc(100% + 15px) -100dvh;
+    .dividerContentCenter {
+        composes: divider;
+
+        justify-items: center;
     }
-}
 
-.dividerLine {
-    width: 100%;
-    border: 0;
-}
+    .dividerContentEnd {
+        composes: divider;
 
-.dividerContent::before,
-.dividerContent::after,
-.dividerLine {
-    height: 1px;
-    content: '';
-    background: var(--surface-stroke-muted);
-}
+        justify-items: end;
+    }
 
-.separator {
-    flex-shrink: 0;
-    background: var(--surface-stroke);
-}
+    .dividerContent {
+        position: relative;
+        display: flex;
 
-.separatorHorizontal {
-    composes: separator;
+        &::before,
+        &::after {
+            position: absolute;
+            display: block;
+            top: 50%;
+            translate: 0 -50%;
+        }
 
-    height: 1px;
-}
+        &::before {
+            inset-inline: -100dvh calc(100% + 15px);
+        }
 
-.separatorVertical {
-    composes: separator;
+        &::after {
+            inset-inline: calc(100% + 15px) -100dvh;
+        }
+    }
 
-    width: 1px;
+    .dividerLine {
+        width: 100%;
+        border: 0;
+    }
+
+    .dividerContent::before,
+    .dividerContent::after,
+    .dividerLine {
+        height: 1px;
+        content: '';
+        background: var(--surface-stroke-muted);
+    }
+
+    .separator {
+        flex-shrink: 0;
+        background: var(--surface-stroke);
+    }
+
+    .separatorHorizontal {
+        composes: separator;
+
+        height: 1px;
+    }
+
+    .separatorVertical {
+        composes: separator;
+
+        width: 1px;
+    }
 }

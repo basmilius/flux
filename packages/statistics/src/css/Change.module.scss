@@ -1,29 +1,32 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsChange {
-    display: inline-flex;
-    align-items: baseline;
-    flex-flow: row nowrap;
-    gap: 6px;
+@layer flux-component {
+    .statisticsChange {
+        display: inline-flex;
+        align-items: baseline;
+        flex-flow: row nowrap;
+        gap: 6px;
 
-    @each $color in mixin.$colors {
-        &.is#{mixin.color-suffix($color)} {
-            --color: var(--#{$color}-text);
+        @each $color in mixin.$colors {
+            &.is#{mixin.color-suffix($color)} {
+                --color: var(--#{$color}-text);
+            }
         }
     }
-}
 
-.statisticsChangeIcon {
-    color: var(--color);
-    font-size: 12px;
-    translate: 0 1px;
-}
+    .statisticsChangeIcon {
+        color: var(--color);
+        font-size: 12px;
+        translate: 0 1px;
+    }
 
-.statisticsChangeValue {
-    // Explicit: Change renders in containers with an 18px or 24px line box.
-    @include mixin.text(2xsmall);
+    .statisticsChangeValue {
+        // Explicit: Change renders in containers with an 18px or 24px line box.
+        @include mixin.text(2xsmall);
 
-    color: var(--color);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
+        color: var(--color);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
 }

@@ -1,58 +1,61 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsComparison {
-    display: grid;
-    margin-top: 18px;
-    gap: 12px;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-}
+@layer flux-component {
+    .statisticsComparison {
+        display: grid;
+        margin-top: 18px;
+        gap: 12px;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
 
-.statisticsComparisonDivider {
-    width: 1px;
-    height: 36px;
-    background: var(--stroke);
-}
+    .statisticsComparisonDivider {
+        width: 1px;
+        height: 36px;
+        background: var(--stroke);
+    }
 
-.statisticsComparisonItem {
-    display: flex;
-    flex-flow: column;
-    gap: 3px;
-}
+    .statisticsComparisonItem {
+        display: flex;
+        flex-flow: column;
+        gap: 3px;
+    }
 
-.statisticsComparisonItemLabel {
-    @include mixin.text(xsmall);
+    .statisticsComparisonItemLabel {
+        @include mixin.text(xsmall);
 
-    color: var(--foreground-secondary);
-    font-weight: 500;
-}
+        color: var(--foreground-secondary);
+        font-weight: 500;
+    }
 
-.statisticsComparisonItemValue {
-    color: var(--foreground-prominent);
-    font-size: 21px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    // 27px keeps this on the 3px grid and matches the muted sibling.
-    line-height: 27px;
-}
+    .statisticsComparisonItemValue {
+        color: var(--foreground-prominent);
+        font-size: 21px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        // 27px keeps this on the 3px grid and matches the muted sibling.
+        line-height: 27px;
+    }
 
-.statisticsComparisonItemValueMuted {
-    @include mixin.text(xlarge);
+    .statisticsComparisonItemValueMuted {
+        @include mixin.text(xlarge);
 
-    color: var(--foreground-secondary);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
+        color: var(--foreground-secondary);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
 
-.statisticsComparisonBottom {
-    display: flex;
-    margin-top: 9px;
-    align-items: center;
-    gap: 9px;
-    line-height: var(--line-height-xsmall);
-}
+    .statisticsComparisonBottom {
+        display: flex;
+        margin-top: 9px;
+        align-items: center;
+        gap: 9px;
+        line-height: var(--line-height-xsmall);
+    }
 
-.statisticsComparisonFooter {
-    color: var(--foreground-secondary);
-    font-size: var(--font-size-small);
+    .statisticsComparisonFooter {
+        color: var(--foreground-secondary);
+        font-size: var(--font-size-small);
+    }
 }

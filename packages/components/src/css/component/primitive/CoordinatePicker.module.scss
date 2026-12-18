@@ -1,23 +1,27 @@
-.coordinatePicker {
-    position: relative;
-    aspect-ratio: 5 / 3;
-    touch-action: none;
-    background: var(--surface-sunken);
-    border: 1px solid var(--surface-stroke-out);
-    border-radius: var(--radius-half);
-    z-index: 0;
-}
+@use '~flux/components/css/layers';
 
-.coordinatePickerThumb {
-    composes: sliderThumb from './Slider.module.scss';
-
-    z-index: 1;
-
-    &.isDisabled {
-        counter-reset: t;
+@layer flux-component {
+    .coordinatePicker {
+        position: relative;
+        aspect-ratio: 5 / 3;
+        touch-action: none;
+        background: var(--surface-sunken);
+        border: 1px solid var(--surface-stroke-out);
+        border-radius: var(--radius-half);
+        z-index: 0;
     }
 
-    &.isDragging {
-        counter-reset: t;
+    .coordinatePickerThumb {
+        composes: sliderThumb from './Slider.module.scss';
+
+        z-index: 1;
+
+        &.isDisabled {
+            counter-reset: t;
+        }
+
+        &.isDragging {
+            counter-reset: t;
+        }
     }
 }

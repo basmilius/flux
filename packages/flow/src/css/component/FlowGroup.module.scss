@@ -1,55 +1,58 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-// A frame around a set of nodes rather than a node of its own: a tinted field
-// with a dashed outline, so it never competes with the cards standing on it.
-//
-// A group and a lane share the .flowBackdrop stacking context; the frame sits
-// above every lane band, so a group placed inside a lane is never painted over.
-// The whole backdrop rides at z-index 0 in the world, so this stays below the
-// nodes (z-index 1) all the same.
-.flowGroup {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    box-sizing: border-box;
-    background: var(--gray-soft);
-    border: 1px dashed var(--gray-border);
-    border-radius: var(--radius-double);
+@layer flux-component {
+    // A frame around a set of nodes rather than a node of its own: a tinted field
+    // with a dashed outline, so it never competes with the cards standing on it.
+    //
+    // A group and a lane share the .flowBackdrop stacking context; the frame sits
+    // above every lane band, so a group placed inside a lane is never painted over.
+    // The whole backdrop rides at z-index 0 in the world, so this stays below the
+    // nodes (z-index 1) all the same.
+    .flowGroup {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        box-sizing: border-box;
+        background: var(--gray-soft);
+        border: 1px dashed var(--gray-border);
+        border-radius: var(--radius-double);
 
-    @each $-color in (primary, danger, info, success, warning) {
-        &[data-color="#{$-color}"] {
-            background: var(--#{$-color}-soft);
-            border-color: var(--#{$-color}-border);
+        @each $-color in (primary, danger, info, success, warning) {
+            &[data-color="#{$-color}"] {
+                background: var(--#{$-color}-soft);
+                border-color: var(--#{$-color}-border);
+            }
         }
     }
-}
 
-// A label on the surface rather than loose text on the tint: one 24px text line
-// with air around it. It is set in by the group's own padding, so its left edge
-// lines up with the cards standing inside the frame.
-.flowGroupTitle {
-    @include mixin.text(default);
+    // A label on the surface rather than loose text on the tint: one 24px text line
+    // with air around it. It is set in by the group's own padding, so its left edge
+    // lines up with the cards standing inside the frame.
+    .flowGroupTitle {
+        @include mixin.text(default);
 
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: inline-flex;
-    align-items: center;
-    box-sizing: border-box;
-    height: 30px;
-    padding: 0 12px;
-    white-space: nowrap;
-    color: var(--foreground-prominent);
-    border: 1px solid var(--surface-stroke);
-    border-radius: var(--radius-half);
-    background: var(--surface);
-    font-weight: 600;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        height: 30px;
+        padding: 0 12px;
+        white-space: nowrap;
+        color: var(--foreground-prominent);
+        border: 1px solid var(--surface-stroke);
+        border-radius: var(--radius-half);
+        background: var(--surface);
+        font-weight: 600;
 
-    @each $-color in (primary, danger, info, success, warning) {
-        &[data-color="#{$-color}"] {
-            color: var(--#{$-color}-text);
-            border-color: var(--#{$-color}-border);
+        @each $-color in (primary, danger, info, success, warning) {
+            &[data-color="#{$-color}"] {
+                color: var(--#{$-color}-text);
+                border-color: var(--#{$-color}-border);
+            }
         }
     }
 }

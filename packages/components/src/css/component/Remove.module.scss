@@ -1,29 +1,32 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.remove {
-    position: absolute;
-    display: flex;
-    top: -9px;
-    right: -9px;
-    height: 27px;
-    width: 27px;
-    align-items: center;
-    justify-content: center;
-    background: var(--danger-solid);
-    border: 3px solid var(--surface);
-    border-radius: var(--radius-full);
-    color: var(--danger-on-solid);
-    cursor: pointer;
-    transition: 300ms var(--swift-out-curve);
-    transition-property: background, opacity, scale;
+@layer flux-component {
+    .remove {
+        position: absolute;
+        display: flex;
+        top: -9px;
+        right: -9px;
+        height: 27px;
+        width: 27px;
+        align-items: center;
+        justify-content: center;
+        background: var(--danger-solid);
+        border: 3px solid var(--surface);
+        border-radius: var(--radius-full);
+        color: var(--danger-on-solid);
+        cursor: pointer;
+        transition: 300ms var(--swift-out-curve);
+        transition-property: background, opacity, scale;
 
-    @include mixin.hover {
-        background: var(--danger-solid-hover);
-    }
+        @include mixin.hover {
+            background: var(--danger-solid-hover);
+        }
 
-    &.isHidden {
-        opacity: 0;
-        pointer-events: none;
-        scale: .5;
+        &.isHidden {
+            opacity: 0;
+            pointer-events: none;
+            scale: .5;
+        }
     }
 }

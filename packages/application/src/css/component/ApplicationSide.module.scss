@@ -1,59 +1,62 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.applicationSide {
-    position: fixed;
-    display: flex;
-    top: 0;
-    right: 0;
-    height: var(--application-height);
-    width: var(--application-side-width);
-    flex-flow: column;
-    background: var(--surface);
-    border-left: 1px solid var(--surface-stroke);
-    overflow: hidden;
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: translate, visibility;
-    z-index: 500;
-
-    &[data-collapsed] {
-        visibility: hidden;
-        translate: 100% 0;
-    }
-}
-
-.applicationSideBackdrop {
-    position: fixed;
-    display: none;
-    inset: 0;
-    height: var(--application-height);
-    padding: 0;
-    border: 0;
-    background: var(--overlay);
-    backdrop-filter: blur(3px) saturate(180%);
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: background, backdrop-filter, opacity, visibility;
-    z-index: 1900;
-}
-
-@include mixin.breakpoint-down(lg) {
+@layer flux-component {
     .applicationSide {
-        z-index: 2000;
+        position: fixed;
+        display: flex;
+        top: 0;
+        right: 0;
+        height: var(--application-height);
+        width: var(--application-side-width);
+        flex-flow: column;
+        background: var(--surface);
+        border-left: 1px solid var(--surface-stroke);
+        overflow: hidden;
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: translate, visibility;
+        z-index: 500;
+
+        &[data-collapsed] {
+            visibility: hidden;
+            translate: 100% 0;
+        }
     }
 
     .applicationSideBackdrop {
-        display: block;
+        position: fixed;
+        display: none;
+        inset: 0;
+        height: var(--application-height);
+        padding: 0;
+        border: 0;
+        background: var(--overlay);
+        backdrop-filter: blur(3px) saturate(180%);
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: background, backdrop-filter, opacity, visibility;
+        z-index: 1900;
     }
 
-    .applicationSideBackdrop[data-collapsed] {
-        visibility: hidden;
-        pointer-events: none;
-        opacity: 0;
-    }
-}
+    @include mixin.breakpoint-down(lg) {
+        .applicationSide {
+            z-index: 2000;
+        }
 
-@media (prefers-reduced-motion: reduce) {
-    .applicationSide,
-    .applicationSideBackdrop {
-        transition: none;
+        .applicationSideBackdrop {
+            display: block;
+        }
+
+        .applicationSideBackdrop[data-collapsed] {
+            visibility: hidden;
+            pointer-events: none;
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .applicationSide,
+        .applicationSideBackdrop {
+            transition: none;
+        }
     }
 }

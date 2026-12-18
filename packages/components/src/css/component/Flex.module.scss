@@ -1,84 +1,88 @@
-.flex {
-    --gap: 0;
+@use '~flux/components/css/layers';
 
-    display: flex;
-    gap: var(--gap);
-}
+@layer flux-component {
+    .flex {
+        --gap: 0;
 
-.flexInline {
-    composes: flex;
+        display: flex;
+        gap: var(--gap);
+    }
 
-    display: inline-flex;
-}
+    .flexInline {
+        composes: flex;
 
-.flexDirectionHorizontal {
-    flex-direction: row;
-}
+        display: inline-flex;
+    }
 
-.flexDirectionVertical {
-    flex-direction: column;
-}
+    .flexDirectionHorizontal {
+        flex-direction: row;
+    }
 
-.flexAlignStart {
-    align-items: flex-start;
-}
+    .flexDirectionVertical {
+        flex-direction: column;
+    }
 
-.flexAlignCenter {
-    align-items: center;
-}
+    .flexAlignStart {
+        align-items: flex-start;
+    }
 
-.flexAlignEnd {
-    align-items: flex-end;
-}
+    .flexAlignCenter {
+        align-items: center;
+    }
 
-.flexAlignStretch {
-    align-items: stretch;
-}
+    .flexAlignEnd {
+        align-items: flex-end;
+    }
 
-.flexAlignBaseline {
-    align-items: baseline;
-}
+    .flexAlignStretch {
+        align-items: stretch;
+    }
 
-.flexJustifyStart {
-    justify-content: flex-start;
-}
+    .flexAlignBaseline {
+        align-items: baseline;
+    }
 
-.flexJustifyCenter {
-    justify-content: center;
-}
+    .flexJustifyStart {
+        justify-content: flex-start;
+    }
 
-.flexJustifyEnd {
-    justify-content: flex-end;
-}
+    .flexJustifyCenter {
+        justify-content: center;
+    }
 
-.flexJustifyBetween {
-    justify-content: space-between;
-}
+    .flexJustifyEnd {
+        justify-content: flex-end;
+    }
 
-.flexJustifyAround {
-    justify-content: space-around;
-}
+    .flexJustifyBetween {
+        justify-content: space-between;
+    }
 
-.flexJustifyEvenly {
-    justify-content: space-evenly;
-}
+    .flexJustifyAround {
+        justify-content: space-around;
+    }
 
-.flexWrapWrap {
-    flex-wrap: wrap;
-}
+    .flexJustifyEvenly {
+        justify-content: space-evenly;
+    }
 
-.flexWrapNowrap {
-    flex-wrap: nowrap;
-}
+    .flexWrapWrap {
+        flex-wrap: wrap;
+    }
 
-.flexWrapWrapReverse {
-    flex-wrap: wrap-reverse;
-}
+    .flexWrapNowrap {
+        flex-wrap: nowrap;
+    }
 
-.flexFill {
-    width: 100%;
-}
+    .flexWrapWrapReverse {
+        flex-wrap: wrap-reverse;
+    }
 
-.flexItem {
-    min-width: 0;
+    .flexFill {
+        width: 100%;
+    }
+
+    .flexItem {
+        min-width: 0;
+    }
 }

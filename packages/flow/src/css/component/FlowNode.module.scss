@@ -1,8 +1,12 @@
-.flowNode {
-    position: absolute;
-    display: block;
-    top: 0;
-    left: 0;
-    width: max-content;
-    z-index: 1;
+@use '~flux/components/css/layers';
+
+@layer flux-component {
+    .flowNode {
+        position: absolute;
+        display: block;
+        top: 0;
+        left: 0;
+        width: max-content;
+        z-index: 1;
+    }
 }

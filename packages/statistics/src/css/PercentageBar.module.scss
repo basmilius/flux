@@ -1,41 +1,44 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsPercentageBar {
-    display: flex;
-    flex-flow: column;
-    gap: 12px;
-}
+@layer flux-component {
+    .statisticsPercentageBar {
+        display: flex;
+        flex-flow: column;
+        gap: 12px;
+    }
 
-.statisticsPercentageBarTrack {
-    display: flex;
-    flex-flow: row nowrap;
-    gap: 3px;
-}
+    .statisticsPercentageBarTrack {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 3px;
+    }
 
-.statisticsPercentageBarSegment {
-    height: 12px;
-    border-radius: calc(var(--radius) / 3);
-    transition: var(--transition-default);
-    transition-property: height, margin, flex-grow, opacity;
+    .statisticsPercentageBarSegment {
+        height: 12px;
+        border-radius: calc(var(--radius) / 3);
+        transition: var(--transition-default);
+        transition-property: height, margin, flex-grow, opacity;
 
-    @include mixin.hover {
+        @include mixin.hover {
+            height: 16px;
+            margin-block: -2px;
+        }
+    }
+
+    .statisticsPercentageBarSegment.isHovered {
         height: 16px;
         margin-block: -2px;
     }
-}
 
-.statisticsPercentageBarSegment.isHovered {
-    height: 16px;
-    margin-block: -2px;
-}
+    .statisticsPercentageBarTrack.isHoverActive .statisticsPercentageBarSegment:not(.isHovered):not(:hover) {
+        opacity: 0.5;
+    }
 
-.statisticsPercentageBarTrack.isHoverActive .statisticsPercentageBarSegment:not(.isHovered):not(:hover) {
-    opacity: 0.5;
-}
-
-.statisticsPercentageBarTooltip {
-    display: flex;
-    align-items: center;
-    flex-flow: row nowrap;
-    gap: 9px;
+    .statisticsPercentageBarTooltip {
+        display: flex;
+        align-items: center;
+        flex-flow: row nowrap;
+        gap: 9px;
+    }
 }

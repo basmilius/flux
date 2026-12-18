@@ -1,23 +1,27 @@
-.adaptiveGroup {
-    display: flex;
-    min-width: 0;
-    flex-flow: row nowrap;
-    gap: var(--gap, 9px);
-}
+@use '~flux/components/css/layers';
 
-.adaptiveSlot {
-    display: flex;
-    min-width: 0;
-    flex-flow: row nowrap;
-}
+@layer flux-component {
+    .adaptiveGroup {
+        display: flex;
+        min-width: 0;
+        flex-flow: row nowrap;
+        gap: var(--gap, 9px);
+    }
 
-.adaptiveSlotMeasurer {
-    position: absolute;
-    display: flex;
-    top: 0;
-    left: 0;
-    width: max-content;
-    flex-flow: row nowrap;
-    pointer-events: none;
-    visibility: hidden;
+    .adaptiveSlot {
+        display: flex;
+        min-width: 0;
+        flex-flow: row nowrap;
+    }
+
+    .adaptiveSlotMeasurer {
+        position: absolute;
+        display: flex;
+        top: 0;
+        left: 0;
+        width: max-content;
+        flex-flow: row nowrap;
+        pointer-events: none;
+        visibility: hidden;
+    }
 }

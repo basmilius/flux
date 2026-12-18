@@ -1,252 +1,255 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.formFader {
-    --fader-accent: var(--primary-solid);
-    --fader-strong: var(--primary-text);
+@layer flux-component {
+    .formFader {
+        --fader-accent: var(--primary-solid);
+        --fader-strong: var(--primary-text);
 
-    position: relative;
-    display: block;
-    height: var(--control-height-medium);
-    border-radius: var(--radius);
-    cursor: grab;
-    outline: 0;
-    touch-action: pan-y;
-    user-select: none;
+        position: relative;
+        display: block;
+        height: var(--control-height-medium);
+        border-radius: var(--radius);
+        cursor: grab;
+        outline: 0;
+        touch-action: pan-y;
+        user-select: none;
 
-    &.isDragging {
-        cursor: grabbing;
-    }
+        &.isDragging {
+            cursor: grabbing;
+        }
 
-    &.isDisabled {
-        cursor: not-allowed;
-        opacity: .45;
-    }
+        &.isDisabled {
+            cursor: not-allowed;
+            opacity: .45;
+        }
 
-    &.isReadonly {
-        cursor: default;
-    }
-}
-
-.formFaderFocusable {
-    @include mixin.focus-ring-transition(2px);
-}
-
-.formFaderTrack {
-    position: absolute;
-    inset: 0;
-    background: var(--surface-sunken);
-    background-clip: padding-box;
-    border-radius: var(--radius);
-    box-shadow: inset 0 0 0 1px var(--surface-stroke-out);
-    overflow: hidden;
-    will-change: transform;
-}
-
-.formFaderFill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    background: var(--surface-raised);
-    border: 1px solid var(--surface-stroke);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-xs);
-    transition: border-color 150ms var(--standard-curve);
-}
-
-.formFader:not(.isDisabled):not(.isDragging) {
-    @include mixin.hover {
-        .formFaderFill {
-            border-color: var(--surface-stroke-hover);
+        &.isReadonly {
+            cursor: default;
         }
     }
-}
 
-.formFader.isDragging .formFaderFill {
-    border-color: var(--surface-stroke-hover);
-}
-
-.formFaderBar {
-    position: absolute;
-    top: 50%;
-    height: 21px;
-    width: 3px;
-    background: var(--fader-accent);
-    border-radius: var(--radius-full);
-    opacity: .85;
-    translate: -50% -50%;
-    scale: 1 1;
-    transition: opacity 150ms var(--standard-curve), scale 150ms var(--standard-curve);
-
-    &.isDodge {
-        opacity: .3;
-        scale: 1 .75;
+    .formFaderFocusable {
+        @include mixin.focus-ring-transition(2px);
     }
 
-    &.isGrabbed {
-        opacity: 1;
-        scale: 1 1.2;
+    .formFaderTrack {
+        position: absolute;
+        inset: 0;
+        background: var(--surface-sunken);
+        background-clip: padding-box;
+        border-radius: var(--radius);
+        box-shadow: inset 0 0 0 1px var(--surface-stroke-out);
+        overflow: hidden;
+        will-change: transform;
     }
-
-    &.isFocus {
-        opacity: 1;
-        scale: 1 1.35;
-    }
-}
-
-.formFaderTick {
-    position: absolute;
-    top: 50%;
-    height: 3px;
-    width: 3px;
-    pointer-events: none;
-    translate: -50% -50%;
-}
-
-.formFaderTickBase {
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--foreground) 25%, transparent);
-    border-radius: var(--radius-full);
-}
-
-.formFaderTickFill {
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--foreground) 60%, transparent);
-    border-radius: var(--radius-full);
-}
-
-.formFaderThumb {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 21px;
-    padding: 0;
-    background: none;
-    border: 0;
-    outline: 0;
-    opacity: 0;
-    translate: -50% 0;
-}
-
-.formFaderOverlay {
-    position: absolute;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    inset: 0;
-    padding: 0 9px;
-    pointer-events: none;
-}
-
-.formFaderIcon {
-    flex: 0 0 auto;
-    color: var(--fader-strong);
-}
-
-.formFaderIconLeading {
-    composes: formFaderIcon;
-
-    margin-right: 6px;
-}
-
-.formFaderIconTrailing {
-    composes: formFaderIcon;
-
-    margin-left: 6px;
-}
-
-.formFaderLabel {
-    @include mixin.text(small);
-    @include mixin.truncate;
-
-    flex: 0 1 auto;
-    min-width: 0;
-    color: var(--foreground);
-    font-weight: 500;
-}
-
-.formFaderValue {
-    @include mixin.text(xsmall);
-
-    flex: 0 0 auto;
-    margin-left: auto;
-    padding-left: 9px;
-    color: var(--foreground);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.formFader.isVertical {
-    height: var(--flux-form-fader-length, 210px);
-    width: var(--control-height-medium);
-    touch-action: pan-x;
 
     .formFaderFill {
-        inset-block: auto 0;
-        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background: var(--surface-raised);
+        border: 1px solid var(--surface-stroke);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-xs);
+        transition: border-color 150ms var(--standard-curve);
+    }
+
+    .formFader:not(.isDisabled):not(.isDragging) {
+        @include mixin.hover {
+            .formFaderFill {
+                border-color: var(--surface-stroke-hover);
+            }
+        }
+    }
+
+    .formFader.isDragging .formFaderFill {
+        border-color: var(--surface-stroke-hover);
     }
 
     .formFaderBar {
-        top: auto;
-        left: 50%;
-        height: 3px;
-        width: 21px;
-        translate: -50% 50%;
+        position: absolute;
+        top: 50%;
+        height: 21px;
+        width: 3px;
+        background: var(--fader-accent);
+        border-radius: var(--radius-full);
+        opacity: .85;
+        translate: -50% -50%;
+        scale: 1 1;
+        transition: opacity 150ms var(--standard-curve), scale 150ms var(--standard-curve);
 
         &.isDodge {
-            scale: .75 1;
+            opacity: .3;
+            scale: 1 .75;
         }
 
         &.isGrabbed {
-            scale: 1.2 1;
+            opacity: 1;
+            scale: 1 1.2;
         }
 
         &.isFocus {
-            scale: 1.35 1;
+            opacity: 1;
+            scale: 1 1.35;
         }
     }
 
-    .formFaderThumb {
-        top: auto;
-        left: 0;
-        height: 21px;
-        width: 100%;
-        translate: 0 50%;
+    .formFaderTick {
+        position: absolute;
+        top: 50%;
+        height: 3px;
+        width: 3px;
+        pointer-events: none;
+        translate: -50% -50%;
     }
 
-    .formFaderTick {
-        top: auto;
-        left: 50%;
-        translate: -50% 50%;
+    .formFaderTickBase {
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--foreground) 25%, transparent);
+        border-radius: var(--radius-full);
+    }
+
+    .formFaderTickFill {
+        position: absolute;
+        inset: 0;
+        background: color-mix(in srgb, var(--foreground) 60%, transparent);
+        border-radius: var(--radius-full);
+    }
+
+    .formFaderThumb {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 21px;
+        padding: 0;
+        background: none;
+        border: 0;
+        outline: 0;
+        opacity: 0;
+        translate: -50% 0;
     }
 
     .formFaderOverlay {
-        flex-flow: column;
-        padding: 9px 0;
+        position: absolute;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        inset: 0;
+        padding: 0 9px;
+        pointer-events: none;
+    }
+
+    .formFaderIcon {
+        flex: 0 0 auto;
+        color: var(--fader-strong);
     }
 
     .formFaderIconLeading {
-        margin-right: 0;
-        margin-bottom: 9px;
+        composes: formFaderIcon;
+
+        margin-right: 6px;
     }
 
     .formFaderIconTrailing {
-        margin-left: 0;
-        margin-top: 9px;
+        composes: formFaderIcon;
+
+        margin-left: 6px;
     }
 
     .formFaderLabel {
-        writing-mode: vertical-rl;
+        @include mixin.text(small);
+        @include mixin.truncate;
+
+        flex: 0 1 auto;
+        min-width: 0;
+        color: var(--foreground);
+        font-weight: 500;
     }
 
     .formFaderValue {
-        margin-top: auto;
-        margin-left: 0;
-        padding-top: 9px;
-        padding-left: 0;
-        writing-mode: vertical-rl;
+        @include mixin.text(xsmall);
+
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding-left: 9px;
+        color: var(--foreground);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .formFader.isVertical {
+        height: var(--flux-form-fader-length, 210px);
+        width: var(--control-height-medium);
+        touch-action: pan-x;
+
+        .formFaderFill {
+            inset-block: auto 0;
+            width: 100%;
+        }
+
+        .formFaderBar {
+            top: auto;
+            left: 50%;
+            height: 3px;
+            width: 21px;
+            translate: -50% 50%;
+
+            &.isDodge {
+                scale: .75 1;
+            }
+
+            &.isGrabbed {
+                scale: 1.2 1;
+            }
+
+            &.isFocus {
+                scale: 1.35 1;
+            }
+        }
+
+        .formFaderThumb {
+            top: auto;
+            left: 0;
+            height: 21px;
+            width: 100%;
+            translate: 0 50%;
+        }
+
+        .formFaderTick {
+            top: auto;
+            left: 50%;
+            translate: -50% 50%;
+        }
+
+        .formFaderOverlay {
+            flex-flow: column;
+            padding: 9px 0;
+        }
+
+        .formFaderIconLeading {
+            margin-right: 0;
+            margin-bottom: 9px;
+        }
+
+        .formFaderIconTrailing {
+            margin-left: 0;
+            margin-top: 9px;
+        }
+
+        .formFaderLabel {
+            writing-mode: vertical-rl;
+        }
+
+        .formFaderValue {
+            margin-top: auto;
+            margin-left: 0;
+            padding-top: 9px;
+            padding-left: 0;
+            writing-mode: vertical-rl;
+        }
     }
 }

@@ -1,100 +1,103 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.action {
-    --button-icon-size: 15px;
+@layer flux-component {
+    .action {
+        --button-icon-size: 15px;
 
-    composes: button from './base/Button.module.scss';
+        composes: button from './base/Button.module.scss';
 
-    height: 27px;
-    width: 27px;
-    padding-inline: 6px;
-    border: 0;
-    border-radius: var(--radius-half);
-    box-shadow: none;
+        height: 27px;
+        width: 27px;
+        padding-inline: 6px;
+        border: 0;
+        border-radius: var(--radius-half);
+        box-shadow: none;
 
-    @include mixin.hover {
-        background: var(--ink-hover);
-    }
+        @include mixin.hover {
+            background: var(--ink-hover);
+        }
 
-    &:active,
-    &.isActive {
-        background: var(--ink-active);
-    }
-}
-
-.actionIcon {
-    composes: buttonIcon from './base/Button.module.scss';
-
-    color: var(--foreground);
-    font-size: var(--button-icon-size);
-}
-
-.action.isDestructive .actionIcon {
-    color: var(--danger-text);
-}
-
-.actionLabel {
-    composes: buttonLabel from './base/Button.module.scss';
-
-    color: var(--foreground);
-}
-
-.actionBar {
-    flex-wrap: wrap;
-
-    .separator {
-        margin-block: 9px;
-    }
-
-    @include mixin.breakpoint-up(sm) {
-        > .formInput {
-            max-width: 240px;
+        &:active,
+        &.isActive {
+            background: var(--ink-active);
         }
     }
-}
 
-.basePaneStructure > .actionBar {
-    padding: var(--pane-padding);
-    background: var(--surface-sunken);
-    border: 1px solid var(--surface-stroke-muted);
-    border-left: 0;
-    border-right: 0;
+    .actionIcon {
+        composes: buttonIcon from './base/Button.module.scss';
 
-    &:first-child {
-        border-top: 0;
-        border-top-left-radius: var(--radius);
-        border-top-right-radius: var(--radius);
+        color: var(--foreground);
+        font-size: var(--button-icon-size);
     }
 
-    &:last-child {
-        border-bottom: 0;
-        border-bottom-left-radius: var(--radius);
-        border-bottom-right-radius: var(--radius);
+    .action.isDestructive .actionIcon {
+        color: var(--danger-text);
     }
-}
 
-.actionPane {
-    container: actionPane / inline-size;
+    .actionLabel {
+        composes: buttonLabel from './base/Button.module.scss';
 
-    width: 100%;
-}
-
-.actionPaneGrid {
-    display: grid;
-    padding: calc(2 * var(--pane-padding));
-    gap: 36px;
-    grid-template-columns: 1fr auto;
-
-    @container actionPane (max-width: 540px) {
-        grid-template-columns: 1fr;
+        color: var(--foreground);
     }
-}
 
-.actionPaneBody {
-    position: relative;
-    text-wrap: pretty;
+    .actionBar {
+        flex-wrap: wrap;
 
-    &:local(.paneBody) {
-        padding: 0;
+        .separator {
+            margin-block: 9px;
+        }
+
+        @include mixin.breakpoint-up(sm) {
+            > .formInput {
+                max-width: 240px;
+            }
+        }
+    }
+
+    .basePaneStructure > .actionBar {
+        padding: var(--pane-padding);
+        background: var(--surface-sunken);
+        border: 1px solid var(--surface-stroke-muted);
+        border-left: 0;
+        border-right: 0;
+
+        &:first-child {
+            border-top: 0;
+            border-top-left-radius: var(--radius);
+            border-top-right-radius: var(--radius);
+        }
+
+        &:last-child {
+            border-bottom: 0;
+            border-bottom-left-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+        }
+    }
+
+    .actionPane {
+        container: actionPane / inline-size;
+
+        width: 100%;
+    }
+
+    .actionPaneGrid {
+        display: grid;
+        padding: calc(2 * var(--pane-padding));
+        gap: 36px;
+        grid-template-columns: 1fr auto;
+
+        @container actionPane (max-width: 540px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .actionPaneBody {
+        position: relative;
+        text-wrap: pretty;
+
+        &:local(.paneBody) {
+            padding: 0;
+        }
     }
 }

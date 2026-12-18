@@ -1,19 +1,23 @@
-// An overview of the flow rather than a second canvas: flat blocks on a plain
-// surface, with only the viewport frame carrying a color.
-.flowMinimap {
-    display: block;
-    cursor: pointer;
-    background: var(--surface);
-    border: 1px solid var(--surface-stroke);
-    border-radius: var(--radius);
-}
+@use '~flux/components/css/layers';
 
-.flowMinimapNode {
-    fill: var(--surface-stroke-hover);
-}
+@layer flux-component {
+    // An overview of the flow rather than a second canvas: flat blocks on a plain
+    // surface, with only the viewport frame carrying a color.
+    .flowMinimap {
+        display: block;
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--surface-stroke);
+        border-radius: var(--radius);
+    }
 
-.flowMinimapFrame {
-    fill: color-mix(in oklab, var(--primary-solid) 12%, transparent);
-    stroke: var(--primary-solid);
-    stroke-width: 1;
+    .flowMinimapNode {
+        fill: var(--surface-stroke-hover);
+    }
+
+    .flowMinimapFrame {
+        fill: color-mix(in oklab, var(--primary-solid) 12%, transparent);
+        stroke: var(--primary-solid);
+        stroke-width: 1;
+    }
 }

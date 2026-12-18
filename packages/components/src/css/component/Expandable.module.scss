@@ -1,165 +1,168 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.expandable {
-    display: flex;
-    flex-flow: column;
-}
-
-.expandableOpened {
-    composes: expandable;
-}
-
-.expandableHeader {
-    display: flex;
-    height: 48px;
-    padding-inline: var(--pane-padding);
-    align-items: center;
-    gap: 12px;
-    background: unset;
-    border: 0;
-    color: var(--foreground-prominent);
-    cursor: pointer;
-    text-align: left;
-    transition: background var(--transition-default);
-    transition-property: background, mixin.focus-ring-transition-properties();
-    z-index: 1;
-
-    @include mixin.focus-ring();
-
-    @include mixin.hover {
-        background: var(--surface-hover);
+@layer flux-component {
+    .expandable {
+        display: flex;
+        flex-flow: column;
     }
 
-    :is(span) {
-        flex-grow: 1;
-        font-weight: 600;
+    .expandableOpened {
+        composes: expandable;
     }
 
-    :local(.icon):last-child {
-        color: var(--foreground-secondary);
-    }
-}
+    .expandableHeader {
+        display: flex;
+        height: 48px;
+        padding-inline: var(--pane-padding);
+        align-items: center;
+        gap: 12px;
+        background: unset;
+        border: 0;
+        color: var(--foreground-prominent);
+        cursor: pointer;
+        text-align: left;
+        transition: background var(--transition-default);
+        transition-property: background, mixin.focus-ring-transition-properties();
+        z-index: 1;
 
-.expandableBody {
-    transition: height 390ms var(--swift-out-curve), translate 300ms var(--swift-out-curve) 120ms, opacity 300ms var(--swift-out-curve) 120ms;
+        @include mixin.focus-ring();
 
-    &:global(.v-enter-from),
-    &:global(.v-leave-to) {
-        opacity: 0;
-        translate: 0 -15px;
-    }
+        @include mixin.hover {
+            background: var(--surface-hover);
+        }
 
-    &:global(.v-enter-to),
-    &:global(.v-leave-from) {
-        opacity: 1;
-    }
+        :is(span) {
+            flex-grow: 1;
+            font-weight: 600;
+        }
 
-    &:global(.v-leave-active) {
-        transition-delay: 0s;
-    }
-
-    &:global(.v-enter-active),
-    &:global(.v-leave-active) {
-        overflow: hidden;
-    }
-}
-
-.expandableContent {
-    padding: 0 var(--pane-padding) var(--pane-padding);
-}
-
-.basePane > .expandable {
-    border-radius: inherit;
-}
-
-.basePane > .expandable .expandableHeader {
-    border-radius: inherit;
-}
-
-.basePane > .expandableOpened .expandableHeader {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.expandablePane {
-    display: flex;
-    flex-flow: column;
-}
-
-.expandablePaneOpened {
-    composes: expandablePane;
-}
-
-.expandablePaneHeader {
-    composes: paneHeader paneHeaderClickable from './Pane.module.scss';
-}
-
-.expandablePaneHeaderIcon {
-    composes: paneHeaderIcon from './Pane.module.scss';
-}
-
-.expandablePaneHeaderCaption {
-    composes: paneHeaderCaption from './Pane.module.scss';
-}
-
-.expandablePaneHeaderChevron {
-    composes: paneHeaderChevron from './Pane.module.scss';
-}
-
-.expandablePane .expandablePaneHeaderChevron {
-    transition: 210ms var(--swift-out-curve);
-    transition-property: color, rotate, transform;
-}
-
-.expandablePaneOpened .expandablePaneHeaderChevron {
-    rotate: 90deg;
-}
-
-.expandablePaneBody {
-    transition: height 390ms var(--swift-out-curve), opacity 300ms var(--swift-out-curve) 120ms;
-
-    &:global(.v-enter-from),
-    &:global(.v-leave-to) {
-        opacity: 0;
+        :local(.icon):last-child {
+            color: var(--foreground-secondary);
+        }
     }
 
-    &:global(.v-leave-active) {
-        transition-delay: 0s;
+    .expandableBody {
+        transition: height 390ms var(--swift-out-curve), translate 300ms var(--swift-out-curve) 120ms, opacity 300ms var(--swift-out-curve) 120ms;
+
+        &:global(.v-enter-from),
+        &:global(.v-leave-to) {
+            opacity: 0;
+            translate: 0 -15px;
+        }
+
+        &:global(.v-enter-to),
+        &:global(.v-leave-from) {
+            opacity: 1;
+        }
+
+        &:global(.v-leave-active) {
+            transition-delay: 0s;
+        }
+
+        &:global(.v-enter-active),
+        &:global(.v-leave-active) {
+            overflow: hidden;
+        }
     }
 
-    &:global(.v-enter-active),
-    &:global(.v-leave-active) {
-        overflow: hidden;
-    }
-}
-
-.expandableGroup {
-    display: flex;
-    flex-flow: column;
-
-    .expandable + .expandable {
-        border-top: 1px solid var(--surface-stroke);
+    .expandableContent {
+        padding: 0 var(--pane-padding) var(--pane-padding);
     }
 
-    .expandablePane + .expandablePane {
-        margin-top: 9px;
+    .basePane > .expandable {
+        border-radius: inherit;
     }
 
-    &:not(:first-child) {
-        border-top: 1px solid var(--surface-stroke);
+    .basePane > .expandable .expandableHeader {
+        border-radius: inherit;
     }
 
-    &:not(:last-child) {
-        border-bottom: 1px solid var(--surface-stroke);
+    .basePane > .expandableOpened .expandableHeader {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
     }
-}
 
-.basePane > .expandableGroup:first-child .expandable:first-child .expandableHeader {
-    border-top-left-radius: var(--radius);
-    border-top-right-radius: var(--radius);
-}
+    .expandablePane {
+        display: flex;
+        flex-flow: column;
+    }
 
-.basePane > .expandableGroup:last-child .expandable:not(.expandableOpened):last-child .expandableHeader {
-    border-bottom-left-radius: var(--radius);
-    border-bottom-right-radius: var(--radius);
+    .expandablePaneOpened {
+        composes: expandablePane;
+    }
+
+    .expandablePaneHeader {
+        composes: paneHeader paneHeaderClickable from './Pane.module.scss';
+    }
+
+    .expandablePaneHeaderIcon {
+        composes: paneHeaderIcon from './Pane.module.scss';
+    }
+
+    .expandablePaneHeaderCaption {
+        composes: paneHeaderCaption from './Pane.module.scss';
+    }
+
+    .expandablePaneHeaderChevron {
+        composes: paneHeaderChevron from './Pane.module.scss';
+    }
+
+    .expandablePane .expandablePaneHeaderChevron {
+        transition: 210ms var(--swift-out-curve);
+        transition-property: color, rotate, transform;
+    }
+
+    .expandablePaneOpened .expandablePaneHeaderChevron {
+        rotate: 90deg;
+    }
+
+    .expandablePaneBody {
+        transition: height 390ms var(--swift-out-curve), opacity 300ms var(--swift-out-curve) 120ms;
+
+        &:global(.v-enter-from),
+        &:global(.v-leave-to) {
+            opacity: 0;
+        }
+
+        &:global(.v-leave-active) {
+            transition-delay: 0s;
+        }
+
+        &:global(.v-enter-active),
+        &:global(.v-leave-active) {
+            overflow: hidden;
+        }
+    }
+
+    .expandableGroup {
+        display: flex;
+        flex-flow: column;
+
+        .expandable + .expandable {
+            border-top: 1px solid var(--surface-stroke);
+        }
+
+        .expandablePane + .expandablePane {
+            margin-top: 9px;
+        }
+
+        &:not(:first-child) {
+            border-top: 1px solid var(--surface-stroke);
+        }
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--surface-stroke);
+        }
+    }
+
+    .basePane > .expandableGroup:first-child .expandable:first-child .expandableHeader {
+        border-top-left-radius: var(--radius);
+        border-top-right-radius: var(--radius);
+    }
+
+    .basePane > .expandableGroup:last-child .expandable:not(.expandableOpened):last-child .expandableHeader {
+        border-bottom-left-radius: var(--radius);
+        border-bottom-right-radius: var(--radius);
+    }
 }

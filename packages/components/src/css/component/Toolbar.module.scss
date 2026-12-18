@@ -1,81 +1,85 @@
-.toolbar {
-    padding: 6px;
-    contain: paint;
+@use '~flux/components/css/layers';
 
-    :local(.separatorVertical) {
-        margin-block: 6px;
-        align-self: stretch;
-    }
-}
+@layer flux-component {
+    .toolbar {
+        padding: 6px;
+        contain: paint;
 
-.toolbarFlat {
-    composes: basePane from './base/Pane.module.scss';
-    composes: toolbar;
-
-    position: relative;
-    align-self: flex-start;
-    box-shadow: var(--shadow-sm);
-}
-
-.toolbarFloating {
-    composes: basePane from './base/Pane.module.scss';
-    composes: toolbar;
-
-    position: absolute;
-    box-shadow: var(--shadow-md);
-    z-index: 1;
-
-    &.isFree {
-        top: 50%;
-        left: 50%;
-        translate: -50% -50%;
+        :local(.separatorVertical) {
+            margin-block: 6px;
+            align-self: stretch;
+        }
     }
 
-    &.isTopEnd,
-    &.isTopStart {
-        top: 0;
-        translate: 0 -50%;
+    .toolbarFlat {
+        composes: basePane from './base/Pane.module.scss';
+        composes: toolbar;
+
+        position: relative;
+        align-self: flex-start;
+        box-shadow: var(--shadow-sm);
     }
 
-    &.isBottomEnd,
-    &.isBottomStart {
-        bottom: 0;
-        translate: 0 50%;
+    .toolbarFloating {
+        composes: basePane from './base/Pane.module.scss';
+        composes: toolbar;
+
+        position: absolute;
+        box-shadow: var(--shadow-md);
+        z-index: 1;
+
+        &.isFree {
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+        }
+
+        &.isTopEnd,
+        &.isTopStart {
+            top: 0;
+            translate: 0 -50%;
+        }
+
+        &.isBottomEnd,
+        &.isBottomStart {
+            bottom: 0;
+            translate: 0 50%;
+        }
+
+        &.isTopEnd,
+        &.isBottomEnd {
+            right: 18px;
+        }
+
+        &.isTopStart,
+        &.isBottomStart {
+            left: 18px;
+        }
     }
 
-    &.isTopEnd,
-    &.isBottomEnd {
-        right: 18px;
-    }
+    .basePaneStructure > .toolbarFlat {
+        align-self: unset;
+        background: var(--surface-sunken);
+        border: 1px solid var(--surface-stroke);
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        box-shadow: none;
 
-    &.isTopStart,
-    &.isBottomStart {
-        left: 18px;
-    }
-}
+        &:first-child {
+            border-top: 0;
+            border-top-left-radius: var(--radius);
+            border-top-right-radius: var(--radius);
+        }
 
-.basePaneStructure > .toolbarFlat {
-    align-self: unset;
-    background: var(--surface-sunken);
-    border: 1px solid var(--surface-stroke);
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-    box-shadow: none;
+        &:last-child {
+            border-bottom: 0;
+            border-bottom-left-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+        }
 
-    &:first-child {
-        border-top: 0;
-        border-top-left-radius: var(--radius);
-        border-top-right-radius: var(--radius);
-    }
-
-    &:last-child {
-        border-bottom: 0;
-        border-bottom-left-radius: var(--radius);
-        border-bottom-right-radius: var(--radius);
-    }
-
-    :local(.separator) {
-        background: var(--surface-stroke);
+        :local(.separator) {
+            background: var(--surface-stroke);
+        }
     }
 }

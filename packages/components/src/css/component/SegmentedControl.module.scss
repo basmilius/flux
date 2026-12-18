@@ -1,124 +1,127 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.segmentedControl {
-    position: relative;
-    align-items: center;
-    gap: 3px;
-    padding: 2px 3px;
-    background: var(--surface-sunken);
-    border: 1px solid var(--surface-stroke);
-    border-radius: var(--radius);
-}
-
-.segmentedControlFill {
-    composes: segmentedControl;
-
-    display: flex;
-}
-
-.segmentedControlInline {
-    composes: segmentedControl;
-
-    display: inline-flex;
-    width: min-content;
-}
-
-.segmentedControlHighlight {
-    position: absolute;
-    inset-block: 3px;
-    background: var(--surface);
-    border-radius: calc(var(--radius) - 3px);
-    box-shadow: var(--shadow-md);
-    outline: 1px solid var(--surface-stroke);
-    pointer-events: none;
-    transition: 300ms var(--swift-out-curve);
-    transition-property: left, width;
-}
-
-.segmentedControlItem {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex: 1 1 0;
-    justify-content: center;
-    background: none;
-    border: 0;
-    border-radius: var(--radius-full);
-    color: var(--foreground);
-    cursor: pointer;
-    font-weight: 500;
-    text-align: center;
-    transition: color 300ms var(--swift-out-curve);
-    white-space: nowrap;
-
-    @include mixin.hover {
-        color: var(--foreground-prominent);
-    }
-
-    @include mixin.focus-ring(3px);
-
-    &.isActive {
-        color: var(--foreground-prominent);
-        cursor: default;
-    }
-
-    &.isSmall {
-        @include mixin.text(xsmall);
-
-        height: var(--control-height-small);
-        padding: 0 12px;
-        gap: 9px;
-    }
-
-    &.isMedium {
-        @include mixin.text(small);
-
-        height: var(--control-height-medium);
-        padding: 0 15px;
-        gap: 9px;
-    }
-
-    &.isLarge {
-        height: var(--control-height-large);
-        padding: 0 21px;
-        gap: 12px;
-    }
-
-    &:disabled {
-        color: var(--foreground-disabled);
-        pointer-events: none;
-    }
-
-    > * {
+@layer flux-component {
+    .segmentedControl {
         position: relative;
-        z-index: 1;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 3px;
+        background: var(--surface-sunken);
+        border: 1px solid var(--surface-stroke);
+        border-radius: var(--radius);
     }
 
-    > .badge {
-        &:first-child {
-            margin-inline-start: -6px;
-        }
+    .segmentedControlFill {
+        composes: segmentedControl;
 
-        &:last-child {
-            margin-inline-end: -6px;
-        }
+        display: flex;
     }
 
-    & + &::before {
-        content: '';
+    .segmentedControlInline {
+        composes: segmentedControl;
+
+        display: inline-flex;
+        width: min-content;
+    }
+
+    .segmentedControlHighlight {
         position: absolute;
-        top: 50%;
-        left: -2px;
-        height: 15px;
-        width: 2px;
-        background: var(--surface-stroke);
-        border-radius: 1px;
-        transition: opacity 300ms var(--swift-out-curve);
-        translate: 0 -50%;
+        inset-block: 3px;
+        background: var(--surface);
+        border-radius: calc(var(--radius) - 3px);
+        box-shadow: var(--shadow-md);
+        outline: 1px solid var(--surface-stroke);
+        pointer-events: none;
+        transition: 300ms var(--swift-out-curve);
+        transition-property: left, width;
     }
 
-    &.isActive::before,
-    &.isActive + &::before {
-        opacity: 0;
+    .segmentedControlItem {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 1 1 0;
+        justify-content: center;
+        background: none;
+        border: 0;
+        border-radius: var(--radius-full);
+        color: var(--foreground);
+        cursor: pointer;
+        font-weight: 500;
+        text-align: center;
+        transition: color 300ms var(--swift-out-curve);
+        white-space: nowrap;
+
+        @include mixin.hover {
+            color: var(--foreground-prominent);
+        }
+
+        @include mixin.focus-ring(3px);
+
+        &.isActive {
+            color: var(--foreground-prominent);
+            cursor: default;
+        }
+
+        &.isSmall {
+            @include mixin.text(xsmall);
+
+            height: var(--control-height-small);
+            padding: 0 12px;
+            gap: 9px;
+        }
+
+        &.isMedium {
+            @include mixin.text(small);
+
+            height: var(--control-height-medium);
+            padding: 0 15px;
+            gap: 9px;
+        }
+
+        &.isLarge {
+            height: var(--control-height-large);
+            padding: 0 21px;
+            gap: 12px;
+        }
+
+        &:disabled {
+            color: var(--foreground-disabled);
+            pointer-events: none;
+        }
+
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        > .badge {
+            &:first-child {
+                margin-inline-start: -6px;
+            }
+
+            &:last-child {
+                margin-inline-end: -6px;
+            }
+        }
+
+        & + &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -2px;
+            height: 15px;
+            width: 2px;
+            background: var(--surface-stroke);
+            border-radius: 1px;
+            transition: opacity 300ms var(--swift-out-curve);
+            translate: 0 -50%;
+        }
+
+        &.isActive::before,
+        &.isActive + &::before {
+            opacity: 0;
+        }
     }
 }

@@ -1,107 +1,111 @@
-.dropZone {
-    --dz-fill: transparent;
-    --dz-stroke: transparent;
-    --dz-inset: -1px;
-    --dz-radius: var(--radius);
-    --dz-height: calc(100% + 2px);
-    --dz-width: calc(100% + 2px);
+@use '~flux/components/css/layers';
 
-    &:has(.dropZoneContent > .avatar) {
-        --dz-inset: -3px;
-        --dz-radius: 999px;
-        --dz-height: calc(100% + 6px);
-        --dz-width: calc(100% + 6px);
-    }
+@layer flux-component {
+    .dropZone {
+        --dz-fill: transparent;
+        --dz-stroke: transparent;
+        --dz-inset: -1px;
+        --dz-radius: var(--radius);
+        --dz-height: calc(100% + 2px);
+        --dz-width: calc(100% + 2px);
 
-    &:has(.dropZoneContent > .placeholder) {
-        --dz-fill: var(--gray-soft);
-        --dz-stroke: var(--gray-border);
-    }
-}
+        &:has(.dropZoneContent > .avatar) {
+            --dz-inset: -3px;
+            --dz-radius: 999px;
+            --dz-height: calc(100% + 6px);
+            --dz-width: calc(100% + 6px);
+        }
 
-.dropZone {
-    position: relative;
-    display: grid;
-    align-items: center;
-    gap: 15px 30px;
-    grid-template-columns: 1fr;
-
-    &:has(> .dropZoneActions) {
-        grid-template-columns: auto 1fr;
-    }
-}
-
-.dropZoneActions {
-    display: flex;
-    flex-flow: column;
-    gap: 15px;
-}
-
-.dropZoneBorder {
-    position: absolute;
-    inset: var(--dz-inset);
-    height: var(--dz-height);
-    width: var(--dz-width);
-    max-width: unset;
-    overflow: visible;
-    pointer-events: none;
-
-    :global(rect) {
-        fill: var(--dz-fill);
-        rx: var(--dz-radius);
-        stroke: var(--dz-stroke);
-        stroke-dasharray: 6px 6px;
-        stroke-width: 2px;
-        transition: 270ms var(--swift-out-curve);
-        transition-property: fill, stroke;
-    }
-}
-
-.dropZoneContent {
-    position: relative;
-
-    > :local(.avatar) {
-        display: block;
-    }
-
-    > :local(.placeholder) {
-        background: transparent;
-        border: 0;
-    }
-}
-
-.dropZone.isDragging .dropZoneContent {
-    --dz-stroke: var(--primary-solid);
-}
-
-.dropZone.isDraggingOver .dropZoneContent {
-    &:has(.placeholder) {
-        --dz-fill: var(--primary-soft-hover);
-    }
-
-    .dropZoneBorder rect {
-        animation: fluxDropZoneBorder 480ms linear infinite both;
-
-        @media (prefers-reduced-motion: reduce) {
-            animation: none;
+        &:has(.dropZoneContent > .placeholder) {
+            --dz-fill: var(--gray-soft);
+            --dz-stroke: var(--gray-border);
         }
     }
-}
 
-.dropZoneLoader {
-    position: absolute;
-    display: flex;
-    inset: var(--dz-inset);
-    align-items: center;
-    justify-content: center;
-    background: var(--surface-loader);
-    backdrop-filter: blur(3px) saturate(180%);
-    border-radius: var(--dz-radius);
-    z-index: 100;
-}
+    .dropZone {
+        position: relative;
+        display: grid;
+        align-items: center;
+        gap: 15px 30px;
+        grid-template-columns: 1fr;
 
-@keyframes fluxDropZoneBorder {
-    to {
-        stroke-dashoffset: -12px;
+        &:has(> .dropZoneActions) {
+            grid-template-columns: auto 1fr;
+        }
+    }
+
+    .dropZoneActions {
+        display: flex;
+        flex-flow: column;
+        gap: 15px;
+    }
+
+    .dropZoneBorder {
+        position: absolute;
+        inset: var(--dz-inset);
+        height: var(--dz-height);
+        width: var(--dz-width);
+        max-width: unset;
+        overflow: visible;
+        pointer-events: none;
+
+        :global(rect) {
+            fill: var(--dz-fill);
+            rx: var(--dz-radius);
+            stroke: var(--dz-stroke);
+            stroke-dasharray: 6px 6px;
+            stroke-width: 2px;
+            transition: 270ms var(--swift-out-curve);
+            transition-property: fill, stroke;
+        }
+    }
+
+    .dropZoneContent {
+        position: relative;
+
+        > :local(.avatar) {
+            display: block;
+        }
+
+        > :local(.placeholder) {
+            background: transparent;
+            border: 0;
+        }
+    }
+
+    .dropZone.isDragging .dropZoneContent {
+        --dz-stroke: var(--primary-solid);
+    }
+
+    .dropZone.isDraggingOver .dropZoneContent {
+        &:has(.placeholder) {
+            --dz-fill: var(--primary-soft-hover);
+        }
+
+        .dropZoneBorder rect {
+            animation: fluxDropZoneBorder 480ms linear infinite both;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+    }
+
+    .dropZoneLoader {
+        position: absolute;
+        display: flex;
+        inset: var(--dz-inset);
+        align-items: center;
+        justify-content: center;
+        background: var(--surface-loader);
+        backdrop-filter: blur(3px) saturate(180%);
+        border-radius: var(--dz-radius);
+        z-index: 100;
+    }
+
+    @keyframes fluxDropZoneBorder {
+        to {
+            stroke-dashoffset: -12px;
+        }
     }
 }

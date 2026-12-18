@@ -1,8 +1,12 @@
-.root {
-    display: contents;
+@use '~flux/components/css/layers';
 
-    &.isLocked {
-        cursor: default;
-        overflow: hidden;
+@layer flux-component {
+    .root {
+        display: contents;
+
+        &.isLocked {
+            cursor: default;
+            overflow: hidden;
+        }
     }
 }

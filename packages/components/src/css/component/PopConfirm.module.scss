@@ -1,25 +1,29 @@
-.popConfirmBody {
-    max-width: 300px;
-}
+@use '~flux/components/css/layers';
 
-.popConfirmContent {
-    display: flex;
-    gap: 15px;
-}
+@layer flux-component {
+    .popConfirmBody {
+        max-width: 300px;
+    }
 
-.popConfirmIcon {
-    margin-top: 3px;
-    flex-shrink: 0;
-}
+    .popConfirmContent {
+        display: flex;
+        gap: 15px;
+    }
 
-.popConfirmCaption {
-    display: flex;
-    flex-flow: column;
-    justify-content: center;
-    gap: 3px;
+    .popConfirmIcon {
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
 
-    strong {
-        color: var(--foreground-prominent);
-        font-weight: 600;
+    .popConfirmCaption {
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+        gap: 3px;
+
+        strong {
+            color: var(--foreground-prominent);
+            font-weight: 600;
+        }
     }
 }

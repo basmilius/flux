@@ -1,72 +1,75 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.progressRing {
-    --track: var(--surface-stroke-muted);
-    --value: var(--primary-muted);
+@layer flux-component {
+    .progressRing {
+        --track: var(--surface-stroke-muted);
+        --value: var(--primary-muted);
 
-    display: inline-grid;
-    flex-shrink: 0;
-}
-
-@include mixin.color-variants(progressRing) using ($color) {
-    @include mixin.intent($color);
-
-    --value: var(--intent-muted);
-}
-
-.progressRingSvg {
-    grid-area: 1 / 1;
-    height: 100%;
-    width: 100%;
-    rotate: -90deg;
-}
-
-.progressRingTrack {
-    stroke: var(--track);
-}
-
-.progressRingValue {
-    stroke: var(--value);
-    transition: stroke-dashoffset var(--transition-default);
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
-}
-
-.progressRingValueIndeterminate {
-    composes: progressRingValue;
-
-    transform-origin: center;
-    animation: fluxProgressRingSpin 1.2s var(--swift-out-curve) infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: fluxProgressRingPulse 1.6s ease-in-out infinite;
-    }
-}
-
-.progressRingContent {
-    display: flex;
-    grid-area: 1 / 1;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-}
-
-@keyframes fluxProgressRingSpin {
-    from {
-        transform: rotate(0deg);
+        display: inline-grid;
+        flex-shrink: 0;
     }
 
-    to {
-        transform: rotate(1turn);
-    }
-}
+    @include mixin.color-variants(progressRing) using ($color) {
+        @include mixin.intent($color);
 
-@keyframes fluxProgressRingPulse {
-    50% {
-        opacity: .5;
+        --value: var(--intent-muted);
+    }
+
+    .progressRingSvg {
+        grid-area: 1 / 1;
+        height: 100%;
+        width: 100%;
+        rotate: -90deg;
+    }
+
+    .progressRingTrack {
+        stroke: var(--track);
+    }
+
+    .progressRingValue {
+        stroke: var(--value);
+        transition: stroke-dashoffset var(--transition-default);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    .progressRingValueIndeterminate {
+        composes: progressRingValue;
+
+        transform-origin: center;
+        animation: fluxProgressRingSpin 1.2s var(--swift-out-curve) infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: fluxProgressRingPulse 1.6s ease-in-out infinite;
+        }
+    }
+
+    .progressRingContent {
+        display: flex;
+        grid-area: 1 / 1;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+    }
+
+    @keyframes fluxProgressRingSpin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(1turn);
+        }
+    }
+
+    @keyframes fluxProgressRingPulse {
+        50% {
+            opacity: .5;
+        }
     }
 }

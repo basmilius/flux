@@ -114,7 +114,9 @@ $-sizes: (
     }
 }
 
-// The spinner's flux-component default would override the button icon size in flux-base.
-.button > :local(.spinner) {
-    font-size: var(--button-icon-size, 15px);
+@layer flux-component {
+    // The spinner's flux-component default would override the button icon size in flux-base.
+    .button > :local(.spinner) {
+        font-size: var(--button-icon-size, 15px);
+    }
 }

@@ -1,201 +1,205 @@
-.overlayView {
-    position: fixed;
-    inset: 0;
-    height: 100dvh;
-    width: 100dvw;
-}
+@use '~flux/components/css/layers';
 
-.overlayProvider {
-    composes: overlayView;
+@layer flux-component {
+    .overlayView {
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+        width: 100dvw;
+    }
 
-    pointer-events: none;
-    z-index: 10000;
-}
+    .overlayProvider {
+        composes: overlayView;
 
-.overlayShade {
-    composes: overlayView;
+        pointer-events: none;
+        z-index: 10000;
+    }
 
-    background: var(--overlay);
-    backdrop-filter: blur(3px) grayscale(.5) saturate(180%);
-    opacity: var(--overlay-shade-opacity, 1);
-    pointer-events: none;
-    transition: opacity 600ms var(--swift-out-curve);
-}
+    .overlayShade {
+        composes: overlayView;
 
-.overlayProvider:not(:has(.overlay:not(.overlayTransitionLeaveActive):not(.slideOverTransitionLeaveActive))) .overlayShade {
-    opacity: 0;
-}
+        background: var(--overlay);
+        backdrop-filter: blur(3px) grayscale(.5) saturate(180%);
+        opacity: var(--overlay-shade-opacity, 1);
+        pointer-events: none;
+        transition: opacity 600ms var(--swift-out-curve);
+    }
 
-.overlay {
-    position: fixed;
-    display: flex;
-    inset: 0;
-    height: 100dvh;
-    width: 100dvw;
-    outline: 0;
+    .overlayProvider:not(:has(.overlay:not(.overlayTransitionLeaveActive):not(.slideOverTransitionLeaveActive))) .overlayShade {
+        opacity: 0;
+    }
 
-    > .basePaneStructure {
+    .overlay {
+        position: fixed;
         display: flex;
-        margin: auto;
-        max-height: min(var(--overlay-max-height, 840px), 100dvh - 180px);
-        width: calc(100dvw - 90px);
-        flex-flow: column nowrap;
-        box-shadow: var(--shadow-lg);
-        overflow: auto;
-        transition: 420ms var(--swift-out-curve);
-        transition-property: filter, scale;
+        inset: 0;
+        height: 100dvh;
+        width: 100dvw;
+        outline: 0;
 
-        > .paneHeader,
-        > .paneFooter,
-        > .form > .paneHeader,
-        > .form > .paneFooter {
-            position: sticky;
-            z-index: 100;
-        }
+        > .basePaneStructure {
+            display: flex;
+            margin: auto;
+            max-height: min(var(--overlay-max-height, 840px), 100dvh - 180px);
+            width: calc(100dvw - 90px);
+            flex-flow: column nowrap;
+            box-shadow: var(--shadow-lg);
+            overflow: auto;
+            transition: 420ms var(--swift-out-curve);
+            transition-property: filter, scale;
 
-        > .paneHeader,
-        > .form > .paneHeader {
-            top: 0;
-            padding-bottom: 18px;
-            border-bottom: 1px solid var(--surface-stroke-muted);
-            box-shadow: var(--shadow-xs);
-
-            &:has(+ :where(.tabs, .tabBarDefault)) {
-                padding-bottom: 0;
-                border-bottom: 0;
-                box-shadow: none;
+            > .paneHeader,
+            > .paneFooter,
+            > .form > .paneHeader,
+            > .form > .paneFooter {
+                position: sticky;
+                z-index: 100;
             }
 
-            &:not(:has(+ :where(.tabs, .tabBarDefault))) {
-                background: inherit;
+            > .paneHeader,
+            > .form > .paneHeader {
+                top: 0;
+                padding-bottom: 18px;
+                border-bottom: 1px solid var(--surface-stroke-muted);
+                box-shadow: var(--shadow-xs);
+
+                &:has(+ :where(.tabs, .tabBarDefault)) {
+                    padding-bottom: 0;
+                    border-bottom: 0;
+                    box-shadow: none;
+                }
+
+                &:not(:has(+ :where(.tabs, .tabBarDefault))) {
+                    background: inherit;
+                }
+            }
+
+            > .paneHeader + .tabBarDefault,
+            > .paneHeader + .tabs > .tabBarDefault,
+            > .form > .paneHeader + .tabBarDefault,
+            > .form > .paneHeader + .tabs > .tabBarDefault {
+                position: sticky;
+                top: var(--flux-pane-header-height, 60px);
+                z-index: 100;
+            }
+
+            > .paneFooter,
+            > .form > .paneFooter {
+                bottom: 0;
+                margin-top: auto;
+            }
+
+            &::after {
+                position: absolute;
+                display: block;
+                inset: 0;
+                content: '';
+                background: var(--overlay-secondary);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 600ms var(--swift-out-curve);
+                z-index: 1000;
             }
         }
 
-        > .paneHeader + .tabBarDefault,
-        > .paneHeader + .tabs > .tabBarDefault,
-        > .form > .paneHeader + .tabBarDefault,
-        > .form > .paneHeader + .tabs > .tabBarDefault {
-            position: sticky;
-            top: var(--flux-pane-header-height, 60px);
-            z-index: 100;
+        &.isCurrent > .basePaneStructure {
+            pointer-events: auto;
         }
 
-        > .paneFooter,
-        > .form > .paneFooter {
-            bottom: 0;
-            margin-top: auto;
-        }
+        &:not(.isCurrent) > .basePaneStructure {
+            filter: brightness(.75) blur(3px) grayscale(.5) saturate(180%);
+            scale: .975;
 
-        &::after {
-            position: absolute;
-            display: block;
-            inset: 0;
-            content: '';
-            background: var(--overlay-secondary);
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
+
+    .overlaySmall {
+        composes: overlay;
+
+        > .basePaneStructure {
+            max-width: var(--overlay-width, 420px);
+        }
+    }
+
+    .overlayMedium {
+        composes: overlay;
+
+        > .basePaneStructure {
+            max-width: var(--overlay-width, 540px);
+        }
+    }
+
+    .overlayLarge {
+        composes: overlay;
+
+        > .basePaneStructure {
+            max-width: var(--overlay-width, 720px);
+        }
+    }
+
+    .slideOver {
+        composes: overlay;
+
+        justify-content: flex-end;
+
+        > .basePaneStructure {
+            margin: 9px;
+            max-height: calc(100% - 18px);
+            width: min(100dvw, 720px);
+            contain: paint;
+            transition-duration: 600ms;
+            overflow: auto;
+        }
+    }
+
+    .overlayTransitionEnterActive,
+    .overlayTransitionLeaveActive {
+        transition: opacity 300ms var(--swift-out-curve);
+
+        > .basePaneStructure {
+            transition: 300ms var(--swift-out-curve);
+            transition-property: opacity, scale;
+        }
+    }
+
+    .overlayTransitionEnterFrom {
+        opacity: 0;
+
+        > .basePaneStructure {
             opacity: 0;
-            pointer-events: none;
-            transition: opacity 600ms var(--swift-out-curve);
-            z-index: 1000;
+            scale: .9;
         }
     }
 
-    &.isCurrent > .basePaneStructure {
-        pointer-events: auto;
-    }
+    .overlayTransitionLeaveTo {
+        opacity: 0;
 
-    &:not(.isCurrent) > .basePaneStructure {
-        filter: brightness(.75) blur(3px) grayscale(.5) saturate(180%);
-        scale: .975;
-
-        &::after {
-            opacity: 1;
+        > .basePaneStructure {
+            opacity: 0;
+            scale: .95;
         }
     }
-}
 
-.overlaySmall {
-    composes: overlay;
+    .slideOverTransitionEnterActive,
+    .slideOverTransitionLeaveActive {
+        transition: opacity 480ms var(--swift-out-curve);
 
-    > .basePaneStructure {
-        max-width: var(--overlay-width, 420px);
+        > .basePaneStructure {
+            transition: 480ms var(--swift-out-curve);
+            transition-property: opacity, transform;
+        }
     }
-}
 
-.overlayMedium {
-    composes: overlay;
-
-    > .basePaneStructure {
-        max-width: var(--overlay-width, 540px);
-    }
-}
-
-.overlayLarge {
-    composes: overlay;
-
-    > .basePaneStructure {
-        max-width: var(--overlay-width, 720px);
-    }
-}
-
-.slideOver {
-    composes: overlay;
-
-    justify-content: flex-end;
-
-    > .basePaneStructure {
-        margin: 9px;
-        max-height: calc(100% - 18px);
-        width: min(100dvw, 720px);
-        contain: paint;
-        transition-duration: 600ms;
-        overflow: auto;
-    }
-}
-
-.overlayTransitionEnterActive,
-.overlayTransitionLeaveActive {
-    transition: opacity 300ms var(--swift-out-curve);
-
-    > .basePaneStructure {
-        transition: 300ms var(--swift-out-curve);
-        transition-property: opacity, scale;
-    }
-}
-
-.overlayTransitionEnterFrom {
-    opacity: 0;
-
-    > .basePaneStructure {
+    .slideOverTransitionEnterFrom,
+    .slideOverTransitionLeaveTo {
         opacity: 0;
-        scale: .9;
-    }
-}
+        transition-delay: 210ms;
 
-.overlayTransitionLeaveTo {
-    opacity: 0;
-
-    > .basePaneStructure {
-        opacity: 0;
-        scale: .95;
-    }
-}
-
-.slideOverTransitionEnterActive,
-.slideOverTransitionLeaveActive {
-    transition: opacity 480ms var(--swift-out-curve);
-
-    > .basePaneStructure {
-        transition: 480ms var(--swift-out-curve);
-        transition-property: opacity, transform;
-    }
-}
-
-.slideOverTransitionEnterFrom,
-.slideOverTransitionLeaveTo {
-    opacity: 0;
-    transition-delay: 210ms;
-
-    > .basePaneStructure {
-        transform: translate3d(100%, 0, 0);
+        > .basePaneStructure {
+            transform: translate3d(100%, 0, 0);
+        }
     }
 }

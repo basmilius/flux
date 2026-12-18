@@ -1,5 +1,8 @@
+@use '~flux/components/css/layers';
 @use '~flux/statistics/css/token/chart';
 
-:root {
-    @include chart.chart;
+@layer flux-base {
+    :root {
+        @include chart.chart;
+    }
 }

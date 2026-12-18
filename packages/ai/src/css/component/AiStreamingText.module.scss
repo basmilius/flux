@@ -1,15 +1,18 @@
 @use '~flux/ai/css/mixin';
+@use '~flux/components/css/layers';
 
-.streamingText {
-    overflow-wrap: break-word;
+@layer flux-component {
+    .streamingText {
+        overflow-wrap: break-word;
+    }
+
+    .streamingTextPlain {
+        white-space: pre-wrap;
+    }
+
+    .streamingTextWord {
+        @include mixin.word-fade;
+    }
+
+    @include mixin.word-fade-keyframes;
 }
-
-.streamingTextPlain {
-    white-space: pre-wrap;
-}
-
-.streamingTextWord {
-    @include mixin.word-fade;
-}
-
-@include mixin.word-fade-keyframes;

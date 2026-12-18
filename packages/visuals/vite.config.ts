@@ -43,7 +43,8 @@ export default defineConfig(({mode}) => ({
     },
     resolve: {
         alias: {
-            '~flux/visuals': resolve(import.meta.dirname, 'src')
+            '~flux/visuals': resolve(import.meta.dirname, 'src'),
+            '~flux/components': resolve(import.meta.dirname, '../components/src')
         }
     }
 }));

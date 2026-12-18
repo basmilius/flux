@@ -1,60 +1,63 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.treeViewSelectList {
-    display: flex;
-    flex-flow: column;
-    padding: 9px;
-}
-
-.treeViewSelectEmpty {
-    @include mixin.text(small);
-
-    padding: 12px 6px;
-    color: var(--foreground-secondary);
-    text-align: center;
-}
-
-.treeNode {
-    composes: treeNode from './primitive/TreeNode.module.scss';
-
-    &.isSelectable,
-    &.isExpandable {
-        cursor: pointer;
-
-        @include mixin.hover {
-            background: var(--ink-hover);
-        }
-
-        &:active {
-            background: var(--ink-active);
-        }
+@layer flux-component {
+    .treeViewSelectList {
+        display: flex;
+        flex-flow: column;
+        padding: 9px;
     }
 
-    &.isHighlighted {
-        background: var(--primary-soft-hover);
-        color: var(--primary-text);
+    .treeViewSelectEmpty {
+        @include mixin.text(small);
 
-        @include mixin.hover {
-            background: var(--primary-soft-hover);
-        }
-    }
-
-    // Dimmed through a class rather than the disabled attribute: `pointer-events: none` would
-    // kill the expand toggle on a locked node.
-    &.isDisabled {
+        padding: 12px 6px;
         color: var(--foreground-secondary);
-        cursor: default;
+        text-align: center;
+    }
 
-        @include mixin.hover {
-            background: transparent;
+    .treeNode {
+        composes: treeNode from './primitive/TreeNode.module.scss';
+
+        &.isSelectable,
+        &.isExpandable {
+            cursor: pointer;
+
+            @include mixin.hover {
+                background: var(--ink-hover);
+            }
+
+            &:active {
+                background: var(--ink-active);
+            }
         }
 
-        &:active {
-            background: transparent;
+        &.isHighlighted {
+            background: var(--primary-soft-hover);
+            color: var(--primary-text);
+
+            @include mixin.hover {
+                background: var(--primary-soft-hover);
+            }
+        }
+
+        // Dimmed through a class rather than the disabled attribute: `pointer-events: none` would
+        // kill the expand toggle on a locked node.
+        &.isDisabled {
+            color: var(--foreground-secondary);
+            cursor: default;
+
+            @include mixin.hover {
+                background: transparent;
+            }
+
+            &:active {
+                background: transparent;
+            }
         }
     }
-}
 
-.treeNodeControl {
-    cursor: inherit;
+    .treeNodeControl {
+        cursor: inherit;
+    }
 }

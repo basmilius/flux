@@ -1,393 +1,396 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.calendar {
-    flex-grow: 1;
-}
-
-.calendarView {
-    contain: paint;
-
-    display: flex;
-    flex-flow: column;
-    flex-grow: 1;
-}
-
-.calendarItemRegistry {
-    display: none;
-}
-
-.calendarActions {
-    align-items: center;
-}
-
-.layerPane .calendarActions {
-    border: 0;
-}
-
-.calendarLoader {
-    composes: basePaneLoader from './base/Pane.module.scss';
-}
-
-.calendarCurrent {
-    display: flex;
-    gap: 9px;
-}
-
-.calendarCurrentValue {
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    font-size: 30px;
-    letter-spacing: -.05em;
-    line-height: 1.5em;
-    text-transform: capitalize;
-
-    @include mixin.hover {
-        color: var(--primary-text);
+@layer flux-component {
+    .calendar {
+        flex-grow: 1;
     }
-}
 
-.calendarCurrentMonth {
-    composes: calendarCurrentValue;
+    .calendarView {
+        contain: paint;
 
-    color: var(--foreground-prominent);
-    font-weight: 700;
-}
+        display: flex;
+        flex-flow: column;
+        flex-grow: 1;
+    }
 
-.calendarCurrentYear {
-    composes: calendarCurrentValue;
+    .calendarItemRegistry {
+        display: none;
+    }
 
-    color: var(--foreground);
-}
+    .calendarActions {
+        align-items: center;
+    }
 
-.calendarRangeLabel {
-    composes: calendarCurrentValue;
+    .layerPane .calendarActions {
+        border: 0;
+    }
 
-    color: var(--foreground-prominent);
-    font-weight: 700;
-}
+    .calendarLoader {
+        composes: basePaneLoader from './base/Pane.module.scss';
+    }
 
-.calendarItem {
-    display: block;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    cursor: default;
-    font-size: var(--font-size-2xsmall);
-    text-align: left;
+    .calendarCurrent {
+        display: flex;
+        gap: 9px;
+    }
 
-    @include mixin.focus-ring;
-
-    &.isClickable {
+    .calendarCurrentValue {
+        padding: 0;
+        background: none;
+        border: 0;
         cursor: pointer;
-    }
+        font-size: 30px;
+        letter-spacing: -.05em;
+        line-height: 1.5em;
+        text-transform: capitalize;
 
-    &.isDraggable {
-        cursor: grab;
-
-        &:active {
-            cursor: grabbing;
+        @include mixin.hover {
+            color: var(--primary-text);
         }
     }
 
-    &.isGrabbed {
-        outline: 2px solid var(--primary-solid);
-        outline-offset: 2px;
-    }
-}
+    .calendarCurrentMonth {
+        composes: calendarCurrentValue;
 
-.calendarCells {
-    display: grid;
-    flex-grow: 1;
-    gap: 1px;
-    grid-template-columns: repeat(7, minmax(180px, 1fr));
-    grid-template-rows: min-content repeat(6, auto);
-    background: var(--surface-stroke-muted);
-    overflow-x: auto;
-}
-
-.calendarCell {
-    padding: 9px;
-    background: var(--surface);
-}
-
-.calendarDay {
-    composes: calendarCell;
-
-    @include mixin.text(xsmall, $line-height: 30px);
-
-    padding-inline: 0;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    text-align: center;
-    text-transform: capitalize;
-}
-
-.calendarEntry {
-    composes: calendarCell;
-
-    position: relative;
-    min-height: 90px;
-    padding-top: 33px;
-    outline: 2px dashed transparent;
-    outline-offset: -2px;
-    transition: 210ms var(--swift-out-curve);
-    transition-property: background, outline-color, z-index;
-    z-index: 0;
-
-    &.isDisabled {
-        background: var(--surface-sunken);
-        color: var(--foreground-secondary);
-
-        .calendarEntryDate {
-            color: var(--foreground-disabled);
-        }
-
-        .calendarEvents {
-            opacity: .75;
-            pointer-events: none;
-        }
+        color: var(--foreground-prominent);
+        font-weight: 700;
     }
 
-    &.isFocused,
-    &.isDropTarget {
-        z-index: 1;
+    .calendarCurrentYear {
+        composes: calendarCurrentValue;
+
+        color: var(--foreground);
     }
 
-    &.isFocused {
-        box-shadow: inset 0 0 0 2px var(--primary-border);
+    .calendarRangeLabel {
+        composes: calendarCurrentValue;
+
+        color: var(--foreground-prominent);
+        font-weight: 700;
     }
 
-    &.isDropTarget {
-        background: var(--primary-soft);
-        outline-color: var(--primary-solid);
-    }
-
-    &.isToday .calendarEntryDate {
-        color: var(--primary-text);
-    }
-}
-
-.calendarEntryDate {
-    @include mixin.text(2xsmall, $line-height: 1em);
-
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    color: var(--foreground);
-    font-weight: 700;
-}
-
-.calendarEvents {
-    display: grid;
-    grid-auto-rows: auto;
-    gap: 3px;
-}
-
-.timeGrid {
-    display: flex;
-    flex-flow: column;
-    flex-grow: 1;
-    overflow: hidden;
-    background: var(--surface);
-}
-
-.timeGridInner {
-    display: flex;
-    flex-flow: column;
-    flex-grow: 1;
-    overflow: hidden;
-}
-
-.timeGridHeader {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    background: var(--surface);
-    border-bottom: 1px solid var(--surface-stroke-muted);
-}
-
-.timeGridHeaderGutter {
-    background: var(--surface);
-}
-
-.timeGridHeaderDays {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 1px;
-    background: var(--surface-stroke-muted);
-}
-
-.timeGridHeaderDay {
-    @include mixin.text(2xsmall, $line-height: 1em);
-
-    padding: 9px 12px;
-    background: var(--surface);
-    color: var(--foreground-secondary);
-    font-weight: 600;
-    text-align: center;
-    text-transform: capitalize;
-
-    &.isToday {
-        color: var(--primary-text);
-    }
-}
-
-.timeGridAllDay {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    background: var(--surface);
-    border-bottom: 1px solid var(--surface-stroke-muted);
-}
-
-.timeGridAllDayLabel {
-    @include mixin.text(2xsmall, $line-height: 1em);
-
-    align-self: stretch;
-    padding: 6px 9px;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    text-align: right;
-}
-
-.timeGridAllDayDays {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 1px;
-    min-height: 36px;
-    background: var(--surface-stroke-muted);
-}
-
-.timeGridAllDayCell {
-    display: flex;
-    flex-flow: column;
-    gap: 3px;
-    padding: 6px;
-    background: var(--surface);
-
-    &.isDropTarget {
-        box-shadow: inset 0 0 0 2px var(--primary-solid);
-    }
-}
-
-.timeGridBody {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    flex-grow: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    position: relative;
-}
-
-.timeGridHours {
-    display: flex;
-    flex-flow: column;
-    background: var(--surface);
-}
-
-.timeGridHourLabel {
-    @include mixin.text(2xsmall, $line-height: 1em);
-
-    position: relative;
-    box-sizing: border-box;
-    padding-right: 9px;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    text-align: right;
-}
-
-.timeGridHourLabelText {
-    position: absolute;
-    top: 0;
-    right: 9px;
-    transform: translateY(-50%);
-    background: var(--surface);
-    padding: 0 2px;
-}
-
-.timeGridDays {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 1px;
-    background: var(--surface-stroke-muted);
-}
-
-.timeGridDay {
-    position: relative;
-    background: var(--surface);
-    background-image: repeating-linear-gradient(
-        to bottom,
-        transparent,
-        transparent calc(var(--hour-height, 48px) - 1px),
-        var(--surface-stroke-muted) calc(var(--hour-height, 48px) - 1px),
-        var(--surface-stroke-muted) var(--hour-height, 48px)
-    );
-
-    &.isDropTarget {
-        box-shadow: inset 0 0 0 2px var(--primary-solid);
-    }
-}
-
-.timeGridDayItem {
-    position: absolute;
-    box-sizing: border-box;
-    overflow: hidden;
-    padding: 2px;
-
-    &.isClippedTop {
-        border-top: 2px dashed var(--warning-solid);
-    }
-
-    &.isClippedBottom {
-        border-bottom: 2px dashed var(--warning-solid);
-    }
-
-    &.isResizing {
-        opacity: .8;
-    }
-}
-
-.timeGridDayItemBody {
-    position: relative;
-    height: 100%;
-    width: 100%;
-
-    > button {
+    .calendarItem {
         display: block;
-        width: 100%;
-        height: 100%;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        cursor: default;
+        font-size: var(--font-size-2xsmall);
+        text-align: left;
+
+        @include mixin.focus-ring;
+
+        &.isClickable {
+            cursor: pointer;
+        }
+
+        &.isDraggable {
+            cursor: grab;
+
+            &:active {
+                cursor: grabbing;
+            }
+        }
+
+        &.isGrabbed {
+            outline: 2px solid var(--primary-solid);
+            outline-offset: 2px;
+        }
     }
-}
 
-.timeGridDayItemHandle {
-    position: absolute;
-    inset-inline: 0;
-    height: 6px;
-    cursor: ns-resize;
-    z-index: 2;
-    background: transparent;
-
-    @include mixin.hover {
-        background: var(--primary-solid);
+    .calendarCells {
+        display: grid;
+        flex-grow: 1;
+        gap: 1px;
+        grid-template-columns: repeat(7, minmax(180px, 1fr));
+        grid-template-rows: min-content repeat(6, auto);
+        background: var(--surface-stroke-muted);
+        overflow-x: auto;
     }
 
-    &.isTop {
+    .calendarCell {
+        padding: 9px;
+        background: var(--surface);
+    }
+
+    .calendarDay {
+        composes: calendarCell;
+
+        @include mixin.text(xsmall, $line-height: 30px);
+
+        padding-inline: 0;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        text-align: center;
+        text-transform: capitalize;
+    }
+
+    .calendarEntry {
+        composes: calendarCell;
+
+        position: relative;
+        min-height: 90px;
+        padding-top: 33px;
+        outline: 2px dashed transparent;
+        outline-offset: -2px;
+        transition: 210ms var(--swift-out-curve);
+        transition-property: background, outline-color, z-index;
+        z-index: 0;
+
+        &.isDisabled {
+            background: var(--surface-sunken);
+            color: var(--foreground-secondary);
+
+            .calendarEntryDate {
+                color: var(--foreground-disabled);
+            }
+
+            .calendarEvents {
+                opacity: .75;
+                pointer-events: none;
+            }
+        }
+
+        &.isFocused,
+        &.isDropTarget {
+            z-index: 1;
+        }
+
+        &.isFocused {
+            box-shadow: inset 0 0 0 2px var(--primary-border);
+        }
+
+        &.isDropTarget {
+            background: var(--primary-soft);
+            outline-color: var(--primary-solid);
+        }
+
+        &.isToday .calendarEntryDate {
+            color: var(--primary-text);
+        }
+    }
+
+    .calendarEntryDate {
+        @include mixin.text(2xsmall, $line-height: 1em);
+
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        color: var(--foreground);
+        font-weight: 700;
+    }
+
+    .calendarEvents {
+        display: grid;
+        grid-auto-rows: auto;
+        gap: 3px;
+    }
+
+    .timeGrid {
+        display: flex;
+        flex-flow: column;
+        flex-grow: 1;
+        overflow: hidden;
+        background: var(--surface);
+    }
+
+    .timeGridInner {
+        display: flex;
+        flex-flow: column;
+        flex-grow: 1;
+        overflow: hidden;
+    }
+
+    .timeGridHeader {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        background: var(--surface);
+        border-bottom: 1px solid var(--surface-stroke-muted);
+    }
+
+    .timeGridHeaderGutter {
+        background: var(--surface);
+    }
+
+    .timeGridHeaderDays {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 1px;
+        background: var(--surface-stroke-muted);
+    }
+
+    .timeGridHeaderDay {
+        @include mixin.text(2xsmall, $line-height: 1em);
+
+        padding: 9px 12px;
+        background: var(--surface);
+        color: var(--foreground-secondary);
+        font-weight: 600;
+        text-align: center;
+        text-transform: capitalize;
+
+        &.isToday {
+            color: var(--primary-text);
+        }
+    }
+
+    .timeGridAllDay {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        background: var(--surface);
+        border-bottom: 1px solid var(--surface-stroke-muted);
+    }
+
+    .timeGridAllDayLabel {
+        @include mixin.text(2xsmall, $line-height: 1em);
+
+        align-self: stretch;
+        padding: 6px 9px;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .timeGridAllDayDays {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 1px;
+        min-height: 36px;
+        background: var(--surface-stroke-muted);
+    }
+
+    .timeGridAllDayCell {
+        display: flex;
+        flex-flow: column;
+        gap: 3px;
+        padding: 6px;
+        background: var(--surface);
+
+        &.isDropTarget {
+            box-shadow: inset 0 0 0 2px var(--primary-solid);
+        }
+    }
+
+    .timeGridBody {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        flex-grow: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .timeGridHours {
+        display: flex;
+        flex-flow: column;
+        background: var(--surface);
+    }
+
+    .timeGridHourLabel {
+        @include mixin.text(2xsmall, $line-height: 1em);
+
+        position: relative;
+        box-sizing: border-box;
+        padding-right: 9px;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .timeGridHourLabelText {
+        position: absolute;
         top: 0;
+        right: 9px;
+        transform: translateY(-50%);
+        background: var(--surface);
+        padding: 0 2px;
     }
 
-    &.isBottom {
-        bottom: 0;
+    .timeGridDays {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 1px;
+        background: var(--surface-stroke-muted);
     }
-}
 
-.timeGridDropIndicator {
-    position: absolute;
-    inset-inline: 0;
-    height: 2px;
-    background: var(--primary-solid);
-    z-index: 5;
-    pointer-events: none;
+    .timeGridDay {
+        position: relative;
+        background: var(--surface);
+        background-image: repeating-linear-gradient(
+            to bottom,
+            transparent,
+            transparent calc(var(--hour-height, 48px) - 1px),
+            var(--surface-stroke-muted) calc(var(--hour-height, 48px) - 1px),
+            var(--surface-stroke-muted) var(--hour-height, 48px)
+        );
+
+        &.isDropTarget {
+            box-shadow: inset 0 0 0 2px var(--primary-solid);
+        }
+    }
+
+    .timeGridDayItem {
+        position: absolute;
+        box-sizing: border-box;
+        overflow: hidden;
+        padding: 2px;
+
+        &.isClippedTop {
+            border-top: 2px dashed var(--warning-solid);
+        }
+
+        &.isClippedBottom {
+            border-bottom: 2px dashed var(--warning-solid);
+        }
+
+        &.isResizing {
+            opacity: .8;
+        }
+    }
+
+    .timeGridDayItemBody {
+        position: relative;
+        height: 100%;
+        width: 100%;
+
+        > button {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .timeGridDayItemHandle {
+        position: absolute;
+        inset-inline: 0;
+        height: 6px;
+        cursor: ns-resize;
+        z-index: 2;
+        background: transparent;
+
+        @include mixin.hover {
+            background: var(--primary-solid);
+        }
+
+        &.isTop {
+            top: 0;
+        }
+
+        &.isBottom {
+            bottom: 0;
+        }
+    }
+
+    .timeGridDropIndicator {
+        position: absolute;
+        inset-inline: 0;
+        height: 2px;
+        background: var(--primary-solid);
+        z-index: 5;
+        pointer-events: none;
+    }
 }

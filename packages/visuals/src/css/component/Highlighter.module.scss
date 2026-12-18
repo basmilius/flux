@@ -1,7 +1,11 @@
-.highlighter {
-    position: relative;
-}
+@use '~flux/components/css/layers';
 
-.highlighterGroup {
-    display: contents;
+@layer flux-component {
+    .highlighter {
+        position: relative;
+    }
+
+    .highlighterGroup {
+        display: contents;
+    }
 }

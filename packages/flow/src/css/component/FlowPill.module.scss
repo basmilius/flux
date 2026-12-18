@@ -1,20 +1,23 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.flowPill {
-    @include mixin.surface(var(--radius-full));
+@layer flux-component {
+    .flowPill {
+        @include mixin.surface(var(--radius-full));
 
-    display: flex;
-    width: max-content;
-    padding: 6px 15px 6px 6px;
-    align-items: center;
-    gap: 6px;
-    box-shadow: var(--shadow-sm);
+        display: flex;
+        width: max-content;
+        padding: 6px 15px 6px 6px;
+        align-items: center;
+        gap: 6px;
+        box-shadow: var(--shadow-sm);
 
-    > span {
-        @include mixin.text(small);
+        > span {
+            @include mixin.text(small);
 
-        color: var(--foreground-prominent);
-        font-weight: 500;
-        white-space: nowrap;
+            color: var(--foreground-prominent);
+            font-weight: 500;
+            white-space: nowrap;
+        }
     }
 }

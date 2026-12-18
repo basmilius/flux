@@ -1,44 +1,47 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.treeView {
-    display: flex;
-    flex-flow: column;
-    outline: 0;
-}
-
-.treeNode {
-    composes: treeNode from './primitive/TreeNode.module.scss';
-
-    cursor: pointer;
-
-    @include mixin.hover {
-        background: var(--ink-hover);
+@layer flux-component {
+    .treeView {
+        display: flex;
+        flex-flow: column;
+        outline: 0;
     }
 
-    &:active {
-        background: var(--ink-active);
-    }
+    .treeNode {
+        composes: treeNode from './primitive/TreeNode.module.scss';
 
-    &.isHighlighted {
-        background: var(--primary-soft-hover);
-        color: var(--primary-text);
+        cursor: pointer;
 
         @include mixin.hover {
-            background: var(--primary-soft-hover);
-        }
-    }
-
-    // Dimmed through a class rather than the disabled attribute, so the expand toggle keeps working.
-    &.isDisabled {
-        color: var(--foreground-secondary);
-        cursor: default;
-
-        @include mixin.hover {
-            background: transparent;
+            background: var(--ink-hover);
         }
 
         &:active {
-            background: transparent;
+            background: var(--ink-active);
+        }
+
+        &.isHighlighted {
+            background: var(--primary-soft-hover);
+            color: var(--primary-text);
+
+            @include mixin.hover {
+                background: var(--primary-soft-hover);
+            }
+        }
+
+        // Dimmed through a class rather than the disabled attribute, so the expand toggle keeps working.
+        &.isDisabled {
+            color: var(--foreground-secondary);
+            cursor: default;
+
+            @include mixin.hover {
+                background: transparent;
+            }
+
+            &:active {
+                background: transparent;
+            }
         }
     }
 }

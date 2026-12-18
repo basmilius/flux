@@ -1,845 +1,848 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.table {
-    --flux-table-cell-padding-block: 9px;
-    --flux-table-cell-padding-inline: 15px;
-    --flux-table-cell-button-size: var(--control-height-small);
-    --flux-table-cell-button-inset: calc((var(--control-height-large) - var(--flux-table-cell-button-size)) / 2);
+@layer flux-component {
+    .table {
+        --flux-table-cell-padding-block: 9px;
+        --flux-table-cell-padding-inline: 15px;
+        --flux-table-cell-button-size: var(--control-height-small);
+        --flux-table-cell-button-inset: calc((var(--control-height-large) - var(--flux-table-cell-button-size)) / 2);
 
-    composes: basePaneElement from './base/Pane.module.scss';
+        composes: basePaneElement from './base/Pane.module.scss';
 
-    position: relative;
-    display: flex;
-    container: table / inline-size;
-    flex-flow: column;
-    overflow: auto;
-}
+        position: relative;
+        display: flex;
+        container: table / inline-size;
+        flex-flow: column;
+        overflow: auto;
+    }
 
-.tableBase {
-    display: grid;
-    align-content: start;
-    flex-grow: 1;
-    width: fit-content;
-    min-width: 100%;
-    grid-template-columns: var(--flux-table-columns, none);
-    text-align: left;
-}
+    .tableBase {
+        display: grid;
+        align-content: start;
+        flex-grow: 1;
+        width: fit-content;
+        min-width: 100%;
+        grid-template-columns: var(--flux-table-columns, none);
+        text-align: left;
+    }
 
-.tableLoader {
-    composes: basePaneLoader from './base/Pane.module.scss';
-}
+    .tableLoader {
+        composes: basePaneLoader from './base/Pane.module.scss';
+    }
 
-.tableHead,
-.tableBody,
-.tableFoot {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-}
+    .tableHead,
+    .tableBody,
+    .tableFoot {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+    }
 
-.tableBody {
-    position: relative;
-}
+    .tableBody {
+        position: relative;
+    }
 
-// Rows are display: contents, so anything needing the row's own box (focus ring, sticky
-// group row, scroll-margin) has to move onto a cell instead.
-.tableRow {
-    display: contents;
-}
+    // Rows are display: contents, so anything needing the row's own box (focus ring, sticky
+    // group row, scroll-margin) has to move onto a cell instead.
+    .tableRow {
+        display: contents;
+    }
 
-.tableFill,
-.tableEmptyFill {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-}
+    .tableFill,
+    .tableEmptyFill {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+    }
 
-// A clickable row keeps its own box: display: contents is not keyboard focusable. That
-// makes it a single grid row, so rowspan only works in non-clickable tables.
-.tableRow.isClickable {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    scroll-margin-top: var(--flux-table-head-height, 0px);
-    cursor: pointer;
+    // A clickable row keeps its own box: display: contents is not keyboard focusable. That
+    // makes it a single grid row, so rowspan only works in non-clickable tables.
+    .tableRow.isClickable {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        scroll-margin-top: var(--flux-table-head-height, 0px);
+        cursor: pointer;
 
-    @include mixin.focus-ring(-2px);
-}
+        @include mixin.focus-ring(-2px);
+    }
 
-// A linked row is a grid row like a clickable one, with an invisible anchor under its cells.
-// Until the row is mounted, the cells let clicks through to that anchor, except for whatever
-// is interactive in them, so a server-rendered row is a link from the start. The focus ring
-// sits on the row, since the cells paint over the anchor.
-.tableRow.isLinked {
-    position: relative;
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    scroll-margin-top: var(--flux-table-head-height, 0px);
-    cursor: pointer;
+    // A linked row is a grid row like a clickable one, with an invisible anchor under its cells.
+    // Until the row is mounted, the cells let clicks through to that anchor, except for whatever
+    // is interactive in them, so a server-rendered row is a link from the start. The focus ring
+    // sits on the row, since the cells paint over the anchor.
+    .tableRow.isLinked {
+        position: relative;
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        scroll-margin-top: var(--flux-table-head-height, 0px);
+        cursor: pointer;
 
-    // The ring is a layer above the cells: a linked or pinned cell is positioned and would
-    // paint over an outline on the row itself. It stays under the sticky header.
-    &::after {
+        // The ring is a layer above the cells: a linked or pinned cell is positioned and would
+        // paint over an outline on the row itself. It stays under the sticky header.
+        &::after {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            content: '';
+            pointer-events: none;
+
+            @include mixin.focus-outline;
+        }
+
+        &:has(> .tableRowLink:focus-visible)::after {
+            @include mixin.focus-outline-visible(-2px);
+        }
+
+        &:not(.isLinkWrapped) > .tableCell {
+            pointer-events: none;
+        }
+
+        > .tableCell :where(a, button, input, label, select, textarea, [role="button"]) {
+            pointer-events: auto;
+        }
+    }
+
+    // Once mounted, the link wraps the cells through a shadow root (useShadowLink): they are part
+    // of it and take the pointer themselves, so hover reaches their content. The anchor in the
+    // light tree only serves the keyboard and assistive technology from then on.
+    .tableRow.isLinkWrapped > .tableRowLink {
+        pointer-events: none;
+    }
+
+    // The empty space of a cell is the cell's own box, which the wrapping link has no hold on.
+    // There the cell's anchor still takes the click, from under the content.
+    .tableCell.isLinkWrapped {
+        isolation: isolate;
+    }
+
+    .tableCell.isLinkWrapped > .tableCellLink {
+        z-index: -1;
+    }
+
+    // The row anchor is positioned, so it paints over everything in the cells that is not. A
+    // plain link or button in a cell is positioned too, so it lies above the anchor and takes
+    // its own clicks. Without specificity, so content that positions itself keeps its own.
+    :where(.tableRow.isLinked > .tableCell :is(a, button, input, label, select, textarea, [role="button"]):not(.tableCellLink)) {
+        position: relative;
+    }
+
+    .tableRowLink,
+    .tableCellLink {
         position: absolute;
         inset: 0;
-        z-index: 2;
-        content: '';
-        pointer-events: none;
-
-        @include mixin.focus-outline;
+        outline: 0;
     }
 
-    &:has(> .tableRowLink:focus-visible)::after {
-        @include mixin.focus-outline-visible(-2px);
-    }
-
-    &:not(.isLinkWrapped) > .tableCell {
-        pointer-events: none;
-    }
-
-    > .tableCell :where(a, button, input, label, select, textarea, [role="button"]) {
+    // A linked cell covers its own area with its anchor, above the row's. Interactive content
+    // in it is positioned so it paints over that anchor.
+    .tableCell.isLinked {
         pointer-events: auto;
+        cursor: pointer;
+
+        :where(a, button, input, label, select, textarea, [role="button"]):not(.tableCellLink) {
+            position: relative;
+        }
     }
-}
 
-// Once mounted, the link wraps the cells through a shadow root (useShadowLink): they are part
-// of it and take the pointer themselves, so hover reaches their content. The anchor in the
-// light tree only serves the keyboard and assistive technology from then on.
-.tableRow.isLinkWrapped > .tableRowLink {
-    pointer-events: none;
-}
-
-// The empty space of a cell is the cell's own box, which the wrapping link has no hold on.
-// There the cell's anchor still takes the click, from under the content.
-.tableCell.isLinkWrapped {
-    isolation: isolate;
-}
-
-.tableCell.isLinkWrapped > .tableCellLink {
-    z-index: -1;
-}
-
-// The row anchor is positioned, so it paints over everything in the cells that is not. A
-// plain link or button in a cell is positioned too, so it lies above the anchor and takes
-// its own clicks. Without specificity, so content that positions itself keeps its own.
-:where(.tableRow.isLinked > .tableCell :is(a, button, input, label, select, textarea, [role="button"]):not(.tableCellLink)) {
-    position: relative;
-}
-
-.tableRowLink,
-.tableCellLink {
-    position: absolute;
-    inset: 0;
-    outline: 0;
-}
-
-// A linked cell covers its own area with its anchor, above the row's. Interactive content
-// in it is positioned so it paints over that anchor.
-.tableCell.isLinked {
-    pointer-events: auto;
-    cursor: pointer;
-
-    :where(a, button, input, label, select, textarea, [role="button"]):not(.tableCellLink) {
+    // A pinned cell is sticky, which already contains the anchor.
+    .tableCell.isLinked:not(.isPinnedStart, .isPinnedEnd) {
         position: relative;
     }
-}
 
-// A pinned cell is sticky, which already contains the anchor.
-.tableCell.isLinked:not(.isPinnedStart, .isPinnedEnd) {
-    position: relative;
-}
-
-.tableCellLink {
-    @include mixin.focus-ring(-2px);
-}
-
-.tableCellBase {
-    padding: 0;
-    border: 0 solid var(--surface-stroke-muted);
-}
-
-// The edge columns take --flux-table-edge-padding, which a pane or an application layout
-// sets on its table. A cell that a form field fills hands these paddings to the field.
-.tableCell {
-    composes: tableCellBase;
-
-    --flux-table-cell-padding-start: var(--flux-table-cell-padding-inline);
-    --flux-table-cell-padding-end: var(--flux-table-cell-padding-inline);
-
-    display: flex;
-    align-items: flex-start;
-    padding: var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-end) var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-start);
-    word-break: break-word;
-
-    // Of-type rather than first-child: a linked row's anchor comes before its first cell.
-    &:not(.tableBar):not(.tableGroup):not(.isRaw) {
-        &:first-of-type {
-            --flux-table-cell-padding-start: var(--flux-table-edge-padding, var(--flux-table-cell-padding-inline));
-        }
-
-        &:last-child {
-            --flux-table-cell-padding-end: var(--flux-table-edge-padding, var(--flux-table-cell-padding-inline));
-        }
+    .tableCellLink {
+        @include mixin.focus-ring(-2px);
     }
 
-    :global(p):only-child {
-        margin: 0;
-    }
-
-    &.isRaw {
-        display: block;
+    .tableCellBase {
         padding: 0;
-    }
-}
-
-.tableHeadSticky {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-}
-
-.tableHeader {
-    composes: tableCell;
-
-    @include mixin.text(small);
-
-    font-weight: 700;
-    align-items: center;
-    color: var(--foreground-prominent);
-    border-bottom: 2px solid var(--surface-stroke-muted);
-
-    &.isResizable {
-        position: relative;
+        border: 0 solid var(--surface-stroke-muted);
     }
 
-    &.isShrinking {
+    // The edge columns take --flux-table-edge-padding, which a pane or an application layout
+    // sets on its table. A cell that a form field fills hands these paddings to the field.
+    .tableCell {
+        composes: tableCellBase;
+
+        --flux-table-cell-padding-start: var(--flux-table-cell-padding-inline);
+        --flux-table-cell-padding-end: var(--flux-table-cell-padding-inline);
+
+        display: flex;
+        align-items: flex-start;
+        padding: var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-end) var(--flux-table-cell-padding-block) var(--flux-table-cell-padding-start);
+        word-break: break-word;
+
+        // Of-type rather than first-child: a linked row's anchor comes before its first cell.
+        &:not(.tableBar):not(.tableGroup):not(.isRaw) {
+            &:first-of-type {
+                --flux-table-cell-padding-start: var(--flux-table-edge-padding, var(--flux-table-cell-padding-inline));
+            }
+
+            &:last-child {
+                --flux-table-cell-padding-end: var(--flux-table-edge-padding, var(--flux-table-cell-padding-inline));
+            }
+        }
+
+        :global(p):only-child {
+            margin: 0;
+        }
+
+        &.isRaw {
+            display: block;
+            padding: 0;
+        }
+    }
+
+    .tableHeadSticky {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+    }
+
+    .tableHeader {
+        composes: tableCell;
+
+        @include mixin.text(small);
+
+        font-weight: 700;
+        align-items: center;
+        color: var(--foreground-prominent);
+        border-bottom: 2px solid var(--surface-stroke-muted);
+
+        &.isResizable {
+            position: relative;
+        }
+
+        &.isShrinking {
+            white-space: nowrap;
+        }
+
+        > * {
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    .tableHeadSticky .tableHeader {
+        background: var(--surface-sunken);
+    }
+
+    @include mixin.color-variants(tableRow) using ($color) {
+        @include mixin.intent($color);
+
+        --table-row-fill: color-mix(in srgb, var(--intent-soft) 60%, var(--surface));
+        --table-row-fill-hover: var(--intent-soft);
+        --table-row-foreground: var(--intent-text);
+        --table-row-stroke: var(--intent-soft-hover);
+    }
+
+    .tableBody .tableRow.isColored > .tableCell {
+        background: var(--table-row-fill);
+        border-color: var(--table-row-stroke);
+        color: var(--table-row-foreground);
+    }
+
+    // The global intent token rather than `--intent-*`: this border sits on a sibling row,
+    // which never inherits the local contract.
+    @each $color in mixin.$colors {
+        .tableBody .tableRow#{mixin.color-suffix($color)} + .tableRow > .tableCell {
+            border-top-color: var(--#{$color}-soft-hover);
+        }
+    }
+
+    .tableRow.isSelected {
+        --table-row-stroke: var(--primary-soft-hover);
+    }
+
+    .tableBody .tableRow.isSelected > .tableCell {
+        background: var(--primary-soft);
+        border-color: var(--table-row-stroke);
+    }
+
+    .tableBody .tableRow.isSelected + .tableRow > .tableCell {
+        border-top-color: var(--primary-soft-hover);
+    }
+
+    // Hover keys off :has(:hover): a display: contents row has no box of its own, its cells do.
+    // A bare media query rather than mixin.hover, which nests &:hover onto a single selector
+    // while this needs several unrelated ones under one condition.
+    @media (hover: hover) {
+        .table.isHoverable .tableBody .tableRow:has(:hover) > .tableCell:not(.tableGroup):not(.hasRowspan),
+        .table.isHoverable .tableBody .tableRow:has(:focus-visible) > .tableCell:not(.tableGroup):not(.hasRowspan),
+        .table.isHoverable .tableBody .tableRow:has(:hover) > .tableGroup.isHoverable,
+        .table.isHoverable .tableBody .tableRow:has(:focus-visible) > .tableGroup.isHoverable {
+            background: var(--surface-hover);
+        }
+
+        .table.isHoverable .tableBody .tableRow.isColored:has(:hover) > .tableCell:not(.hasRowspan),
+        .table.isHoverable .tableBody .tableRow.isColored:has(:focus-visible) > .tableCell:not(.hasRowspan) {
+            background: var(--table-row-fill-hover);
+        }
+
+        .table.isHoverable .tableBody .tableRow.isSelected:has(:hover) > .tableCell:not(.hasRowspan),
+        .table.isHoverable .tableBody .tableRow.isSelected:has(:focus-visible) > .tableCell:not(.hasRowspan) {
+            --table-row-stroke: var(--primary-soft-hover);
+
+            background: var(--primary-soft);
+        }
+
+        .table.isHoverable .tableBody .tableRow:has(:hover) > .tableCell:not(.hasRowspan),
+        .table.isHoverable .tableBody .tableRow:has(:focus-visible) > .tableCell:not(.hasRowspan) {
+            border-top-color: var(--table-row-stroke, var(--surface-stroke-muted));
+        }
+    }
+
+    .tableFoot .tableCell {
+        border-top: 1px solid var(--surface-stroke-muted);
+    }
+
+    .tableCell + .tableCell {
+        border-left-width: 1px;
+    }
+
+    // A cell following a rowspan cell has no preceding sibling, so it never gets the left
+    // border above. The spanning cell draws its own right border and the sibling drops its left.
+    .tableCell.hasRowspan {
+        border-right-width: 1px;
+    }
+
+    .tableCell.hasRowspan + .tableCell {
+        border-left-width: 0;
+    }
+
+    .table.isColumnLinesHidden .tableCell + .tableCell {
+        border-left-width: 0;
+    }
+
+    .table.isColumnLinesHidden .tableCell.hasRowspan {
+        border-right-width: 0;
+    }
+
+    .tableBody .tableRow + .tableRow > .tableCell {
+        border-top-width: 1px;
+    }
+
+    .tableBody .tableGroupRow + .tableRow > .tableCell {
+        border-top-width: 0;
+    }
+
+    .tableBody .tableGroupSection:not(:first-child) .tableGroup {
+        border-top-width: 1px;
+    }
+
+    .tableBody .tableGroupSection + .tableRow > .tableCell {
+        border-top-width: 1px;
+    }
+
+    .tableBody .tableGroupSection:last-child .tableGroupRow:last-child .tableGroup {
+        border-bottom-width: 0;
+    }
+
+    .tableActions {
+        margin: -4px 0 -4px -3px;
+    }
+
+    .tableCellSelection {
         white-space: nowrap;
     }
 
-    > * {
+    .tableCell.isNoWrap {
+        white-space: nowrap;
+    }
+
+    .tableCell.isNumeric {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tableCell.isPinnedStart,
+    .tableCell.isPinnedEnd {
+        position: sticky;
+        background: var(--surface);
+        transition: box-shadow .2s var(--swift-out-curve);
+        z-index: 1;
+    }
+
+    .tableCell.isPinnedStart {
+        left: 0;
+    }
+
+    .tableCell.isPinnedEnd {
+        right: 0;
+    }
+
+    .tableHeader.isPinnedStart,
+    .tableHeader.isPinnedEnd {
+        z-index: 4;
+    }
+
+    .tableHeadSticky .tableHeader.isPinnedStart,
+    .tableHeadSticky .tableHeader.isPinnedEnd {
+        background: var(--surface-sunken);
+    }
+
+    .table[data-scrolled-start] .tableCell.isPinnedStart.isPinnedEdge {
+        box-shadow: 1px 0 0 var(--surface-stroke-out), 6px 0 10px -6px var(--shadow-color);
+    }
+
+    .table[data-scrollable-end] .tableCell.isPinnedEnd.isPinnedEdge {
+        border-left-color: var(--surface-stroke-out);
+        box-shadow: -6px 0 10px -6px var(--shadow-color);
+    }
+
+    .table.isColumnLinesHidden[data-scrollable-end] .tableCell.isPinnedEnd.isPinnedEdge {
+        box-shadow: -1px 0 0 var(--surface-stroke-out), -6px 0 10px -6px var(--shadow-color);
+    }
+
+    .tableFill {
+        pointer-events: none;
+        border-top: 1px solid var(--surface-stroke-muted);
+
+        .tableCell {
+            padding: 0;
+        }
+    }
+
+    .tableEmptyFill .tableCellBase {
+        display: flex;
+        flex-flow: column;
+        justify-content: center;
+    }
+
+    .tableBar {
+        --bg: var(--surface);
+
+        composes: tableCell;
+
         position: relative;
+        grid-column: 1 / -1;
+        padding: 0;
+        background: var(--bg);
+        box-shadow: 0 0 18px var(--bg),
+                    0 0 18px var(--bg),
+                    0 0 18px var(--bg),
+                    0 0 18px var(--bg),
+                    0 0 18px var(--bg),
+                    0 0 18px var(--bg);
         z-index: 2;
     }
-}
 
-.tableHeadSticky .tableHeader {
-    background: var(--surface-sunken);
-}
-
-@include mixin.color-variants(tableRow) using ($color) {
-    @include mixin.intent($color);
-
-    --table-row-fill: color-mix(in srgb, var(--intent-soft) 60%, var(--surface));
-    --table-row-fill-hover: var(--intent-soft);
-    --table-row-foreground: var(--intent-text);
-    --table-row-stroke: var(--intent-soft-hover);
-}
-
-.tableBody .tableRow.isColored > .tableCell {
-    background: var(--table-row-fill);
-    border-color: var(--table-row-stroke);
-    color: var(--table-row-foreground);
-}
-
-// The global intent token rather than `--intent-*`: this border sits on a sibling row,
-// which never inherits the local contract.
-@each $color in mixin.$colors {
-    .tableBody .tableRow#{mixin.color-suffix($color)} + .tableRow > .tableCell {
-        border-top-color: var(--#{$color}-soft-hover);
-    }
-}
-
-.tableRow.isSelected {
-    --table-row-stroke: var(--primary-soft-hover);
-}
-
-.tableBody .tableRow.isSelected > .tableCell {
-    background: var(--primary-soft);
-    border-color: var(--table-row-stroke);
-}
-
-.tableBody .tableRow.isSelected + .tableRow > .tableCell {
-    border-top-color: var(--primary-soft-hover);
-}
-
-// Hover keys off :has(:hover): a display: contents row has no box of its own, its cells do.
-// A bare media query rather than mixin.hover, which nests &:hover onto a single selector
-// while this needs several unrelated ones under one condition.
-@media (hover: hover) {
-    .table.isHoverable .tableBody .tableRow:has(:hover) > .tableCell:not(.tableGroup):not(.hasRowspan),
-    .table.isHoverable .tableBody .tableRow:has(:focus-visible) > .tableCell:not(.tableGroup):not(.hasRowspan),
-    .table.isHoverable .tableBody .tableRow:has(:hover) > .tableGroup.isHoverable,
-    .table.isHoverable .tableBody .tableRow:has(:focus-visible) > .tableGroup.isHoverable {
-        background: var(--surface-hover);
+    .tableHeadSticky .tableBar {
+        --bg: var(--surface-sunken);
     }
 
-    .table.isHoverable .tableBody .tableRow.isColored:has(:hover) > .tableCell:not(.hasRowspan),
-    .table.isHoverable .tableBody .tableRow.isColored:has(:focus-visible) > .tableCell:not(.hasRowspan) {
-        background: var(--table-row-fill-hover);
+    .tableBarContent {
+        position: sticky;
+        left: 0;
+        display: flex;
+        align-items: flex-start;
+        flex-flow: row nowrap;
+        flex-grow: 1;
+        gap: 15px;
+        max-width: 100cqw;
+        padding: 9px 15px;
+        word-break: break-word;
     }
 
-    .table.isHoverable .tableBody .tableRow.isSelected:has(:hover) > .tableCell:not(.hasRowspan),
-    .table.isHoverable .tableBody .tableRow.isSelected:has(:focus-visible) > .tableCell:not(.hasRowspan) {
-        --table-row-stroke: var(--primary-soft-hover);
-
-        background: var(--primary-soft);
+    .tableGroupSection {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
     }
 
-    .table.isHoverable .tableBody .tableRow:has(:hover) > .tableCell:not(.hasRowspan),
-    .table.isHoverable .tableBody .tableRow:has(:focus-visible) > .tableCell:not(.hasRowspan) {
-        border-top-color: var(--table-row-stroke, var(--surface-stroke-muted));
-    }
-}
+    .tableGroup {
+        composes: tableCell;
 
-.tableFoot .tableCell {
-    border-top: 1px solid var(--surface-stroke-muted);
-}
-
-.tableCell + .tableCell {
-    border-left-width: 1px;
-}
-
-// A cell following a rowspan cell has no preceding sibling, so it never gets the left
-// border above. The spanning cell draws its own right border and the sibling drops its left.
-.tableCell.hasRowspan {
-    border-right-width: 1px;
-}
-
-.tableCell.hasRowspan + .tableCell {
-    border-left-width: 0;
-}
-
-.table.isColumnLinesHidden .tableCell + .tableCell {
-    border-left-width: 0;
-}
-
-.table.isColumnLinesHidden .tableCell.hasRowspan {
-    border-right-width: 0;
-}
-
-.tableBody .tableRow + .tableRow > .tableCell {
-    border-top-width: 1px;
-}
-
-.tableBody .tableGroupRow + .tableRow > .tableCell {
-    border-top-width: 0;
-}
-
-.tableBody .tableGroupSection:not(:first-child) .tableGroup {
-    border-top-width: 1px;
-}
-
-.tableBody .tableGroupSection + .tableRow > .tableCell {
-    border-top-width: 1px;
-}
-
-.tableBody .tableGroupSection:last-child .tableGroupRow:last-child .tableGroup {
-    border-bottom-width: 0;
-}
-
-.tableActions {
-    margin: -4px 0 -4px -3px;
-}
-
-.tableCellSelection {
-    white-space: nowrap;
-}
-
-.tableCell.isNoWrap {
-    white-space: nowrap;
-}
-
-.tableCell.isNumeric {
-    font-variant-numeric: tabular-nums;
-}
-
-.tableCell.isPinnedStart,
-.tableCell.isPinnedEnd {
-    position: sticky;
-    background: var(--surface);
-    transition: box-shadow .2s var(--swift-out-curve);
-    z-index: 1;
-}
-
-.tableCell.isPinnedStart {
-    left: 0;
-}
-
-.tableCell.isPinnedEnd {
-    right: 0;
-}
-
-.tableHeader.isPinnedStart,
-.tableHeader.isPinnedEnd {
-    z-index: 4;
-}
-
-.tableHeadSticky .tableHeader.isPinnedStart,
-.tableHeadSticky .tableHeader.isPinnedEnd {
-    background: var(--surface-sunken);
-}
-
-.table[data-scrolled-start] .tableCell.isPinnedStart.isPinnedEdge {
-    box-shadow: 1px 0 0 var(--surface-stroke-out), 6px 0 10px -6px var(--shadow-color);
-}
-
-.table[data-scrollable-end] .tableCell.isPinnedEnd.isPinnedEdge {
-    border-left-color: var(--surface-stroke-out);
-    box-shadow: -6px 0 10px -6px var(--shadow-color);
-}
-
-.table.isColumnLinesHidden[data-scrollable-end] .tableCell.isPinnedEnd.isPinnedEdge {
-    box-shadow: -1px 0 0 var(--surface-stroke-out), -6px 0 10px -6px var(--shadow-color);
-}
-
-.tableFill {
-    pointer-events: none;
-    border-top: 1px solid var(--surface-stroke-muted);
-
-    .tableCell {
+        grid-column: 1 / -1;
         padding: 0;
+        border-bottom-width: 1px;
+        background: var(--surface);
     }
-}
 
-.tableEmptyFill .tableCellBase {
-    display: flex;
-    flex-flow: column;
-    justify-content: center;
-}
+    // Under display: contents the group row has no box, so stickiness lives on the group cell.
+    .table.isSticky .tableBody .tableGroupRow .tableGroup {
+        position: sticky;
+        top: calc(var(--flux-table-head-height, 0px) - 1px);
+        margin-top: -1px;
+        border-top-width: 1px;
+        z-index: 2;
+    }
 
-.tableBar {
-    --bg: var(--surface);
+    .tableGroupContent {
+        composes: tableBarContent;
 
-    composes: tableCell;
+        align-items: center;
+        gap: 12px;
 
-    position: relative;
-    grid-column: 1 / -1;
-    padding: 0;
-    background: var(--bg);
-    box-shadow: 0 0 18px var(--bg),
-                0 0 18px var(--bg),
-                0 0 18px var(--bg),
-                0 0 18px var(--bg),
-                0 0 18px var(--bg),
-                0 0 18px var(--bg);
-    z-index: 2;
-}
+        background: color-mix(in srgb, var(--surface), var(--surface-hover));
 
-.tableHeadSticky .tableBar {
-    --bg: var(--surface-sunken);
-}
+        &:is(button) {
+            width: 100%;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: background var(--transition-default);
+            transition-property: background, mixin.focus-ring-transition-properties();
 
-.tableBarContent {
-    position: sticky;
-    left: 0;
-    display: flex;
-    align-items: flex-start;
-    flex-flow: row nowrap;
-    flex-grow: 1;
-    gap: 15px;
-    max-width: 100cqw;
-    padding: 9px 15px;
-    word-break: break-word;
-}
+            @include mixin.focus-ring(-2px);
 
-.tableGroupSection {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-}
+            @include mixin.hover {
+                background: var(--surface-hover);
+            }
+        }
+    }
 
-.tableGroup {
-    composes: tableCell;
+    .tableGroupChevron {
+        color: var(--foreground-secondary);
+        transition: rotate .2s var(--swift-out-curve);
+    }
 
-    grid-column: 1 / -1;
-    padding: 0;
-    border-bottom-width: 1px;
-    background: var(--surface);
-}
+    .tableGroupChevron.isExpanded {
+        rotate: 90deg;
+    }
 
-// Under display: contents the group row has no box, so stickiness lives on the group cell.
-.table.isSticky .tableBody .tableGroupRow .tableGroup {
-    position: sticky;
-    top: calc(var(--flux-table-head-height, 0px) - 1px);
-    margin-top: -1px;
-    border-top-width: 1px;
-    z-index: 2;
-}
+    .tableGroupIcon {
+        color: var(--foreground);
+    }
 
-.tableGroupContent {
-    composes: tableBarContent;
+    .tableGroupLabel {
+        @include mixin.text(small);
 
-    align-items: center;
-    gap: 12px;
+        flex-grow: 1;
+        color: var(--foreground-prominent);
+        font-weight: 600;
+    }
 
-    background: color-mix(in srgb, var(--surface), var(--surface-hover));
+    .tableGroupAfter {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
 
-    &:is(button) {
-        width: 100%;
-        border: 0;
-        color: inherit;
-        font: inherit;
+    .tableCaption {
+        @include mixin.text(small);
+
+        position: sticky;
+        left: 0;
+        max-width: 100cqw;
+        color: var(--foreground-secondary);
         text-align: left;
-        cursor: pointer;
-        transition: background var(--transition-default);
-        transition-property: background, mixin.focus-ring-transition-properties();
 
-        @include mixin.focus-ring(-2px);
+        &.isTop {
+            order: -1;
+        }
+    }
+
+    .tablePagination {
+        position: sticky;
+        left: 0;
+        bottom: 0;
+        margin-block: auto -1px;
+        background: var(--surface);
+        border-top: 1px solid var(--surface-stroke-muted);
+        translate: 0 -1px;
+        z-index: 100;
+    }
+
+    .tableSort {
+        display: flex;
+        height: 24px;
+        width: 24px;
+        margin: -3px -6px -3px 6px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        background: unset;
+        border: 0;
+        border-radius: var(--radius-half);
+        color: var(--foreground-secondary);
+        cursor: pointer;
+        outline: 0;
+
+        @include mixin.hover {
+            background: var(--surface-active);
+            color: var(--foreground);
+        }
+    }
+
+    .tableHeader > .tableResize {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 6px;
+        padding: 0;
+        background: unset;
+        border: 0;
+        cursor: col-resize;
+        outline: 0;
+        touch-action: none;
+        user-select: none;
+        z-index: 3;
+
+        &::before {
+            position: absolute;
+            inset-block: 6px;
+            inset-inline-end: 0;
+            width: 2px;
+            content: '';
+            background: transparent;
+            border-radius: var(--radius-half);
+            transition: background .2s var(--swift-out-curve);
+        }
+
+        @include mixin.hover {
+            &::before {
+                background: var(--surface-stroke);
+            }
+        }
+
+        &:focus-visible::before,
+        &.isDragging::before {
+            background: var(--focus-ring);
+        }
+    }
+
+    .basePaneStructure:has(.table) {
+        --table-spacing: var(--pane-padding);
+    }
+
+    .basePaneStructure .basePaneStructure {
+        --table-spacing: var(--pane-padding);
+    }
+
+    .basePaneStructure > .table {
+        --flux-table-edge-padding: var(--table-spacing);
+    }
+
+    // A table that ends its pane gets the pane's bottom corners, and so do the fields in its
+    // corner cells.
+    .basePane > .table,
+    .basePane > :local(.form) > .table {
+        &:last-child,
+        &:nth-last-child(1 of .basePaneElement) {
+            --flux-table-corner-radius: calc(var(--radius) - 1px);
+        }
+    }
+
+    .basePaneStructure > .table :is(.tableBarContent, .tableGroupContent) {
+        padding-inline: var(--table-spacing);
+    }
+
+    .basePaneStructure > .table .tableActions {
+        margin-right: -3px;
+    }
+
+    .basePaneStructure > .table .tableCaption {
+        padding: 9px var(--table-spacing);
+        border-top: 1px solid var(--surface-stroke-muted);
+    }
+
+    .basePaneStructure > .table .tableLoader {
+        border-radius: var(--radius);
+    }
+
+    .tableCellExpand {
+        white-space: nowrap;
+    }
+
+    .tableExpandToggle :global(svg) {
+        transition: rotate .2s var(--swift-out-curve);
+    }
+
+    .tableExpandToggle.isExpanded :global(svg) {
+        rotate: 90deg;
+    }
+
+    // The detail spans every column, so its own width would otherwise take part in sizing them.
+    .tableExpandContent {
+        contain: inline-size;
+        padding: 9px 15px;
+    }
+
+    .tableExpandLoading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 120px;
+    }
+
+    .tableInfinite {
+        display: flex;
+        grid-column: 1 / -1;
+        justify-content: center;
+        min-height: 1px;
+        padding-block: 15px;
+    }
+
+    // Same striped band as a week gap, set between two runs of rows.
+    .tableSeparator {
+        grid-column: 1 / -1;
+        height: 12px;
+        background: repeating-linear-gradient(135deg, var(--surface-sunken) 0 6px, var(--surface-active) 6px 12px);
+        border-block: 1px solid var(--surface-stroke-muted);
+    }
+
+    .tableTreeCell {
+        composes: tableCell;
+
+        align-items: center;
+        padding-block: 0;
+    }
+
+    .treeBranch {
+        position: relative;
+        align-self: stretch;
+        flex-shrink: 0;
+        margin-right: 12px;
+    }
+
+    .tableTreeLines {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: var(--surface-active);
+        stroke-width: 2;
+        stroke-linecap: round;
+        pointer-events: none;
+    }
+
+    @include mixin.tree-marker-classes(treeMarker);
+
+    .treeMarker {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        z-index: 1;
+    }
+
+    .treeMarker.isToggle {
+        padding: 0;
+        cursor: pointer;
+        outline: 0;
+
+        @include mixin.focus-ring(2px);
+
+        @include mixin.hover {
+            opacity: .75;
+        }
+    }
+
+    .treeMarker.isToggle :global(svg) {
+        transition: rotate .2s var(--swift-out-curve);
+    }
+
+    .treeMarker.isToggle.isExpanded :global(svg) {
+        rotate: 90deg;
+    }
+
+    // The grip sits at the start of a cell, before its content. Its hover square is
+    // wider than the icon, so it reaches into the padding and the icon itself lines
+    // up with the cell's edge.
+    .tableDragHandle {
+        display: flex;
+        height: 24px;
+        width: 24px;
+        flex-shrink: 0;
+        margin-block: 0;
+        margin-inline: -4px 11px;
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        background: unset;
+        border: 0;
+        border-radius: var(--radius);
+        color: var(--foreground-subtle);
+        cursor: grab;
+        transition: var(--transition-default);
+        transition-property: background, color, mixin.focus-ring-transition-properties();
+
+        @include mixin.focus-ring(2px);
 
         @include mixin.hover {
             background: var(--surface-hover);
+            color: var(--foreground);
+        }
+
+        &:focus-visible {
+            color: var(--foreground);
+        }
+
+        &:active {
+            color: var(--foreground);
+            cursor: grabbing;
+        }
+
+        &.isGrabbed {
+            background: var(--surface-hover);
+            color: var(--primary-solid);
         }
     }
-}
 
-.tableGroupChevron {
-    color: var(--foreground-secondary);
-    transition: rotate .2s var(--swift-out-curve);
-}
-
-.tableGroupChevron.isExpanded {
-    rotate: 90deg;
-}
-
-.tableGroupIcon {
-    color: var(--foreground);
-}
-
-.tableGroupLabel {
-    @include mixin.text(small);
-
-    flex-grow: 1;
-    color: var(--foreground-prominent);
-    font-weight: 600;
-}
-
-.tableGroupAfter {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.tableCaption {
-    @include mixin.text(small);
-
-    position: sticky;
-    left: 0;
-    max-width: 100cqw;
-    color: var(--foreground-secondary);
-    text-align: left;
-
-    &.isTop {
-        order: -1;
+    // The space after the grip matches the cell padding before it. In a tree cell
+    // the marker already sits a few pixels into its branch, so less is added there.
+    .tableDragHandleSpacer {
+        width: 16px;
+        flex-shrink: 0;
+        margin-inline-end: 15px;
     }
-}
 
-.tablePagination {
-    position: sticky;
-    left: 0;
-    bottom: 0;
-    margin-block: auto -1px;
-    background: var(--surface);
-    border-top: 1px solid var(--surface-stroke-muted);
-    translate: 0 -1px;
-    z-index: 100;
-}
-
-.tableSort {
-    display: flex;
-    height: 24px;
-    width: 24px;
-    margin: -3px -6px -3px 6px;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    background: unset;
-    border: 0;
-    border-radius: var(--radius-half);
-    color: var(--foreground-secondary);
-    cursor: pointer;
-    outline: 0;
-
-    @include mixin.hover {
-        background: var(--surface-active);
-        color: var(--foreground);
+    // The slot stretches with the content next to the grip up to a number of lines, so the
+    // grip centers on a thumbnail or a two-line name and stays with the first lines of
+    // anything taller. It never gets shorter than the grip, so a single line keeps it in place.
+    .tableDragHandleSlot {
+        display: flex;
+        align-self: stretch;
+        flex-shrink: 0;
+        max-height: max(24px, var(--flux-table-drag-handle-rows, 2) * 1lh);
+        align-items: center;
     }
-}
 
-.tableHeader > .tableResize {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: 6px;
-    padding: 0;
-    background: unset;
-    border: 0;
-    cursor: col-resize;
-    outline: 0;
-    touch-action: none;
-    user-select: none;
-    z-index: 3;
+    // A tree cell centers its content in the row, so the grip centers with it.
+    .tableTreeCell > .tableDragHandleSlot {
+        align-self: center;
+    }
 
-    &::before {
+    .tableTreeCell > .tableDragHandleSlot > .tableDragHandle {
+        margin-inline-end: 8px;
+    }
+
+    .tableTreeCell > .tableDragHandleSpacer {
+        margin-inline-end: 12px;
+    }
+
+    .tableRow[data-flux-table-dragging] > * {
+        opacity: .4;
+    }
+
+    .tableDropIndicator {
         position: absolute;
-        inset-block: 6px;
-        inset-inline-end: 0;
-        width: 2px;
-        content: '';
-        background: transparent;
-        border-radius: var(--radius-half);
-        transition: background .2s var(--swift-out-curve);
+        inset-inline: 0;
+        height: 2px;
+        margin-top: -1px;
+        background: var(--primary-solid);
+        border-radius: var(--radius-full);
+        pointer-events: none;
+        z-index: 2;
     }
 
-    @include mixin.hover {
-        &::before {
-            background: var(--surface-stroke);
+    @media (prefers-reduced-motion: reduce) {
+        .tableDragHandle {
+            transition: none;
         }
     }
 
-    &:focus-visible::before,
-    &.isDragging::before {
-        background: var(--focus-ring);
+    .tableEmpty {
+        display: flex;
+        padding: 45px 15px;
+        align-items: center;
+        justify-content: center;
+        color: var(--foreground-secondary);
+        text-align: center;
     }
-}
-
-.basePaneStructure:has(.table) {
-    --table-spacing: var(--pane-padding);
-}
-
-.basePaneStructure .basePaneStructure {
-    --table-spacing: var(--pane-padding);
-}
-
-.basePaneStructure > .table {
-    --flux-table-edge-padding: var(--table-spacing);
-}
-
-// A table that ends its pane gets the pane's bottom corners, and so do the fields in its
-// corner cells.
-.basePane > .table,
-.basePane > :local(.form) > .table {
-    &:last-child,
-    &:nth-last-child(1 of .basePaneElement) {
-        --flux-table-corner-radius: calc(var(--radius) - 1px);
-    }
-}
-
-.basePaneStructure > .table :is(.tableBarContent, .tableGroupContent) {
-    padding-inline: var(--table-spacing);
-}
-
-.basePaneStructure > .table .tableActions {
-    margin-right: -3px;
-}
-
-.basePaneStructure > .table .tableCaption {
-    padding: 9px var(--table-spacing);
-    border-top: 1px solid var(--surface-stroke-muted);
-}
-
-.basePaneStructure > .table .tableLoader {
-    border-radius: var(--radius);
-}
-
-.tableCellExpand {
-    white-space: nowrap;
-}
-
-.tableExpandToggle :global(svg) {
-    transition: rotate .2s var(--swift-out-curve);
-}
-
-.tableExpandToggle.isExpanded :global(svg) {
-    rotate: 90deg;
-}
-
-// The detail spans every column, so its own width would otherwise take part in sizing them.
-.tableExpandContent {
-    contain: inline-size;
-    padding: 9px 15px;
-}
-
-.tableExpandLoading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 120px;
-}
-
-.tableInfinite {
-    display: flex;
-    grid-column: 1 / -1;
-    justify-content: center;
-    min-height: 1px;
-    padding-block: 15px;
-}
-
-// Same striped band as a week gap, set between two runs of rows.
-.tableSeparator {
-    grid-column: 1 / -1;
-    height: 12px;
-    background: repeating-linear-gradient(135deg, var(--surface-sunken) 0 6px, var(--surface-active) 6px 12px);
-    border-block: 1px solid var(--surface-stroke-muted);
-}
-
-.tableTreeCell {
-    composes: tableCell;
-
-    align-items: center;
-    padding-block: 0;
-}
-
-.treeBranch {
-    position: relative;
-    align-self: stretch;
-    flex-shrink: 0;
-    margin-right: 12px;
-}
-
-.tableTreeLines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: var(--surface-active);
-    stroke-width: 2;
-    stroke-linecap: round;
-    pointer-events: none;
-}
-
-@include mixin.tree-marker-classes(treeMarker);
-
-.treeMarker {
-    position: absolute;
-    top: 50%;
-    translate: 0 -50%;
-    z-index: 1;
-}
-
-.treeMarker.isToggle {
-    padding: 0;
-    cursor: pointer;
-    outline: 0;
-
-    @include mixin.focus-ring(2px);
-
-    @include mixin.hover {
-        opacity: .75;
-    }
-}
-
-.treeMarker.isToggle :global(svg) {
-    transition: rotate .2s var(--swift-out-curve);
-}
-
-.treeMarker.isToggle.isExpanded :global(svg) {
-    rotate: 90deg;
-}
-
-// The grip sits at the start of a cell, before its content. Its hover square is
-// wider than the icon, so it reaches into the padding and the icon itself lines
-// up with the cell's edge.
-.tableDragHandle {
-    display: flex;
-    height: 24px;
-    width: 24px;
-    flex-shrink: 0;
-    margin-block: 0;
-    margin-inline: -4px 11px;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    background: unset;
-    border: 0;
-    border-radius: var(--radius);
-    color: var(--foreground-subtle);
-    cursor: grab;
-    transition: var(--transition-default);
-    transition-property: background, color, mixin.focus-ring-transition-properties();
-
-    @include mixin.focus-ring(2px);
-
-    @include mixin.hover {
-        background: var(--surface-hover);
-        color: var(--foreground);
-    }
-
-    &:focus-visible {
-        color: var(--foreground);
-    }
-
-    &:active {
-        color: var(--foreground);
-        cursor: grabbing;
-    }
-
-    &.isGrabbed {
-        background: var(--surface-hover);
-        color: var(--primary-solid);
-    }
-}
-
-// The space after the grip matches the cell padding before it. In a tree cell
-// the marker already sits a few pixels into its branch, so less is added there.
-.tableDragHandleSpacer {
-    width: 16px;
-    flex-shrink: 0;
-    margin-inline-end: 15px;
-}
-
-// The slot stretches with the content next to the grip up to a number of lines, so the
-// grip centers on a thumbnail or a two-line name and stays with the first lines of
-// anything taller. It never gets shorter than the grip, so a single line keeps it in place.
-.tableDragHandleSlot {
-    display: flex;
-    align-self: stretch;
-    flex-shrink: 0;
-    max-height: max(24px, var(--flux-table-drag-handle-rows, 2) * 1lh);
-    align-items: center;
-}
-
-// A tree cell centers its content in the row, so the grip centers with it.
-.tableTreeCell > .tableDragHandleSlot {
-    align-self: center;
-}
-
-.tableTreeCell > .tableDragHandleSlot > .tableDragHandle {
-    margin-inline-end: 8px;
-}
-
-.tableTreeCell > .tableDragHandleSpacer {
-    margin-inline-end: 12px;
-}
-
-.tableRow[data-flux-table-dragging] > * {
-    opacity: .4;
-}
-
-.tableDropIndicator {
-    position: absolute;
-    inset-inline: 0;
-    height: 2px;
-    margin-top: -1px;
-    background: var(--primary-solid);
-    border-radius: var(--radius-full);
-    pointer-events: none;
-    z-index: 2;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tableDragHandle {
-        transition: none;
-    }
-}
-
-.tableEmpty {
-    display: flex;
-    padding: 45px 15px;
-    align-items: center;
-    justify-content: center;
-    color: var(--foreground-secondary);
-    text-align: center;
 }

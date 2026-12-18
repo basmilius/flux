@@ -1,22 +1,25 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.applicationHero {
-    display: flex;
-    align-items: center;
-    flex-flow: row;
-    gap: 18px;
-}
+@layer flux-component {
+    .applicationHero {
+        display: flex;
+        align-items: center;
+        flex-flow: row;
+        gap: 18px;
+    }
 
-.applicationHeroBody {
-    display: flex;
-    flex-flow: column;
-    flex-grow: 1;
-    gap: 6px;
-}
+    .applicationHeroBody {
+        display: flex;
+        flex-flow: column;
+        flex-grow: 1;
+        gap: 6px;
+    }
 
-.applicationHeroSubtitle {
-    @include mixin.text(xlarge);
+    .applicationHeroSubtitle {
+        @include mixin.text(xlarge);
 
-    margin: 0;
-    color: var(--foreground-secondary);
+        margin: 0;
+        color: var(--foreground-secondary);
+    }
 }

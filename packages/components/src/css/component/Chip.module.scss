@@ -1,43 +1,46 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.chip {
-    display: flex;
-    height: 30px;
-    padding: 0 9px;
-    align-items: center;
-    flex-grow: 0;
-    gap: 6px;
-    background: var(--gray-soft);
-    border: 1px solid var(--gray-border);
-    border-radius: var(--radius-full);
-    color: var(--foreground);
-    transition: var(--transition-default);
-    transition-property: background, border, color, mixin.focus-ring-transition-properties();
+@layer flux-component {
+    .chip {
+        display: flex;
+        height: 30px;
+        padding: 0 9px;
+        align-items: center;
+        flex-grow: 0;
+        gap: 6px;
+        background: var(--gray-soft);
+        border: 1px solid var(--gray-border);
+        border-radius: var(--radius-full);
+        color: var(--foreground);
+        transition: var(--transition-default);
+        transition-property: background, border, color, mixin.focus-ring-transition-properties();
 
-    &.isSelectable {
-        cursor: pointer;
+        &.isSelectable {
+            cursor: pointer;
 
-        @include mixin.focus-ring(2px);
+            @include mixin.focus-ring(2px);
 
-        @include mixin.hover {
-            background: var(--gray-soft-hover);
+            @include mixin.hover {
+                background: var(--gray-soft-hover);
+            }
         }
-    }
 
-    &.isSelected {
-        background: var(--primary-soft);
-        border-color: var(--primary-border);
-        color: var(--primary-text);
+        &.isSelected {
+            background: var(--primary-soft);
+            border-color: var(--primary-border);
+            color: var(--primary-text);
 
-        @include mixin.hover {
-            background: var(--primary-soft-hover);
+            @include mixin.hover {
+                background: var(--primary-soft-hover);
+            }
         }
-    }
 
-    :is(span) {
-        @include mixin.text(small);
+        :is(span) {
+            @include mixin.text(small);
 
-        font-weight: 500;
-        white-space: nowrap;
+            font-weight: 500;
+            white-space: nowrap;
+        }
     }
 }

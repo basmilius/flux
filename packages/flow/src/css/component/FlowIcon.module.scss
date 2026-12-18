@@ -1,28 +1,31 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-// A loading node keeps the exact 30x30 footprint of the boxed icon it replaces,
-// so the node's cached [data-flow-anchor] measurement stays valid. The element
-// selector outranks the spinner's own 1em sizing regardless of stylesheet order.
-svg.flowIconSpinner {
-    @include mixin.surface(var(--radius-full));
+@layer flux-component {
+    // A loading node keeps the exact 30x30 footprint of the boxed icon it replaces,
+    // so the node's cached [data-flow-anchor] measurement stays valid. The element
+    // selector outranks the spinner's own 1em sizing regardless of stylesheet order.
+    svg.flowIconSpinner {
+        @include mixin.surface(var(--radius-full));
 
-    --value: currentColor;
-    --track: rgb(from currentColor r g b / .1);
+        --value: currentColor;
+        --track: rgb(from currentColor r g b / .1);
 
-    flex: 0 0 auto;
-    box-sizing: border-box;
-    height: 30px;
-    width: 30px;
-    padding: 6px;
-    box-shadow: var(--shadow-sm);
-    color: var(--foreground);
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        height: 30px;
+        width: 30px;
+        padding: 6px;
+        box-shadow: var(--shadow-sm);
+        color: var(--foreground);
 
-    @each $-color in ('gray', 'primary', 'danger', 'info', 'success', 'warning') {
-        &[data-color='#{$-color}'] {
-            background: var(--#{$-color}-soft-hover);
-            border-color: transparent;
-            box-shadow: none;
-            color: var(--#{$-color}-text);
+        @each $-color in ('gray', 'primary', 'danger', 'info', 'success', 'warning') {
+            &[data-color='#{$-color}'] {
+                background: var(--#{$-color}-soft-hover);
+                border-color: transparent;
+                box-shadow: none;
+                color: var(--#{$-color}-text);
+            }
         }
     }
 }

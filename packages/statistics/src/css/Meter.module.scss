@@ -1,124 +1,127 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsMeter {
-    --color: var(--primary-solid);
-    --percentage: 0%;
+@layer flux-component {
+    .statisticsMeter {
+        --color: var(--primary-solid);
+        --percentage: 0%;
 
-    composes: statisticsStackable from './Core.module.scss';
+        composes: statisticsStackable from './Core.module.scss';
 
-    display: flex;
-    flex-flow: column;
-    gap: 9px;
-}
+        display: flex;
+        flex-flow: column;
+        gap: 9px;
+    }
 
-.statisticsMeterSmall {
-    composes: statisticsMeter;
+    .statisticsMeterSmall {
+        composes: statisticsMeter;
 
-    align-self: center;
-}
+        align-self: center;
+    }
 
-.statisticsMeterBar {
-    height: 6px;
-    background: var(--surface-sunken);
-    border-radius: var(--radius);
-    contain: paint;
-}
+    .statisticsMeterBar {
+        height: 6px;
+        background: var(--surface-sunken);
+        border-radius: var(--radius);
+        contain: paint;
+    }
 
-.statisticsMeterBarValue {
-    height: inherit;
-    width: var(--percentage);
-    background: var(--color);
-    border-radius: inherit;
-}
-
-.statisticsMeterBlocks {
-    display: flex;
-    flex-flow: row nowrap;
-    gap: 3px;
-    contain: paint;
-}
-
-.statisticsMeterBlock {
-    flex: 0 0 auto;
-    width: 6px;
-    height: 21px;
-    background: var(--surface-sunken);
-    border-radius: 3px;
-
-    &.isFilled {
+    .statisticsMeterBarValue {
+        height: inherit;
+        width: var(--percentage);
         background: var(--color);
+        border-radius: inherit;
     }
-}
 
-.statisticsMeterFooter {
-    @include mixin.text(small);
-
-    color: var(--foreground-secondary);
-}
-
-.statisticsMeterHeader {
-    display: grid;
-    gap: 6px 12px;
-    grid-template-areas: "title value" "sub-title tip";
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
-    // Normalizes four font-sizes onto one line box so the grid rows align.
-    line-height: var(--line-height-xsmall);
-    vertical-align: middle;
-
-    &:has(> .statisticsMeterHeaderIcon) {
-        grid-template-areas: "icon title value" "icon sub-title tip";
-        grid-template-columns: auto 1fr auto;
+    .statisticsMeterBlocks {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 3px;
+        contain: paint;
     }
-}
 
-.statisticsMeterHeaderIcon {
-    margin-top: 1px;
-    grid-area: icon;
-    color: var(--color);
-}
+    .statisticsMeterBlock {
+        flex: 0 0 auto;
+        width: 6px;
+        height: 21px;
+        background: var(--surface-sunken);
+        border-radius: 3px;
 
-.statisticsMeterHeaderTitle {
-    grid-area: title;
-    color: var(--foreground);
-    font-size: var(--font-size-default);
-    font-weight: 700;
-}
+        &.isFilled {
+            background: var(--color);
+        }
+    }
 
-.statisticsMeterHeaderSubTitle {
-    grid-area: sub-title;
-    color: var(--foreground);
-    font-size: var(--font-size-small);
-}
+    .statisticsMeterFooter {
+        @include mixin.text(small);
 
-.statisticsMeterHeaderValue {
-    grid-area: value;
-    justify-self: end;
-    color: var(--foreground-prominent);
-    font-size: var(--font-size-large);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
+        color: var(--foreground-secondary);
+    }
 
-.statisticsMeterHeaderTip {
-    grid-area: tip;
-    justify-self: end;
-    color: var(--foreground-secondary);
-    font-size: var(--font-size-xsmall);
-}
+    .statisticsMeterHeader {
+        display: grid;
+        gap: 6px 12px;
+        grid-template-areas: "title value" "sub-title tip";
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        // Normalizes four font-sizes onto one line box so the grid rows align.
+        line-height: var(--line-height-xsmall);
+        vertical-align: middle;
 
-.statisticsMeterSmall .statisticsMeterHeader {
-    grid-template-areas: "value tip";
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto;
-}
+        &:has(> .statisticsMeterHeaderIcon) {
+            grid-template-areas: "icon title value" "icon sub-title tip";
+            grid-template-columns: auto 1fr auto;
+        }
+    }
 
-.statisticsMeterSmall .statisticsMeterHeaderValue {
-    justify-self: unset;
-    font-size: var(--font-size-small);
-    font-weight: 600;
-}
+    .statisticsMeterHeaderIcon {
+        margin-top: 1px;
+        grid-area: icon;
+        color: var(--color);
+    }
 
-:local(.tableCell) .statisticsMeterSmall {
-    width: 180px;
+    .statisticsMeterHeaderTitle {
+        grid-area: title;
+        color: var(--foreground);
+        font-size: var(--font-size-default);
+        font-weight: 700;
+    }
+
+    .statisticsMeterHeaderSubTitle {
+        grid-area: sub-title;
+        color: var(--foreground);
+        font-size: var(--font-size-small);
+    }
+
+    .statisticsMeterHeaderValue {
+        grid-area: value;
+        justify-self: end;
+        color: var(--foreground-prominent);
+        font-size: var(--font-size-large);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .statisticsMeterHeaderTip {
+        grid-area: tip;
+        justify-self: end;
+        color: var(--foreground-secondary);
+        font-size: var(--font-size-xsmall);
+    }
+
+    .statisticsMeterSmall .statisticsMeterHeader {
+        grid-template-areas: "value tip";
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto;
+    }
+
+    .statisticsMeterSmall .statisticsMeterHeaderValue {
+        justify-self: unset;
+        font-size: var(--font-size-small);
+        font-weight: 600;
+    }
+
+    :local(.tableCell) .statisticsMeterSmall {
+        width: 180px;
+    }
 }

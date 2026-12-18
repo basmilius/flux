@@ -1,46 +1,49 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.detailsTable {
-    composes: statisticsStackable from './Core.module.scss';
+@layer flux-component {
+    .detailsTable {
+        composes: statisticsStackable from './Core.module.scss';
 
-    display: flex;
-    flex-flow: column;
-    gap: 6px;
-}
-
-.detailsTableRow {
-    // 24px keeps the row a 30px hover target; small's own 21px would shrink it.
-    @include mixin.text(small, $line-height: var(--line-height-default));
-
-    display: flex;
-    margin: -3px -6px;
-    padding: 3px 6px;
-    color: var(--foreground-secondary);
-    border-radius: var(--radius-half);
-
-    @include mixin.hover {
-        background: var(--surface-hover);
+        display: flex;
+        flex-flow: column;
+        gap: 6px;
     }
-}
 
-.detailsTableRowLabel {
-    flex-grow: 1;
-    font-weight: 500;
-}
+    .detailsTableRow {
+        // 24px keeps the row a 30px hover target; small's own 21px would shrink it.
+        @include mixin.text(small, $line-height: var(--line-height-default));
 
-.detailsTableRowValue {
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
+        display: flex;
+        margin: -3px -6px;
+        padding: 3px 6px;
+        color: var(--foreground-secondary);
+        border-radius: var(--radius-half);
 
-.detailsTableRows {
-    display: flex;
-    flex-flow: column;
-    gap: 3px;
-}
+        @include mixin.hover {
+            background: var(--surface-hover);
+        }
+    }
 
-.detailsTableTitle {
-    @include mixin.text(default);
+    .detailsTableRowLabel {
+        flex-grow: 1;
+        font-weight: 500;
+    }
 
-    font-weight: 600;
+    .detailsTableRowValue {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+    }
+
+    .detailsTableRows {
+        display: flex;
+        flex-flow: column;
+        gap: 3px;
+    }
+
+    .detailsTableTitle {
+        @include mixin.text(default);
+
+        font-weight: 600;
+    }
 }

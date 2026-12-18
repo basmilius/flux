@@ -1,287 +1,290 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.kanban {
-    position: relative;
-    display: grid;
-    flex-grow: 1;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(300px, 1fr);
-    grid-template-rows: auto 1fr auto;
-    gap: 0 15px;
-    overflow-x: auto;
-}
-
-.kanbanLiveRegion {
-    position: absolute;
-    grid-row: 1;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    clip: rect(0, 0, 0, 0);
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-.kanbanColumn {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 2;
-    min-width: 0;
-    background: var(--surface-canvas);
-    border: 1px solid var(--surface-stroke);
-    border-radius: var(--radius);
-    outline: 2px dashed transparent;
-    outline-offset: -2px;
-    overflow: hidden;
-    transition: 210ms var(--swift-out-curve);
-    transition-property: background, border, outline-color, opacity, z-index;
-    z-index: 0;
-
-    &.isOver {
-        background: var(--primary-soft);
-        border-color: var(--primary-border);
-        outline-color: var(--primary-solid);
-        z-index: 1;
-    }
-}
-
-.kanbanColumn.isColumnDragging {
-    opacity: .4;
-}
-
-.kanbanColumn.isColumnDropBefore {
-    box-shadow: -3px 0 0 var(--primary-solid);
-}
-
-.kanbanColumnHeader {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 12px 12px 0;
-
-    @include mixin.focus-ring(-2);
-}
-
-.kanbanColumnHeaderCaption {
-    display: flex;
-    padding-left: 9px;
-    align-items: center;
-    gap: 9px;
-
-    :local(.icon) {
-        font-size: 16px;
+@layer flux-component {
+    .kanban {
+        position: relative;
+        display: grid;
+        flex-grow: 1;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(300px, 1fr);
+        grid-template-rows: auto 1fr auto;
+        gap: 0 15px;
+        overflow-x: auto;
     }
 
-    :global(span) {
-        font-weight: 500;
-    }
-}
-
-.kanbanColumn.isReorderable .kanbanColumnHeader {
-    cursor: grab;
-}
-
-.kanbanColumn.isReorderable .kanbanColumnHeader:active {
-    cursor: grabbing;
-}
-
-.kanbanColumnBody {
-    position: relative;
-    display: flex;
-    flex-flow: column;
-    gap: 12px;
-    padding: 12px;
-    min-height: 60px;
-    flex: 1;
-    overflow-y: auto;
-    transition: background 180ms var(--swift-out-curve);
-}
-
-.kanbanColumn.isOver.isDropDisallowed .kanbanColumnBody {
-    background: var(--danger-soft);
-    cursor: not-allowed;
-}
-
-.kanban.isBoardDragging .kanbanColumn:not(.isOver):not(.isDisabled) .kanbanColumnBody {
-    background: color-mix(in srgb, var(--primary-soft) 30%, transparent);
-}
-
-.kanbanColumn.isDisabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.kanbanColumn.isDisabled .kanbanColumnBody {
-    pointer-events: none;
-}
-
-.kanbanColumnEmpty {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    color: var(--foreground-secondary);
-    text-align: center;
-}
-
-.kanbanColumnFooter {
-    padding: 9px 15px;
-    border-top: 1px solid var(--surface-stroke);
-}
-
-.kanbanDropIndicator {
-    position: absolute;
-    top: -2px;
-    inset-inline: 15px;
-    height: 2px;
-    border-radius: 999px;
-    background: var(--primary-solid);
-    opacity: 0;
-    pointer-events: none;
-    transition: 300ms var(--swift-out-curve);
-    transition-property: background, opacity;
-    will-change: transform;
-}
-
-.kanbanDropIndicator.isVisible {
-    opacity: 1;
-}
-
-.kanbanDropIndicator.isDisallowed {
-    background: var(--danger-solid);
-}
-
-.kanbanItem {
-    position: relative;
-    display: block;
-    background: transparent;
-    border: 0;
-    cursor: grab;
-    scroll-margin: 9px;
-    transition: opacity 180ms var(--swift-out-curve), transform 180ms var(--swift-out-curve);
-    user-select: none;
-
-    @include mixin.focus-ring(2);
-
-    &:active {
-        cursor: grabbing;
+    .kanbanLiveRegion {
+        position: absolute;
+        grid-row: 1;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        clip: rect(0, 0, 0, 0);
+        overflow: hidden;
+        white-space: nowrap;
     }
 
-    &.isDragging {
+    .kanbanColumn {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+        min-width: 0;
+        background: var(--surface-canvas);
+        border: 1px solid var(--surface-stroke);
+        border-radius: var(--radius);
+        outline: 2px dashed transparent;
+        outline-offset: -2px;
+        overflow: hidden;
+        transition: 210ms var(--swift-out-curve);
+        transition-property: background, border, outline-color, opacity, z-index;
+        z-index: 0;
+
+        &.isOver {
+            background: var(--primary-soft);
+            border-color: var(--primary-border);
+            outline-color: var(--primary-solid);
+            z-index: 1;
+        }
+    }
+
+    .kanbanColumn.isColumnDragging {
         opacity: .4;
+    }
+
+    .kanbanColumn.isColumnDropBefore {
+        box-shadow: -3px 0 0 var(--primary-solid);
+    }
+
+    .kanbanColumnHeader {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 12px 0;
+
+        @include mixin.focus-ring(-2);
+    }
+
+    .kanbanColumnHeaderCaption {
+        display: flex;
+        padding-left: 9px;
+        align-items: center;
+        gap: 9px;
+
+        :local(.icon) {
+            font-size: 16px;
+        }
+
+        :global(span) {
+            font-weight: 500;
+        }
+    }
+
+    .kanbanColumn.isReorderable .kanbanColumnHeader {
+        cursor: grab;
+    }
+
+    .kanbanColumn.isReorderable .kanbanColumnHeader:active {
         cursor: grabbing;
     }
 
-    &.isGrabbed {
-        transform: scale(1.04);
-        outline: 2px solid var(--primary-solid);
-        outline-offset: 2px;
-        z-index: 1;
+    .kanbanColumnBody {
+        position: relative;
+        display: flex;
+        flex-flow: column;
+        gap: 12px;
+        padding: 12px;
+        min-height: 60px;
+        flex: 1;
+        overflow-y: auto;
+        transition: background 180ms var(--swift-out-curve);
     }
-}
 
-.kanbanItem.isDisabled {
-    cursor: not-allowed;
-    opacity: .6;
-
-    &:active {
+    .kanbanColumn.isOver.isDropDisallowed .kanbanColumnBody {
+        background: var(--danger-soft);
         cursor: not-allowed;
     }
-}
 
-/* region swimlanes */
-
-.kanban:has(> .kanbanSwimlane) {
-    grid-auto-flow: row;
-    grid-template-rows: none;
-    grid-template-columns: repeat(var(--flux-kanban-columns, 1), minmax(300px, 1fr));
-    align-content: start;
-    gap: 15px;
-    overflow: auto;
-}
-
-.kanban:has(> .kanbanSwimlane) .kanbanColumn {
-    grid-row: auto;
-    grid-template-rows: auto 1fr auto;
-}
-
-.kanbanSwimlane {
-    display: contents;
-}
-
-.kanbanSwimlaneHeader {
-    display: flex;
-    align-items: center;
-    grid-column: 1 / -1;
-    background: var(--intent-soft);
-    border-radius: var(--radius);
-}
-
-.kanbanSwimlaneCaption {
-    position: sticky;
-    display: flex;
-    inset-inline-start: 0;
-    align-items: center;
-    gap: 9px;
-    padding: 6px 12px;
-}
-
-.kanbanSwimlaneToggle {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: var(--radius);
-    color: var(--intent-text);
-    cursor: pointer;
-
-    @include mixin.focus-ring(2);
-}
-
-.kanbanSwimlaneLabel {
-    font-weight: 500;
-}
-
-.kanbanSwimlaneChevron {
-    transition: rotate 210ms var(--swift-out-curve);
-
-    &.isExpanded {
-        rotate: 90deg;
+    .kanban.isBoardDragging .kanbanColumn:not(.isOver):not(.isDisabled) .kanbanColumnBody {
+        background: color-mix(in srgb, var(--primary-soft) 30%, transparent);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
+    .kanbanColumn.isDisabled {
+        opacity: .6;
+        cursor: not-allowed;
     }
+
+    .kanbanColumn.isDisabled .kanbanColumnBody {
+        pointer-events: none;
+    }
+
+    .kanbanColumnEmpty {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        color: var(--foreground-secondary);
+        text-align: center;
+    }
+
+    .kanbanColumnFooter {
+        padding: 9px 15px;
+        border-top: 1px solid var(--surface-stroke);
+    }
+
+    .kanbanDropIndicator {
+        position: absolute;
+        top: -2px;
+        inset-inline: 15px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--primary-solid);
+        opacity: 0;
+        pointer-events: none;
+        transition: 300ms var(--swift-out-curve);
+        transition-property: background, opacity;
+        will-change: transform;
+    }
+
+    .kanbanDropIndicator.isVisible {
+        opacity: 1;
+    }
+
+    .kanbanDropIndicator.isDisallowed {
+        background: var(--danger-solid);
+    }
+
+    .kanbanItem {
+        position: relative;
+        display: block;
+        background: transparent;
+        border: 0;
+        cursor: grab;
+        scroll-margin: 9px;
+        transition: opacity 180ms var(--swift-out-curve), transform 180ms var(--swift-out-curve);
+        user-select: none;
+
+        @include mixin.focus-ring(2);
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        &.isDragging {
+            opacity: .4;
+            cursor: grabbing;
+        }
+
+        &.isGrabbed {
+            transform: scale(1.04);
+            outline: 2px solid var(--primary-solid);
+            outline-offset: 2px;
+            z-index: 1;
+        }
+    }
+
+    .kanbanItem.isDisabled {
+        cursor: not-allowed;
+        opacity: .6;
+
+        &:active {
+            cursor: not-allowed;
+        }
+    }
+
+    /* region swimlanes */
+
+    .kanban:has(> .kanbanSwimlane) {
+        grid-auto-flow: row;
+        grid-template-rows: none;
+        grid-template-columns: repeat(var(--flux-kanban-columns, 1), minmax(300px, 1fr));
+        align-content: start;
+        gap: 15px;
+        overflow: auto;
+    }
+
+    .kanban:has(> .kanbanSwimlane) .kanbanColumn {
+        grid-row: auto;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .kanbanSwimlane {
+        display: contents;
+    }
+
+    .kanbanSwimlaneHeader {
+        display: flex;
+        align-items: center;
+        grid-column: 1 / -1;
+        background: var(--intent-soft);
+        border-radius: var(--radius);
+    }
+
+    .kanbanSwimlaneCaption {
+        position: sticky;
+        display: flex;
+        inset-inline-start: 0;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 12px;
+    }
+
+    .kanbanSwimlaneToggle {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius);
+        color: var(--intent-text);
+        cursor: pointer;
+
+        @include mixin.focus-ring(2);
+    }
+
+    .kanbanSwimlaneLabel {
+        font-weight: 500;
+    }
+
+    .kanbanSwimlaneChevron {
+        transition: rotate 210ms var(--swift-out-curve);
+
+        &.isExpanded {
+            rotate: 90deg;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    .kanbanSwimlane.isCollapsed .kanbanColumn {
+        display: none;
+    }
+
+    .kanban > .kanbanSwimlane:not(:first-child) .kanbanColumnHeader {
+        display: none;
+    }
+
+    .kanban > .kanbanSwimlane:first-child.isCollapsed .kanbanColumn {
+        display: grid;
+    }
+
+    .kanban > .kanbanSwimlane:first-child.isCollapsed .kanbanColumnHeader {
+        padding-bottom: 12px;
+    }
+
+    .kanban > .kanbanSwimlane:first-child.isCollapsed :is(.kanbanColumnBody, .kanbanColumnFooter) {
+        display: none;
+    }
+
+    @include mixin.color-variants(kanbanSwimlane) using ($color) {
+        composes: kanbanSwimlane;
+
+        @include mixin.intent($color);
+    }
+
+    /* endregion */
 }
-
-.kanbanSwimlane.isCollapsed .kanbanColumn {
-    display: none;
-}
-
-.kanban > .kanbanSwimlane:not(:first-child) .kanbanColumnHeader {
-    display: none;
-}
-
-.kanban > .kanbanSwimlane:first-child.isCollapsed .kanbanColumn {
-    display: grid;
-}
-
-.kanban > .kanbanSwimlane:first-child.isCollapsed .kanbanColumnHeader {
-    padding-bottom: 12px;
-}
-
-.kanban > .kanbanSwimlane:first-child.isCollapsed :is(.kanbanColumnBody, .kanbanColumnFooter) {
-    display: none;
-}
-
-@include mixin.color-variants(kanbanSwimlane) using ($color) {
-    composes: kanbanSwimlane;
-
-    @include mixin.intent($color);
-}
-
-/* endregion */

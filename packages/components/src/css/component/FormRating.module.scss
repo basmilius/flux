@@ -1,58 +1,61 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.formRating {
-    --rating-star: var(--palette-warning-400);
+@layer flux-component {
+    .formRating {
+        --rating-star: var(--palette-warning-400);
 
-    display: inline-flex;
-    gap: 3px;
-    font-size: 24px;
-    line-height: 1;
-    border-radius: var(--radius-half);
+        display: inline-flex;
+        gap: 3px;
+        font-size: 24px;
+        line-height: 1;
+        border-radius: var(--radius-half);
 
-    @include mixin.focus-ring(4px);
+        @include mixin.focus-ring(4px);
 
-    &.isDisabled {
-        .formRatingStar {
-            cursor: not-allowed;
-        }
+        &.isDisabled {
+            .formRatingStar {
+                cursor: not-allowed;
+            }
 
-        .formRatingStarEmpty {
-            color: var(--surface-stroke);
-        }
+            .formRatingStarEmpty {
+                color: var(--surface-stroke);
+            }
 
-        .formRatingStarFull {
-            color: color-mix(in srgb, var(--rating-star) 40%, var(--surface));
+            .formRatingStarFull {
+                color: color-mix(in srgb, var(--rating-star) 40%, var(--surface));
+            }
         }
     }
-}
 
-.formRatingStar {
-    position: relative;
-    display: inline-flex;
-    padding: 0;
-    border: 0;
-    background: none;
-    line-height: 0;
-    cursor: pointer;
+    .formRatingStar {
+        position: relative;
+        display: inline-flex;
+        padding: 0;
+        border: 0;
+        background: none;
+        line-height: 0;
+        cursor: pointer;
 
-    &:disabled {
-        cursor: default;
+        &:disabled {
+            cursor: default;
+        }
     }
-}
 
-.formRatingStarEmpty {
-    color: var(--surface-stroke-hover);
-}
+    .formRatingStarEmpty {
+        color: var(--surface-stroke-hover);
+    }
 
-.formRatingStarFull {
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    color: var(--rating-star);
-    clip-path: inset(0 calc((1 - var(--fill, 0)) * 100%) 0 0);
-    pointer-events: none;
-}
+    .formRatingStarFull {
+        position: absolute;
+        inset-block: 0;
+        left: 0;
+        color: var(--rating-star);
+        clip-path: inset(0 calc((1 - var(--fill, 0)) * 100%) 0 0);
+        pointer-events: none;
+    }
 
-.formRating.isInvalid .formRatingStarEmpty {
-    color: var(--danger-border);
+    .formRating.isInvalid .formRatingStarEmpty {
+        color: var(--danger-border);
+    }
 }

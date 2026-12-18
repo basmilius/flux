@@ -1,34 +1,38 @@
-.flowCardSurface {
-    width: 300px;
-    transition: border-color 240ms var(--swift-out-curve), box-shadow 240ms var(--swift-out-curve);
-}
+@use '~flux/components/css/layers';
 
-.flowCardSurface.isActive {
-    border-color: var(--primary-solid);
-    box-shadow: 0 0 0 1px var(--primary-solid), var(--shadow-sm);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer flux-component {
     .flowCardSurface {
-        transition: none;
+        width: 300px;
+        transition: border-color 240ms var(--swift-out-curve), box-shadow 240ms var(--swift-out-curve);
     }
-}
 
-.flowCardSurface .flowCardHeader {
-    padding: var(--pane-padding) var(--pane-padding) 0;
+    .flowCardSurface.isActive {
+        border-color: var(--primary-solid);
+        box-shadow: 0 0 0 1px var(--primary-solid), var(--shadow-sm);
+    }
 
-    &:not(:has(+ .flowCardBody)) {
+    @media (prefers-reduced-motion: reduce) {
+        .flowCardSurface {
+            transition: none;
+        }
+    }
+
+    .flowCardSurface .flowCardHeader {
+        padding: var(--pane-padding) var(--pane-padding) 0;
+
+        &:not(:has(+ .flowCardBody)) {
+            padding: var(--pane-padding);
+        }
+    }
+
+    .flowCardSurface .flowCardBody {
+        display: flex;
+        padding: var(--pane-padding);
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .flowCardSurface .flowCardFooter {
         padding: var(--pane-padding);
     }
-}
-
-.flowCardSurface .flowCardBody {
-    display: flex;
-    padding: var(--pane-padding);
-    flex-direction: column;
-    gap: 9px;
-}
-
-.flowCardSurface .flowCardFooter {
-    padding: var(--pane-padding);
 }

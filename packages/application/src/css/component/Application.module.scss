@@ -15,83 +15,85 @@
     }
 }
 
-.application {
-    position: relative;
-    display: flex;
-    background: var(--application-surface);
-    transition: padding var(--application-duration) var(--swift-out-curve);
-    transition-property: padding-left, padding-right;
+@layer flux-component {
+    .application {
+        position: relative;
+        display: flex;
+        background: var(--application-surface);
+        transition: padding var(--application-duration) var(--swift-out-curve);
+        transition-property: padding-left, padding-right;
 
-    &:has(> .applicationSide:not([data-collapsed])) {
-        padding-right: var(--application-side-width);
-    }
-}
-
-.applicationBody {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    min-height: var(--application-height);
-    flex-flow: column;
-    flex-grow: 1;
-
-    &:has(> .applicationContentBounded),
-    &:has(> .applicationContentFull > :is(.calendar, .table)) {
-        max-height: var(--application-height);
-    }
-}
-
-.applicationMenuBackdrop {
-    position: fixed;
-    display: none;
-    inset: 0;
-    height: var(--application-height);
-    padding: 0;
-    border: 0;
-    background: var(--overlay);
-    backdrop-filter: blur(3px) saturate(180%);
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: background, backdrop-filter, opacity, visibility;
-    z-index: 1900;
-}
-
-@include mixin.breakpoint-up(lg) {
-    .application:has(> .applicationMenu) {
-        padding-left: var(--application-menu-width);
+        &:has(> .applicationSide:not([data-collapsed])) {
+            padding-right: var(--application-side-width);
+        }
     }
 
-    .application:has(> .applicationMenu[data-collapsed][data-collapsible]) {
-        padding-left: var(--application-menu-width-collapsed);
-    }
-}
+    .applicationBody {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        min-height: var(--application-height);
+        flex-flow: column;
+        flex-grow: 1;
 
-@include mixin.breakpoint-down(lg) {
-    .application:has(> .applicationSide:not([data-collapsed])) {
-        padding-right: 0;
+        &:has(> .applicationContentBounded),
+        &:has(> .applicationContentFull > :is(.calendar, .table)) {
+            max-height: var(--application-height);
+        }
     }
-}
-
-@include mixin.breakpoint-down(md) {
 
     .applicationMenuBackdrop {
-        display: block;
+        position: fixed;
+        display: none;
+        inset: 0;
+        height: var(--application-height);
+        padding: 0;
+        border: 0;
+        background: var(--overlay);
+        backdrop-filter: blur(3px) saturate(180%);
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: background, backdrop-filter, opacity, visibility;
+        z-index: 1900;
     }
 
-    .application:has(> .applicationMenu:not([data-open])) .applicationMenuBackdrop {
-        visibility: hidden;
-        pointer-events: none;
-        opacity: 0;
+    @include mixin.breakpoint-up(lg) {
+        .application:has(> .applicationMenu) {
+            padding-left: var(--application-menu-width);
+        }
+
+        .application:has(> .applicationMenu[data-collapsed][data-collapsible]) {
+            padding-left: var(--application-menu-width-collapsed);
+        }
     }
 
-    html[data-application-menu-open],
-    html[data-application-menu-open] body {
-        overflow: hidden;
-        overscroll-behavior: contain;
+    @include mixin.breakpoint-down(lg) {
+        .application:has(> .applicationSide:not([data-collapsed])) {
+            padding-right: 0;
+        }
     }
-}
 
-html:not([data-application-ready]) .application,
-html[data-application-resizing] .application,
-html[data-application-resizing] .applicationMenuBackdrop {
-    transition: none;
+    @include mixin.breakpoint-down(md) {
+
+        .applicationMenuBackdrop {
+            display: block;
+        }
+
+        .application:has(> .applicationMenu:not([data-open])) .applicationMenuBackdrop {
+            visibility: hidden;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        html[data-application-menu-open],
+        html[data-application-menu-open] body {
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+    }
+
+    html:not([data-application-ready]) .application,
+    html[data-application-resizing] .application,
+    html[data-application-resizing] .applicationMenuBackdrop {
+        transition: none;
+    }
 }

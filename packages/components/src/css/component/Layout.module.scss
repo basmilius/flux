@@ -1,26 +1,29 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.aspectRatio {
-    position: relative;
-    flex-shrink: 0;
+@layer flux-component {
+    .aspectRatio {
+        position: relative;
+        flex-shrink: 0;
 
-    > * {
-        position: absolute;
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-        object-position: center;
+        > * {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
     }
-}
 
-.container {
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-    width: 100%;
+    .container {
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+        width: 100%;
 
-    @include mixin.breakpoint-max-widths;
-}
+        @include mixin.breakpoint-max-widths;
+    }
 
-.spacer {
-    flex-grow: 1;
+    .spacer {
+        flex-grow: 1;
+    }
 }

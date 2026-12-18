@@ -1,391 +1,394 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.applicationMenu {
-    --surface-current: var(--application-menu-surface);
+@layer flux-component {
+    .applicationMenu {
+        --surface-current: var(--application-menu-surface);
 
-    position: fixed;
-    display: flex;
-    top: 0;
-    left: 0;
-    height: var(--application-height);
-    width: var(--application-menu-width);
-    flex-flow: column;
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: translate, width;
-    background: var(--surface-current);
-    border-right: 1px solid var(--application-menu-surface-stroke);
-    overflow: hidden;
-    z-index: 500;
-}
-
-.applicationMenuFooter,
-.applicationMenuHeader,
-.applicationMenuPanel {
-    padding: 12px;
-    gap: 12px;
-}
-
-.applicationMenuFooter,
-.applicationMenuHeader {
-    position: relative;
-    background: var(--application-menu-surface);
-    z-index: 1;
-
-    &::before {
-        position: absolute;
-        inset-inline: 0;
-        height: 18px;
-        width: 100%;
-        content: '';
-        pointer-events: none;
+        position: fixed;
+        display: flex;
+        top: 0;
+        left: 0;
+        height: var(--application-height);
+        width: var(--application-menu-width);
+        flex-flow: column;
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: translate, width;
+        background: var(--surface-current);
+        border-right: 1px solid var(--application-menu-surface-stroke);
+        overflow: hidden;
+        z-index: 500;
     }
-}
 
-.applicationMenuFooter {
-    max-height: 50vh;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: max-height, opacity, padding-top, padding-bottom;
+    .applicationMenuFooter,
+    .applicationMenuHeader,
+    .applicationMenuPanel {
+        padding: 12px;
+        gap: 12px;
+    }
 
-    &::before {
-        bottom: 100%;
-        background: linear-gradient(to top, var(--application-menu-surface), transparent);
+    .applicationMenuFooter,
+    .applicationMenuHeader {
+        position: relative;
+        background: var(--application-menu-surface);
+        z-index: 1;
+
+        &::before {
+            position: absolute;
+            inset-inline: 0;
+            height: 18px;
+            width: 100%;
+            content: '';
+            pointer-events: none;
+        }
+    }
+
+    .applicationMenuFooter {
+        max-height: 50vh;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: max-height, opacity, padding-top, padding-bottom;
+
+        &::before {
+            bottom: 100%;
+            background: linear-gradient(to top, var(--application-menu-surface), transparent);
+            transition: opacity var(--application-duration) var(--swift-out-curve);
+        }
+    }
+
+    .applicationMenuHeader {
+        padding-top: max(12px, env(safe-area-inset-top));
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--application-menu-surface-stroke);
+        overflow: hidden;
+        transition: height var(--application-duration) var(--swift-out-curve);
+
+        &::before {
+            top: calc(100% + 1px);
+            background: linear-gradient(to bottom, var(--application-menu-surface), transparent);
+        }
+    }
+
+    .applicationMenuStage {
+        position: relative;
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+
+    .applicationMenuTrack {
+        display: flex;
+        flex-flow: row nowrap;
+        height: 100%;
+        transform: translateX(calc(var(--view-index, 0) * -100%));
+        transition: transform var(--application-duration) var(--swift-out-curve);
+        will-change: transform;
+    }
+
+    .applicationMenuPanel {
+        display: flex;
+        flex: 0 0 100%;
+        flex-flow: column;
+        width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .applicationMenuPanelEnterActive,
+    .applicationMenuPanelEnterFrom,
+    .applicationMenuPanelLeaveActive,
+    .applicationMenuPanelLeaveTo {
         transition: opacity var(--application-duration) var(--swift-out-curve);
     }
-}
 
-.applicationMenuHeader {
-    padding-top: max(12px, env(safe-area-inset-top));
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--application-menu-surface-stroke);
-    overflow: hidden;
-    transition: height var(--application-duration) var(--swift-out-curve);
-
-    &::before {
-        top: calc(100% + 1px);
-        background: linear-gradient(to bottom, var(--application-menu-surface), transparent);
+    .applicationMenuPanelLeaveActive {
+        pointer-events: none;
     }
-}
 
-.applicationMenuStage {
-    position: relative;
-    min-height: 0;
-    flex: 1 1 auto;
-    overflow: hidden;
-}
+    .applicationMenu :local(.divider) {
+        margin: 3px 12px;
+    }
 
-.applicationMenuTrack {
-    display: flex;
-    flex-flow: row nowrap;
-    height: 100%;
-    transform: translateX(calc(var(--view-index, 0) * -100%));
-    transition: transform var(--application-duration) var(--swift-out-curve);
-    will-change: transform;
-}
+    .applicationMenu :local(.dividerContent)::before,
+    .applicationMenu :local(.dividerContent)::after,
+    .applicationMenu :local(.dividerLine) {
+        background: var(--application-menu-surface-stroke);
+    }
 
-.applicationMenuPanel {
-    display: flex;
-    flex: 0 0 100%;
-    flex-flow: column;
-    width: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-}
+    .applicationMenu :local(.menuSubHeader) {
+        height: auto;
+        overflow: hidden;
+        interpolate-size: allow-keywords;
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: height, margin, opacity, padding, visibility;
+    }
 
-.applicationMenuPanelEnterActive,
-.applicationMenuPanelEnterFrom,
-.applicationMenuPanelLeaveActive,
-.applicationMenuPanelLeaveTo {
-    transition: opacity var(--application-duration) var(--swift-out-curve);
-}
+    .applicationMenu :local(.menuItem) {
+        position: relative;
 
-.applicationMenuPanelLeaveActive {
-    pointer-events: none;
-}
+        @include mixin.hover {
+            background: var(--ink-hover);
+        }
 
-.applicationMenu :local(.divider) {
-    margin: 3px 12px;
-}
+        &.menuFlyoutTriggerOpen {
+            background: var(--ink-hover);
+        }
 
-.applicationMenu :local(.dividerContent)::before,
-.applicationMenu :local(.dividerContent)::after,
-.applicationMenu :local(.dividerLine) {
-    background: var(--application-menu-surface-stroke);
-}
+        &:active {
+            background: var(--ink-active);
+        }
 
-.applicationMenu :local(.menuSubHeader) {
-    height: auto;
-    overflow: hidden;
-    interpolate-size: allow-keywords;
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: height, margin, opacity, padding, visibility;
-}
+        &::before {
+            position: absolute;
+            display: block;
+            content: '';
+            top: 50%;
+            right: 0;
+            height: 1em;
+            width: 3px;
+            background: var(--foreground-secondary);
+            border-radius: var(--radius);
+            opacity: 0;
+            transition: 300ms var(--swift-out-curve);
+            transition-property: height, opacity;
+            translate: 8px -50%;
+        }
+    }
 
-.applicationMenu :local(.menuItem) {
-    position: relative;
+    .applicationMenu :local(.menuItemIcon) {
+        color: var(--foreground-secondary);
+    }
 
-    @include mixin.hover {
+    .applicationMenu :local(.menuItemLabel) {
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: filter, opacity, translate;
+        white-space: nowrap;
+    }
+
+    .applicationMenu :local(.menuItemActive) {
         background: var(--ink-hover);
+        color: var(--foreground-prominent);
+
+        &::before {
+            height: var(--line-height-default);
+            opacity: 1;
+        }
     }
 
-    &.menuFlyoutTriggerOpen {
+    .applicationMenu :local(.menuItemActive) :local(.menuItemIcon) {
+        color: var(--foreground);
+    }
+
+    .applicationMenu :local(.menuItemActive) :local(.menuItemLabel) {
+        font-weight: 500;
+    }
+
+    .applicationMenu :local(.menuItemHighlighted) {
         background: var(--ink-hover);
-    }
-
-    &:active {
-        background: var(--ink-active);
-    }
-
-    &::before {
-        position: absolute;
-        display: block;
-        content: '';
-        top: 50%;
-        right: 0;
-        height: 1em;
-        width: 3px;
-        background: var(--foreground-secondary);
-        border-radius: var(--radius);
-        opacity: 0;
-        transition: 300ms var(--swift-out-curve);
-        transition-property: height, opacity;
-        translate: 8px -50%;
-    }
-}
-
-.applicationMenu :local(.menuItemIcon) {
-    color: var(--foreground-secondary);
-}
-
-.applicationMenu :local(.menuItemLabel) {
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: filter, opacity, translate;
-    white-space: nowrap;
-}
-
-.applicationMenu :local(.menuItemActive) {
-    background: var(--ink-hover);
-    color: var(--foreground-prominent);
-
-    &::before {
-        height: var(--line-height-default);
-        opacity: 1;
-    }
-}
-
-.applicationMenu :local(.menuItemActive) :local(.menuItemIcon) {
-    color: var(--foreground);
-}
-
-.applicationMenu :local(.menuItemActive) :local(.menuItemLabel) {
-    font-weight: 500;
-}
-
-.applicationMenu :local(.menuItemHighlighted) {
-    background: var(--ink-hover);
-    color: var(--foreground-prominent);
-}
-
-.applicationMenu :local(.menuItemHighlighted) :local(.menuItemIcon) {
-    color: var(--foreground-prominent);
-}
-
-.applicationMenu :local(.menuItemDestructive) :local(.menuItemIcon),
-.applicationMenu :local(.menuItemDestructive) :local(.menuItemLabel) {
-    color: var(--danger-text);
-}
-
-.applicationMenuAccount {
-    position: relative;
-    min-width: 0;
-    pointer-events: none;
-}
-
-.applicationMenuAccountSwitcher {
-    composes: applicationMenuAccount;
-
-    pointer-events: auto;
-}
-
-.applicationMenuAccount :local(.menuItemLabel) {
-    font-weight: 600;
-}
-
-.applicationMenuAccount :local(.avatar) {
-    margin: -5px;
-    font-size: 30px;
-}
-
-.applicationMenuContext {
-    display: flex;
-    // Keep text wrapping stable while the menu rail animates its width.
-    width: calc(var(--application-menu-width) - 1px);
-    margin-top: -12px;
-    margin-inline: -12px;
-    padding: 15px 16px;
-    flex-flow: row nowrap;
-    flex-shrink: 0;
-    gap: 15px;
-    border-bottom: 1px solid var(--application-menu-surface-stroke);
-}
-
-.applicationMenuContextContent {
-    display: grid;
-    min-width: 0;
-    flex: 1;
-    align-self: center;
-    grid-template-rows: 1fr;
-    transition: var(--application-duration) var(--swift-out-curve);
-    transition-property: filter, grid-template-rows, opacity, translate;
-}
-
-.applicationMenuContextContentInner {
-    display: flex;
-    flex-flow: column;
-    min-height: 0;
-    overflow-wrap: anywhere;
-    overflow: hidden;
-
-    :global(strong) {
         color: var(--foreground-prominent);
     }
 
-    :global(span) {
-        @include mixin.text(small);
-
-        color: var(--foreground-secondary);
-    }
-}
-
-.applicationMenuPromo {
-    display: flex;
-    padding: 12px;
-    flex-flow: row;
-    gap: 12px;
-    background: var(--surface);
-    border: 1px solid var(--application-menu-surface-stroke);
-    border-radius: var(--radius);
-    transition: opacity var(--application-duration) var(--swift-out-curve);
-}
-
-.applicationMenuPromo > :local(.icon) {
-    margin: 3px;
-    color: var(--foreground-secondary);
-    font-size: 16px;
-}
-
-.applicationMenuPromoContent {
-    @include mixin.text(small);
-
-    display: flex;
-    flex-flow: column;
-    gap: 6px;
-}
-
-.applicationMenuPromoContent :global(a:not([class])) {
-    color: var(--foreground);
-}
-
-.applicationMenuToggle:local(.menuItem) {
-    height: min-content;
-    align-self: center;
-    color: var(--foreground);
-    flex-grow: 0;
-    flex-shrink: 0;
-}
-
-.applicationMenuToggleIcon {
-    height: 1em;
-    width: 1em;
-    flex-shrink: 0;
-    font-size: 18px;
-    line-height: 1;
-    overflow: visible;
-
-    :global(path) {
-        fill: currentColor;
-    }
-}
-
-@include mixin.breakpoint-up(lg) {
-    .applicationMenuPromo {
-        width: calc(var(--application-menu-width) - 25px);
+    .applicationMenu :local(.menuItemHighlighted) :local(.menuItemIcon) {
+        color: var(--foreground-prominent);
     }
 
-    .applicationMenu[data-collapsed][data-collapsible] {
-        width: var(--application-menu-width-collapsed);
-
-        :local(.menuItem):has(> .menuItemIcon:not(:only-child)) {
-            padding-inline: calc((var(--control-height-medium) - 15px) / 2);
-        }
-
-        :local(.menuItemLabel) {
-            filter: blur(3px);
-            opacity: 0;
-            translate: -12px 0;
-        }
-
-        :local(.menuSubHeader) {
-            height: 0;
-            margin-block: 0;
-            padding-block: 0;
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .applicationMenuAccount:local(.menuItem) {
-            width: var(--control-height-medium);
-            padding-inline: 0;
-            flex: 0 0 var(--control-height-medium);
-            justify-content: center;
-
-            :local(.menuItemLabel),
-            :local(.menuItemIcon):last-child:not(:first-child) {
-                display: none;
-            }
-        }
-
-        .applicationMenuPromo {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .applicationMenuContextContent {
-            grid-template-rows: 0fr;
-            filter: blur(3px);
-            opacity: 0;
-            translate: -12px 0;
-            pointer-events: none;
-        }
-    }
-}
-
-@include mixin.breakpoint-down(md) {
-    .applicationMenu {
-        width: min(300px, calc(100dvw - 36px));
-        z-index: 2000;
+    .applicationMenu :local(.menuItemDestructive) :local(.menuItemIcon),
+    .applicationMenu :local(.menuItemDestructive) :local(.menuItemLabel) {
+        color: var(--danger-text);
     }
 
-    .applicationMenu:not([data-open]) {
-        translate: -100% 0;
+    .applicationMenuAccount {
+        position: relative;
+        min-width: 0;
+        pointer-events: none;
+    }
+
+    .applicationMenuAccountSwitcher {
+        composes: applicationMenuAccount;
+
+        pointer-events: auto;
+    }
+
+    .applicationMenuAccount :local(.menuItemLabel) {
+        font-weight: 600;
+    }
+
+    .applicationMenuAccount :local(.avatar) {
+        margin: -5px;
+        font-size: 30px;
     }
 
     .applicationMenuContext {
-        width: calc(min(300px, 100dvw - 36px) - 1px);
+        display: flex;
+        // Keep text wrapping stable while the menu rail animates its width.
+        width: calc(var(--application-menu-width) - 1px);
+        margin-top: -12px;
+        margin-inline: -12px;
+        padding: 15px 16px;
+        flex-flow: row nowrap;
+        flex-shrink: 0;
+        gap: 15px;
+        border-bottom: 1px solid var(--application-menu-surface-stroke);
     }
-}
 
-html:not([data-application-ready]),
-html[data-application-resizing] {
-    .applicationMenu,
-    .applicationMenuFooter,
-    .applicationMenuFooter::before,
-    .applicationMenuHeader,
-    .applicationMenuTrack,
-    .applicationMenuPromo,
-    .applicationMenu :local(.menuSubHeader),
-    .applicationMenu :local(.menuItemLabel),
     .applicationMenuContextContent {
-        transition: none;
+        display: grid;
+        min-width: 0;
+        flex: 1;
+        align-self: center;
+        grid-template-rows: 1fr;
+        transition: var(--application-duration) var(--swift-out-curve);
+        transition-property: filter, grid-template-rows, opacity, translate;
+    }
+
+    .applicationMenuContextContentInner {
+        display: flex;
+        flex-flow: column;
+        min-height: 0;
+        overflow-wrap: anywhere;
+        overflow: hidden;
+
+        :global(strong) {
+            color: var(--foreground-prominent);
+        }
+
+        :global(span) {
+            @include mixin.text(small);
+
+            color: var(--foreground-secondary);
+        }
+    }
+
+    .applicationMenuPromo {
+        display: flex;
+        padding: 12px;
+        flex-flow: row;
+        gap: 12px;
+        background: var(--surface);
+        border: 1px solid var(--application-menu-surface-stroke);
+        border-radius: var(--radius);
+        transition: opacity var(--application-duration) var(--swift-out-curve);
+    }
+
+    .applicationMenuPromo > :local(.icon) {
+        margin: 3px;
+        color: var(--foreground-secondary);
+        font-size: 16px;
+    }
+
+    .applicationMenuPromoContent {
+        @include mixin.text(small);
+
+        display: flex;
+        flex-flow: column;
+        gap: 6px;
+    }
+
+    .applicationMenuPromoContent :global(a:not([class])) {
+        color: var(--foreground);
+    }
+
+    .applicationMenuToggle:local(.menuItem) {
+        height: min-content;
+        align-self: center;
+        color: var(--foreground);
+        flex-grow: 0;
+        flex-shrink: 0;
+    }
+
+    .applicationMenuToggleIcon {
+        height: 1em;
+        width: 1em;
+        flex-shrink: 0;
+        font-size: 18px;
+        line-height: 1;
+        overflow: visible;
+
+        :global(path) {
+            fill: currentColor;
+        }
+    }
+
+    @include mixin.breakpoint-up(lg) {
+        .applicationMenuPromo {
+            width: calc(var(--application-menu-width) - 25px);
+        }
+
+        .applicationMenu[data-collapsed][data-collapsible] {
+            width: var(--application-menu-width-collapsed);
+
+            :local(.menuItem):has(> .menuItemIcon:not(:only-child)) {
+                padding-inline: calc((var(--control-height-medium) - 15px) / 2);
+            }
+
+            :local(.menuItemLabel) {
+                filter: blur(3px);
+                opacity: 0;
+                translate: -12px 0;
+            }
+
+            :local(.menuSubHeader) {
+                height: 0;
+                margin-block: 0;
+                padding-block: 0;
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .applicationMenuAccount:local(.menuItem) {
+                width: var(--control-height-medium);
+                padding-inline: 0;
+                flex: 0 0 var(--control-height-medium);
+                justify-content: center;
+
+                :local(.menuItemLabel),
+                :local(.menuItemIcon):last-child:not(:first-child) {
+                    display: none;
+                }
+            }
+
+            .applicationMenuPromo {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .applicationMenuContextContent {
+                grid-template-rows: 0fr;
+                filter: blur(3px);
+                opacity: 0;
+                translate: -12px 0;
+                pointer-events: none;
+            }
+        }
+    }
+
+    @include mixin.breakpoint-down(md) {
+        .applicationMenu {
+            width: min(300px, calc(100dvw - 36px));
+            z-index: 2000;
+        }
+
+        .applicationMenu:not([data-open]) {
+            translate: -100% 0;
+        }
+
+        .applicationMenuContext {
+            width: calc(min(300px, 100dvw - 36px) - 1px);
+        }
+    }
+
+    html:not([data-application-ready]),
+    html[data-application-resizing] {
+        .applicationMenu,
+        .applicationMenuFooter,
+        .applicationMenuFooter::before,
+        .applicationMenuHeader,
+        .applicationMenuTrack,
+        .applicationMenuPromo,
+        .applicationMenu :local(.menuSubHeader),
+        .applicationMenu :local(.menuItemLabel),
+        .applicationMenuContextContent {
+            transition: none;
+        }
     }
 }

@@ -1,324 +1,327 @@
+@use '~flux/components/css/layers';
 @use "~flux/components/css/mixin";
 
-.commandPaletteBackdrop {
-    position: fixed;
-    inset: 0;
-    background: var(--overlay);
-    backdrop-filter: blur(3px) saturate(180%);
-    animation: fluxCommandPaletteBackdropIn 300ms var(--swift-out-curve) both;
-    z-index: 99000;
+@layer flux-component {
+    .commandPaletteBackdrop {
+        position: fixed;
+        inset: 0;
+        background: var(--overlay);
+        backdrop-filter: blur(3px) saturate(180%);
+        animation: fluxCommandPaletteBackdropIn 300ms var(--swift-out-curve) both;
+        z-index: 99000;
 
-    &.isClosing {
-        animation: fluxCommandPaletteBackdropOut 210ms var(--swift-out-curve) both;
+        &.isClosing {
+            animation: fluxCommandPaletteBackdropOut 210ms var(--swift-out-curve) both;
+        }
     }
-}
 
-.commandPaletteDialog {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    padding-top: clamp(60px, 15vh, 159px);
-    align-items: flex-start;
-    justify-content: center;
-    animation: fluxCommandPaletteIn 300ms var(--swift-out-curve) both;
-    z-index: 99001;
+    .commandPaletteDialog {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        padding-top: clamp(60px, 15vh, 159px);
+        align-items: flex-start;
+        justify-content: center;
+        animation: fluxCommandPaletteIn 300ms var(--swift-out-curve) both;
+        z-index: 99001;
 
-    &.isClosing {
-        animation: fluxCommandPaletteOut 210ms var(--swift-out-curve) both;
-        pointer-events: none;
+        &.isClosing {
+            animation: fluxCommandPaletteOut 210ms var(--swift-out-curve) both;
+            pointer-events: none;
+        }
     }
-}
 
-.commandPalette {
-    @include mixin.elevation('raised');
+    .commandPalette {
+        @include mixin.elevation('raised');
 
-    display: flex;
-    overflow: hidden;
-    width: min(570px, calc(100dvw - 36px));
-    max-height: min(480px, calc(100dvh - 120px - clamp(60px, 15vh, 159px)));
-    flex-flow: column nowrap;
-    box-shadow: var(--shadow-lg);
-    transition: height 120ms var(--deceleration-curve);
-}
+        display: flex;
+        overflow: hidden;
+        width: min(570px, calc(100dvw - 36px));
+        max-height: min(480px, calc(100dvh - 120px - clamp(60px, 15vh, 159px)));
+        flex-flow: column nowrap;
+        box-shadow: var(--shadow-lg);
+        transition: height 120ms var(--deceleration-curve);
+    }
 
-.commandPaletteSearch {
-    display: flex;
-    height: 48px;
-    padding: 0 15px;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 9px;
-    border-bottom: 1px solid var(--surface-stroke-muted);
-}
+    .commandPaletteSearch {
+        display: flex;
+        height: 48px;
+        padding: 0 15px;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 9px;
+        border-bottom: 1px solid var(--surface-stroke-muted);
+    }
 
-.commandPaletteSearchIcon {
-    flex-shrink: 0;
-    color: var(--foreground-secondary);
-    font-size: 15px;
-}
-
-.commandPaletteSearchInput {
-    @include mixin.text(large);
-
-    height: 100%;
-    flex-grow: 1;
-    background: transparent;
-    border: 0;
-    color: var(--foreground);
-    outline: 0;
-
-    &::placeholder {
+    .commandPaletteSearchIcon {
+        flex-shrink: 0;
         color: var(--foreground-secondary);
-    }
-}
-
-.commandPaletteBreadcrumb {
-    @include mixin.text(default);
-
-    padding: 0;
-    flex-shrink: 0;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    white-space: nowrap;
-    transition: color 150ms;
-
-    @include mixin.hover {
-        color: var(--foreground);
-    }
-}
-
-.commandPaletteBreadcrumbSeparator {
-    @include mixin.text(small);
-
-    flex-shrink: 0;
-    color: var(--foreground-subtle);
-}
-
-.commandPaletteTabs {
-    @include mixin.hide-scrollbar;
-
-    display: flex;
-    overflow-x: auto;
-    padding: 6px 12px;
-    flex-shrink: 0;
-    gap: 3px;
-    border-bottom: 1px solid var(--surface-stroke-muted);
-}
-
-.commandPaletteTab {
-    @include mixin.text(xsmall);
-
-    display: flex;
-    height: 27px;
-    padding: 0 9px;
-    align-items: center;
-    gap: 6px;
-    background: transparent;
-    border: 0;
-    border-radius: var(--radius-half);
-    cursor: pointer;
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    white-space: nowrap;
-    transition: background 150ms, color 150ms;
-
-    @include mixin.hover {
-        background: var(--ink-hover);
-        color: var(--foreground);
-    }
-}
-
-.commandPaletteTabActive {
-    composes: commandPaletteTab;
-
-    background: var(--primary-soft-hover);
-    color: var(--primary-text);
-
-    @include mixin.hover {
-        background: var(--primary-soft-hover);
-        color: var(--primary-text);
-    }
-}
-
-.commandPaletteTabIcon {
-    font-size: 12px;
-}
-
-.commandPaletteResults {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scroll-padding-block: 42px 6px;
-    scrollbar-width: thin;
-    padding: 6px;
-    flex-grow: 1;
-}
-
-.commandPaletteLoading {
-    display: flex;
-    padding: 21px;
-    align-items: center;
-    justify-content: center;
-}
-
-.commandPaletteEmpty {
-    @include mixin.text(small);
-
-    display: flex;
-    padding: 21px;
-    align-items: center;
-    justify-content: center;
-    color: var(--foreground-secondary);
-}
-
-.commandPaletteGroup {
-    @include mixin.text(2xsmall);
-
-    display: flex;
-    padding: 6px 9px 3px;
-    align-items: center;
-    gap: 6px;
-    color: var(--foreground-secondary);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    pointer-events: none;
-}
-
-.commandPaletteGroupIcon {
-    font-size: 12px;
-}
-
-.commandPaletteItem {
-    @include mixin.text(small);
-
-    display: flex;
-    width: 100%;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 9px;
-    background: transparent;
-    border: 0;
-    border-radius: var(--radius-half);
-    cursor: pointer;
-    color: var(--foreground);
-    text-align: left;
-    transition: background 100ms;
-
-    @include mixin.hover {
-        background: var(--ink-hover);
-    }
-
-    &:active {
-        background: var(--ink-active);
-    }
-}
-
-.commandPaletteItemHighlighted {
-    composes: commandPaletteItem;
-
-    background: var(--ink-hover);
-
-    @include mixin.hover {
-        background: var(--ink-hover);
-    }
-}
-
-.commandPaletteItemIcon {
-    display: flex;
-    width: 30px;
-    height: 30px;
-    align-items: center;
-    align-self: flex-start;
-    flex-shrink: 0;
-    justify-content: center;
-    background: var(--surface-sunken);
-    border-radius: var(--radius-half);
-    color: var(--foreground);
-    transition: background 100ms, color 100ms;
-
-    :local(.icon) {
         font-size: 15px;
     }
-}
 
-.commandPaletteItemHighlighted .commandPaletteItemIcon {
-    background: var(--surface-stroke);
-}
+    .commandPaletteSearchInput {
+        @include mixin.text(large);
 
-.commandPaletteItemContent {
-    overflow: hidden;
-    flex-grow: 1;
-}
+        height: 100%;
+        flex-grow: 1;
+        background: transparent;
+        border: 0;
+        color: var(--foreground);
+        outline: 0;
 
-.commandPaletteItemLabel {
-    @include mixin.truncate;
-}
-
-.commandPaletteItemSubLabel {
-    @include mixin.text(2xsmall);
-    @include mixin.truncate;
-
-    margin-top: 1px;
-    color: var(--foreground-secondary);
-    transition: color 100ms;
-}
-
-.commandPaletteItemHighlighted .commandPaletteItemSubLabel {
-    color: var(--primary-text);
-}
-
-.commandPaletteItemSubActionIndicator {
-    flex-shrink: 0;
-    color: var(--foreground-secondary);
-    font-size: 12px;
-    transition: color 100ms;
-}
-
-.commandPaletteItemHighlighted .commandPaletteItemSubActionIndicator {
-    color: var(--primary-text);
-}
-
-@keyframes fluxCommandPaletteIn {
-    from {
-        opacity: 0;
-        scale: 1.05;
+        &::placeholder {
+            color: var(--foreground-secondary);
+        }
     }
 
-    to {
-        opacity: 1;
-        scale: 1;
-    }
-}
+    .commandPaletteBreadcrumb {
+        @include mixin.text(default);
 
-@keyframes fluxCommandPaletteOut {
-    from {
-        opacity: 1;
-    }
+        padding: 0;
+        flex-shrink: 0;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        white-space: nowrap;
+        transition: color 150ms;
 
-    to {
-        opacity: 0;
-    }
-}
-
-@keyframes fluxCommandPaletteBackdropIn {
-    from {
-        opacity: 0;
+        @include mixin.hover {
+            color: var(--foreground);
+        }
     }
 
-    to {
-        opacity: 1;
-    }
-}
+    .commandPaletteBreadcrumbSeparator {
+        @include mixin.text(small);
 
-@keyframes fluxCommandPaletteBackdropOut {
-    from {
-        opacity: 1;
+        flex-shrink: 0;
+        color: var(--foreground-subtle);
     }
 
-    to {
-        opacity: 0;
+    .commandPaletteTabs {
+        @include mixin.hide-scrollbar;
+
+        display: flex;
+        overflow-x: auto;
+        padding: 6px 12px;
+        flex-shrink: 0;
+        gap: 3px;
+        border-bottom: 1px solid var(--surface-stroke-muted);
+    }
+
+    .commandPaletteTab {
+        @include mixin.text(xsmall);
+
+        display: flex;
+        height: 27px;
+        padding: 0 9px;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius-half);
+        cursor: pointer;
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background 150ms, color 150ms;
+
+        @include mixin.hover {
+            background: var(--ink-hover);
+            color: var(--foreground);
+        }
+    }
+
+    .commandPaletteTabActive {
+        composes: commandPaletteTab;
+
+        background: var(--primary-soft-hover);
+        color: var(--primary-text);
+
+        @include mixin.hover {
+            background: var(--primary-soft-hover);
+            color: var(--primary-text);
+        }
+    }
+
+    .commandPaletteTabIcon {
+        font-size: 12px;
+    }
+
+    .commandPaletteResults {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block: 42px 6px;
+        scrollbar-width: thin;
+        padding: 6px;
+        flex-grow: 1;
+    }
+
+    .commandPaletteLoading {
+        display: flex;
+        padding: 21px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .commandPaletteEmpty {
+        @include mixin.text(small);
+
+        display: flex;
+        padding: 21px;
+        align-items: center;
+        justify-content: center;
+        color: var(--foreground-secondary);
+    }
+
+    .commandPaletteGroup {
+        @include mixin.text(2xsmall);
+
+        display: flex;
+        padding: 6px 9px 3px;
+        align-items: center;
+        gap: 6px;
+        color: var(--foreground-secondary);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        pointer-events: none;
+    }
+
+    .commandPaletteGroupIcon {
+        font-size: 12px;
+    }
+
+    .commandPaletteItem {
+        @include mixin.text(small);
+
+        display: flex;
+        width: 100%;
+        padding: 6px 12px;
+        align-items: center;
+        gap: 9px;
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius-half);
+        cursor: pointer;
+        color: var(--foreground);
+        text-align: left;
+        transition: background 100ms;
+
+        @include mixin.hover {
+            background: var(--ink-hover);
+        }
+
+        &:active {
+            background: var(--ink-active);
+        }
+    }
+
+    .commandPaletteItemHighlighted {
+        composes: commandPaletteItem;
+
+        background: var(--ink-hover);
+
+        @include mixin.hover {
+            background: var(--ink-hover);
+        }
+    }
+
+    .commandPaletteItemIcon {
+        display: flex;
+        width: 30px;
+        height: 30px;
+        align-items: center;
+        align-self: flex-start;
+        flex-shrink: 0;
+        justify-content: center;
+        background: var(--surface-sunken);
+        border-radius: var(--radius-half);
+        color: var(--foreground);
+        transition: background 100ms, color 100ms;
+
+        :local(.icon) {
+            font-size: 15px;
+        }
+    }
+
+    .commandPaletteItemHighlighted .commandPaletteItemIcon {
+        background: var(--surface-stroke);
+    }
+
+    .commandPaletteItemContent {
+        overflow: hidden;
+        flex-grow: 1;
+    }
+
+    .commandPaletteItemLabel {
+        @include mixin.truncate;
+    }
+
+    .commandPaletteItemSubLabel {
+        @include mixin.text(2xsmall);
+        @include mixin.truncate;
+
+        margin-top: 1px;
+        color: var(--foreground-secondary);
+        transition: color 100ms;
+    }
+
+    .commandPaletteItemHighlighted .commandPaletteItemSubLabel {
+        color: var(--primary-text);
+    }
+
+    .commandPaletteItemSubActionIndicator {
+        flex-shrink: 0;
+        color: var(--foreground-secondary);
+        font-size: 12px;
+        transition: color 100ms;
+    }
+
+    .commandPaletteItemHighlighted .commandPaletteItemSubActionIndicator {
+        color: var(--primary-text);
+    }
+
+    @keyframes fluxCommandPaletteIn {
+        from {
+            opacity: 0;
+            scale: 1.05;
+        }
+
+        to {
+            opacity: 1;
+            scale: 1;
+        }
+    }
+
+    @keyframes fluxCommandPaletteOut {
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes fluxCommandPaletteBackdropIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fluxCommandPaletteBackdropOut {
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
     }
 }

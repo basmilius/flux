@@ -1,80 +1,83 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsBase {
-    display: flex;
-    height: 100%;
-    flex-flow: column;
-}
-
-.statisticsBaseSmall {
-    composes: statisticsBase;
-}
-
-.statisticsBaseContent {
-    position: relative;
-    display: flex;
-    padding: var(--pane-padding);
-    flex-flow: column;
-
-    &:has(> :local(.statisticsEmpty)) {
-        flex-grow: 1;
+@layer flux-component {
+    .statisticsBase {
+        display: flex;
+        height: 100%;
+        flex-flow: column;
     }
-}
 
-.statisticsBaseHeader {
-    display: flex;
-    padding: var(--pane-padding) var(--pane-padding) 0;
-    gap: 9px;
-    align-items: flex-start;
-}
+    .statisticsBaseSmall {
+        composes: statisticsBase;
+    }
 
-.statisticsBaseHeaderTitle {
-    @include mixin.text(default);
+    .statisticsBaseContent {
+        position: relative;
+        display: flex;
+        padding: var(--pane-padding);
+        flex-flow: column;
 
-    color: var(--foreground-prominent);
-    font-weight: 600;
-    word-break: break-word;
-}
+        &:has(> :local(.statisticsEmpty)) {
+            flex-grow: 1;
+        }
+    }
 
-.statisticsBaseHeaderIcon,
-.statisticsBaseHeaderInfo {
-    font-size: 20px;
-    line-height: 24px;
-}
+    .statisticsBaseHeader {
+        display: flex;
+        padding: var(--pane-padding) var(--pane-padding) 0;
+        gap: 9px;
+        align-items: flex-start;
+    }
 
-.statisticsBaseHeaderInfo {
-    margin-left: auto;
-    color: var(--foreground-secondary);
-    cursor: help;
-    scale: .75;
-    transition: color .2s var(--swift-out-curve);
+    .statisticsBaseHeaderTitle {
+        @include mixin.text(default);
 
-    @include mixin.hover {
         color: var(--foreground-prominent);
+        font-weight: 600;
+        word-break: break-word;
     }
-}
 
-.statisticsBaseHeaderInfo + .statisticsBaseHeaderIcon {
-    margin-left: 6px;
-}
+    .statisticsBaseHeaderIcon,
+    .statisticsBaseHeaderInfo {
+        font-size: 20px;
+        line-height: 24px;
+    }
 
-.statisticsBaseHeaderIcon {
-    margin-left: auto;
-    color: var(--primary-solid);
-}
+    .statisticsBaseHeaderInfo {
+        margin-left: auto;
+        color: var(--foreground-secondary);
+        cursor: help;
+        scale: .75;
+        transition: color .2s var(--swift-out-curve);
 
-.statisticsBaseSmall .statisticsBaseHeaderTitle {
-    // Deliberately compact: 18px, not small's own 21px.
-    @include mixin.text(small, $line-height: var(--line-height-xsmall));
+        @include mixin.hover {
+            color: var(--foreground-prominent);
+        }
+    }
 
-    color: var(--foreground);
-}
+    .statisticsBaseHeaderInfo + .statisticsBaseHeaderIcon {
+        margin-left: 6px;
+    }
 
-.statisticsBaseSmall .statisticsBaseHeaderInfo {
-    font-size: 14px;
-    line-height: 18px;
-}
+    .statisticsBaseHeaderIcon {
+        margin-left: auto;
+        color: var(--primary-solid);
+    }
 
-.statisticsBaseSmall .statisticsBaseHeaderIcon {
-    font-size: 18px;
+    .statisticsBaseSmall .statisticsBaseHeaderTitle {
+        // Deliberately compact: 18px, not small's own 21px.
+        @include mixin.text(small, $line-height: var(--line-height-xsmall));
+
+        color: var(--foreground);
+    }
+
+    .statisticsBaseSmall .statisticsBaseHeaderInfo {
+        font-size: 14px;
+        line-height: 18px;
+    }
+
+    .statisticsBaseSmall .statisticsBaseHeaderIcon {
+        font-size: 18px;
+    }
 }

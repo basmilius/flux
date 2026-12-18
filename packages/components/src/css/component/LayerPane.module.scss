@@ -1,91 +1,94 @@
 @use '../../css/mixin';
+@use '~flux/components/css/layers';
 
-.layerPane {
-    composes: basePaneStructure from './base/Pane.module.scss';
+@layer flux-component {
+    .layerPane {
+        composes: basePaneStructure from './base/Pane.module.scss';
 
-    display: flex;
-    flex-flow: column;
-    contain: paint;
-    transition: 210ms var(--swift-out-curve);
-    transition-property: background, border;
-}
-
-@include mixin.color-variants(layerPane) using ($color) {
-    composes: layerPane;
-
-    @include mixin.intent($color);
-
-    background-color: var(--intent-soft);
-    border-color: var(--intent-border);
-
-    &:has(> .paneHeaderClickable:hover) {
-        background-color: var(--intent-soft-hover);
+        display: flex;
+        flex-flow: column;
+        contain: paint;
+        transition: 210ms var(--swift-out-curve);
+        transition-property: background, border;
     }
 
-    @if $color != 'primary' {
-        :local(.paneHeaderIcon) {
-            color: var(--intent-text);
+    @include mixin.color-variants(layerPane) using ($color) {
+        composes: layerPane;
+
+        @include mixin.intent($color);
+
+        background-color: var(--intent-soft);
+        border-color: var(--intent-border);
+
+        &:has(> .paneHeaderClickable:hover) {
+            background-color: var(--intent-soft-hover);
+        }
+
+        @if $color != 'primary' {
+            :local(.paneHeaderIcon) {
+                color: var(--intent-text);
+            }
         }
     }
-}
 
-.layerPane > .basePaneStructure {
-    margin-inline: -1px;
-}
-
-.layerPane > .basePaneStructure:first-child {
-    margin-top: -1px;
-}
-
-.layerPane > .basePaneStructure:last-child {
-    margin-bottom: -1px;
-}
-
-.layerPane > .basePaneStructure + .basePaneStructure {
-    border-top-width: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-}
-
-.layerPane > .basePaneStructure:has(+ .basePaneStructure) {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-// Panes that sit a little inside the layer instead of on its edge, each with
-// corners of its own; panes stacked on each other still join.
-.layerPane.isInset > .basePaneStructure {
-    margin-inline: 3px;
-    border-radius: calc(var(--radius) - 3px);
-
-    &:first-child {
-        margin-top: 3px;
+    .layerPane > .basePaneStructure {
+        margin-inline: -1px;
     }
 
-    &:last-child {
-        margin-bottom: 3px;
+    .layerPane > .basePaneStructure:first-child {
+        margin-top: -1px;
     }
 
-    & + .basePaneStructure {
+    .layerPane > .basePaneStructure:last-child {
+        margin-bottom: -1px;
+    }
+
+    .layerPane > .basePaneStructure + .basePaneStructure {
+        border-top-width: 0;
         border-top-left-radius: 0;
         border-top-right-radius: 0;
     }
 
-    &:has(+ .basePaneStructure) {
+    .layerPane > .basePaneStructure:has(+ .basePaneStructure) {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
     }
-}
 
-.layerPane > .paneFooter {
-    background: unset;
-    border: 0;
-}
+    // Panes that sit a little inside the layer instead of on its edge, each with
+    // corners of its own; panes stacked on each other still join.
+    .layerPane.isInset > .basePaneStructure {
+        margin-inline: 3px;
+        border-radius: calc(var(--radius) - 3px);
 
-.layerPane > .paneHeader {
-    background: unset;
-}
+        &:first-child {
+            margin-top: 3px;
+        }
 
-.layerPane > .paneHeader > :is(.button, .buttonGroup) {
-    margin: -9px -9px -9px 0;
+        &:last-child {
+            margin-bottom: 3px;
+        }
+
+        & + .basePaneStructure {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+
+        &:has(+ .basePaneStructure) {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    .layerPane > .paneFooter {
+        background: unset;
+        border: 0;
+    }
+
+    .layerPane > .paneHeader {
+        background: unset;
+    }
+
+    .layerPane > .paneHeader > :is(.button, .buttonGroup) {
+        margin: -9px -9px -9px 0;
+    }
 }

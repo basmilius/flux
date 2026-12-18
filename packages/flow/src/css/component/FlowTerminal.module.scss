@@ -1,25 +1,28 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-// Where a flow starts or stops. A pill names a step on a raised surface; a
-// terminal is the end of the line, so it reads as one solid tinted capsule.
-.flowTerminal {
-    @include mixin.text(small);
+@layer flux-component {
+    // Where a flow starts or stops. A pill names a step on a raised surface; a
+    // terminal is the end of the line, so it reads as one solid tinted capsule.
+    .flowTerminal {
+        @include mixin.text(small);
 
-    display: flex;
-    height: 36px;
-    padding: 0 18px;
-    align-items: center;
-    gap: 6px;
-    background: var(--gray-soft-hover);
-    border-radius: var(--radius-full);
-    color: var(--foreground-prominent);
-    font-weight: 600;
-    white-space: nowrap;
+        display: flex;
+        height: 36px;
+        padding: 0 18px;
+        align-items: center;
+        gap: 6px;
+        background: var(--gray-soft-hover);
+        border-radius: var(--radius-full);
+        color: var(--foreground-prominent);
+        font-weight: 600;
+        white-space: nowrap;
 
-    @each $-color in (primary, danger, info, success, warning) {
-        &[data-color="#{$-color}"] {
-            background: var(--#{$-color}-soft-hover);
-            color: var(--#{$-color}-text);
+        @each $-color in (primary, danger, info, success, warning) {
+            &[data-color="#{$-color}"] {
+                background: var(--#{$-color}-soft-hover);
+                color: var(--#{$-color}-text);
+            }
         }
     }
 }

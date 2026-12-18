@@ -1,45 +1,48 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.spinner {
-    --track: var(--surface-stroke-muted);
-    --value: var(--primary-muted);
+@layer flux-component {
+    .spinner {
+        --track: var(--surface-stroke-muted);
+        --value: var(--primary-muted);
 
-    display: inline-block;
-    height: 1em;
-    width: 1em;
-    flex: 0 0 1em;
-    animation: fluxSpinner 5s linear infinite;
-    font-size: 20px;
-}
-
-@include mixin.color-variants(spinner) using ($color) {
-    @include mixin.intent($color);
-
-    --value: var(--intent-muted);
-}
-
-.spinnerTrack {
-    stroke: var(--track);
-}
-
-.spinnerEffect,
-.spinnerValue {
-    stroke: var(--value);
-    transform-origin: center;
-    animation: fluxSpinner 1.2s var(--swift-out-curve) infinite;
-}
-
-.spinnerEffect {
-    opacity: .25;
-    animation-delay: -1.05s;
-}
-
-@keyframes fluxSpinner {
-    from {
-        transform: rotate(0deg);
+        display: inline-block;
+        height: 1em;
+        width: 1em;
+        flex: 0 0 1em;
+        animation: fluxSpinner 5s linear infinite;
+        font-size: 20px;
     }
 
-    to {
-        transform: rotate(1turn);
+    @include mixin.color-variants(spinner) using ($color) {
+        @include mixin.intent($color);
+
+        --value: var(--intent-muted);
+    }
+
+    .spinnerTrack {
+        stroke: var(--track);
+    }
+
+    .spinnerEffect,
+    .spinnerValue {
+        stroke: var(--value);
+        transform-origin: center;
+        animation: fluxSpinner 1.2s var(--swift-out-curve) infinite;
+    }
+
+    .spinnerEffect {
+        opacity: .25;
+        animation-delay: -1.05s;
+    }
+
+    @keyframes fluxSpinner {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(1turn);
+        }
     }
 }

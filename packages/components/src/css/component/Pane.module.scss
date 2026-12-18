@@ -1,265 +1,268 @@
 @use '../../css/mixin';
+@use '~flux/components/css/layers';
 
-.pane {
-    composes: basePaneStructure from './base/Pane.module.scss';
-}
+@layer flux-component {
+    .pane {
+        composes: basePaneStructure from './base/Pane.module.scss';
+    }
 
-.paneDefault {
-    composes: pane;
+    .paneDefault {
+        composes: pane;
 
-    box-shadow: var(--shadow-sm);
-}
+        box-shadow: var(--shadow-sm);
+    }
 
-.paneFlat {
-    composes: pane;
-}
+    .paneFlat {
+        composes: pane;
+    }
 
-.paneWell {
-    composes: pane;
+    .paneWell {
+        composes: pane;
 
-    background-color: var(--surface-canvas);
-}
+        background-color: var(--surface-canvas);
+    }
 
-:is(.paneDefault, .paneFlat, .paneWell):is(a) {
-    color: currentColor;
-    text-decoration: unset;
-
-    @include mixin.hover {
+    :is(.paneDefault, .paneFlat, .paneWell):is(a) {
         color: currentColor;
-    }
-}
+        text-decoration: unset;
 
-:is(.paneDefault, .paneFlat, .paneWell):is(button) {
-    padding: 0;
-}
-
-:is(.paneDefault, .paneFlat, .paneWell):is(a, button) {
-    cursor: pointer;
-    transition: 210ms var(--swift-out-curve);
-    transition-property: background, border-color, box-shadow;
-
-    @include mixin.hover {
-        border-color: var(--surface-stroke-out-hover);
-        box-shadow: var(--shadow-lg);
-    }
-
-    &:active {
-        box-shadow: var(--shadow-xs);
-    }
-}
-
-:is(.paneDefault, .paneFlat, .paneWell):is(:disabled, [aria-disabled=true]) {
-    background-color: var(--surface-disabled);
-    box-shadow: none;
-    pointer-events: none;
-
-    & > * {
-        opacity: .5;
-    }
-}
-
-.paneHeader {
-    composes: basePaneElement from './base/Pane.module.scss';
-
-    display: flex;
-    padding: var(--pane-padding) var(--pane-padding) 0;
-    gap: 15px;
-    text-align: left;
-
-    &:only-child {
-        padding: var(--pane-padding);
-    }
-
-    &:not(:has(+ .paneBody)) {
-        padding: var(--pane-padding);
-    }
-}
-
-.paneHeaderCaption {
-    display: flex;
-    align-self: flex-start;
-    flex-flow: column;
-    flex-grow: 1;
-
-    :is(strong) {
-        color: var(--foreground-prominent);
-        font-weight: 600;
-
-        &:has(+ :is(span)) {
-            @include mixin.text(large);
+        @include mixin.hover {
+            color: currentColor;
         }
     }
 
-    :is(span) {
-        @include mixin.text(small, $line-height: 24px);
+    :is(.paneDefault, .paneFlat, .paneWell):is(button) {
+        padding: 0;
     }
-}
 
-// Something next to the title, like a status icon, sits on its line.
-.paneHeaderTitle {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
+    :is(.paneDefault, .paneFlat, .paneWell):is(a, button) {
+        cursor: pointer;
+        transition: 210ms var(--swift-out-curve);
+        transition-property: background, border-color, box-shadow;
 
-.paneHeaderIcon {
-    margin-top: 3px;
-    color: var(--primary-text);
-}
+        @include mixin.hover {
+            border-color: var(--surface-stroke-out-hover);
+            box-shadow: var(--shadow-lg);
+        }
 
-.paneHeaderClickable {
-    background: none;
-    border: 0;
-    color: inherit;
-    cursor: pointer;
-    text-decoration: none;
-    transition: 210ms var(--swift-out-curve);
-    transition-property: background, mixin.focus-ring-transition-properties();
-
-    @include mixin.focus-ring(-2px);
-
-    @include mixin.hover {
-        background: var(--surface-hover);
-
-        .paneHeaderChevron {
-            color: var(--foreground);
-            transform: translateX(3px);
+        &:active {
+            box-shadow: var(--shadow-xs);
         }
     }
 
-    &:active {
-        background: var(--surface-active);
-    }
-
-    &:is(:disabled, [aria-disabled=true]) {
-        cursor: default;
+    :is(.paneDefault, .paneFlat, .paneWell):is(:disabled, [aria-disabled=true]) {
+        background-color: var(--surface-disabled);
+        box-shadow: none;
         pointer-events: none;
 
         & > * {
             opacity: .5;
         }
     }
-}
 
-.paneHeaderChevron {
-    margin-top: 3px;
-    flex-shrink: 0;
-    color: var(--foreground-secondary);
-    transition: 210ms var(--swift-out-curve);
-    transition-property: color, transform;
-}
+    .paneHeader {
+        composes: basePaneElement from './base/Pane.module.scss';
 
-.paneBody {
-    composes: basePaneElement from './base/Pane.module.scss';
+        display: flex;
+        padding: var(--pane-padding) var(--pane-padding) 0;
+        gap: 15px;
+        text-align: left;
 
-    padding: var(--pane-padding);
-}
+        &:only-child {
+            padding: var(--pane-padding);
+        }
 
-.paneBody + .paneBody {
-    padding-top: 0;
-}
+        &:not(:has(+ .paneBody)) {
+            padding: var(--pane-padding);
+        }
+    }
 
-.paneFooter {
-    composes: basePaneElement from './base/Pane.module.scss';
+    .paneHeaderCaption {
+        display: flex;
+        align-self: flex-start;
+        flex-flow: column;
+        flex-grow: 1;
 
-    display: flex;
-    padding: var(--pane-padding);
-    gap: 9px;
-    background: var(--surface-sunken);
-    border-top: 1px solid var(--surface-stroke-muted);
-}
+        :is(strong) {
+            color: var(--foreground-prominent);
+            font-weight: 600;
 
-.paneLoader {
-    composes: basePaneLoader from './base/Pane.module.scss';
-}
+            &:has(+ :is(span)) {
+                @include mixin.text(large);
+            }
+        }
 
-.paneTag {
-    @include mixin.text(2xsmall, $line-height: 1);
+        :is(span) {
+            @include mixin.text(small, $line-height: 24px);
+        }
+    }
 
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    padding: 6px 9px;
-    background: var(--gray-solid);
-    border-radius: var(--radius-half);
-    color: var(--gray-on-solid);
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
+    // Something next to the title, like a status icon, sits on its line.
+    .paneHeaderTitle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
 
-.paneMedia {
-    position: relative;
-    overflow: hidden;
-    z-index: 0;
+    .paneHeaderIcon {
+        margin-top: 3px;
+        color: var(--primary-text);
+    }
 
-    &::after {
+    .paneHeaderClickable {
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 210ms var(--swift-out-curve);
+        transition-property: background, mixin.focus-ring-transition-properties();
+
+        @include mixin.focus-ring(-2px);
+
+        @include mixin.hover {
+            background: var(--surface-hover);
+
+            .paneHeaderChevron {
+                color: var(--foreground);
+                transform: translateX(3px);
+            }
+        }
+
+        &:active {
+            background: var(--surface-active);
+        }
+
+        &:is(:disabled, [aria-disabled=true]) {
+            cursor: default;
+            pointer-events: none;
+
+            & > * {
+                opacity: .5;
+            }
+        }
+    }
+
+    .paneHeaderChevron {
+        margin-top: 3px;
+        flex-shrink: 0;
+        color: var(--foreground-secondary);
+        transition: 210ms var(--swift-out-curve);
+        transition-property: color, transform;
+    }
+
+    .paneBody {
+        composes: basePaneElement from './base/Pane.module.scss';
+
+        padding: var(--pane-padding);
+    }
+
+    .paneBody + .paneBody {
+        padding-top: 0;
+    }
+
+    .paneFooter {
+        composes: basePaneElement from './base/Pane.module.scss';
+
+        display: flex;
+        padding: var(--pane-padding);
+        gap: 9px;
+        background: var(--surface-sunken);
+        border-top: 1px solid var(--surface-stroke-muted);
+    }
+
+    .paneLoader {
+        composes: basePaneLoader from './base/Pane.module.scss';
+    }
+
+    .paneTag {
+        @include mixin.text(2xsmall, $line-height: 1);
+
         position: absolute;
-        inset: 0;
-        content: '';
-        border: 1px solid var(--surface-stroke-out);
-        border-radius: inherit;
-        z-index: 1;
-    }
-}
-
-.paneMediaDefault {
-    composes: paneMedia;
-
-    &:first-child {
-        margin: -1px;
-        margin-bottom: 0;
-        border-top-left-radius: var(--radius);
-        border-top-right-radius: var(--radius);
+        top: 15px;
+        right: 15px;
+        padding: 6px 9px;
+        background: var(--gray-solid);
+        border-radius: var(--radius-half);
+        color: var(--gray-on-solid);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
     }
 
-    &:not(:first-child)::after {
-        border-top: 0;
+    .paneMedia {
+        position: relative;
+        overflow: hidden;
+        z-index: 0;
+
+        &::after {
+            position: absolute;
+            inset: 0;
+            content: '';
+            border: 1px solid var(--surface-stroke-out);
+            border-radius: inherit;
+            z-index: 1;
+        }
     }
 
-    &:not(:last-child)::after {
-        border-bottom: 0;
+    .paneMediaDefault {
+        composes: paneMedia;
+
+        &:first-child {
+            margin: -1px;
+            margin-bottom: 0;
+            border-top-left-radius: var(--radius);
+            border-top-right-radius: var(--radius);
+        }
+
+        &:not(:first-child)::after {
+            border-top: 0;
+        }
+
+        &:not(:last-child)::after {
+            border-bottom: 0;
+        }
     }
-}
 
-.paneMediaInset {
-    composes: paneMedia;
+    .paneMediaInset {
+        composes: paneMedia;
 
-    margin: var(--pane-padding);
-    border-radius: var(--radius-half);
+        margin: var(--pane-padding);
+        border-radius: var(--radius-half);
 
-    &:not(:first-child) {
-        margin-top: 0;
+        &:not(:first-child) {
+            margin-top: 0;
+        }
+
+        &:not(:last-child) {
+            margin-bottom: 0;
+        }
     }
 
-    &:not(:last-child) {
-        margin-bottom: 0;
+    .paneMediaImage {
+        display: block;
+        height: auto;
+        width: 100%;
+        margin: 0;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        object-position: center;
     }
-}
 
-.paneMediaImage {
-    display: block;
-    height: auto;
-    width: 100%;
-    margin: 0;
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
-    object-position: center;
-}
+    .paneGroup {
+        position: relative;
+    }
 
-.paneGroup {
-    position: relative;
-}
+    .paneGroup + .paneGroup {
+        border-top: 1px solid var(--surface-stroke);
+    }
 
-.paneGroup + .paneGroup {
-    border-top: 1px solid var(--surface-stroke);
-}
+    [data-flux-pane-illustration] + :where(.paneBody, .paneHeader) {
+        position: relative;
+        margin-top: -60px;
+    }
 
-[data-flux-pane-illustration] + :where(.paneBody, .paneHeader) {
-    position: relative;
-    margin-top: -60px;
-}
-
-.paneBody:has(.iconBoxed:only-child):has(+ .paneHeader) {
-    padding-bottom: 0;
+    .paneBody:has(.iconBoxed:only-child):has(+ .paneHeader) {
+        padding-bottom: 0;
+    }
 }

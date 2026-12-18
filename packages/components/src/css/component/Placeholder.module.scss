@@ -1,74 +1,77 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.placeholder {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex: 1 0 auto;
-    flex-flow: column;
-    justify-content: center;
-    background: var(--gray-soft);
-    border: 2px dashed var(--gray-border);
-    border-radius: var(--radius);
-    text-align: center;
-    user-select: none;
+@layer flux-component {
+    .placeholder {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 1 0 auto;
+        flex-flow: column;
+        justify-content: center;
+        background: var(--gray-soft);
+        border: 2px dashed var(--gray-border);
+        border-radius: var(--radius);
+        text-align: center;
+        user-select: none;
 
-    &.isButton {
-        cursor: pointer;
+        &.isButton {
+            cursor: pointer;
 
-        @include mixin.hover {
-            background: var(--gray-soft-hover);
+            @include mixin.hover {
+                background: var(--gray-soft-hover);
+            }
+        }
+
+        &.isExtended {
+            padding: 27px;
+            gap: 9px;
+
+            .placeholderIcon {
+                font-size: 24px;
+            }
+        }
+
+        &.isSimple {
+            padding: 18px;
+        }
+
+        &.isSmall {
+            @include mixin.text(2xsmall);
+
+            padding: 12px;
+
+            .placeholderCaption :is(strong) {
+                color: var(--foreground-secondary);
+                font-weight: 400;
+            }
+
+            .placeholderIcon {
+                color: var(--foreground-secondary);
+            }
+        }
+
+        :local(.button) {
+            align-self: center;
         }
     }
 
-    &.isExtended {
-        padding: 27px;
-        gap: 9px;
+    .placeholderCaption {
+        display: flex;
+        align-items: stretch;
+        flex-flow: column;
 
-        .placeholderIcon {
-            font-size: 24px;
-        }
-    }
+        :is(p) {
+            @include mixin.text(small);
 
-    &.isSimple {
-        padding: 18px;
-    }
-
-    &.isSmall {
-        @include mixin.text(2xsmall);
-
-        padding: 12px;
-
-        .placeholderCaption :is(strong) {
+            margin: 0;
+            max-width: 510px;
             color: var(--foreground-secondary);
-            font-weight: 400;
-        }
-
-        .placeholderIcon {
-            color: var(--foreground-secondary);
         }
     }
 
-    :local(.button) {
-        align-self: center;
+    .placeholderIcon {
+        color: var(--primary-text);
+        font-size: 20px;
     }
-}
-
-.placeholderCaption {
-    display: flex;
-    align-items: stretch;
-    flex-flow: column;
-
-    :is(p) {
-        @include mixin.text(small);
-
-        margin: 0;
-        max-width: 510px;
-        color: var(--foreground-secondary);
-    }
-}
-
-.placeholderIcon {
-    color: var(--primary-text);
-    font-size: 20px;
 }

@@ -1,116 +1,119 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-:local(.pane):has(.statisticsChart) {
-    display: flex;
-    min-width: 0;
-    flex-flow: column;
-}
-
-.statisticsChart {
-    position: absolute;
-    display: block;
-    inset: 0;
-    height: unset;
-    width: unset;
-
-    // color-mix, not relative color syntax: the token holds a light-dark() pair,
-    // which `rgb(from ...)` would resolve once on :root and freeze to one theme.
-    --stroke: color-mix(in srgb, var(--surface-stroke) 50%, transparent);
-}
-
-.statisticsChartTooltip {
-    background: color-mix(in srgb, var(--surface) 97.5%, transparent);
-    background-clip: padding-box;
-    backdrop-filter: blur(3px) saturate(180%);
-    border: 1px solid var(--surface-stroke-out-hover);
-    border-radius: var(--radius-double);
-    box-shadow: var(--shadow-lg);
-    color: var(--foreground);
-}
-
-.statisticsChartTooltipTitle {
-    @include mixin.text(default, $line-height: 1);
-
-    padding: var(--pane-padding) var(--pane-padding) 0;
-    color: var(--foreground-prominent);
-    font-weight: 700;
-}
-
-.statisticsChartTooltipBody {
-    display: grid;
-    padding: 12px var(--pane-padding) var(--pane-padding);
-    align-items: center;
-    gap: 6px 15px;
-    grid-template-columns: repeat(3, auto);
-}
-
-.statisticsChartTooltipSeriesColor {
-    height: 12px;
-    width: 12px;
-    background: var(--chart-1);
-    border-radius: 6px;
-}
-
-.statisticsChartTooltipSeriesIcon {
-    display: flex;
-    height: 14px;
-    width: 14px;
-    color: var(--chart-1);
-    align-items: center;
-    justify-content: center;
-
-    & > svg {
-        height: 100%;
-        width: 100%;
+@layer flux-component {
+    :local(.pane):has(.statisticsChart) {
+        display: flex;
+        min-width: 0;
+        flex-flow: column;
     }
-}
 
-.statisticsChartTooltipSeriesName {
-    @include mixin.text(small);
+    .statisticsChart {
+        position: absolute;
+        display: block;
+        inset: 0;
+        height: unset;
+        width: unset;
 
-    color: var(--foreground-secondary);
-    font-weight: 700;
-    transition: color .15s ease-out;
-}
-
-.statisticsChartTooltipSeriesValue {
-    @include mixin.text(small);
-
-    color: var(--foreground-secondary);
-    font-weight: 500;
-    text-align: right;
-    transition: color .15s ease-out;
-}
-
-.statisticsChartTooltipSeriesName.isActive,
-.statisticsChartTooltipSeriesValue.isActive {
-    color: var(--foreground-prominent);
-}
-
-.statisticsChartTooltipSection {
-    padding: var(--pane-padding);
-    transition: opacity .15s ease-out;
-
-    & + & {
-        border-top: 1px solid var(--surface-stroke);
+        // color-mix, not relative color syntax: the token holds a light-dark() pair,
+        // which `rgb(from ...)` would resolve once on :root and freeze to one theme.
+        --stroke: color-mix(in srgb, var(--surface-stroke) 50%, transparent);
     }
-}
 
-.statisticsChartTooltipSection.isDimmed {
-    opacity: .55;
-}
+    .statisticsChartTooltip {
+        background: color-mix(in srgb, var(--surface) 97.5%, transparent);
+        background-clip: padding-box;
+        backdrop-filter: blur(3px) saturate(180%);
+        border: 1px solid var(--surface-stroke-out-hover);
+        border-radius: var(--radius-double);
+        box-shadow: var(--shadow-lg);
+        color: var(--foreground);
+    }
 
-.statisticsChartTooltipSectionTitle {
-    @include mixin.text(small, $line-height: 1);
+    .statisticsChartTooltipTitle {
+        @include mixin.text(default, $line-height: 1);
 
-    color: var(--foreground-prominent);
-    font-weight: 700;
-    margin-bottom: 9px;
-}
+        padding: var(--pane-padding) var(--pane-padding) 0;
+        color: var(--foreground-prominent);
+        font-weight: 700;
+    }
 
-.statisticsChartTooltipSectionBody {
-    display: grid;
-    align-items: center;
-    gap: 6px 15px;
-    grid-template-columns: repeat(3, auto);
+    .statisticsChartTooltipBody {
+        display: grid;
+        padding: 12px var(--pane-padding) var(--pane-padding);
+        align-items: center;
+        gap: 6px 15px;
+        grid-template-columns: repeat(3, auto);
+    }
+
+    .statisticsChartTooltipSeriesColor {
+        height: 12px;
+        width: 12px;
+        background: var(--chart-1);
+        border-radius: 6px;
+    }
+
+    .statisticsChartTooltipSeriesIcon {
+        display: flex;
+        height: 14px;
+        width: 14px;
+        color: var(--chart-1);
+        align-items: center;
+        justify-content: center;
+
+        & > svg {
+            height: 100%;
+            width: 100%;
+        }
+    }
+
+    .statisticsChartTooltipSeriesName {
+        @include mixin.text(small);
+
+        color: var(--foreground-secondary);
+        font-weight: 700;
+        transition: color .15s ease-out;
+    }
+
+    .statisticsChartTooltipSeriesValue {
+        @include mixin.text(small);
+
+        color: var(--foreground-secondary);
+        font-weight: 500;
+        text-align: right;
+        transition: color .15s ease-out;
+    }
+
+    .statisticsChartTooltipSeriesName.isActive,
+    .statisticsChartTooltipSeriesValue.isActive {
+        color: var(--foreground-prominent);
+    }
+
+    .statisticsChartTooltipSection {
+        padding: var(--pane-padding);
+        transition: opacity .15s ease-out;
+
+        & + & {
+            border-top: 1px solid var(--surface-stroke);
+        }
+    }
+
+    .statisticsChartTooltipSection.isDimmed {
+        opacity: .55;
+    }
+
+    .statisticsChartTooltipSectionTitle {
+        @include mixin.text(small, $line-height: 1);
+
+        color: var(--foreground-prominent);
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .statisticsChartTooltipSectionBody {
+        display: grid;
+        align-items: center;
+        gap: 6px 15px;
+        grid-template-columns: repeat(3, auto);
+    }
 }

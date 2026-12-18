@@ -1,242 +1,245 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.badge {
-    @include mixin.text(2xsmall);
+@layer flux-component {
+    .badge {
+        @include mixin.text(2xsmall);
 
-    @include mixin.intent('gray');
+        @include mixin.intent('gray');
 
-    display: inline-flex;
-    height: 24px;
-    width: max-content;
+        display: inline-flex;
+        height: 24px;
+        width: max-content;
 
-    padding-inline: 6px;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface);
-    border: 1px solid var(--surface-stroke);
-    border-radius: var(--radius-full);
-    color: var(--foreground-prominent);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-
-    &:is(a, button) {
+        padding-inline: 6px;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--surface-stroke);
+        border-radius: var(--radius-full);
         color: var(--foreground-prominent);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+
+        &:is(a, button) {
+            color: var(--foreground-prominent);
+            cursor: pointer;
+            text-decoration: none;
+            transition: background var(--transition-default);
+
+            @include mixin.hover {
+                background: var(--ink-hover);
+                color: var(--foreground-prominent);
+            }
+        }
+
+        &.isSmall {
+            @include mixin.text(2xsmall);
+
+            height: 21px;
+            padding-inline: 6px;
+
+            .badgeClose {
+                height: 15px;
+                width: 15px;
+                margin-right: -3px;
+                padding: 3px;
+
+                .icon {
+                    font-size: 12px;
+                }
+            }
+
+            .badgeDot {
+                height: 6px;
+                width: 6px;
+            }
+        }
+
+        &.isLarge {
+            @include mixin.text(small);
+
+            height: 33px;
+            padding-inline: 12px;
+
+            .badgeClose {
+                height: 24px;
+                width: 24px;
+
+                .icon {
+                    font-size: 18px;
+                }
+            }
+        }
+
+        .spinner {
+            --value: var(--intent-muted);
+        }
+    }
+
+    .badgeClose {
+        display: flex;
+        height: 20px;
+        width: 20px;
+        margin-right: -6px;
+        padding: 5px;
+        align-items: center;
+        justify-content: center;
+        background: unset;
+        border: 0;
+        border-radius: var(--radius-full);
+        color: var(--foreground-secondary);
         cursor: pointer;
-        text-decoration: none;
-        transition: background var(--transition-default);
 
         @include mixin.hover {
             background: var(--ink-hover);
-            color: var(--foreground-prominent);
+            color: var(--foreground);
+        }
+
+        &:active {
+            background: var(--ink-active);
+            color: var(--foreground);
+        }
+
+        .icon {
+            font-size: 16px;
         }
     }
 
-    &.isSmall {
-        @include mixin.text(2xsmall);
-
-        height: 21px;
-        padding-inline: 6px;
-
-        .badgeClose {
-            height: 15px;
-            width: 15px;
-            margin-right: -3px;
-            padding: 3px;
-
-            .icon {
-                font-size: 12px;
-            }
-        }
-
-        .badgeDot {
-            height: 6px;
-            width: 6px;
-        }
+    .badgeColored {
+        background: var(--intent-soft);
+        border-color: var(--intent-border);
     }
 
-    &.isLarge {
-        @include mixin.text(small);
-
-        height: 33px;
-        padding-inline: 12px;
-
-        .badgeClose {
-            height: 24px;
-            width: 24px;
-
-            .icon {
-                font-size: 18px;
-            }
-        }
+    .badgeDot {
+        display: block;
+        height: 9px;
+        width: 9px;
+        background: var(--intent-muted);
+        border-radius: var(--radius-full);
     }
 
-    .spinner {
-        --value: var(--intent-muted);
-    }
-}
-
-.badgeClose {
-    display: flex;
-    height: 20px;
-    width: 20px;
-    margin-right: -6px;
-    padding: 5px;
-    align-items: center;
-    justify-content: center;
-    background: unset;
-    border: 0;
-    border-radius: var(--radius-full);
-    color: var(--foreground-secondary);
-    cursor: pointer;
-
-    @include mixin.hover {
-        background: var(--ink-hover);
-        color: var(--foreground);
-    }
-
-    &:active {
-        background: var(--ink-active);
-        color: var(--foreground);
-    }
-
-    .icon {
-        font-size: 16px;
-    }
-}
-
-.badgeColored {
-    background: var(--intent-soft);
-    border-color: var(--intent-border);
-}
-
-.badgeDot {
-    display: block;
-    height: 9px;
-    width: 9px;
-    background: var(--intent-muted);
-    border-radius: var(--radius-full);
-}
-
-.badgeIcon {
-    margin-left: -3px;
-    color: var(--intent-text);
-}
-
-.badgeLabel {
-    @include mixin.truncate;
-
-    &:only-child {
-        margin-inline: 3px;
+    .badgeIcon {
+        margin-left: -3px;
         color: var(--intent-text);
     }
-}
 
-@include mixin.color-variants(badge) using ($color) {
-    composes: badge;
+    .badgeLabel {
+        @include mixin.truncate;
 
-    @include mixin.intent($color);
-}
-
-.tag {
-    composes: badge;
-
-    background: var(--intent-soft);
-    border-color: var(--intent-border);
-    border-radius: var(--radius-half);
-    font-weight: 400;
-}
-
-.tagKeyboardShortcut {
-    composes: tag;
-
-    padding-inline: 3px;
-}
-
-.tagClose {
-    composes: badgeClose;
-
-    border-radius: var(--radius-half);
-}
-
-.tagDot {
-    composes: badgeDot;
-}
-
-.tagIcon {
-    composes: badgeIcon;
-}
-
-.tagLabel {
-    composes: badgeLabel;
-}
-
-.badgeGroup {
-    composes: badge;
-
-    --badge-group-padding: 12px;
-    --badge-group-border: var(--intent-border);
-
-    height: auto;
-    padding: 3px var(--badge-group-padding);
-    gap: 9px;
-    border-color: var(--badge-group-border);
-
-    .badge {
-        margin-block: 0;
-        border-color: var(--badge-group-border);
-    }
-}
-
-.badgeGroupHasStart {
-    padding-left: 3px;
-}
-
-.badgeGroupHasEnd {
-    padding-right: 3px;
-}
-
-.badgeGroupSmall {
-    @include mixin.text(2xsmall);
-
-    --badge-group-padding: 9px;
-
-    gap: 6px;
-}
-
-.badgeGroupLarge {
-    @include mixin.text(small);
-
-    --badge-group-padding: 15px;
-}
-
-.badgeGroupIcon {
-    color: var(--intent-text);
-}
-
-.badgeGroupLabel {
-    composes: badgeLabel;
-
-    color: var(--intent-text);
-}
-
-// Reads the intent tokens directly rather than through `--intent-*`: the group border has
-// to stay uniform across child badges, which each rebind the local contract.
-@include mixin.color-variants(badgeGroup) using ($color) {
-    composes: badge#{mixin.color-suffix($color)};
-    composes: badgeGroup;
-
-    --badge-group-border: var(--#{$color}-border);
-
-    background: var(--#{$color}-soft);
-
-    &:is(a, button) {
-        @include mixin.hover {
-            background: var(--#{$color}-soft-hover);
+        &:only-child {
+            margin-inline: 3px;
+            color: var(--intent-text);
         }
     }
-}
 
-@include mixin.color-variants(tag) using ($color) {
-    composes: badge#{mixin.color-suffix($color)};
-    composes: tag;
+    @include mixin.color-variants(badge) using ($color) {
+        composes: badge;
+
+        @include mixin.intent($color);
+    }
+
+    .tag {
+        composes: badge;
+
+        background: var(--intent-soft);
+        border-color: var(--intent-border);
+        border-radius: var(--radius-half);
+        font-weight: 400;
+    }
+
+    .tagKeyboardShortcut {
+        composes: tag;
+
+        padding-inline: 3px;
+    }
+
+    .tagClose {
+        composes: badgeClose;
+
+        border-radius: var(--radius-half);
+    }
+
+    .tagDot {
+        composes: badgeDot;
+    }
+
+    .tagIcon {
+        composes: badgeIcon;
+    }
+
+    .tagLabel {
+        composes: badgeLabel;
+    }
+
+    .badgeGroup {
+        composes: badge;
+
+        --badge-group-padding: 12px;
+        --badge-group-border: var(--intent-border);
+
+        height: auto;
+        padding: 3px var(--badge-group-padding);
+        gap: 9px;
+        border-color: var(--badge-group-border);
+
+        .badge {
+            margin-block: 0;
+            border-color: var(--badge-group-border);
+        }
+    }
+
+    .badgeGroupHasStart {
+        padding-left: 3px;
+    }
+
+    .badgeGroupHasEnd {
+        padding-right: 3px;
+    }
+
+    .badgeGroupSmall {
+        @include mixin.text(2xsmall);
+
+        --badge-group-padding: 9px;
+
+        gap: 6px;
+    }
+
+    .badgeGroupLarge {
+        @include mixin.text(small);
+
+        --badge-group-padding: 15px;
+    }
+
+    .badgeGroupIcon {
+        color: var(--intent-text);
+    }
+
+    .badgeGroupLabel {
+        composes: badgeLabel;
+
+        color: var(--intent-text);
+    }
+
+    // Reads the intent tokens directly rather than through `--intent-*`: the group border has
+    // to stay uniform across child badges, which each rebind the local contract.
+    @include mixin.color-variants(badgeGroup) using ($color) {
+        composes: badge#{mixin.color-suffix($color)};
+        composes: badgeGroup;
+
+        --badge-group-border: var(--#{$color}-border);
+
+        background: var(--#{$color}-soft);
+
+        &:is(a, button) {
+            @include mixin.hover {
+                background: var(--#{$color}-soft-hover);
+            }
+        }
+    }
+
+    @include mixin.color-variants(tag) using ($color) {
+        composes: badge#{mixin.color-suffix($color)};
+        composes: tag;
+    }
 }

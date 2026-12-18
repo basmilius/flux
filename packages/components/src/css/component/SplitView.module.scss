@@ -1,87 +1,90 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.splitView {
-    display: grid;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-.splitViewHorizontal {
-    composes: splitView;
-
-    grid-auto-flow: column;
-}
-
-.splitViewVertical {
-    composes: splitView;
-
-    grid-auto-flow: row;
-}
-
-.splitViewDragging {
-    user-select: none;
-
-    & * {
-        pointer-events: none;
-    }
-}
-
-.splitViewPane {
-    min-width: 0;
-    min-height: 0;
-    overflow: auto;
-}
-
-.splitViewHandle {
-    appearance: none;
-    position: relative;
-
-    display: block;
-    touch-action: none;
-    border: 0;
-    margin: 0;
-    padding: 0;
-
-    background: transparent;
-    cursor: col-resize;
-
-    &::before {
-        position: absolute;
-        top: 0;
-        left: calc(50% - .5px);
+@layer flux-component {
+    .splitView {
+        display: grid;
+        width: 100%;
         height: 100%;
-        width: 1px;
-        content: '';
-        background: var(--surface-stroke);
-        transition: background .15s var(--swift-out-curve);
+        overflow: hidden;
     }
 
-    // The bar is the focus indicator, since the handle drops its own outline below.
-    &:focus-visible::before {
-        background: var(--focus-ring);
+    .splitViewHorizontal {
+        composes: splitView;
+
+        grid-auto-flow: column;
     }
 
-    @include mixin.hover {
-        &::before {
-            background: var(--primary-solid);
+    .splitViewVertical {
+        composes: splitView;
+
+        grid-auto-flow: row;
+    }
+
+    .splitViewDragging {
+        user-select: none;
+
+        & * {
+            pointer-events: none;
         }
     }
 
-    &:focus-visible {
-        outline: none;
+    .splitViewPane {
+        min-width: 0;
+        min-height: 0;
+        overflow: auto;
     }
-}
 
-.splitViewHandleVertical {
-    composes: splitViewHandle;
+    .splitViewHandle {
+        appearance: none;
+        position: relative;
 
-    cursor: row-resize;
+        display: block;
+        touch-action: none;
+        border: 0;
+        margin: 0;
+        padding: 0;
 
-    &::before {
-        top: calc(50% - .5px);
-        left: 0;
-        height: 1px;
-        width: 100%;
+        background: transparent;
+        cursor: col-resize;
+
+        &::before {
+            position: absolute;
+            top: 0;
+            left: calc(50% - .5px);
+            height: 100%;
+            width: 1px;
+            content: '';
+            background: var(--surface-stroke);
+            transition: background .15s var(--swift-out-curve);
+        }
+
+        // The bar is the focus indicator, since the handle drops its own outline below.
+        &:focus-visible::before {
+            background: var(--focus-ring);
+        }
+
+        @include mixin.hover {
+            &::before {
+                background: var(--primary-solid);
+            }
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+    }
+
+    .splitViewHandleVertical {
+        composes: splitViewHandle;
+
+        cursor: row-resize;
+
+        &::before {
+            top: calc(50% - .5px);
+            left: 0;
+            height: 1px;
+            width: 100%;
+        }
     }
 }

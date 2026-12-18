@@ -1,436 +1,439 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.menu {
-    display: flex;
-    flex-flow: column;
-}
-
-.menuNormal {
-    composes: menu;
-
-    gap: 6px;
-}
-
-.menuLarge {
-    composes: menu;
-
-    gap: 9px;
-}
-
-.menuGroup {
-    counter-reset: menu-group;
-}
-
-.menuGroupHorizontal {
-    composes: menuGroup;
-
-    display: flex;
-    gap: 3px;
-}
-
-.menuGroupVertical {
-    composes: menuGroup;
-
-    display: flex;
-    flex-flow: column;
-    gap: 1px;
-}
-
-.menuPane {
-    display: flex;
-    flex-flow: column;
-    gap: 9px;
-    padding: 9px;
-}
-
-// A control has no hover background of its own, so it lines up with the edge of the one on the items
-// around it rather than with their padding. Only the icon and the label keep that padding, matching
-// the sub header; a row that is nothing but the control lines up on both sides.
-.menuControl {
-    display: flex;
-    min-height: var(--control-height-medium);
-    padding: 0 0 0 12px;
-    align-items: center;
-    gap: 15px;
-    color: var(--foreground);
-
-    &:has(> .menuControlContent:only-child) {
-        padding-left: 0;
+@layer flux-component {
+    .menu {
+        display: flex;
+        flex-flow: column;
     }
-}
 
-.menuControlDisabled {
-    color: var(--foreground-disabled);
-}
+    .menuNormal {
+        composes: menu;
 
-.menuControlContent {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-
-    &:only-child {
-        flex-grow: 1;
+        gap: 6px;
     }
-}
 
-.menuControlFill {
-    .menuControlLabel {
-        flex-grow: 0;
+    .menuLarge {
+        composes: menu;
+
+        gap: 9px;
+    }
+
+    .menuGroup {
+        counter-reset: menu-group;
+    }
+
+    .menuGroupHorizontal {
+        composes: menuGroup;
+
+        display: flex;
+        gap: 3px;
+    }
+
+    .menuGroupVertical {
+        composes: menuGroup;
+
+        display: flex;
+        flex-flow: column;
+        gap: 1px;
+    }
+
+    .menuPane {
+        display: flex;
+        flex-flow: column;
+        gap: 9px;
+        padding: 9px;
+    }
+
+    // A control has no hover background of its own, so it lines up with the edge of the one on the items
+    // around it rather than with their padding. Only the icon and the label keep that padding, matching
+    // the sub header; a row that is nothing but the control lines up on both sides.
+    .menuControl {
+        display: flex;
+        min-height: var(--control-height-medium);
+        padding: 0 0 0 12px;
+        align-items: center;
+        gap: 15px;
+        color: var(--foreground);
+
+        &:has(> .menuControlContent:only-child) {
+            padding-left: 0;
+        }
+    }
+
+    .menuControlDisabled {
+        color: var(--foreground-disabled);
     }
 
     .menuControlContent {
-        flex-grow: 1;
+        display: flex;
+        min-width: 0;
+        align-items: center;
 
-        > * {
-            min-width: 0;
+        &:only-child {
             flex-grow: 1;
         }
     }
-}
 
-.menuItem {
-    composes: button from './base/Button.module.scss';
+    .menuControlFill {
+        .menuControlLabel {
+            flex-grow: 0;
+        }
 
-    height: unset;
-    min-height: var(--control-height-medium);
-    gap: 15px;
-    justify-content: flex-start;
-    border: 0;
-    box-shadow: none;
-    color: var(--foreground);
-    text-align: left;
-    transition-duration: 0s;
+        .menuControlContent {
+            flex-grow: 1;
 
-    @include mixin.hover {
-        background: var(--ink-hover);
+            > * {
+                min-width: 0;
+                flex-grow: 1;
+            }
+        }
     }
 
-    &:active {
-        background: var(--ink-active);
-    }
+    .menuItem {
+        composes: button from './base/Button.module.scss';
 
-    :local(.badge):last-child {
-        margin-right: -6px;
-    }
-
-    &:has(> :is(.menuItemIcon, :local(.spinner), svg):only-child) {
-        width: var(--control-height-medium);
-        padding-inline: 0;
-        justify-content: center;
-    }
-}
-
-.menuItemIcon {
-    composes: buttonIcon from './base/Button.module.scss';
-}
-
-.menuItemLabel {
-    composes: buttonLabel from './base/Button.module.scss';
-
-    flex-grow: 1;
-    font-weight: 400;
-    text-align: left;
-
-    &:only-child {
-        margin-inline: 0;
-        min-width: unset;
-    }
-}
-
-.menuControlIcon {
-    composes: menuItemIcon;
-}
-
-.menuControlLabel {
-    composes: menuItemLabel;
-}
-
-.menuItemActive {
-    background: var(--primary-solid);
-    color: var(--primary-on-solid);
-
-    .menuItemIcon {
-        color: var(--primary-on-solid);
-    }
-
-    @include mixin.hover {
-        background: var(--primary-solid);
-    }
-
-    &:active {
-        background: var(--primary-solid);
-    }
-}
-
-.menuItemDestructive {
-    .menuItemIcon {
-        color: var(--danger-text);
-    }
-
-    .menuItemLabel {
-        color: var(--danger-text);
-    }
-}
-
-.menuItemHighlighted {
-    background: var(--primary-soft-hover);
-    color: var(--primary-text);
-
-    .menuItemIcon {
-        color: var(--primary-text);
-    }
-
-    @include mixin.hover {
-        background: var(--primary-soft-hover);
-    }
-
-    &:active {
-        background: var(--primary-soft-hover);
-    }
-
-    :local(.badge) {
-        --surface-stroke: var(--primary-border);
-    }
-}
-
-.menuItemIndented {
-    margin-left: 33px;
-}
-
-.menuConeActive .menuItem,
-.menuConeActive .menuControl {
-    pointer-events: none;
-}
-
-.menuCollapsible {
-    display: flex;
-    flex-flow: column;
-}
-
-.menuCollapsibleOpened {
-    composes: menuCollapsible;
-}
-
-.menuCollapsibleBody {
-    position: relative;
-    min-height: 0;
-    transition: height 300ms var(--swift-out-curve), opacity 200ms var(--swift-out-curve);
-
-    &::before {
-        content: '';
-        position: absolute;
-        inset-block: 3px;
-        left: 21px;
-        width: 2px;
-        background: var(--surface-stroke);
-    }
-
-    &:global(.v-enter-from),
-    &:global(.v-leave-to) {
-        opacity: 0;
-    }
-
-    &:global(.v-enter-to),
-    &:global(.v-leave-from) {
-        opacity: 1;
-    }
-
-    &:global(.v-enter-active),
-    &:global(.v-leave-active) {
-        overflow: hidden;
-    }
-}
-
-.menuCollapsibleContent {
-    display: flex;
-    padding-block: 3px;
-    padding-left: 35px;
-    flex-flow: column;
-    gap: 3px;
-}
-
-.menuItemSelectableIcon {
-    composes: buttonIcon from './base/Button.module.scss';
-}
-
-.menuItemSelected .menuItemSelectableIcon {
-    color: var(--primary-text);
-}
-
-.menuItemCommand {
-    @include mixin.text(small);
-
-    margin-top: 1px;
-    margin-left: auto;
-    padding-left: 6px;
-    color: var(--foreground-secondary);
-    font-family: inherit;
-    white-space: nowrap;
-}
-
-.menuItemCommandIcon {
-    margin-right: -6px;
-    color: var(--foreground-secondary);
-
-    &.icon {
-        font-size: 16px;
-    }
-}
-
-.menuItemCommand + .menuItemCommandIcon {
-    margin-left: -9px;
-}
-
-.menuItemActive .menuItemCommand,
-.menuItemActive .menuItemCommandIcon {
-    color: color-mix(in srgb, var(--primary-on-solid) 70%, transparent);
-}
-
-.menuItemImage {
-    margin-inline: -2px;
-    height: 24px;
-    width: 24px;
-    max-width: none;
-    border-radius: 3px;
-}
-
-.menuItem :local(.avatar) {
-    margin: -3px;
-    font-size: 24px;
-}
-
-.menuGroupHorizontal .menuItem {
-    flex-basis: 0;
-    flex-grow: 1;
-
-    &:has(.menuItemIcon:only-child) {
-        justify-content: center;
-    }
-}
-
-.menuTitle {
-    @include mixin.text(xlarge);
-
-    padding: 0 12px;
-    color: var(--foreground-prominent);
-    font-weight: 700;
-}
-
-.menuSubHeader {
-    position: sticky;
-    display: flex;
-    top: 0;
-    margin-block: -9px -3px;
-    padding: 12px 12px 6px;
-    align-items: center;
-    gap: 9px;
-    background: linear-gradient(to bottom, var(--surface-current) 75%, transparent);
-    pointer-events: none;
-    z-index: 1;
-}
-
-.menuSubHeaderIcon,
-.menuSubHeaderLabel {
-    color: var(--foreground-secondary);
-}
-
-.menuSubHeaderIcon {
-    font-size: 16px;
-}
-
-.menuSubHeaderLabel {
-    @include mixin.text(small);
-
-    flex-grow: 1;
-}
-
-.menuItem + .menuSubHeader {
-    margin-top: 9px;
-}
-
-.menuLarge .menuControl {
-    min-height: var(--control-height-large);
-    padding-left: 15px;
-}
-
-.menuLarge .menuItem {
-    position: relative;
-    padding-inline: 15px;
-
-    &::after {
-        position: absolute;
-        display: block;
-        inset-block: 12px;
-        right: 12px;
-        width: 4px;
-        content: '';
-        background: var(--primary-solid);
-        border-radius: var(--radius-full);
-        opacity: 0;
-        transition: opacity var(--transition-default);
-    }
-}
-
-.menuLarge .menuItem:not(.menuItemIndented) {
-    min-height: var(--control-height-large);
-
-    &:has(> :is(.menuItemIcon, :local(.spinner), svg):only-child) {
-        width: var(--control-height-large);
-        padding-inline: 0;
-    }
-
-    &::after {
-        background: var(--primary-on-solid);
-    }
-}
-
-.menuLarge .menuItemActive {
-    &::after {
-        opacity: 1;
-    }
-
-    &.menuItemIndented {
-        background-color: var(--ink-active);
+        height: unset;
+        min-height: var(--control-height-medium);
+        gap: 15px;
+        justify-content: flex-start;
+        border: 0;
+        box-shadow: none;
+        color: var(--foreground);
+        text-align: left;
+        transition-duration: 0s;
 
         @include mixin.hover {
-            background-image: linear-gradient(var(--ink-hover), var(--ink-hover));
+            background: var(--ink-hover);
         }
 
         &:active {
-            background-image: linear-gradient(var(--ink-active), var(--ink-active));
+            background: var(--ink-active);
         }
 
-        .menuItemIcon,
-        .menuItemLabel {
-            color: var(--foreground-prominent);
+        :local(.badge):last-child {
+            margin-right: -6px;
+        }
+
+        &:has(> :is(.menuItemIcon, :local(.spinner), svg):only-child) {
+            width: var(--control-height-medium);
+            padding-inline: 0;
+            justify-content: center;
         }
     }
-}
 
-.basePane > .menu {
-    margin-inline: 9px;
+    .menuItemIcon {
+        composes: buttonIcon from './base/Button.module.scss';
+    }
 
-    &:first-child {
+    .menuItemLabel {
+        composes: buttonLabel from './base/Button.module.scss';
+
+        flex-grow: 1;
+        font-weight: 400;
+        text-align: left;
+
+        &:only-child {
+            margin-inline: 0;
+            min-width: unset;
+        }
+    }
+
+    .menuControlIcon {
+        composes: menuItemIcon;
+    }
+
+    .menuControlLabel {
+        composes: menuItemLabel;
+    }
+
+    .menuItemActive {
+        background: var(--primary-solid);
+        color: var(--primary-on-solid);
+
+        .menuItemIcon {
+            color: var(--primary-on-solid);
+        }
+
+        @include mixin.hover {
+            background: var(--primary-solid);
+        }
+
+        &:active {
+            background: var(--primary-solid);
+        }
+    }
+
+    .menuItemDestructive {
+        .menuItemIcon {
+            color: var(--danger-text);
+        }
+
+        .menuItemLabel {
+            color: var(--danger-text);
+        }
+    }
+
+    .menuItemHighlighted {
+        background: var(--primary-soft-hover);
+        color: var(--primary-text);
+
+        .menuItemIcon {
+            color: var(--primary-text);
+        }
+
+        @include mixin.hover {
+            background: var(--primary-soft-hover);
+        }
+
+        &:active {
+            background: var(--primary-soft-hover);
+        }
+
+        :local(.badge) {
+            --surface-stroke: var(--primary-border);
+        }
+    }
+
+    .menuItemIndented {
+        margin-left: 33px;
+    }
+
+    .menuConeActive .menuItem,
+    .menuConeActive .menuControl {
+        pointer-events: none;
+    }
+
+    .menuCollapsible {
+        display: flex;
+        flex-flow: column;
+    }
+
+    .menuCollapsibleOpened {
+        composes: menuCollapsible;
+    }
+
+    .menuCollapsibleBody {
+        position: relative;
+        min-height: 0;
+        transition: height 300ms var(--swift-out-curve), opacity 200ms var(--swift-out-curve);
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset-block: 3px;
+            left: 21px;
+            width: 2px;
+            background: var(--surface-stroke);
+        }
+
+        &:global(.v-enter-from),
+        &:global(.v-leave-to) {
+            opacity: 0;
+        }
+
+        &:global(.v-enter-to),
+        &:global(.v-leave-from) {
+            opacity: 1;
+        }
+
+        &:global(.v-enter-active),
+        &:global(.v-leave-active) {
+            overflow: hidden;
+        }
+    }
+
+    .menuCollapsibleContent {
+        display: flex;
+        padding-block: 3px;
+        padding-left: 35px;
+        flex-flow: column;
+        gap: 3px;
+    }
+
+    .menuItemSelectableIcon {
+        composes: buttonIcon from './base/Button.module.scss';
+    }
+
+    .menuItemSelected .menuItemSelectableIcon {
+        color: var(--primary-text);
+    }
+
+    .menuItemCommand {
+        @include mixin.text(small);
+
+        margin-top: 1px;
+        margin-left: auto;
+        padding-left: 6px;
+        color: var(--foreground-secondary);
+        font-family: inherit;
+        white-space: nowrap;
+    }
+
+    .menuItemCommandIcon {
+        margin-right: -6px;
+        color: var(--foreground-secondary);
+
+        &.icon {
+            font-size: 16px;
+        }
+    }
+
+    .menuItemCommand + .menuItemCommandIcon {
+        margin-left: -9px;
+    }
+
+    .menuItemActive .menuItemCommand,
+    .menuItemActive .menuItemCommandIcon {
+        color: color-mix(in srgb, var(--primary-on-solid) 70%, transparent);
+    }
+
+    .menuItemImage {
+        margin-inline: -2px;
+        height: 24px;
+        width: 24px;
+        max-width: none;
+        border-radius: 3px;
+    }
+
+    .menuItem :local(.avatar) {
+        margin: -3px;
+        font-size: 24px;
+    }
+
+    .menuGroupHorizontal .menuItem {
+        flex-basis: 0;
+        flex-grow: 1;
+
+        &:has(.menuItemIcon:only-child) {
+            justify-content: center;
+        }
+    }
+
+    .menuTitle {
+        @include mixin.text(xlarge);
+
+        padding: 0 12px;
+        color: var(--foreground-prominent);
+        font-weight: 700;
+    }
+
+    .menuSubHeader {
+        position: sticky;
+        display: flex;
+        top: 0;
+        margin-block: -9px -3px;
+        padding: 12px 12px 6px;
+        align-items: center;
+        gap: 9px;
+        background: linear-gradient(to bottom, var(--surface-current) 75%, transparent);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .menuSubHeaderIcon,
+    .menuSubHeaderLabel {
+        color: var(--foreground-secondary);
+    }
+
+    .menuSubHeaderIcon {
+        font-size: 16px;
+    }
+
+    .menuSubHeaderLabel {
+        @include mixin.text(small);
+
+        flex-grow: 1;
+    }
+
+    .menuItem + .menuSubHeader {
         margin-top: 9px;
     }
 
-    &:last-child {
-        margin-bottom: 9px;
+    .menuLarge .menuControl {
+        min-height: var(--control-height-large);
+        padding-left: 15px;
     }
 
-    > :where(.divider, .separator) {
-        margin: 3px -9px;
+    .menuLarge .menuItem {
+        position: relative;
+        padding-inline: 15px;
+
+        &::after {
+            position: absolute;
+            display: block;
+            inset-block: 12px;
+            right: 12px;
+            width: 4px;
+            content: '';
+            background: var(--primary-solid);
+            border-radius: var(--radius-full);
+            opacity: 0;
+            transition: opacity var(--transition-default);
+        }
     }
-}
 
-.expandableBody > .menu {
-    margin-inline: 9px;
+    .menuLarge .menuItem:not(.menuItemIndented) {
+        min-height: var(--control-height-large);
 
-    &:last-child {
-        margin-bottom: 9px;
+        &:has(> :is(.menuItemIcon, :local(.spinner), svg):only-child) {
+            width: var(--control-height-large);
+            padding-inline: 0;
+        }
+
+        &::after {
+            background: var(--primary-on-solid);
+        }
     }
 
-    > :where(.divider, .separator) {
-        margin-inline: 18px;
+    .menuLarge .menuItemActive {
+        &::after {
+            opacity: 1;
+        }
+
+        &.menuItemIndented {
+            background-color: var(--ink-active);
+
+            @include mixin.hover {
+                background-image: linear-gradient(var(--ink-hover), var(--ink-hover));
+            }
+
+            &:active {
+                background-image: linear-gradient(var(--ink-active), var(--ink-active));
+            }
+
+            .menuItemIcon,
+            .menuItemLabel {
+                color: var(--foreground-prominent);
+            }
+        }
+    }
+
+    .basePane > .menu {
+        margin-inline: 9px;
+
+        &:first-child {
+            margin-top: 9px;
+        }
+
+        &:last-child {
+            margin-bottom: 9px;
+        }
+
+        > :where(.divider, .separator) {
+            margin: 3px -9px;
+        }
+    }
+
+    .expandableBody > .menu {
+        margin-inline: 9px;
+
+        &:last-child {
+            margin-bottom: 9px;
+        }
+
+        > :where(.divider, .separator) {
+            margin-inline: 18px;
+        }
     }
 }

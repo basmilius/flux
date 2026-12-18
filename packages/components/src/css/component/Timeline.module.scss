@@ -1,125 +1,128 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.timeline {
-    position: relative;
-    display: flex;
-    flex-flow: column;
-    gap: 15px;
-}
-
-.timelineLine {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    width: 100%;
-    fill: none;
-    stroke: var(--surface-stroke);
-    stroke-width: 2;
-    stroke-linecap: round;
-    pointer-events: none;
-}
-
-.timelineItem {
-    position: relative;
-    display: grid;
-    gap: 15px;
-    grid-template-columns: 42px minmax(0, 1fr);
-}
-
-.timelineItemIcon,
-.timelineItemPhoto {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-full);
-}
-
-.timelineItemIcon {
-    margin: 3px;
-    height: 36px;
-    width: 36px;
-}
-
-.timelineItemDot {
-    grid-column: 1;
-    justify-self: center;
-    margin-top: 15px;
-    height: 12px;
-    width: 12px;
-    background: var(--surface-stroke-hover);
-    border-radius: var(--radius-full);
-}
-
-.timelineItemPhoto {
-    height: 42px;
-    width: 42px;
-}
-
-.timelineItemPhotoIcon {
-    position: absolute;
-    display: flex;
-    right: -9px;
-    bottom: -9px;
-    height: 30px;
-    width: 30px;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface);
-    border-radius: var(--radius-full);
-}
-
-.timelineItemPhotoImage {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    width: 100%;
-    border-radius: inherit;
-    object-fit: cover;
-    object-position: center;
-}
-
-.timelineItemBody {
-    position: relative;
-    display: flex;
-    padding-block: 9px;
-    align-items: flex-start;
-    align-self: center;
-    flex-flow: column;
-    gap: 12px;
-    grid-column: 2;
-}
-
-.timelineItemHeader {
-    display: flex;
-    flex-flow: column;
-
-    :is(strong) {
-        color: var(--foreground-prominent);
+@layer flux-component {
+    .timeline {
+        position: relative;
+        display: flex;
+        flex-flow: column;
+        gap: 15px;
     }
 
-    :is(span) {
-        @include mixin.text(small);
-
-        color: var(--foreground-secondary);
+    .timelineLine {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        width: 100%;
+        fill: none;
+        stroke: var(--surface-stroke);
+        stroke-width: 2;
+        stroke-linecap: round;
+        pointer-events: none;
     }
-}
 
-@include mixin.color-variants(timelineItem) using ($color) {
-    composes: timelineItem;
-
-    @include mixin.intent($color);
+    .timelineItem {
+        position: relative;
+        display: grid;
+        gap: 15px;
+        grid-template-columns: 42px minmax(0, 1fr);
+    }
 
     .timelineItemIcon,
-    .timelineItemPhotoIcon {
-        color: var(--intent-text);
+    .timelineItemPhoto {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-full);
     }
 
     .timelineItemIcon {
-        background: var(--intent-soft-hover);
+        margin: 3px;
+        height: 36px;
+        width: 36px;
     }
 
     .timelineItemDot {
-        background: var(--intent-muted);
+        grid-column: 1;
+        justify-self: center;
+        margin-top: 15px;
+        height: 12px;
+        width: 12px;
+        background: var(--surface-stroke-hover);
+        border-radius: var(--radius-full);
+    }
+
+    .timelineItemPhoto {
+        height: 42px;
+        width: 42px;
+    }
+
+    .timelineItemPhotoIcon {
+        position: absolute;
+        display: flex;
+        right: -9px;
+        bottom: -9px;
+        height: 30px;
+        width: 30px;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface);
+        border-radius: var(--radius-full);
+    }
+
+    .timelineItemPhotoImage {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        width: 100%;
+        border-radius: inherit;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .timelineItemBody {
+        position: relative;
+        display: flex;
+        padding-block: 9px;
+        align-items: flex-start;
+        align-self: center;
+        flex-flow: column;
+        gap: 12px;
+        grid-column: 2;
+    }
+
+    .timelineItemHeader {
+        display: flex;
+        flex-flow: column;
+
+        :is(strong) {
+            color: var(--foreground-prominent);
+        }
+
+        :is(span) {
+            @include mixin.text(small);
+
+            color: var(--foreground-secondary);
+        }
+    }
+
+    @include mixin.color-variants(timelineItem) using ($color) {
+        composes: timelineItem;
+
+        @include mixin.intent($color);
+
+        .timelineItemIcon,
+        .timelineItemPhotoIcon {
+            color: var(--intent-text);
+        }
+
+        .timelineItemIcon {
+            background: var(--intent-soft-hover);
+        }
+
+        .timelineItemDot {
+            background: var(--intent-muted);
+        }
     }
 }

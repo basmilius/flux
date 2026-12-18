@@ -1,19 +1,23 @@
-.drumRoll {
-    display: inline-block;
-    font-variant-numeric: tabular-nums;
-    white-space: pre;
-}
+@use '~flux/components/css/layers';
 
-.cell {
-    position: relative;
-    display: inline-block;
-    height: 1lh;
-    vertical-align: top;
-    transition: width .52s cubic-bezier(.4, 0, .2, 1);
+@layer flux-component {
+    .drumRoll {
+        display: inline-block;
+        font-variant-numeric: tabular-nums;
+        white-space: pre;
+    }
 
-    > span {
-        position: absolute;
-        top: 0;
-        left: 0;
+    .cell {
+        position: relative;
+        display: inline-block;
+        height: 1lh;
+        vertical-align: top;
+        transition: width .52s cubic-bezier(.4, 0, .2, 1);
+
+        > span {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
     }
 }

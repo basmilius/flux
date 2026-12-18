@@ -1,110 +1,113 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-// color-mix, because `rgb(from ...)` would freeze the token's `light-dark()` to one theme.
-.applicationTop {
-    position: sticky;
-    top: 0;
-    background: color-mix(in srgb, var(--application-surface) 97.5%, transparent);
-    background-clip: padding-box;
-    backdrop-filter: blur(3px) saturate(180%);
-    border-bottom: 1px solid transparent;
-    transition: 300ms var(--swift-out-curve);
-    transition-property: border-color, box-shadow;
-    z-index: 400;
-}
-
-.applicationTopScrolled {
-    composes: applicationTop;
-
-    border-bottom-color: var(--surface-stroke-out);
-    box-shadow: var(--shadow-lg);
-}
-
-.applicationTopBar {
-    display: flex;
-    height: var(--application-top-height);
-    padding-inline: 18px;
-    align-items: center;
-    flex-flow: row;
-    gap: 15px;
-    color: var(--foreground-prominent);
-}
-
-.applicationTopBarTitle {
-    @include mixin.text(large);
-
-    font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.applicationTopBar > :local(.separator) {
-    height: 18px;
-}
-
-@include mixin.breakpoint-up(lg) {
-    .applicationTopMenuToggleHidden {
-        display: none;
+@layer flux-component {
+    // color-mix, because `rgb(from ...)` would freeze the token's `light-dark()` to one theme.
+    .applicationTop {
+        position: sticky;
+        top: 0;
+        background: color-mix(in srgb, var(--application-surface) 97.5%, transparent);
+        background-clip: padding-box;
+        backdrop-filter: blur(3px) saturate(180%);
+        border-bottom: 1px solid transparent;
+        transition: 300ms var(--swift-out-curve);
+        transition-property: border-color, box-shadow;
+        z-index: 400;
     }
-}
 
-.applicationTopTabs {
-    position: relative;
-    display: flex;
-    margin-top: -6px;
-    margin-inline: auto;
-    flex-flow: row;
-    gap: 18px;
-
-    :local(.baseTabBar) {
-        --tab-padding: 12px;
-
-        width: 100%;
-        box-shadow: unset;
-    }
-}
-
-.applicationTopTabsDefault,
-.applicationTopTabsDashboard {
-    composes: applicationTopTabs;
-
-    width: min(1620px, 100% - 36px);
-}
-
-.applicationTopTabsFull {
-    composes: applicationTopTabs;
-
-    width: calc(100% - 36px);
-}
-
-.applicationTopTabsMedium {
-    composes: applicationTopTabs;
-
-    width: min(1280px, 100% - 36px);
-}
-
-.applicationTopTabsNarrow {
-    composes: applicationTopTabs;
-
-    width: min(840px, 100% - 36px);
-}
-
-@include mixin.breakpoint-down(md) {
-    .applicationTop,
     .applicationTopScrolled {
-        padding-top: env(safe-area-inset-top);
+        composes: applicationTop;
+
+        border-bottom-color: var(--surface-stroke-out);
+        box-shadow: var(--shadow-lg);
     }
 
-    .applicationTopBar > :local(.icon) {
-        display: none;
+    .applicationTopBar {
+        display: flex;
+        height: var(--application-top-height);
+        padding-inline: 18px;
+        align-items: center;
+        flex-flow: row;
+        gap: 15px;
+        color: var(--foreground-prominent);
     }
 
-    .applicationMenuToggle {
-        margin-inline: -12px -15px;
-    }
-}
+    .applicationTopBarTitle {
+        @include mixin.text(large);
 
-.applicationTop:has(+ .applicationContentBounded),
-.applicationTop:has(+ .applicationContentFull > :is(:local(.calendar), :local(.table))) {
-    border-bottom-color: var(--surface-stroke-out);
+        font-weight: 700;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .applicationTopBar > :local(.separator) {
+        height: 18px;
+    }
+
+    @include mixin.breakpoint-up(lg) {
+        .applicationTopMenuToggleHidden {
+            display: none;
+        }
+    }
+
+    .applicationTopTabs {
+        position: relative;
+        display: flex;
+        margin-top: -6px;
+        margin-inline: auto;
+        flex-flow: row;
+        gap: 18px;
+
+        :local(.baseTabBar) {
+            --tab-padding: 12px;
+
+            width: 100%;
+            box-shadow: unset;
+        }
+    }
+
+    .applicationTopTabsDefault,
+    .applicationTopTabsDashboard {
+        composes: applicationTopTabs;
+
+        width: min(1620px, 100% - 36px);
+    }
+
+    .applicationTopTabsFull {
+        composes: applicationTopTabs;
+
+        width: calc(100% - 36px);
+    }
+
+    .applicationTopTabsMedium {
+        composes: applicationTopTabs;
+
+        width: min(1280px, 100% - 36px);
+    }
+
+    .applicationTopTabsNarrow {
+        composes: applicationTopTabs;
+
+        width: min(840px, 100% - 36px);
+    }
+
+    @include mixin.breakpoint-down(md) {
+        .applicationTop,
+        .applicationTopScrolled {
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .applicationTopBar > :local(.icon) {
+            display: none;
+        }
+
+        .applicationMenuToggle {
+            margin-inline: -12px -15px;
+        }
+    }
+
+    .applicationTop:has(+ .applicationContentBounded),
+    .applicationTop:has(+ .applicationContentFull > :is(:local(.calendar), :local(.table))) {
+        border-bottom-color: var(--surface-stroke-out);
+    }
 }

@@ -1,58 +1,61 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.text {
-    color: var(--foreground);
-}
+@layer flux-component {
+    .text {
+        color: var(--foreground);
+    }
 
-.textSizeSmall {
-    @include mixin.text(xsmall);
-}
+    .textSizeSmall {
+        @include mixin.text(xsmall);
+    }
 
-.textSizeMedium {
-    @include mixin.text(default);
-}
+    .textSizeMedium {
+        @include mixin.text(default);
+    }
 
-.textSizeLarge {
-    @include mixin.text(xlarge);
-}
+    .textSizeLarge {
+        @include mixin.text(xlarge);
+    }
 
-.textSizeDisplay {
-    font-size: 27px;
-    line-height: 33px;
-}
+    .textSizeDisplay {
+        font-size: 27px;
+        line-height: 33px;
+    }
 
-.textColorMuted {
-    color: var(--foreground-secondary);
-}
+    .textColorMuted {
+        color: var(--foreground-secondary);
+    }
 
-.textColorProminent {
-    color: var(--foreground-prominent);
-}
+    .textColorProminent {
+        color: var(--foreground-prominent);
+    }
 
-@include mixin.color-variants(textColor) using ($color) {
-    @include mixin.intent($color);
+    @include mixin.color-variants(textColor) using ($color) {
+        @include mixin.intent($color);
 
-    color: var(--intent-text);
-}
+        color: var(--intent-text);
+    }
 
-.textAlignStart {
-    text-align: start;
-}
+    .textAlignStart {
+        text-align: start;
+    }
 
-.textAlignCenter {
-    text-align: center;
-}
+    .textAlignCenter {
+        text-align: center;
+    }
 
-.textAlignEnd {
-    text-align: end;
-}
+    .textAlignEnd {
+        text-align: end;
+    }
 
-.textTabular {
-    font-variant-numeric: tabular-nums;
-}
+    .textTabular {
+        font-variant-numeric: tabular-nums;
+    }
 
-.textTruncate {
-    @include mixin.truncate;
+    .textTruncate {
+        @include mixin.truncate;
 
-    display: block;
+        display: block;
+    }
 }

@@ -1,116 +1,119 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.applicationContent {
-    position: relative;
-    display: flex;
-    container: applicationContent / inline-size;
-    margin-inline: auto;
-    padding-block: 21px 42px;
-    flex-flow: column;
-    flex-grow: 1;
-    gap: 21px;
-}
+@layer flux-component {
+    .applicationContent {
+        position: relative;
+        display: flex;
+        container: applicationContent / inline-size;
+        margin-inline: auto;
+        padding-block: 21px 42px;
+        flex-flow: column;
+        flex-grow: 1;
+        gap: 21px;
+    }
 
-.applicationContentDefault,
-.applicationContentDashboard {
-    composes: applicationContent;
+    .applicationContentDefault,
+    .applicationContentDashboard {
+        composes: applicationContent;
 
-    width: min(1620px, 100% - 36px);
-}
+        width: min(1620px, 100% - 36px);
+    }
 
-.applicationContentDashboard {
-    gap: 45px;
-}
+    .applicationContentDashboard {
+        gap: 45px;
+    }
 
-.applicationContentFull {
-    composes: applicationContent;
+    .applicationContentFull {
+        composes: applicationContent;
 
-    padding-block: 0;
-    width: calc(100% - 36px);
-}
+        padding-block: 0;
+        width: calc(100% - 36px);
+    }
 
-.applicationContentMedium {
-    composes: applicationContent;
+    .applicationContentMedium {
+        composes: applicationContent;
 
-    width: min(1280px, 100% - 36px);
-}
+        width: min(1280px, 100% - 36px);
+    }
 
-.applicationContentNarrow {
-    composes: applicationContent;
+    .applicationContentNarrow {
+        composes: applicationContent;
 
-    width: min(840px, 100% - 36px);
-}
+        width: min(840px, 100% - 36px);
+    }
 
-.applicationContentBounded {
-    min-height: 0;
-    contain: paint;
-    overflow: hidden;
-}
-
-.applicationContentFull {
-    &:has(> :is(:local(.calendar), :local(.table))) {
+    .applicationContentBounded {
         min-height: 0;
-        width: 100%;
         contain: paint;
         overflow: hidden;
     }
 
-    > :is(:local(.calendar), :local(.table)) {
-        max-height: 100%;
-        flex-grow: 1;
-        background: var(--surface);
-    }
-
-    > :local(.calendar) {
-        border-top: 0;
-        border-left: 0;
-        border-right: 0;
-        border-radius: 0;
-
-        :local(.calendarActions) {
-            padding-inline: 18px;
-        }
-    }
-
-    > :local(.table) {
-        --flux-table-edge-padding: 18px;
-
-        :is(:local(.tableBarContent), :local(.tableGroupContent)) {
-            padding-inline: 18px;
-        }
-    }
-}
-
-@include mixin.breakpoint-down(md) {
-    .applicationContentDefault,
-    .applicationContentMedium,
-    .applicationContentNarrow {
-        gap: 15px;
-    }
-
-    .applicationContentDashboard {
-        gap: 30px;
-    }
-
     .applicationContentFull {
-        width: 100%;
+        &:has(> :is(:local(.calendar), :local(.table))) {
+            min-height: 0;
+            width: 100%;
+            contain: paint;
+            overflow: hidden;
+        }
+
+        > :is(:local(.calendar), :local(.table)) {
+            max-height: 100%;
+            flex-grow: 1;
+            background: var(--surface);
+        }
+
+        > :local(.calendar) {
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+            border-radius: 0;
+
+            :local(.calendarActions) {
+                padding-inline: 18px;
+            }
+        }
+
+        > :local(.table) {
+            --flux-table-edge-padding: 18px;
+
+            :is(:local(.tableBarContent), :local(.tableGroupContent)) {
+                padding-inline: 18px;
+            }
+        }
     }
 
-    .applicationContentFull {
-        > :is(.calendar, .table) {
-            margin-inline: 0;
-            height: auto;
+    @include mixin.breakpoint-down(md) {
+        .applicationContentDefault,
+        .applicationContentMedium,
+        .applicationContentNarrow {
+            gap: 15px;
         }
 
-        > .calendar .calendarActions {
-            padding-inline: 12px;
+        .applicationContentDashboard {
+            gap: 30px;
         }
 
-        > .table {
-            --flux-table-edge-padding: 12px;
+        .applicationContentFull {
+            width: 100%;
+        }
 
-            :is(.tableBarContent, .tableGroupContent) {
+        .applicationContentFull {
+            > :is(.calendar, .table) {
+                margin-inline: 0;
+                height: auto;
+            }
+
+            > .calendar .calendarActions {
                 padding-inline: 12px;
+            }
+
+            > .table {
+                --flux-table-edge-padding: 12px;
+
+                :is(.tableBarContent, .tableGroupContent) {
+                    padding-inline: 12px;
+                }
             }
         }
     }

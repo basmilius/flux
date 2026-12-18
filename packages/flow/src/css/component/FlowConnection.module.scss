@@ -1,170 +1,174 @@
-.flowConnectionHit {
-    fill: none;
-    stroke: transparent;
-    stroke-width: 16px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: stroke;
-}
+@use '~flux/components/css/layers';
 
-.flowConnectionLine {
-    fill: none;
-    stroke: var(--connection-color);
-    stroke-width: 2px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    // A zero gap renders solid, but expresses the solid state as a dash pattern so
-    // toggling to isDashed/isDotted morphs the gaps instead of snapping.
-    stroke-dasharray: 6 0;
-    transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
-}
-
-// A plain gray connector fades its whole group as one, so a colored group frame
-// it runs across shows through instead of being cut by a hard gray line. The
-// opacity sits on the group rather than the stroke, so overlapping legs of the
-// same connector never double up into a darker seam.
-.flowConnectionGroup.isNeutral {
-    opacity: 0.75;
-}
-
-.flowConnectionGroup.isHovered :is(.flowConnectionLine, .flowConnectionMarkerOutline, .flowConnectionMarkerStroke, .flowConnectionProgress) {
-    stroke-width: 3px;
-}
-
-.flowConnectionLine.isDashed {
-    stroke-dasharray: 6 9;
-}
-
-.flowConnectionLine.isDotted {
-    stroke-dasharray: 1 9;
-}
-
-// One full pattern cycle per iteration, so the dashes never visibly jump.
-@keyframes flowConnectionDashed {
-    to {
-        stroke-dashoffset: -15px;
+@layer flux-component {
+    .flowConnectionHit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 16px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        pointer-events: stroke;
     }
-}
 
-@keyframes flowConnectionDotted {
-    to {
-        stroke-dashoffset: -10px;
+    .flowConnectionLine {
+        fill: none;
+        stroke: var(--connection-color);
+        stroke-width: 2px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        // A zero gap renders solid, but expresses the solid state as a dash pattern so
+        // toggling to isDashed/isDotted morphs the gaps instead of snapping.
+        stroke-dasharray: 6 0;
+        transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
     }
-}
 
-.flowConnectionLine.isDashed.isAnimated {
-    animation: flowConnectionDashed 750ms linear infinite;
-}
+    // A plain gray connector fades its whole group as one, so a colored group frame
+    // it runs across shows through instead of being cut by a hard gray line. The
+    // opacity sits on the group rather than the stroke, so overlapping legs of the
+    // same connector never double up into a darker seam.
+    .flowConnectionGroup.isNeutral {
+        opacity: 0.75;
+    }
 
-.flowConnectionLine.isDotted.isAnimated {
-    animation: flowConnectionDotted 750ms linear infinite;
-}
+    .flowConnectionGroup.isHovered :is(.flowConnectionLine, .flowConnectionMarkerOutline, .flowConnectionMarkerStroke, .flowConnectionProgress) {
+        stroke-width: 3px;
+    }
 
-// A hollow port: the canvas shows through the shape, with a colored rim.
-.flowConnectionMarkerOutline {
-    fill: var(--surface);
-    stroke: var(--connection-marker);
-    stroke-width: 2px;
-    stroke-linejoin: round;
-    transition: fill 360ms var(--swift-out-curve), stroke 360ms var(--swift-out-curve);
-}
+    .flowConnectionLine.isDashed {
+        stroke-dasharray: 6 9;
+    }
 
-.flowConnectionMarkerOutline.isActive {
-    stroke: var(--connection-progress-color);
-}
+    .flowConnectionLine.isDotted {
+        stroke-dasharray: 1 9;
+    }
 
-// A filled head, painted in the line's own color.
-.flowConnectionMarkerSolid {
-    fill: var(--connection-color);
-    stroke: none;
-    transition: fill 360ms var(--swift-out-curve);
-}
+    // One full pattern cycle per iteration, so the dashes never visibly jump.
+    @keyframes flowConnectionDashed {
+        to {
+            stroke-dashoffset: -15px;
+        }
+    }
 
-.flowConnectionMarkerSolid.isActive {
-    fill: var(--connection-progress-color);
-}
+    @keyframes flowConnectionDotted {
+        to {
+            stroke-dashoffset: -10px;
+        }
+    }
 
-// An open shape drawn with the same stroke as the line it caps.
-.flowConnectionMarkerStroke {
-    fill: none;
-    stroke: var(--connection-color);
-    stroke-width: 2px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: stroke 360ms var(--swift-out-curve);
-}
+    .flowConnectionLine.isDashed.isAnimated {
+        animation: flowConnectionDashed 750ms linear infinite;
+    }
 
-.flowConnectionMarkerStroke.isActive {
-    stroke: var(--connection-progress-color);
-}
+    .flowConnectionLine.isDotted.isAnimated {
+        animation: flowConnectionDotted 750ms linear infinite;
+    }
 
-.flowConnectionProgress {
-    fill: none;
-    // The round cap paints a dot even on a zero-length dash, which would mark
-    // every unfilled connector. Opacity clamps to 1, so any progress above zero
-    // still draws at full strength.
-    opacity: calc(var(--connection-progress) * 1000);
-    stroke: var(--connection-progress-color);
-    stroke-width: 2px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: var(--connection-progress) calc(1 - var(--connection-progress));
-    transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
-}
+    // A hollow port: the canvas shows through the shape, with a colored rim.
+    .flowConnectionMarkerOutline {
+        fill: var(--surface);
+        stroke: var(--connection-marker);
+        stroke-width: 2px;
+        stroke-linejoin: round;
+        transition: fill 360ms var(--swift-out-curve), stroke 360ms var(--swift-out-curve);
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    .flowConnectionLine,
-    .flowConnectionMarkerOutline,
-    .flowConnectionMarkerSolid,
-    .flowConnectionMarkerStroke,
+    .flowConnectionMarkerOutline.isActive {
+        stroke: var(--connection-progress-color);
+    }
+
+    // A filled head, painted in the line's own color.
+    .flowConnectionMarkerSolid {
+        fill: var(--connection-color);
+        stroke: none;
+        transition: fill 360ms var(--swift-out-curve);
+    }
+
+    .flowConnectionMarkerSolid.isActive {
+        fill: var(--connection-progress-color);
+    }
+
+    // An open shape drawn with the same stroke as the line it caps.
+    .flowConnectionMarkerStroke {
+        fill: none;
+        stroke: var(--connection-color);
+        stroke-width: 2px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: stroke 360ms var(--swift-out-curve);
+    }
+
+    .flowConnectionMarkerStroke.isActive {
+        stroke: var(--connection-progress-color);
+    }
+
     .flowConnectionProgress {
-        transition: none;
+        fill: none;
+        // The round cap paints a dot even on a zero-length dash, which would mark
+        // every unfilled connector. Opacity clamps to 1, so any progress above zero
+        // still draws at full strength.
+        opacity: calc(var(--connection-progress) * 1000);
+        stroke: var(--connection-progress-color);
+        stroke-width: 2px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: var(--connection-progress) calc(1 - var(--connection-progress));
+        transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
     }
 
-    .flowConnectionLine.isAnimated {
-        animation: none;
+    @media (prefers-reduced-motion: reduce) {
+        .flowConnectionLine,
+        .flowConnectionMarkerOutline,
+        .flowConnectionMarkerSolid,
+        .flowConnectionMarkerStroke,
+        .flowConnectionProgress {
+            transition: none;
+        }
+
+        .flowConnectionLine.isAnimated {
+            animation: none;
+        }
     }
-}
 
-// The badge is cut out of its own connector, so the line already ends flush
-// against it: a border would draw an edge the canvas cannot match.
-.flowConnectionBadge {
-    position: absolute;
-    // FluxBadge pulls itself onto a 24px text line with a negative block margin,
-    // which here would offset it inside the hole cut for it.
-    margin: 0;
-    background: var(--connection-badge-background);
-    border: 0;
-    color: var(--connection-badge-foreground);
-    transform: translate(-50%, -50%);
-}
+    // The badge is cut out of its own connector, so the line already ends flush
+    // against it: a border would draw an edge the canvas cannot match.
+    .flowConnectionBadge {
+        position: absolute;
+        // FluxBadge pulls itself onto a 24px text line with a negative block margin,
+        // which here would offset it inside the hole cut for it.
+        margin: 0;
+        background: var(--connection-badge-background);
+        border: 0;
+        color: var(--connection-badge-foreground);
+        transform: translate(-50%, -50%);
+    }
 
-// FluxBadge paints its own label and icon, which here follow the connector. The
-// doubled class outranks the badge's own `.badgeGray .badgeLabel` rule.
-.flowConnectionBadge.flowConnectionBadge :is(span, svg, i) {
-    color: inherit;
-}
+    // FluxBadge paints its own label and icon, which here follow the connector. The
+    // doubled class outranks the badge's own `.badgeGray .badgeLabel` rule.
+    .flowConnectionBadge.flowConnectionBadge :is(span, svg, i) {
+        color: inherit;
+    }
 
-// An icon without a label stands on the line itself: the badge keeps measuring
-// and positioning it, but paints nothing around it.
-.flowConnectionBadge.isBare {
-    height: auto;
-    padding: 0;
-    background: none;
-    border: 0;
-}
+    // An icon without a label stands on the line itself: the badge keeps measuring
+    // and positioning it, but paints nothing around it.
+    .flowConnectionBadge.isBare {
+        height: auto;
+        padding: 0;
+        background: none;
+        border: 0;
+    }
 
-// The empty label FluxBadge always renders. Out of the flex flow, so the badge's
-// own gap never widens the icon's box either. Direct child only: an icon font
-// draws its duotone layers with spans of its own.
-.flowConnectionBadge.isBare > span {
-    display: none;
-}
+    // The empty label FluxBadge always renders. Out of the flex flow, so the badge's
+    // own gap never widens the icon's box either. Direct child only: an icon font
+    // draws its duotone layers with spans of its own.
+    .flowConnectionBadge.isBare > span {
+        display: none;
+    }
 
-// FluxBadge sizes its icon for a pill and pulls it into the padding, neither of
-// which applies to an icon that is the whole element.
-.flowConnectionBadge.isBare :is(svg, i) {
-    margin: 0;
-    font-size: 20px;
+    // FluxBadge sizes its icon for a pill and pulls it into the padding, neither of
+    // which applies to an icon that is the whole element.
+    .flowConnectionBadge.isBare :is(svg, i) {
+        margin: 0;
+        font-size: 20px;
+    }
 }

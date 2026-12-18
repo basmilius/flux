@@ -2,6 +2,7 @@
 @use 'sass:map';
 @use 'sass:math';
 @use 'sass:string';
+@use '~flux/components/css/layers';
 
 @property --beam-angle {
     syntax: '<angle>';
@@ -527,625 +528,627 @@ $small-window: string.unquote('conic-gradient(from var(--beam-angle), transparen
 $line-window: string.unquote('radial-gradient(ellipse calc(78px * var(--beam-w)) calc(60px * var(--beam-h)) at calc(var(--beam-x) * 100%) 100%, white 0%, rgba(255, 255, 255, 0.5) 45%, transparent 100%)');
 $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--beam-w)) calc(110px * var(--beam-h)) at calc(var(--beam-x) * 100%) 100%, white 0%, rgba(255, 255, 255, 0.5) 35%, transparent 100%)');
 
-// Follows the nearest [light] or [dark] ancestor, like color-scheme does, so a
-// light island inside a dark tree gets the light values.
-:root,
-[light] {
-    --visual-is-dark: 0;
-}
+@layer flux-component {
+    // Follows the nearest [light] or [dark] ancestor, like color-scheme does, so a
+    // light island inside a dark tree gets the light values.
+    :root,
+    [light] {
+        --visual-is-dark: 0;
+    }
 
-[dark] {
-    --visual-is-dark: 1;
-}
+    [dark] {
+        --visual-is-dark: 1;
+    }
 
-.borderBeam {
-    position: relative;
-    width: fit-content;
-    border-radius: var(--beam-radius);
+    .borderBeam {
+        position: relative;
+        width: fit-content;
+        border-radius: var(--beam-radius);
 
-    --beam-hue-range: 30;
-    --beam-mono: 1;
-    --beam-radius: var(--radius);
-    --beam-strength: 1;
+        --beam-hue-range: 30;
+        --beam-mono: 1;
+        --beam-radius: var(--radius);
+        --beam-strength: 1;
 
-    &::before,
-    &::after {
+        &::before,
+        &::after {
+            pointer-events: none;
+        }
+    }
+
+    .bloom {
+        position: absolute;
+        display: none;
         pointer-events: none;
     }
-}
 
-.bloom {
-    position: absolute;
-    display: none;
-    pointer-events: none;
-}
-
-.mono {
-    --beam-mono: .5;
-}
-
-@each $palette in (colorful, mono, ocean, sunset) {
-    $inner-alpha: .45;
-    @if $palette == mono {
-        $inner-alpha: .225;
+    .mono {
+        --beam-mono: .5;
     }
 
-    .#{$palette} {
-        --beam-rotate-blobs: #{blobs(map.get($ring-colors, $palette), $ring-geometry)};
-        --beam-rotate-inner: #{blobs(map.get($ring-colors, $palette), $ring-geometry, $inner-alpha, .9)};
-        --beam-small-blobs: #{blobs(map.get($small-colors, $palette), $small-geometry)};
-        --beam-small-inner: #{blobs(map.get($small-colors, $palette), $small-geometry, map.get($small-inner-alphas, $palette))};
-        --beam-pulse-ring: #{pulse-blobs(pulse-ring($palette))};
-        --beam-pulse-inner-ring: #{pulse-blobs(pulse-ring-resized($palette))};
-        --beam-pulse-inner-bloom: #{pulse-blobs-frozen(pulse-table($palette, $pulse-inner-bloom))};
-        --beam-pulse-outer-core: #{pulse-blobs(pulse-table($palette, $pulse-outer-core))};
-        --beam-pulse-outer-bloom: #{pulse-blobs-frozen(pulse-table($palette, $pulse-outer-bloom))};
-
-        &.line::after {
-            background: #{$line-highlight-light}, #{line-blobs(map.get($line-colors, $palette, light), $line-geometry-light)};
+    @each $palette in (colorful, mono, ocean, sunset) {
+        $inner-alpha: .45;
+        @if $palette == mono {
+            $inner-alpha: .225;
         }
 
-        &.line::before {
-            background: #{line-blobs(map.get($line-inner-colors, $palette), $line-inner-geometry, $line-inner-alphas)};
+        .#{$palette} {
+            --beam-rotate-blobs: #{blobs(map.get($ring-colors, $palette), $ring-geometry)};
+            --beam-rotate-inner: #{blobs(map.get($ring-colors, $palette), $ring-geometry, $inner-alpha, .9)};
+            --beam-small-blobs: #{blobs(map.get($small-colors, $palette), $small-geometry)};
+            --beam-small-inner: #{blobs(map.get($small-colors, $palette), $small-geometry, map.get($small-inner-alphas, $palette))};
+            --beam-pulse-ring: #{pulse-blobs(pulse-ring($palette))};
+            --beam-pulse-inner-ring: #{pulse-blobs(pulse-ring-resized($palette))};
+            --beam-pulse-inner-bloom: #{pulse-blobs-frozen(pulse-table($palette, $pulse-inner-bloom))};
+            --beam-pulse-outer-core: #{pulse-blobs(pulse-table($palette, $pulse-outer-core))};
+            --beam-pulse-outer-bloom: #{pulse-blobs-frozen(pulse-table($palette, $pulse-outer-bloom))};
+
+            &.line::after {
+                background: #{$line-highlight-light}, #{line-blobs(map.get($line-colors, $palette, light), $line-geometry-light)};
+            }
+
+            &.line::before {
+                background: #{line-blobs(map.get($line-inner-colors, $palette), $line-inner-geometry, $line-inner-alphas)};
+            }
+
+            &.line > .bloom {
+                background: #{line-bloom($palette, light)};
+            }
         }
 
-        &.line > .bloom {
-            background: #{line-bloom($palette, light)};
+        // The dark line layers differ in geometry, not only in color, so they
+        // cannot go through light-dark().
+        @container style(--visual-is-dark: 1) {
+            .#{$palette}.line::after {
+                background: #{$line-highlight-dark}, #{line-blobs(map.get($line-colors, $palette, dark), $line-geometry-dark)};
+            }
+
+            .#{$palette}.line > .bloom {
+                background: #{line-bloom($palette, dark)};
+            }
         }
     }
 
-    // The dark line layers differ in geometry, not only in color, so they
-    // cannot go through light-dark().
-    @container style(--visual-is-dark: 1) {
-        .#{$palette}.line::after {
-            background: #{$line-highlight-dark}, #{line-blobs(map.get($line-colors, $palette, dark), $line-geometry-dark)};
+    /*
+     * Rotate family — a soft conic window travels around the perimeter and reveals
+     * the colorful blobs, with a hot highlight inside the window.
+     */
+
+    .medium,
+    .small {
+        overflow: hidden;
+
+        &.isActive {
+            animation: borderBeamSpin calc(var(--beam-duration) * 1ms) linear infinite, borderBeamFadeIn .6s ease forwards;
         }
 
-        .#{$palette}.line > .bloom {
-            background: #{line-bloom($palette, dark)};
+        &.isFading {
+            animation: borderBeamSpin calc(var(--beam-duration) * 1ms) linear infinite, borderBeamFadeOut .5s ease forwards;
+        }
+
+        &.isActive::after,
+        &.isFading::after {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            padding: 1px;
+            content: '';
+            border-radius: calc(var(--beam-radius) - 1px);
+            opacity: calc(var(--beam-opacity) * var(--beam-stroke-opacity) * var(--beam-mono) * var(--beam-strength));
+            animation: borderBeamHueShift 12s ease-in-out infinite;
+            clip-path: inset(0 round var(--beam-radius));
+        }
+
+        &.isActive::before,
+        &.isFading::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: '';
+            opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
+            animation: borderBeamHueShift 12s ease-in-out infinite;
+            clip-path: inset(0 round var(--beam-radius));
+        }
+
+        &.isStatic::before,
+        &.isStatic::after {
+            animation: none;
+        }
+
+        > .bloom {
+            z-index: 3;
+            inset: 0;
+            padding: 1px;
+            background: #{$rotate-bloom};
+            border-radius: calc(var(--beam-radius) - 1px);
+            opacity: 0;
+            filter: blur(8px) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$ring-mask};
+            mask-composite: exclude;
+        }
+
+        &.isActive > .bloom,
+        &.isFading > .bloom {
+            display: block;
+            opacity: calc(var(--beam-opacity) * var(--beam-bloom-opacity) * var(--beam-mono) * var(--beam-strength));
         }
     }
-}
-
-/*
- * Rotate family — a soft conic window travels around the perimeter and reveals
- * the colorful blobs, with a hot highlight inside the window.
- */
-
-.medium,
-.small {
-    overflow: hidden;
-
-    &.isActive {
-        animation: borderBeamSpin calc(var(--beam-duration) * 1ms) linear infinite, borderBeamFadeIn .6s ease forwards;
-    }
-
-    &.isFading {
-        animation: borderBeamSpin calc(var(--beam-duration) * 1ms) linear infinite, borderBeamFadeOut .5s ease forwards;
-    }
-
-    &.isActive::after,
-    &.isFading::after {
-        position: absolute;
-        z-index: 2;
-        inset: 0;
-        padding: 1px;
-        content: '';
-        border-radius: calc(var(--beam-radius) - 1px);
-        opacity: calc(var(--beam-opacity) * var(--beam-stroke-opacity) * var(--beam-mono) * var(--beam-strength));
-        animation: borderBeamHueShift 12s ease-in-out infinite;
-        clip-path: inset(0 round var(--beam-radius));
-    }
-
-    &.isActive::before,
-    &.isFading::before {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-        content: '';
-        opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
-        animation: borderBeamHueShift 12s ease-in-out infinite;
-        clip-path: inset(0 round var(--beam-radius));
-    }
-
-    &.isStatic::before,
-    &.isStatic::after {
-        animation: none;
-    }
-
-    > .bloom {
-        z-index: 3;
-        inset: 0;
-        padding: 1px;
-        background: #{$rotate-bloom};
-        border-radius: calc(var(--beam-radius) - 1px);
-        opacity: 0;
-        filter: blur(8px) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$ring-mask};
-        mask-composite: exclude;
-    }
-
-    &.isActive > .bloom,
-    &.isFading > .bloom {
-        display: block;
-        opacity: calc(var(--beam-opacity) * var(--beam-bloom-opacity) * var(--beam-mono) * var(--beam-strength));
-    }
-}
-
-.medium {
-    --beam-bloom-opacity: #{themed(.34, .24)};
-    --beam-brightness: 1.3;
-    --beam-inner-opacity: #{themed(.26, .42)};
-    --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .27));
-    --beam-saturation: #{themed(1.5, 1.2)};
-    --beam-stroke-opacity: #{themed(.12, .26)};
-
-    &.isActive::after,
-    &.isFading::after {
-        background: #{$rotate-highlight}, var(--beam-rotate-blobs);
-        mask: #{$medium-window}, #{$ring-mask};
-        mask-composite: intersect, exclude;
-    }
-
-    &.isActive::before,
-    &.isFading::before {
-        background: var(--beam-rotate-inner);
-        border-radius: var(--beam-radius);
-        box-shadow: inset 0 0 9px 1px var(--beam-inner-shadow);
-        mask: #{$medium-window}, #{$edge-fade-y}, #{$edge-fade-x};
-        mask-composite: intersect, add;
-    }
-}
-
-.small {
-    --beam-bloom-opacity: #{themed(.16, .38)};
-    --beam-brightness: 1.3;
-    --beam-inner-opacity: #{themed(.3, .24)};
-    --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .3));
-    --beam-saturation: #{themed(1.8, 1.2)};
-    --beam-stroke-opacity: #{themed(.12, .46)};
-
-    &.isActive::after,
-    &.isFading::after {
-        background: #{$rotate-highlight}, var(--beam-small-blobs);
-        mask: #{$small-window}, #{$ring-mask};
-        mask-composite: intersect, exclude;
-    }
-
-    &.isActive::before,
-    &.isFading::before {
-        background: var(--beam-small-inner);
-        border-radius: var(--beam-radius);
-        box-shadow: inset 0 0 5px 1px var(--beam-inner-shadow);
-        mask: #{$small-window};
-        mask-composite: add;
-    }
-}
-
-/*
- * Line — a glow that travels along the bottom edge, with breathing width/height
- * and desynced bloom spikes.
- */
-
-.line {
-    overflow: hidden;
-
-    --beam-bloom-opacity: #{themed(.3, .8)};
-    --beam-brightness: 1.3;
-    --beam-inner-opacity: #{themed(.32, .7)};
-    --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .1));
-    --beam-saturation: #{themed(1.95, 1.2)};
-    --beam-stroke-opacity: #{themed(.16, 1.14)};
-
-    &.isActive {
-        animation: borderBeamTravel calc(var(--beam-duration) * 1ms) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1ms) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3ms) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33ms) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7ms) ease-in-out infinite, borderBeamFadeIn .6s ease forwards;
-    }
-
-    &.isFading {
-        animation: borderBeamTravel calc(var(--beam-duration) * 1ms) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1ms) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3ms) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33ms) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7ms) ease-in-out infinite, borderBeamFadeOut .5s ease forwards;
-    }
-
-    &.isActive::after,
-    &.isFading::after {
-        position: absolute;
-        z-index: 2;
-        inset: 0;
-        padding: 1px;
-        content: '';
-        border-radius: calc(var(--beam-radius) - 1px);
-        opacity: calc(var(--beam-opacity) * var(--beam-edge) * var(--beam-stroke-opacity) * var(--beam-strength));
-        animation: borderBeamHueShift 12s ease-in-out infinite;
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$line-window}, #{$ring-mask};
-        mask-composite: intersect, exclude;
-    }
-
-    &.isActive::before,
-    &.isFading::before {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-        content: '';
-        border-radius: var(--beam-radius);
-        box-shadow: inset 0 0 9px 1px var(--beam-inner-shadow);
-        opacity: calc(var(--beam-opacity) * var(--beam-edge) * var(--beam-inner-opacity) * var(--beam-strength));
-        animation: borderBeamHueShift 12s ease-in-out infinite;
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$line-window}, #{$edge-fade-y}, #{$edge-fade-x};
-        mask-composite: intersect, add;
-    }
-
-    &.isStatic::before,
-    &.isStatic::after {
-        animation: none;
-    }
-
-    > .bloom {
-        z-index: 3;
-        inset: 0;
-        border-radius: calc(var(--beam-radius) - 1px);
-        opacity: 0;
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$line-bloom-window};
-        mask-composite: add;
-    }
-
-    &.isActive > .bloom,
-    &.isFading > .bloom {
-        display: block;
-        opacity: calc(var(--beam-opacity) * var(--beam-edge) * var(--beam-bloom-opacity) * var(--beam-strength));
-        animation: borderBeamHueShiftBloom 8s ease-in-out infinite;
-    }
-
-    &.isStatic > .bloom {
-        animation: none;
-    }
-
-    &.mono > .bloom {
-        filter: blur(6px);
-    }
-}
-
-/*
- * Pulse family — a breathing glow without rotation. The motion is driven from a
- * shared, frame-rate-capped JS loop that writes the --beam-b* custom properties.
- */
-
-.pulseInner,
-.pulseOutside {
-    isolation: isolate;
-
-    &.isActive {
-        animation: borderBeamFadeIn .6s ease forwards;
-    }
-
-    &.isFading {
-        animation: borderBeamFadeOut .5s ease forwards;
-    }
-}
-
-.pulseInner {
-    overflow: hidden;
-
-    --beam-bloom-opacity: #{themed(.8, .66)};
-    --beam-brightness: #{themed(1.3, .75)};
-    --beam-inner-opacity: #{themed(.4, .44)};
-    --beam-pulse-corner: light-dark(black, white);
-    --beam-pulse-corner-alpha: #{themed(.08, .18)};
-    --beam-pulse-frozen: #{themed(.775, .76)};
-    --beam-saturation: #{themed(.75, 1.2)};
-    --beam-stroke-opacity: #{themed(.32, 1.54)};
-
-    &.isActive::after,
-    &.isFading::after {
-        position: absolute;
-        z-index: 2;
-        inset: 0;
-        padding: 1px;
-        content: '';
-        background: var(--beam-pulse-ring);
-        border-radius: var(--beam-radius);
-        opacity: calc(var(--beam-opacity) * var(--beam-stroke-opacity) * var(--beam-mono) * var(--beam-strength));
-        will-change: opacity, filter;
-        filter: hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$ring-mask};
-        mask-composite: exclude;
-    }
-
-    &.isActive::before,
-    &.isFading::before {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-        content: '';
-        background:
-            var(--beam-pulse-inner-ring),
-            radial-gradient(ellipse 60px 60px at 0% 0%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tl) * 100%), transparent), transparent 70%),
-            radial-gradient(ellipse 60px 60px at 100% 0%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tr) * 100%), transparent), transparent 70%),
-            radial-gradient(ellipse 60px 60px at 0% 100%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-bl) * 100%), transparent), transparent 70%),
-            radial-gradient(ellipse 60px 60px at 100% 100%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-br) * 100%), transparent), transparent 70%);
-        border-radius: var(--beam-radius);
-        opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
-        will-change: opacity, filter;
-        filter: hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$edge-fade-y}, #{$edge-fade-x};
-        mask-composite: add;
-    }
-
-    > .bloom {
-        z-index: 3;
-        inset: 0;
-        padding: 1px;
-        background: var(--beam-pulse-inner-bloom);
-        border-radius: var(--beam-radius);
-        opacity: 0;
-        will-change: opacity;
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$ring-mask};
-        mask-composite: exclude;
-    }
-
-    &.isActive > .bloom,
-    &.isFading > .bloom {
-        display: block;
-        opacity: calc(var(--beam-opacity) * var(--beam-bloom-opacity) * var(--beam-mono) * var(--beam-strength));
-        filter: blur(8px) hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-}
-
-.pulseOutside {
-    overflow: visible;
-
-    --beam-bloom-opacity: #{themed(.42, .3)};
-    --beam-brightness: #{themed(1.7, 1.9)};
-    --beam-inner-opacity: #{themed(1.04, .34)};
-    --beam-pulse-bloom-blur: #{themed(15px, 22.5px)};
-    --beam-pulse-frozen: #{themed(1, .77)};
-    --beam-pulse-glow-blur: #{themed(6px, 3px)};
-    --beam-saturation: #{themed(.6, 1.2)};
-    --beam-stroke-opacity: #{themed(1.96, .94)};
-
-    &.isActive::after,
-    &.isFading::after {
-        position: absolute;
-        z-index: 2;
-        inset: 0;
-        padding: 1px;
-        content: '';
-        background: var(--beam-pulse-outer-core);
-        border-radius: var(--beam-radius);
-        opacity: calc(var(--beam-opacity) * var(--beam-stroke-opacity) * var(--beam-mono) * var(--beam-strength));
-        will-change: opacity, filter;
-        filter: hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-        clip-path: inset(0 round var(--beam-radius));
-        mask: #{$ring-mask};
-        mask-composite: exclude;
-    }
-
-    &.isActive::before,
-    &.isFading::before {
-        position: absolute;
-        z-index: -1;
-        inset: -10px;
-        content: '';
-        background: var(--beam-pulse-outer-core);
-        border-radius: calc(var(--beam-radius) + 10px);
-        opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
-        will-change: opacity, filter;
-        transform: scale(.95, .9);
-        filter: blur(var(--beam-pulse-glow-blur)) hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-
-    > .bloom {
-        z-index: -1;
-        inset: -30px;
-        background: var(--beam-pulse-outer-bloom);
-        border-radius: calc(var(--beam-radius) + 30px);
-        opacity: 0;
-        will-change: transform;
-        transform: scale(.95, .9);
-    }
-
-    &.isActive > .bloom,
-    &.isFading > .bloom {
-        display: block;
-        opacity: calc(var(--beam-opacity) * var(--beam-bloom-opacity) * var(--beam-mono) * var(--beam-strength));
-        filter: blur(var(--beam-pulse-bloom-blur)) hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-}
-
-.borderBeam.isPaused,
-.borderBeam.isPaused::before,
-.borderBeam.isPaused::after,
-.borderBeam.isPaused > .bloom {
-    animation-play-state: paused !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .borderBeam,
-    .borderBeam::before,
-    .borderBeam::after,
-    .borderBeam > .bloom {
-        animation: none !important;
-    }
-
-    // Without the fade-in the beam would stay invisible, so an active beam
-    // holds still at full strength instead.
-    .borderBeam.isActive {
-        --beam-opacity: 1;
-    }
-}
-
-@keyframes borderBeamSpin {
-    to {
-        --beam-angle: 360deg;
-    }
-}
-
-@keyframes borderBeamFadeIn {
-    to {
-        --beam-opacity: 1;
-    }
-}
-
-@keyframes borderBeamFadeOut {
-    from {
-        --beam-opacity: 1;
-    }
-
-    to {
-        --beam-opacity: 0;
-    }
-}
-
-@keyframes borderBeamHueShift {
-    0%, 100% {
-        filter: hue-rotate(calc(var(--beam-hue-range) * -1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-
-    50% {
-        filter: hue-rotate(calc(var(--beam-hue-range) * 1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-}
-
-@keyframes borderBeamHueShiftBloom {
-    0%, 100% {
-        filter: blur(8px) hue-rotate(calc((var(--beam-hue-range) + 10) * -1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-
-    50% {
-        filter: blur(8px) hue-rotate(calc((var(--beam-hue-range) + 10) * 1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
-    }
-}
-
-@keyframes borderBeamTravel {
-    0% {
-        --beam-x: .06;
-        --beam-w: .5;
-    }
-
-    10% {
-        --beam-x: .15;
-        --beam-w: .8;
-    }
-
-    20% {
-        --beam-x: .25;
-        --beam-w: 1.1;
-    }
-
-    30% {
-        --beam-x: .35;
-        --beam-w: 1.3;
-    }
-
-    40% {
-        --beam-x: .44;
-        --beam-w: 1.45;
-    }
-
-    50% {
-        --beam-x: .5;
-        --beam-w: 1.5;
-    }
-
-    60% {
-        --beam-x: .56;
-        --beam-w: 1.45;
-    }
-
-    70% {
-        --beam-x: .65;
-        --beam-w: 1.3;
-    }
-
-    80% {
-        --beam-x: .75;
-        --beam-w: 1.1;
-    }
-
-    90% {
-        --beam-x: .85;
-        --beam-w: .8;
-    }
-
-    100% {
-        --beam-x: .94;
-        --beam-w: .5;
-    }
-}
-
-@keyframes borderBeamEdgeFade {
-    0%, 100% {
-        --beam-edge: 0;
-    }
-
-    12.5% {
-        --beam-edge: 0;
-    }
-
-    32.5%, 67.5% {
-        --beam-edge: 1;
-    }
-
-    87.5% {
-        --beam-edge: 0;
-    }
-}
-
-@keyframes borderBeamBreathe {
-    0%, 100% {
-        --beam-h: .8;
-    }
-
-    25% {
-        --beam-h: 1.25;
-    }
-
-    55% {
-        --beam-h: .85;
-    }
-
-    80% {
-        --beam-h: 1.3;
-    }
-}
-
-@keyframes borderBeamSpike {
-    0%, 100% {
-        --beam-spike: .8;
-    }
-
-    25% {
-        --beam-spike: 1.3;
-    }
-
-    50% {
-        --beam-spike: .9;
-    }
-
-    75% {
-        --beam-spike: 1.4;
-    }
-}
-
-@keyframes borderBeamSpike2 {
-    0%, 100% {
-        --beam-spike2: 1.2;
-    }
-
-    25% {
-        --beam-spike2: .7;
-    }
-
-    50% {
-        --beam-spike2: 1.4;
-    }
 
-    75% {
-        --beam-spike2: .8;
+    .medium {
+        --beam-bloom-opacity: #{themed(.34, .24)};
+        --beam-brightness: 1.3;
+        --beam-inner-opacity: #{themed(.26, .42)};
+        --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .27));
+        --beam-saturation: #{themed(1.5, 1.2)};
+        --beam-stroke-opacity: #{themed(.12, .26)};
+
+        &.isActive::after,
+        &.isFading::after {
+            background: #{$rotate-highlight}, var(--beam-rotate-blobs);
+            mask: #{$medium-window}, #{$ring-mask};
+            mask-composite: intersect, exclude;
+        }
+
+        &.isActive::before,
+        &.isFading::before {
+            background: var(--beam-rotate-inner);
+            border-radius: var(--beam-radius);
+            box-shadow: inset 0 0 9px 1px var(--beam-inner-shadow);
+            mask: #{$medium-window}, #{$edge-fade-y}, #{$edge-fade-x};
+            mask-composite: intersect, add;
+        }
+    }
+
+    .small {
+        --beam-bloom-opacity: #{themed(.16, .38)};
+        --beam-brightness: 1.3;
+        --beam-inner-opacity: #{themed(.3, .24)};
+        --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .3));
+        --beam-saturation: #{themed(1.8, 1.2)};
+        --beam-stroke-opacity: #{themed(.12, .46)};
+
+        &.isActive::after,
+        &.isFading::after {
+            background: #{$rotate-highlight}, var(--beam-small-blobs);
+            mask: #{$small-window}, #{$ring-mask};
+            mask-composite: intersect, exclude;
+        }
+
+        &.isActive::before,
+        &.isFading::before {
+            background: var(--beam-small-inner);
+            border-radius: var(--beam-radius);
+            box-shadow: inset 0 0 5px 1px var(--beam-inner-shadow);
+            mask: #{$small-window};
+            mask-composite: add;
+        }
+    }
+
+    /*
+     * Line — a glow that travels along the bottom edge, with breathing width/height
+     * and desynced bloom spikes.
+     */
+
+    .line {
+        overflow: hidden;
+
+        --beam-bloom-opacity: #{themed(.3, .8)};
+        --beam-brightness: 1.3;
+        --beam-inner-opacity: #{themed(.32, .7)};
+        --beam-inner-shadow: light-dark(rgba(0, 0, 0, .14), rgba(255, 255, 255, .1));
+        --beam-saturation: #{themed(1.95, 1.2)};
+        --beam-stroke-opacity: #{themed(.16, 1.14)};
+
+        &.isActive {
+            animation: borderBeamTravel calc(var(--beam-duration) * 1ms) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1ms) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3ms) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33ms) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7ms) ease-in-out infinite, borderBeamFadeIn .6s ease forwards;
+        }
+
+        &.isFading {
+            animation: borderBeamTravel calc(var(--beam-duration) * 1ms) linear infinite, borderBeamEdgeFade calc(var(--beam-duration) * 1ms) linear infinite, borderBeamBreathe calc(var(--beam-duration) * 1.3ms) ease-in-out infinite, borderBeamSpike calc(var(--beam-duration) * 1.33ms) ease-in-out infinite, borderBeamSpike2 calc(var(--beam-duration) * 1.7ms) ease-in-out infinite, borderBeamFadeOut .5s ease forwards;
+        }
+
+        &.isActive::after,
+        &.isFading::after {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            padding: 1px;
+            content: '';
+            border-radius: calc(var(--beam-radius) - 1px);
+            opacity: calc(var(--beam-opacity) * var(--beam-edge) * var(--beam-stroke-opacity) * var(--beam-strength));
+            animation: borderBeamHueShift 12s ease-in-out infinite;
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$line-window}, #{$ring-mask};
+            mask-composite: intersect, exclude;
+        }
+
+        &.isActive::before,
+        &.isFading::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: '';
+            border-radius: var(--beam-radius);
+            box-shadow: inset 0 0 9px 1px var(--beam-inner-shadow);
+            opacity: calc(var(--beam-opacity) * var(--beam-edge) * var(--beam-inner-opacity) * var(--beam-strength));
+            animation: borderBeamHueShift 12s ease-in-out infinite;
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$line-window}, #{$edge-fade-y}, #{$edge-fade-x};
+            mask-composite: intersect, add;
+        }
+
+        &.isStatic::before,
+        &.isStatic::after {
+            animation: none;
+        }
+
+        > .bloom {
+            z-index: 3;
+            inset: 0;
+            border-radius: calc(var(--beam-radius) - 1px);
+            opacity: 0;
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$line-bloom-window};
+            mask-composite: add;
+        }
+
+        &.isActive > .bloom,
+        &.isFading > .bloom {
+            display: block;
+            opacity: calc(var(--beam-opacity) * var(--beam-edge) * var(--beam-bloom-opacity) * var(--beam-strength));
+            animation: borderBeamHueShiftBloom 8s ease-in-out infinite;
+        }
+
+        &.isStatic > .bloom {
+            animation: none;
+        }
+
+        &.mono > .bloom {
+            filter: blur(6px);
+        }
+    }
+
+    /*
+     * Pulse family — a breathing glow without rotation. The motion is driven from a
+     * shared, frame-rate-capped JS loop that writes the --beam-b* custom properties.
+     */
+
+    .pulseInner,
+    .pulseOutside {
+        isolation: isolate;
+
+        &.isActive {
+            animation: borderBeamFadeIn .6s ease forwards;
+        }
+
+        &.isFading {
+            animation: borderBeamFadeOut .5s ease forwards;
+        }
+    }
+
+    .pulseInner {
+        overflow: hidden;
+
+        --beam-bloom-opacity: #{themed(.8, .66)};
+        --beam-brightness: #{themed(1.3, .75)};
+        --beam-inner-opacity: #{themed(.4, .44)};
+        --beam-pulse-corner: light-dark(black, white);
+        --beam-pulse-corner-alpha: #{themed(.08, .18)};
+        --beam-pulse-frozen: #{themed(.775, .76)};
+        --beam-saturation: #{themed(.75, 1.2)};
+        --beam-stroke-opacity: #{themed(.32, 1.54)};
+
+        &.isActive::after,
+        &.isFading::after {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            padding: 1px;
+            content: '';
+            background: var(--beam-pulse-ring);
+            border-radius: var(--beam-radius);
+            opacity: calc(var(--beam-opacity) * var(--beam-stroke-opacity) * var(--beam-mono) * var(--beam-strength));
+            will-change: opacity, filter;
+            filter: hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$ring-mask};
+            mask-composite: exclude;
+        }
+
+        &.isActive::before,
+        &.isFading::before {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: '';
+            background:
+                var(--beam-pulse-inner-ring),
+                radial-gradient(ellipse 60px 60px at 0% 0%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tl) * 100%), transparent), transparent 70%),
+                radial-gradient(ellipse 60px 60px at 100% 0%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-tr) * 100%), transparent), transparent 70%),
+                radial-gradient(ellipse 60px 60px at 0% 100%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-bl) * 100%), transparent), transparent 70%),
+                radial-gradient(ellipse 60px 60px at 100% 100%, color-mix(in srgb, var(--beam-pulse-corner) calc(var(--beam-pulse-corner-alpha) * var(--beam-bop-br) * 100%), transparent), transparent 70%);
+            border-radius: var(--beam-radius);
+            opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
+            will-change: opacity, filter;
+            filter: hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$edge-fade-y}, #{$edge-fade-x};
+            mask-composite: add;
+        }
+
+        > .bloom {
+            z-index: 3;
+            inset: 0;
+            padding: 1px;
+            background: var(--beam-pulse-inner-bloom);
+            border-radius: var(--beam-radius);
+            opacity: 0;
+            will-change: opacity;
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$ring-mask};
+            mask-composite: exclude;
+        }
+
+        &.isActive > .bloom,
+        &.isFading > .bloom {
+            display: block;
+            opacity: calc(var(--beam-opacity) * var(--beam-bloom-opacity) * var(--beam-mono) * var(--beam-strength));
+            filter: blur(8px) hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+    }
+
+    .pulseOutside {
+        overflow: visible;
+
+        --beam-bloom-opacity: #{themed(.42, .3)};
+        --beam-brightness: #{themed(1.7, 1.9)};
+        --beam-inner-opacity: #{themed(1.04, .34)};
+        --beam-pulse-bloom-blur: #{themed(15px, 22.5px)};
+        --beam-pulse-frozen: #{themed(1, .77)};
+        --beam-pulse-glow-blur: #{themed(6px, 3px)};
+        --beam-saturation: #{themed(.6, 1.2)};
+        --beam-stroke-opacity: #{themed(1.96, .94)};
+
+        &.isActive::after,
+        &.isFading::after {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            padding: 1px;
+            content: '';
+            background: var(--beam-pulse-outer-core);
+            border-radius: var(--beam-radius);
+            opacity: calc(var(--beam-opacity) * var(--beam-stroke-opacity) * var(--beam-mono) * var(--beam-strength));
+            will-change: opacity, filter;
+            filter: hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+            clip-path: inset(0 round var(--beam-radius));
+            mask: #{$ring-mask};
+            mask-composite: exclude;
+        }
+
+        &.isActive::before,
+        &.isFading::before {
+            position: absolute;
+            z-index: -1;
+            inset: -10px;
+            content: '';
+            background: var(--beam-pulse-outer-core);
+            border-radius: calc(var(--beam-radius) + 10px);
+            opacity: calc(var(--beam-opacity) * var(--beam-inner-opacity) * var(--beam-mono) * var(--beam-strength));
+            will-change: opacity, filter;
+            transform: scale(.95, .9);
+            filter: blur(var(--beam-pulse-glow-blur)) hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+
+        > .bloom {
+            z-index: -1;
+            inset: -30px;
+            background: var(--beam-pulse-outer-bloom);
+            border-radius: calc(var(--beam-radius) + 30px);
+            opacity: 0;
+            will-change: transform;
+            transform: scale(.95, .9);
+        }
+
+        &.isActive > .bloom,
+        &.isFading > .bloom {
+            display: block;
+            opacity: calc(var(--beam-opacity) * var(--beam-bloom-opacity) * var(--beam-mono) * var(--beam-strength));
+            filter: blur(var(--beam-pulse-bloom-blur)) hue-rotate(var(--beam-hue)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+    }
+
+    .borderBeam.isPaused,
+    .borderBeam.isPaused::before,
+    .borderBeam.isPaused::after,
+    .borderBeam.isPaused > .bloom {
+        animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .borderBeam,
+        .borderBeam::before,
+        .borderBeam::after,
+        .borderBeam > .bloom {
+            animation: none !important;
+        }
+
+        // Without the fade-in the beam would stay invisible, so an active beam
+        // holds still at full strength instead.
+        .borderBeam.isActive {
+            --beam-opacity: 1;
+        }
+    }
+
+    @keyframes borderBeamSpin {
+        to {
+            --beam-angle: 360deg;
+        }
+    }
+
+    @keyframes borderBeamFadeIn {
+        to {
+            --beam-opacity: 1;
+        }
+    }
+
+    @keyframes borderBeamFadeOut {
+        from {
+            --beam-opacity: 1;
+        }
+
+        to {
+            --beam-opacity: 0;
+        }
+    }
+
+    @keyframes borderBeamHueShift {
+        0%, 100% {
+            filter: hue-rotate(calc(var(--beam-hue-range) * -1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+
+        50% {
+            filter: hue-rotate(calc(var(--beam-hue-range) * 1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+    }
+
+    @keyframes borderBeamHueShiftBloom {
+        0%, 100% {
+            filter: blur(8px) hue-rotate(calc((var(--beam-hue-range) + 10) * -1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+
+        50% {
+            filter: blur(8px) hue-rotate(calc((var(--beam-hue-range) + 10) * 1deg)) brightness(var(--beam-brightness)) saturate(var(--beam-saturation));
+        }
+    }
+
+    @keyframes borderBeamTravel {
+        0% {
+            --beam-x: .06;
+            --beam-w: .5;
+        }
+
+        10% {
+            --beam-x: .15;
+            --beam-w: .8;
+        }
+
+        20% {
+            --beam-x: .25;
+            --beam-w: 1.1;
+        }
+
+        30% {
+            --beam-x: .35;
+            --beam-w: 1.3;
+        }
+
+        40% {
+            --beam-x: .44;
+            --beam-w: 1.45;
+        }
+
+        50% {
+            --beam-x: .5;
+            --beam-w: 1.5;
+        }
+
+        60% {
+            --beam-x: .56;
+            --beam-w: 1.45;
+        }
+
+        70% {
+            --beam-x: .65;
+            --beam-w: 1.3;
+        }
+
+        80% {
+            --beam-x: .75;
+            --beam-w: 1.1;
+        }
+
+        90% {
+            --beam-x: .85;
+            --beam-w: .8;
+        }
+
+        100% {
+            --beam-x: .94;
+            --beam-w: .5;
+        }
+    }
+
+    @keyframes borderBeamEdgeFade {
+        0%, 100% {
+            --beam-edge: 0;
+        }
+
+        12.5% {
+            --beam-edge: 0;
+        }
+
+        32.5%, 67.5% {
+            --beam-edge: 1;
+        }
+
+        87.5% {
+            --beam-edge: 0;
+        }
+    }
+
+    @keyframes borderBeamBreathe {
+        0%, 100% {
+            --beam-h: .8;
+        }
+
+        25% {
+            --beam-h: 1.25;
+        }
+
+        55% {
+            --beam-h: .85;
+        }
+
+        80% {
+            --beam-h: 1.3;
+        }
+    }
+
+    @keyframes borderBeamSpike {
+        0%, 100% {
+            --beam-spike: .8;
+        }
+
+        25% {
+            --beam-spike: 1.3;
+        }
+
+        50% {
+            --beam-spike: .9;
+        }
+
+        75% {
+            --beam-spike: 1.4;
+        }
+    }
+
+    @keyframes borderBeamSpike2 {
+        0%, 100% {
+            --beam-spike2: 1.2;
+        }
+
+        25% {
+            --beam-spike2: .7;
+        }
+
+        50% {
+            --beam-spike2: 1.4;
+        }
+
+        75% {
+            --beam-spike2: .8;
+        }
     }
 }

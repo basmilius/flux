@@ -62,29 +62,31 @@
     }
 }
 
-@include mixin.color-variants(icon) using ($color) {
-    @include mixin.intent($color);
+@layer flux-component {
+    @include mixin.color-variants(icon) using ($color) {
+        @include mixin.intent($color);
 
-    color: var(--intent-text);
-}
+        color: var(--intent-text);
+    }
 
-.iconBoxedDefault {
-    composes: iconBoxed;
+    .iconBoxedDefault {
+        composes: iconBoxed;
 
-    box-shadow: var(--shadow-sm);
-}
+        box-shadow: var(--shadow-sm);
+    }
 
-.iconBoxedColored {
-    composes: iconBoxed;
+    .iconBoxedColored {
+        composes: iconBoxed;
 
-    border: 0;
-}
+        border: 0;
+    }
 
-@include mixin.color-variants(iconBoxed) using ($color) {
-    composes: iconBoxedColored;
+    @include mixin.color-variants(iconBoxed) using ($color) {
+        composes: iconBoxedColored;
 
-    @include mixin.intent($color);
+        @include mixin.intent($color);
 
-    background: var(--intent-soft-hover);
-    color: var(--intent-text);
+        background: var(--intent-soft-hover);
+        color: var(--intent-text);
+    }
 }

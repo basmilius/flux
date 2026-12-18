@@ -1,5 +1,9 @@
-.textScramble {
-    font-variant-numeric: tabular-nums;
-    display: inline-block;
-    white-space: pre;
+@use '~flux/components/css/layers';
+
+@layer flux-component {
+    .textScramble {
+        font-variant-numeric: tabular-nums;
+        display: inline-block;
+        white-space: pre;
+    }
 }

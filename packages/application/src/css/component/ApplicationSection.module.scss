@@ -1,44 +1,47 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.applicationSection {
-    display: flex;
-    flex-flow: column;
-    gap: 21px;
-}
-
-.applicationSectionHeader {
-    display: flex;
-    align-items: center;
-    flex-flow: row;
-    gap: 18px;
-
-    :global(h2) {
-        flex-grow: 1;
-        color: var(--foreground-prominent);
-    }
-}
-
-.applicationSectionInfo {
-    @include mixin.text(small);
-
-    color: var(--foreground-secondary);
-}
-
-.applicationSectionContent {
-    display: flex;
-    flex-flow: column;
-    flex-grow: 1;
-    gap: 21px;
-}
-
-:local(.gridColumn) > .applicationSection {
-    min-height: 100%;
-}
-
-@include mixin.breakpoint-down(md) {
-    .applicationSectionHeader {
-        align-items: flex-start;
+@layer flux-component {
+    .applicationSection {
+        display: flex;
         flex-flow: column;
-        gap: 0;
+        gap: 21px;
+    }
+
+    .applicationSectionHeader {
+        display: flex;
+        align-items: center;
+        flex-flow: row;
+        gap: 18px;
+
+        :global(h2) {
+            flex-grow: 1;
+            color: var(--foreground-prominent);
+        }
+    }
+
+    .applicationSectionInfo {
+        @include mixin.text(small);
+
+        color: var(--foreground-secondary);
+    }
+
+    .applicationSectionContent {
+        display: flex;
+        flex-flow: column;
+        flex-grow: 1;
+        gap: 21px;
+    }
+
+    :local(.gridColumn) > .applicationSection {
+        min-height: 100%;
+    }
+
+    @include mixin.breakpoint-down(md) {
+        .applicationSectionHeader {
+            align-items: flex-start;
+            flex-flow: column;
+            gap: 0;
+        }
     }
 }

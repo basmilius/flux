@@ -1,24 +1,27 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
 $-breakpoints: xl, lg, md, sm, xs;
 
-.grid {
-    display: grid;
-    gap: var(--gap);
-    grid-template-columns: repeat(var(--columns), 1fr);
-    container: grid / inline-size;
-}
+@layer flux-component {
+    .grid {
+        display: grid;
+        gap: var(--gap);
+        grid-template-columns: repeat(var(--columns), 1fr);
+        container: grid / inline-size;
+    }
 
-.gridColumn {
-    display: flex;
-    flex-flow: column;
-    gap: var(--gap);
-}
+    .gridColumn {
+        display: flex;
+        flex-flow: column;
+        gap: var(--gap);
+    }
 
-@each $-breakpoint in $-breakpoints {
-    @include mixin.container-breakpoint-down(grid, $-breakpoint) {
-        .gridColumn {
-            grid-column: span var(--#{$-breakpoint});
+    @each $-breakpoint in $-breakpoints {
+        @include mixin.container-breakpoint-down(grid, $-breakpoint) {
+            .gridColumn {
+                grid-column: span var(--#{$-breakpoint});
+            }
         }
     }
 }

@@ -1,44 +1,48 @@
-.ping {
-    position: relative;
-    display: inline-block;
-    width: var(--ping-size);
-    height: var(--ping-size);
-    pointer-events: none;
-    color: var(--ping-color);
-    border-radius: 50%;
-    background: currentColor;
-}
+@use '~flux/components/css/layers';
 
-.ping::before,
-.ping::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-    animation: visualPing calc(var(--ping-duration) * 1ms) cubic-bezier(0, 0, .2, 1) infinite;
-    border-radius: 50%;
-    background: currentColor;
-}
+@layer flux-component {
+    .ping {
+        position: relative;
+        display: inline-block;
+        width: var(--ping-size);
+        height: var(--ping-size);
+        pointer-events: none;
+        color: var(--ping-color);
+        border-radius: 50%;
+        background: currentColor;
+    }
 
-.ping::after {
-    animation-delay: calc(var(--ping-duration) * -.5ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
     .ping::before,
     .ping::after {
-        content: none;
-    }
-}
-
-@keyframes visualPing {
-    0% {
-        transform: scale(1);
-        opacity: .5;
+        position: absolute;
+        inset: 0;
+        content: '';
+        animation: visualPing calc(var(--ping-duration) * 1ms) cubic-bezier(0, 0, .2, 1) infinite;
+        border-radius: 50%;
+        background: currentColor;
     }
 
-    75%,
-    100% {
-        transform: scale(2.5);
-        opacity: 0;
+    .ping::after {
+        animation-delay: calc(var(--ping-duration) * -.5ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ping::before,
+        .ping::after {
+            content: none;
+        }
+    }
+
+    @keyframes visualPing {
+        0% {
+            transform: scale(1);
+            opacity: .5;
+        }
+
+        75%,
+        100% {
+            transform: scale(2.5);
+            opacity: 0;
+        }
     }
 }

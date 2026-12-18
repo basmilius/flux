@@ -1,13 +1,17 @@
-.statisticsSparkline {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 40px;
-    min-width: 60px;
-}
+@use '~flux/components/css/layers';
 
-.statisticsSparklineChart {
-    position: absolute;
-    display: block;
-    inset: 0;
+@layer flux-component {
+    .statisticsSparkline {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 40px;
+        min-width: 60px;
+    }
+
+    .statisticsSparklineChart {
+        position: absolute;
+        display: block;
+        inset: 0;
+    }
 }

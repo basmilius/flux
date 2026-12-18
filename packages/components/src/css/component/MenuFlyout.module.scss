@@ -1,54 +1,58 @@
-.menuFlyoutPopup {
-    composes: basePaneRaised from './base/Pane.module.scss';
+@use '~flux/components/css/layers';
 
-    position: fixed;
-    top: 0;
-    left: 0;
-    min-width: 270px;
-    max-height: max(330px, 50dvh);
-    overflow: auto;
-    box-shadow: var(--shadow-md);
-    translate: var(--x) var(--y);
-    z-index: 10000;
-}
+@layer flux-component {
+    .menuFlyoutPopup {
+        composes: basePaneRaised from './base/Pane.module.scss';
 
-.menuFlyoutTriggerOpen {
-    background: var(--surface-hover);
-}
-
-.menuFlyoutConeDebug {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 20000;
-
-    polygon {
-        fill: var(--primary-solid);
-        fill-opacity: .15;
-        stroke: var(--primary-solid);
-        stroke-width: 1.5;
+        position: fixed;
+        top: 0;
+        left: 0;
+        min-width: 270px;
+        max-height: max(330px, 50dvh);
+        overflow: auto;
+        box-shadow: var(--shadow-md);
+        translate: var(--x) var(--y);
+        z-index: 10000;
     }
 
-    line {
-        stroke: var(--foreground-prominent);
-        stroke-width: 1.5;
+    .menuFlyoutTriggerOpen {
+        background: var(--surface-hover);
     }
-}
 
-.menuFlyoutConeDebugApex {
-    fill: var(--warning-solid);
-}
+    .menuFlyoutConeDebug {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 20000;
 
-.menuFlyoutConeDebugHead {
-    fill: var(--foreground-prominent);
-}
+        polygon {
+            fill: var(--primary-solid);
+            fill-opacity: .15;
+            stroke: var(--primary-solid);
+            stroke-width: 1.5;
+        }
 
-.menuFlyoutConeDebugBack {
-    polygon {
-        fill: var(--success-solid);
-        stroke: var(--success-solid);
+        line {
+            stroke: var(--foreground-prominent);
+            stroke-width: 1.5;
+        }
+    }
+
+    .menuFlyoutConeDebugApex {
+        fill: var(--warning-solid);
+    }
+
+    .menuFlyoutConeDebugHead {
+        fill: var(--foreground-prominent);
+    }
+
+    .menuFlyoutConeDebugBack {
+        polygon {
+            fill: var(--success-solid);
+            stroke: var(--success-solid);
+        }
     }
 }

@@ -1,140 +1,143 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsLegend {
-    display: flex;
-    min-width: 0;
-    padding: 0 9px;
-    flex-flow: column;
-    flex-grow: 1;
-    gap: 3px;
-    user-select: none;
-}
-
-:local(.statisticsChartPaneBody) .statisticsLegend {
-    padding: 15px;
-}
-
-.statisticsLegendItem {
-    --color: var(--chart-1);
-
-    position: relative;
-    appearance: none;
-    display: flex;
-    padding: 6px;
-    margin: 0 -9px;
-    align-items: flex-start;
-    flex-flow: row nowrap;
-    gap: 9px;
-    color: inherit;
-    // font: inherit must stay ahead of the mixin; the shorthand resets the pair.
-    font: inherit;
-
-    @include mixin.text(small);
-
-    text-align: inherit;
-    white-space: nowrap;
-    background: none;
-    border: 0;
-    border-radius: var(--radius-half);
-    cursor: default;
-    transition: background 120ms var(--swift-out-curve);
-    z-index: 0;
-
-    @include mixin.focus-ring();
-}
-
-.statisticsLegendItem.isHovered {
-    background: var(--surface-active);
-}
-
-.statisticsLegendItemColor {
-    height: 12px;
-    width: 12px;
-    margin: 4px;
-    flex-shrink: 0;
-    background: var(--color);
-    border-radius: calc(var(--radius-half) / 2);
-}
-
-.statisticsLegendItemIcon {
-    margin: 3px;
-    color: var(--color);
-}
-
-.statisticsLegendItemLabel {
-    flex-grow: 1;
-    color: var(--foreground);
-    font-weight: 600;
-}
-
-.statisticsLegendItemValue {
-    font-variant-numeric: tabular-nums;
-    margin-left: 15px;
-    text-align: right;
-}
-
-.statisticsLegendItem:not(:focus-visible) + .statisticsLegendItem:not(:focus-visible)::before {
-    position: absolute;
-    top: -2px;
-    inset-inline: 0;
-    content: '';
-    border-top: 1px dashed var(--surface-stroke);
-    z-index: -1;
-}
-
-.statisticsLegendCompact {
-    display: flex;
-    user-select: none;
-
-    &.isHorizontal {
-        flex-flow: row wrap;
-        gap: 12px 18px;
-    }
-
-    &.isVertical {
+@layer flux-component {
+    .statisticsLegend {
+        display: flex;
+        min-width: 0;
+        padding: 0 9px;
         flex-flow: column;
-        gap: 12px;
+        flex-grow: 1;
+        gap: 3px;
+        user-select: none;
     }
-}
 
-.statisticsLegendItemCompact {
-    --color: var(--chart-1);
+    :local(.statisticsChartPaneBody) .statisticsLegend {
+        padding: 15px;
+    }
 
-    appearance: none;
-    display: flex;
-    padding: 0;
-    align-items: center;
-    flex-flow: row nowrap;
-    gap: 6px;
-    color: inherit;
-    // font: inherit must stay ahead of the mixin; the shorthand resets the pair.
-    font: inherit;
+    .statisticsLegendItem {
+        --color: var(--chart-1);
 
-    @include mixin.text(small, $line-height: 1);
+        position: relative;
+        appearance: none;
+        display: flex;
+        padding: 6px;
+        margin: 0 -9px;
+        align-items: flex-start;
+        flex-flow: row nowrap;
+        gap: 9px;
+        color: inherit;
+        // font: inherit must stay ahead of the mixin; the shorthand resets the pair.
+        font: inherit;
 
-    text-align: inherit;
-    white-space: nowrap;
-    background: none;
-    border: 0;
-    cursor: default;
+        @include mixin.text(small);
 
-    @include mixin.focus-ring();
+        text-align: inherit;
+        white-space: nowrap;
+        background: none;
+        border: 0;
+        border-radius: var(--radius-half);
+        cursor: default;
+        transition: background 120ms var(--swift-out-curve);
+        z-index: 0;
+
+        @include mixin.focus-ring();
+    }
+
+    .statisticsLegendItem.isHovered {
+        background: var(--surface-active);
+    }
 
     .statisticsLegendItemColor {
-        margin: 0;
-        border-radius: var(--radius-full);
+        height: 12px;
+        width: 12px;
+        margin: 4px;
+        flex-shrink: 0;
+        background: var(--color);
+        border-radius: calc(var(--radius-half) / 2);
     }
 
     .statisticsLegendItemIcon {
-        margin: 0;
+        margin: 3px;
+        color: var(--color);
     }
 
     .statisticsLegendItemLabel {
-        flex-grow: 0;
-        font-weight: 400;
+        flex-grow: 1;
+        color: var(--foreground);
+        font-weight: 600;
     }
 
     .statisticsLegendItemValue {
-        margin-left: 0;
+        font-variant-numeric: tabular-nums;
+        margin-left: 15px;
+        text-align: right;
+    }
+
+    .statisticsLegendItem:not(:focus-visible) + .statisticsLegendItem:not(:focus-visible)::before {
+        position: absolute;
+        top: -2px;
+        inset-inline: 0;
+        content: '';
+        border-top: 1px dashed var(--surface-stroke);
+        z-index: -1;
+    }
+
+    .statisticsLegendCompact {
+        display: flex;
+        user-select: none;
+
+        &.isHorizontal {
+            flex-flow: row wrap;
+            gap: 12px 18px;
+        }
+
+        &.isVertical {
+            flex-flow: column;
+            gap: 12px;
+        }
+    }
+
+    .statisticsLegendItemCompact {
+        --color: var(--chart-1);
+
+        appearance: none;
+        display: flex;
+        padding: 0;
+        align-items: center;
+        flex-flow: row nowrap;
+        gap: 6px;
+        color: inherit;
+        // font: inherit must stay ahead of the mixin; the shorthand resets the pair.
+        font: inherit;
+
+        @include mixin.text(small, $line-height: 1);
+
+        text-align: inherit;
+        white-space: nowrap;
+        background: none;
+        border: 0;
+        cursor: default;
+
+        @include mixin.focus-ring();
+
+        .statisticsLegendItemColor {
+            margin: 0;
+            border-radius: var(--radius-full);
+        }
+
+        .statisticsLegendItemIcon {
+            margin: 0;
+        }
+
+        .statisticsLegendItemLabel {
+            flex-grow: 0;
+            font-weight: 400;
+        }
+
+        .statisticsLegendItemValue {
+            margin-left: 0;
+        }
     }
 }

@@ -1,41 +1,44 @@
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-.statisticsEmpty {
-    display: flex;
-    width: 100%;
-    padding: var(--pane-padding);
-    flex-flow: column;
-    flex-grow: 1;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 9px;
-}
+@layer flux-component {
+    .statisticsEmpty {
+        display: flex;
+        width: 100%;
+        padding: var(--pane-padding);
+        flex-flow: column;
+        flex-grow: 1;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 9px;
+    }
 
-.statisticsEmptyIcon {
-    color: var(--foreground-secondary);
-    font-size: 32px;
-    opacity: 0.5;
-}
+    .statisticsEmptyIcon {
+        color: var(--foreground-secondary);
+        font-size: 32px;
+        opacity: 0.5;
+    }
 
-.statisticsEmptyTitle {
-    @include mixin.text(large);
+    .statisticsEmptyTitle {
+        @include mixin.text(large);
 
-    color: var(--foreground-prominent);
-    font-weight: 700;
-}
+        color: var(--foreground-prominent);
+        font-weight: 700;
+    }
 
-.statisticsEmptyDescription {
-    @include mixin.text(small);
+    .statisticsEmptyDescription {
+        @include mixin.text(small);
 
-    max-width: 320px;
-    color: var(--foreground-secondary);
-    font-weight: 400;
-}
+        max-width: 320px;
+        color: var(--foreground-secondary);
+        font-weight: 400;
+    }
 
-.statisticsEmptyActions {
-    display: flex;
-    margin-top: 9px;
-    align-items: center;
-    gap: 9px;
+    .statisticsEmptyActions {
+        display: flex;
+        margin-top: 9px;
+        align-items: center;
+        gap: 9px;
+    }
 }

@@ -1,3 +1,7 @@
-:local(.statisticsBaseContent) .statisticsStackable + .statisticsStackable {
-    margin-top: 18px;
+@use '~flux/components/css/layers';
+
+@layer flux-component {
+    :local(.statisticsBaseContent) .statisticsStackable + .statisticsStackable {
+        margin-top: 18px;
+    }
 }
