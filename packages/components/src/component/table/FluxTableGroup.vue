@@ -65,9 +65,7 @@
     });
 
     const {
-        icon,
-        isExpandable = false,
-        label
+        isExpandable = false
     } = defineProps<{
         readonly icon?: FluxIconName;
         readonly isExpandable?: boolean;

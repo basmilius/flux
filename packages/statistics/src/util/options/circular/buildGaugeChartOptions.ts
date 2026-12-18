@@ -16,16 +16,16 @@ export interface GaugeChartOptionsInput {
 }
 
 export function gaugeLegendItemBuilder(
-    s: FluxStatisticsChartGaugeSeries,
+    series: FluxStatisticsChartGaugeSeries,
     color: FluxStatisticsChartColor,
     _index: number,
     t: Translator
 ): ChartLegendItem {
     return {
         color,
-        icon: s.icon,
-        label: s.name ? t(String(s.name)) : '',
-        value: s.value
+        icon: series.icon,
+        label: series.name ? t(String(series.name)) : '',
+        value: series.value
     };
 }
 
@@ -36,8 +36,8 @@ export function buildGaugeChartOptions(input: GaugeChartOptionsInput): EChartsOp
         ? buildGaugeTooltip({t, styles, getSeries: () => series, getPalette: () => palette})
         : {tooltip: {show: false}};
 
-    const echartsSeries = series.map((s, i) =>
-        toGaugeSeries({...s, name: s.name ? t(String(s.name)) : s.name}, palette[i], i, series.length)
+    const echartsSeries = series.map((entry, i) =>
+        toGaugeSeries({...entry, name: entry.name ? t(String(entry.name)) : entry.name}, palette[i], i, series.length)
     );
 
     return merge({}, buildCircularBaseOptions(), tooltipOptions, advancedOptions, {series: echartsSeries, color: palette});

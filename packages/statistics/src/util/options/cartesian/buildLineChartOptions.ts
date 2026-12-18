@@ -33,11 +33,11 @@ export function buildLineChartOptions(input: LineChartOptionsInput): EChartsOpti
     const xAxisOverride: EChartsOption = {xAxis: {type: 'category', data: xLabels as string[], boundaryGap: false}};
 
     const tooltipOptions: EChartsOption = tooltip
-        ? buildCartesianTooltip({t, styles, getSeriesIcons: () => series.map(s => s.icon), valueFormatter: tooltipValueFormatter})
+        ? buildCartesianTooltip({t, styles, getSeriesIcons: () => series.map(entry => entry.icon), valueFormatter: tooltipValueFormatter})
         : {tooltip: {show: false}};
 
-    const echartsSeries = series.map((s, i) =>
-        toLineSeries({...s, name: s.name ? t(String(s.name)) : undefined}, palette[i])
+    const echartsSeries = series.map((entry, i) =>
+        toLineSeries({...entry, name: entry.name ? t(String(entry.name)) : undefined}, palette[i])
     );
 
     return merge({}, base, xAxisOverride, tooltipOptions, advancedOptions, {series: echartsSeries, color: palette});

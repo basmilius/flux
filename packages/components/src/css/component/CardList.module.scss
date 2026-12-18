@@ -1,9 +1,6 @@
 @use '~flux/components/css/layers';
 
 @layer flux-component {
-    // The list reads as cards rather than a table: a closed item runs edge to edge, an opened one
-    // lifts off as a card, set in from the edge. Every item shares the columns of the list, which
-    // keeps them from resizing as items open.
     .cardList {
         --card-list-inset: 15px;
 
@@ -12,8 +9,6 @@
         flex-flow: column;
         padding-bottom: 15px;
         background: color-mix(in srgb, var(--surface-sunken) 50%, var(--surface));
-
-        // Follows the pane it sits in, so the fill of the first and last row does not square its corners.
         border-radius: inherit;
         overflow: clip;
     }
@@ -32,7 +27,6 @@
         background: var(--surface-loader);
     }
 
-    // Sticks to the middle of what is in view, also when a reload starts far down a long list.
     .cardListLoaderBox {
         position: sticky;
         top: 0;
@@ -56,13 +50,11 @@
             box-shadow: var(--shadow-md), 0 0 0 1px var(--surface-stroke);
         }
 
-        // The open card sets itself apart, so the line above it would only double its edge.
         &:has(+ .isExpanded) {
             border-bottom-color: transparent;
         }
 
-        // Room for the loader only. On a card with its content in, a minimum height would snap
-        // the card open before the content could unfold.
+        // On a card that has its content, a minimum height would skip the start of the open animation.
         &.isLoading {
             min-height: 210px;
         }
@@ -91,14 +83,12 @@
             background: var(--card-list-item-fill, var(--surface-sunken));
         }
 
-        // Lines up with the content of the body, so the first column steps in a little on open.
         .isExpanded > & {
             padding: 12px 15px;
             border-radius: var(--radius) var(--radius) 0 0;
         }
     }
 
-    // Collapses with the card on close as well; with v-if alone the content vanished at once.
     .cardListItemBody {
         transition: height 280ms var(--swift-out-curve), opacity 280ms var(--swift-out-curve);
 
@@ -117,7 +107,6 @@
         padding: 6px 15px 15px;
     }
 
-    // Same overlay as the pane loader, over the whole card while its content loads.
     .cardListItemLoader {
         position: absolute;
         display: flex;
@@ -130,7 +119,6 @@
         border-radius: inherit;
     }
 
-    // Same striped band as the gaps in a week grid.
     .cardListSeparator {
         height: 12px;
         background: repeating-linear-gradient(135deg, var(--surface-sunken) 0 6px, var(--surface-active) 6px 12px);

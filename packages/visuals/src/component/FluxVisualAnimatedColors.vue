@@ -75,6 +75,7 @@
         if (!canvas) {
             contextRef.value = undefined;
             size.value = null;
+
             return;
         }
 
@@ -87,6 +88,7 @@
             size.value = {width: canvas.offsetWidth, height: canvas.offsetHeight};
             canvas.width = canvas.offsetWidth;
             canvas.height = canvas.offsetHeight;
+
             return;
         }
 
@@ -178,14 +180,14 @@
 
         if (isStatic || reducedMotion || !unref(inView)) {
             render();
+
             return;
         }
 
         schedule();
     }
 
-    // A canvas cannot read custom properties, so a value like var(--primary-solid)
-    // is resolved to a literal color through the element first.
+    // A canvas context cannot read custom properties, so the element resolves a value like var(--primary-solid).
     function resolveColor(canvas: HTMLCanvasElement, value: string): string {
         canvas.style.color = value;
         const resolved = getComputedStyle(canvas).color;
@@ -194,7 +196,6 @@
         return resolved;
     }
 
-    // mulberry32 seeds on a number, so the id becomes one.
     function hashId(value: string): number {
         let hash = 0;
 

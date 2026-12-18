@@ -52,7 +52,7 @@
                 describedElement = target;
                 describedElement.setAttribute('aria-describedby', `flux-tooltip-${id}`);
 
-                // Capture, so Escape closes the tooltip before a dialog it sits in sees it.
+                // Use capture, so Escape closes the tooltip before the dialog around it receives the key.
                 window.addEventListener('keydown', onKeyDown, {capture: true});
             }
 

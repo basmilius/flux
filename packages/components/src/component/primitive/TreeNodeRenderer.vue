@@ -17,7 +17,7 @@
             :class="clsx($style.treeNodeMarker, markerColorClass, $style.isToggle, isExpanded && $style.isExpanded)"
             :style="markerStyle"
             :aria-expanded="isExpanded"
-            :aria-label="isExpanded ?translate('flux.collapseRow') : translate('flux.expandRow')"
+            :aria-label="isExpanded ? translate('flux.collapseRow') : translate('flux.expandRow')"
             tabindex="-1"
             @click="onExpandClick($event)">
             <FluxIcon
@@ -88,8 +88,6 @@
 
     const translate = useTranslate();
 
-    // Column index of this node's marker: one column per guide, plus the connector's own column.
-    // The stylesheet turns it into the x of the line dropping to the node's children.
     const lineAreaStyle = computed(() => ({'--tree-marker-column': node.lineGuides.length + (node.depth > 0 ? 1 : 0)}) as CSSProperties);
 
     const colorValue = computed(() => node.color ?? levelColors?.[node.depth]);

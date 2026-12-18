@@ -1,8 +1,6 @@
 @use '~flux/components/css/layers';
 
 @layer flux-component {
-    // An overview of the flow rather than a second canvas: flat blocks on a plain
-    // surface, with only the viewport frame carrying a color.
     .flowMinimap {
         display: block;
         cursor: pointer;

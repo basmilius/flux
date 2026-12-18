@@ -15,8 +15,8 @@
         height: unset;
         width: unset;
 
-        // color-mix, not relative color syntax: the token holds a light-dark() pair,
-        // which `rgb(from ...)` would resolve once on :root and freeze to one theme.
+        // Do not use `rgb(from ...)` here. The token contains `light-dark()`, and relative
+        // color syntax would resolve it once on `:root` and fix it to one theme.
         --stroke: color-mix(in srgb, var(--surface-stroke) 50%, transparent);
     }
 

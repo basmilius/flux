@@ -1,20 +1,12 @@
 import { computed, type ComputedRef, type Ref, unref } from 'vue';
 import type { FluxTableColumnDef } from '~flux/components/data';
 
-/**
- * Returns how many columns a cell occupies. `aria-colspan` is the single place
- * in the DOM that carries this, for assistive technology and for the column
- * bookkeeping alike.
- */
 export function getColumnSpan(element: Element): number {
     const span = Number.parseInt(element.getAttribute('aria-colspan') ?? '', 10);
 
     return Number.isNaN(span) || span < 1 ? 1 : span;
 }
 
-/**
- * Counts the columns a row covers, spans included.
- */
 export function countColumns(row: Element | null | undefined): number {
     let count = 0;
 
@@ -26,9 +18,7 @@ export function countColumns(row: Element | null | undefined): number {
 }
 
 /**
- * Resolves the column a cell starts in by accumulating the spans of the cells
- * before it. Its sibling index would be one place to the left for every cell
- * that follows a spanning one, taking pinning and column formatting with it.
+ * Resolves the column a cell starts in. Its sibling index is wrong for every cell after a spanning one.
  */
 export function resolveColumnIndex(element: Element | null | undefined): number {
     const parent = element?.parentElement;
@@ -51,9 +41,7 @@ export function resolveColumnIndex(element: Element | null | undefined): number 
 }
 
 /**
- * Tracks the column a cell or header starts in. The columns are read purely to
- * re-resolve the index once they change: that is the render pass in which the
- * table settles into its final shape.
+ * Tracks the column a cell or header starts in. The columns are only read to re-resolve the index once they change.
  */
 export function useTableColumnIndex(element: Readonly<Ref<HTMLElement | null>>, columns: Readonly<Ref<readonly FluxTableColumnDef[]>>): ComputedRef<number> {
     return computed(() => {

@@ -43,7 +43,6 @@ const speed = (progress: number): number => Math.abs(height(progress + 0.004) - 
 const maxSpeed = Math.max(...Array.from({length: 101}, (_, i) => speed(i / 100)));
 const stops = Array.from({length: STOPS + 1}, (_, i) => i / STOPS);
 
-// How much of each keyframe goes to the motion-blurred ghost instead of the sharp glyph.
 const blurWeights = stops.map((stop, i) => i === 0 || i === STOPS ? 0 : (speed(stop) / maxSpeed) ** 0.75);
 
 const transformAt = (degrees: number): string => `perspective(${PERSPECTIVE}em) translateZ(-${DEPTH}em) rotateX(${degrees}deg) translateZ(${DEPTH}em)`;
@@ -53,7 +52,6 @@ let lastRoll = -1e9;
 let rollDuration = 520;
 let blurMultiplier = 1;
 
-// Rapid successive rolls speed up and blur harder, like a drum spun faster.
 function pace(): { rollDuration: number; blurMultiplier: number } {
     const now = performance.now();
     const elapsed = now - lastRoll;
@@ -134,7 +132,7 @@ function mirrorInto(element: HTMLElement, layers: HTMLSpanElement[]): HTMLElemen
     return ghosts;
 }
 
-// Backwards filling holds the first keyframe during a stagger delay; with no delay it equals the original none / forwards.
+// The `backwards` fill shows the first keyframe during the stagger delay.
 function animateRoll(element: HTMLElement, from: number, to: number, entering: boolean, duration: number, multiplier: number, delay: number): Animation[] {
     const angles = stops.map(stop => from + (to - from) * ease(stop));
     const fill = entering ? 'backwards' : 'both';
@@ -209,10 +207,8 @@ export function drumRoll(outgoing: HTMLElement | null, incoming: HTMLElement, di
 }
 
 /**
- * A cell that rolls between strings: the glyphs sit absolutely positioned
- * inside it, so the parent CSS has to give the cell a height and position its
- * direct `span` children absolutely. Its width animates through a CSS
- * transition on `width`.
+ * Creates a cell that rolls between strings. The CSS has to give the cell a height and position its
+ * direct `span` children absolutely. A CSS transition on `width` animates its width.
  *
  * @returns A setter that reports whether the text changed. Direction 0 swaps
  * the text without a roll.

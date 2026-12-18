@@ -78,8 +78,8 @@
                 maxSize?: number;
                 isResizable?: boolean | string;
             }>(vnode);
-            const {defaultSize, minSize, maxSize, isResizable} = props;
 
+            const {defaultSize, minSize, maxSize, isResizable} = props;
             const vnodeKey = vnode.key;
 
             out.push({

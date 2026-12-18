@@ -2,9 +2,8 @@ import type { DateTime } from 'luxon';
 import type { FluxTranslate } from '~flux/components/data';
 
 /**
- * Writes a date range as the shortest label that still reads unambiguously. A range
- * spanning more than one year becomes "custom period", or the full range without a
- * translate function.
+ * Writes a date range without repeating a shared month or year. A range across two years becomes
+ * "custom period", or the full range without a translate function.
  */
 export default function (start: DateTime, end: DateTime, translate?: FluxTranslate): string {
     if (start.day === end.day && start.month === end.month && start.year === end.year) {

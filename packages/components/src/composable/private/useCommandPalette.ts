@@ -154,7 +154,7 @@ export function useCommandPalette(params: {
 
     function setActiveTab(key: string | null): void {
         const allTabs = unref(tabs);
-        const tabKeys: (string | null)[] = [null, ...allTabs.map(t => t.key)];
+        const tabKeys: (string | null)[] = [null, ...allTabs.map(tab => tab.key)];
 
         isTransitioningBack.value = tabKeys.indexOf(key) < tabKeys.indexOf(unref(activeTab));
         activeTab.value = key;
@@ -307,6 +307,7 @@ export function useCommandPalette(params: {
         asyncResults.value = new Map();
 
         const tab = unref(activeTab);
+
         isLoading.value = !!unref(search).trim() && !unref(subActionTarget)
             && unref(params.sources).some(source => source.fetchSearch && (!tab || source.key === tab));
     }, {flush: 'sync'});
@@ -327,21 +328,24 @@ export function useCommandPalette(params: {
         if (!trimmed) {
             asyncResults.value = new Map();
             isLoading.value = false;
+
             return;
         }
 
         const tab = unref(activeTab);
         const sources = unref(params.sources);
-        const asyncSources = sources.filter(s => {
-            if (!s.fetchSearch) {
+
+        const asyncSources = sources.filter(source => {
+            if (!source.fetchSearch) {
                 return false;
             }
 
-            return !tab || s.key === tab;
+            return !tab || source.key === tab;
         });
 
         if (asyncSources.length === 0) {
             isLoading.value = false;
+
             return;
         }
 

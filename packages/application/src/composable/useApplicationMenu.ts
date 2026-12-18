@@ -21,7 +21,6 @@ export default function (): UseApplicationMenu {
 
     const {lg} = useBreakpoints();
 
-    // Below lg the menu is an offcanvas that opens, from lg up it is a rail that collapses.
     const isMenuExpanded = computed({
         get: () => lg.value ? !isMenuCollapsed.value : isMenuOpen.value,
         set: expanded => {
@@ -60,7 +59,6 @@ export default function (): UseApplicationMenu {
         open: () => isMenuExpanded.value = true,
         toggle: () => isMenuExpanded.value = !isMenuExpanded.value,
 
-        // Convenience aliases mapping onto the viewIndex model.
         showMainMenu: goToMain,
         showContextMenu: goToCurrent,
         toggleMainMenu: () => {

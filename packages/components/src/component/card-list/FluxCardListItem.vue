@@ -68,8 +68,6 @@
     }>();
 
     const INTERACTIVE_SELECTOR = 'a, button, input, label, select, textarea, [role="button"]';
-
-    // Long enough to skip the items a pointer only passes over on its way.
     const INTENT_DELAY = 150;
 
     let intentTimer = 0;
@@ -79,11 +77,11 @@
 
     const {opened, register, unregister} = useCardListInjection();
 
+    const isExpandable = computed(() => 'expandable' in slots);
+
     register(uid, () => expanded.value = false);
 
     watch(expanded, value => value && opened(uid));
-
-    const isExpandable = computed(() => 'expandable' in slots);
 
     onBeforeUnmount(() => {
         clearIntent();

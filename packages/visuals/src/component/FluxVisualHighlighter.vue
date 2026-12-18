@@ -22,9 +22,7 @@
         show: [];
     }>();
 
-    // The annotation props deliberately have no destructure defaults: an unset
-    // prop must stay distinguishable from an explicit one, so an enclosing group
-    // can supply the value instead. The effective* computeds resolve the chain.
+    // The annotation props have no defaults here, because an enclosing group supplies the value of an unset prop.
     const {
         variant,
         color,
@@ -52,9 +50,6 @@
     const targetRef = useTemplateRef('target');
 
     const group = useHighlighterGroupInjection();
-
-    // Standalone in-view tracking. In a group the parent owns the reveal timing,
-    // so no observer is set up at all.
     const inView = group ? shallowRef(true) : useInView(targetRef, {initial: !whenInView});
 
     const effectiveVariant = computed(() => variant ?? group?.defaults.variant ?? 'highlight');
@@ -72,10 +67,9 @@
     let shownTimer: number | undefined;
     let revealed = false;
 
-    // The annotation type is immutable, so any prop change rebuilds it from scratch.
+    // rough-notation cannot change the type of an existing annotation, so every change builds a new one.
     watch([effectiveVariant, effectiveColor, effectiveStrokeWidth, effectiveAnimationDuration, effectiveIterations, effectivePadding, effectiveMultiline], () => build());
 
-    // Standalone reveal once the element scrolls into view (whenInView).
     watch(inView, () => {
         if (!group) {
             reveal();
@@ -105,13 +99,13 @@
         annotation = null;
     });
 
-    // rough-notation has no completion callback, so shown is emitted after the
-    // draw animation's duration, or immediately when it draws without animation.
+    // rough-notation has no completion callback, so a timer emits the event.
     function emitShown(): void {
         window.clearTimeout(shownTimer);
 
         if (prefersReducedMotion()) {
             emit('show');
+
             return;
         }
 
@@ -149,8 +143,6 @@
         emitShown();
     }
 
-    // Standalone: draw once, with the intro animation, on the final geometry.
-    // rough-notation keeps the drawn annotation aligned on later resizes itself.
     function reveal(): void {
         if (revealed || !annotation || !inView.value) {
             return;
@@ -188,25 +180,25 @@
             animate: !prefersReducedMotion()
         });
 
-        // In a group the parent collects the annotations and drives the cascade.
         if (group) {
             group.notify();
+
             return;
         }
 
         if (typeof ResizeObserver === 'undefined') {
             reveal();
+
             return;
         }
 
-        // The surrounding chrome (preview panels, web-font swaps) can reflow right
-        // after mount, which would otherwise play the intro animation where the
-        // text sat *before* it settled. Debounce until the layout is quiet, then
-        // draw on the final geometry.
+        // The layout can still change after mount, for example when a web font loads.
+        // Without the delay, the animation plays at the old position of the text.
         observer = new ResizeObserver(() => {
             window.clearTimeout(settleTimer);
             settleTimer = window.setTimeout(() => reveal(), 80);
         });
+
         observer.observe(element);
         observer.observe(document.body);
     }

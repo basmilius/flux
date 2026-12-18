@@ -102,6 +102,7 @@
 
     function getItemsForDate(forDate: DateTime): FluxCalendarItemData[] {
         const key = forDate.toSQLDate();
+
         return key ? unref(itemsByDate).get(key) ?? [] : [];
     }
 

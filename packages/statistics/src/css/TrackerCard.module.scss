@@ -36,8 +36,7 @@
         color: var(--foreground-secondary);
     }
 
-    // Dense packing, so a segment that renders its label before its bar still lands
-    // in the column of its own bar.
+    // Without `dense`, a label in the row above its bar ends up in the next column.
     .trackerCardSegments {
         display: grid;
         gap: 6px;
@@ -62,8 +61,6 @@
             background: var(--color);
         }
 
-        // The running step fills up to its own progress, so it reads as more than
-        // just started or done.
         &.isActive {
             background: linear-gradient(to right, var(--color) var(--progress), var(--surface-sunken) var(--progress));
         }

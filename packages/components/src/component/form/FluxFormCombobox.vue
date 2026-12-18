@@ -59,16 +59,17 @@
     const allOptions = computed<FluxFormSelectEntry[]>(() => {
         const seen = new Set<string | number | null>();
 
-        return [...options, ...createdOptions.value].filter(o => {
-            if (isFluxFormSelectGroup(o)) {
+        return [...options, ...createdOptions.value].filter(option => {
+            if (isFluxFormSelectGroup(option)) {
                 return true;
             }
 
-            if (seen.has(o.value)) {
+            if (seen.has(option.value)) {
                 return false;
             }
 
-            seen.add(o.value);
+            seen.add(option.value);
+
             return true;
         });
     });
@@ -77,10 +78,10 @@
 
     function onDeselect(id: string | number | null): void {
         if (isMultiple) {
-            modelValue.value = unref(values).filter(v => v !== id);
+            modelValue.value = unref(values).filter(value => value !== id);
         }
 
-        createdOptions.value = createdOptions.value.filter(o => o.value !== id);
+        createdOptions.value = createdOptions.value.filter(option => option.value !== id);
     }
 
     function onSelect(id: string | number | null): void {
@@ -92,7 +93,7 @@
     }
 
     function onCreate(query: string): void {
-        const exists = unref(allOptions).some(o => isFluxFormSelectOption(o) && o.value === query);
+        const exists = unref(allOptions).some(option => isFluxFormSelectOption(option) && option.value === query);
 
         if (!exists) {
             createdOptions.value = [...createdOptions.value, {label: query, value: query}];

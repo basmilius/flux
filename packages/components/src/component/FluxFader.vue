@@ -52,9 +52,6 @@
     }>();
 
     const isHovering = ref(false);
-
-    // Track items by id so removing a middle slide re-indexes the remaining ones,
-    // keeping the current <-> slide mapping intact.
     const itemIds = shallowReactive<symbol[]>([]);
 
     let timer: ReturnType<typeof setInterval> | null = null;

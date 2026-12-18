@@ -2,8 +2,7 @@ import type { KeyboardGrabMessages } from '@flux-ui/internals';
 import useTranslate from './useTranslate';
 
 /**
- * Returns the announcements of a keyboard grab in the current locale. It is a
- * getter, so a locale change reaches the next announcement.
+ * Returns a getter, so a locale change reaches the next announcement.
  */
 export default function (): () => KeyboardGrabMessages {
     const translate = useTranslate();

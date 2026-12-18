@@ -80,13 +80,12 @@
     const id = useId();
     const glowId = `${id}-glow`;
 
-    // The pattern svg has pointer-events: none, so the cursor is tracked on the
-    // parent scroll/overflow container instead. The position is written straight
-    // to CSS custom properties to avoid a re-render on every pointermove.
+    // The svg has pointer-events: none, so the listeners are on its parent.
+    // Writing the position to custom properties avoids a render on every pointermove.
     watch([rootRef, () => hasGlow], (_, __, onCleanup) => {
         const root = unref(rootRef);
 
-        if (!hasGlow ||!root || !root.parentElement) {
+        if (!hasGlow || !root || !root.parentElement) {
             return;
         }
 
@@ -94,6 +93,7 @@
 
         const onPointerMove = (event: PointerEvent): void => {
             const rect = parent.getBoundingClientRect();
+
             root.style.setProperty('--pattern-glow-x', `${event.clientX - rect.left}px`);
             root.style.setProperty('--pattern-glow-y', `${event.clientY - rect.top}px`);
         };

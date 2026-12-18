@@ -1,12 +1,11 @@
 @use '~flux/components/css/layers';
 
-// Every rule is anchored to a direct child of .prose, so a foreign component dropped into
-// an article keeps its own styling while still flowing in the vertical rhythm.
+// Every rule targets a direct child of .prose, so a component placed in an article keeps its own
+// styles and still gets the vertical spacing.
 $text: ':where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, table)';
 
 @layer flux-component {
-    // Named proseContainer rather than container: Layout.module.scss already owns that name,
-    // and the two must not collide in a flat class namespace.
+    // Class names are global, and Layout.module.scss already has a `container`.
     .proseContainer {
         --_gutter: var(--flux-prose-gutter, 24px);
         --_measure: var(--flux-prose-container, 90ch);
@@ -32,7 +31,6 @@ $text: ':where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, table)';
             grid-column: full;
         }
 
-        // A break-out element reads as a section break, so it gets more room than the rhythm.
         > :is([data-prose-wide], [data-prose-full]):not(:first-child),
         > :is([data-prose-wide], [data-prose-full]) + * {
             margin-top: 33px;

@@ -160,7 +160,7 @@
         toggle
     });
 
-    // Registers during setup, after the expose, so the group can open the first
-    // item on the server as well; onBeforeMount does not run during SSR.
+    // Runs during setup and after the expose, so the group can open the first item on the server too.
+    // onBeforeMount does not run during SSR.
     register?.(componentId, instance);
 </script>

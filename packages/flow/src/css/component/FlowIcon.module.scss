@@ -2,9 +2,8 @@
 @use '~flux/components/css/mixin';
 
 @layer flux-component {
-    // A loading node keeps the exact 30x30 footprint of the boxed icon it replaces,
-    // so the node's cached [data-flow-anchor] measurement stays valid. The element
-    // selector outranks the spinner's own 1em sizing regardless of stylesheet order.
+    // The same 30px as the boxed icon it replaces, so the cached [data-flow-anchor] measurement stays valid.
+    // The element selector wins over the 1em size of the spinner in any stylesheet order.
     svg.flowIconSpinner {
         @include mixin.surface(var(--radius-full));
 

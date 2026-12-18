@@ -62,11 +62,13 @@
         grabbedId: kanban.grabbedId,
         onGrab() {
             kanban.grabItem(itemId, cellId.value);
+
             return true;
         },
         onMove(direction) {
             if (swimlane) {
                 moveInSwimlane(direction);
+
                 return;
             }
 
@@ -85,6 +87,7 @@
 
     const isDragging = computed(() => {
         const state = unref(kanban.dragState);
+
         return state?.itemId === itemId && state?.mode === 'pointer';
     });
 
@@ -114,6 +117,7 @@
     function onDragStart(evt: DragEvent): void {
         if (unref(disabledState)) {
             evt.preventDefault();
+
             return;
         }
 
@@ -156,7 +160,7 @@
             return;
         }
 
-        // A keyboard move re-renders the card and refocuses it a frame later, so only commit once focus really left it.
+        // A keyboard move re-renders the card and refocuses it a frame later. That blur must not commit the drop.
         requestAnimationFrame(() => {
             if (!kanban.isItemGrabbed(itemId)) {
                 return;
@@ -199,6 +203,7 @@
 
                 if (info) {
                     kanban.updateDropTarget(cellId.value, info.itemId);
+
                     return;
                 }
 

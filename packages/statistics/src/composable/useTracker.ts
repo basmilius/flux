@@ -33,11 +33,8 @@ export const FluxStatisticsTrackerInjectionKey: InjectionKey<TrackerContext> = S
 export const FluxStatisticsTrackerGroupInjectionKey: InjectionKey<TrackerGroupContext> = Symbol('flux-statistics-tracker-group');
 
 /**
- * Draws every line of a tracker as a single SVG overlay. Rows register their
- * marker and step groups register their steps; the lines are measured from the
- * elements that are actually rendered and drawn as segments between them,
- * leaving a gap around each marker. Because nothing is masked against a
- * background, the tracker works on any surface.
+ * Measures the rendered markers and steps, and draws every line of a tracker in one SVG overlay.
+ * The lines stop short of each marker and need no mask, so the tracker works on any background.
  */
 export default function useTracker(container: ElementRef) {
     const markers = shallowReactive(new Set<Registration>());
@@ -110,6 +107,7 @@ export default function useTracker(container: ElementRef) {
         if (!root) {
             linePath.value = '';
             dashPath.value = '';
+
             return;
         }
 
@@ -119,6 +117,7 @@ export default function useTracker(container: ElementRef) {
         if (rail.length === 0) {
             linePath.value = '';
             dashPath.value = '';
+
             return;
         }
 
@@ -141,8 +140,6 @@ export default function useTracker(container: ElementRef) {
             const first = steps[0];
             const last = steps[steps.length - 1];
 
-            // Both branches stay clear of the markers they pass, so a group that
-            // sits tight against a row does not draw a line across it.
             const enterTo = first.top - MARKER_GAP;
             const enterFrom = Math.max(enterTo - BRANCH_HEIGHT, markerBoundary(rail, enterTo, 'above'));
 
@@ -194,7 +191,6 @@ export default function useTracker(container: ElementRef) {
         return next ? next.top - MARKER_GAP : Number.POSITIVE_INFINITY;
     }
 
-    // Vertical at both ends, so the curve blends into the lines it connects.
     function branch(fromX: number, fromY: number, toX: number, toY: number): string {
         const middle = (fromY + toY) / 2;
 

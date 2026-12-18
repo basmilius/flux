@@ -10,22 +10,17 @@
         line-height: 1.3;
         position: relative;
         display: inline-flex;
-        // Clip only vertically: the roll needs a top/bottom mask, but glyph side
-        // bearings, kerning overhang and the settle tilt must stay visible so
-        // letters never look cropped.
+        // Clips only vertically, because a glyph can extend past the sides of its cell.
         overflow: hidden;
         overflow-x: visible;
         overflow-y: clip;
-        // Cells must never flex-shrink, otherwise a width-constrained line crushes
-        // them into overlapping slivers instead of letting the row overflow.
+        // With flex-shrink, the cells overlap when the line is too narrow.
         flex: none;
         justify-content: center;
         vertical-align: bottom;
     }
 
-    // Cells appearing from or collapsing to empty change width drastically, so clip
-    // them horizontally too while they resize — their glyph wipes in/out with the
-    // cell instead of spilling over the neighbors.
+    // A cell that opens or closes is narrower than its glyph, so the glyph covers its neighbors without this.
     .charSlot.isResizing {
         overflow-x: clip;
     }

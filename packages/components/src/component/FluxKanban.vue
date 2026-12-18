@@ -63,6 +63,7 @@
         onMoveColumn: event => emit('moveColumn', event),
         onAnnounce: message => {
             liveMessage.value = '';
+
             requestAnimationFrame(() => {
                 liveMessage.value = message;
             });
@@ -87,6 +88,7 @@
 
     onMounted(() => {
         kanban.setBoardElement(root.value);
+
         // Capture, because FluxKanbanItem stops dragover from bubbling.
         window.addEventListener('dragover', onPointerMove, {capture: true});
         window.addEventListener('dragend', kanban.cancelAll);

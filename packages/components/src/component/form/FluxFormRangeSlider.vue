@@ -110,15 +110,15 @@
     const tooltipContent = computed(() => formatter(modelValue.value[isDraggingLower.value ? 0 : 1], unref(decimals)));
 
     watch([isDraggingLower, isDraggingUpper], ([lower, upper]) => {
-        const is = lower || upper;
+        const isDragging = lower || upper;
 
-        if (is && !tooltipId.value && !isTooltipDisabled) {
+        if (isDragging && !tooltipId.value && !isTooltipDisabled) {
             tooltipId.value = addTooltip({
                 content: unref(tooltipContent),
                 direction: direction === 'vertical' ? 'horizontal' : 'vertical',
                 origin: unref(lower ? lowerThumbRef : upperThumbRef)?.$el
             });
-        } else if (!is && tooltipId.value) {
+        } else if (!isDragging && tooltipId.value) {
             removeTooltip(tooltipId.value);
             tooltipId.value = null;
         }
@@ -137,8 +137,8 @@
         return +Math.max(min, Math.min(max, stepped)).toFixed(unref(decimals));
     }
 
-    function onDragging(is: boolean): void {
-        if (is) {
+    function onDragging(isDragging: boolean): void {
+        if (isDragging) {
             return;
         }
 
@@ -153,8 +153,6 @@
 
         const target = snap(value * unref(span) + min);
 
-        // When the track is clicked (no thumb is being dragged yet) start
-        // dragging the thumb closest to the pointer.
         if (!isDraggingLower.value && !isDraggingUpper.value) {
             const [lower, upper] = unref(modelValue);
 

@@ -49,7 +49,6 @@
 
     const legendContext = inject(FluxStatisticsChartLegendInjectionKey, null);
 
-    // Segments grow by their value, so a share is its part of the total: values do not have to add up to one.
     const total = computed(() => props.items.reduce((sum, item) => sum + Math.max(0, item.value), 0));
 
     const normalizedItems = computed(() =>

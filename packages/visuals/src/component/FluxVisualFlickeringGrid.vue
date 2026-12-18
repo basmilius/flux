@@ -113,7 +113,9 @@
         for (let i = 0; i < columns; ++i) {
             for (let j = 0; j < rows; ++j) {
                 const opacity = squares[i * rows + j];
+
                 context.fillStyle = `rgb(${r} ${g} ${b} / ${opacity})`;
+
                 context.fillRect(
                     (i * (size + gap) + width / 2 - (columns / 2 * (size + gap) - gap / 2)) * dpr,
                     (j * (size + gap) + height / 2 - (rows / 2 * (size + gap) - gap / 2)) * dpr,
@@ -128,6 +130,7 @@
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
         const dpr = window.devicePixelRatio || 1;
+
         canvas.width = width * dpr;
         canvas.height = height * dpr;
 
@@ -149,8 +152,7 @@
         };
     }
 
-    // A canvas cannot read custom properties, so a value like var(--primary-solid)
-    // is resolved to a literal color through the element first.
+    // A canvas context cannot read custom properties, so the element resolves a value like var(--primary-solid).
     function resolveColor(value: string): string {
         const canvas = unref(canvasRef);
 

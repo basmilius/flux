@@ -4,10 +4,7 @@
 @layer flux-component {
     .flow {
         --flow-dot: var(--surface-stroke);
-        // A shade deeper than it reads: a plain connector dims its whole group to a
-        // fraction of this (see FlowConnection isNeutral), so the darker base lands
-        // back near a mid gray on the canvas while a colored group tint shows
-        // through it.
+        // Darker than the visible line, because .isNeutral in FlowConnection.module.scss lowers the opacity.
         --flow-line: var(--surface-stroke-hover);
 
         position: relative;
@@ -16,8 +13,7 @@
         width: 100%;
     }
 
-    // The backdrop behind a fullscreen element is black, so the flow paints its own
-    // surface: a flow without a background would otherwise sit on it.
+    // Browsers paint a black backdrop behind a fullscreen element.
     .flow:fullscreen {
         height: 100%;
         background-color: var(--surface);
@@ -35,8 +31,6 @@
         cursor: grabbing;
     }
 
-    // The layers stacked inside the world, plus the background behind it and the
-    // panel overlay above it.
     .flowBackground,
     .flowBackdrop,
     .flowEdgesHit,
@@ -50,7 +44,6 @@
         pointer-events: none;
     }
 
-    // The two SVG layers paint outside their own box, so they may not clip.
     .flowEdgesHit,
     .flowEdges {
         width: 100%;
@@ -91,13 +84,11 @@
         transform-origin: 0 0;
     }
 
-    // Group frames and lane bands, below the nodes (z-index 1).
     .flowBackdrop {
         z-index: 0;
     }
 
-    // Hover hit-testing sits below the nodes too, so a connector can never steal a
-    // pointer press meant for interactive card content.
+    // Below the nodes, so a connector does not take the pointer events of a card.
     .flowEdgesHit {
         z-index: 0;
     }
@@ -106,23 +97,17 @@
         z-index: 2;
     }
 
-    // The default: connectors draw below the nodes (z-index 1). Level 0 keeps them
-    // above the backdrop, which shares that level but sits earlier in the DOM.
+    // .flowBackdrop has the same z-index. It comes earlier in the DOM, so the connectors stay above it.
     .flowEdges.isUnder {
         z-index: 0;
     }
 
-    // Group titles, above the connectors. It shares its level with the edge labels
-    // and sits before them in the DOM, so a connector badge still wins where the two
-    // overlap.
+    // The edge labels come later in the DOM, so they stay above the group titles.
     .flowForeground,
     .flowEdgeLabels {
         z-index: 3;
     }
 
-    // Panels, above the scrolling world (z-index 1). It stays transparent to the
-    // pointer, so the empty layer never blocks a pan; a panel inside it takes its
-    // own presses back.
     .flowOverlay {
         z-index: 2;
     }

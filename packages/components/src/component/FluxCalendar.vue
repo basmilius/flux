@@ -240,7 +240,6 @@
     const translate = useTranslate();
     const {md, lg, xl} = useBreakpoints();
 
-    // Top-level destructure for template auto-unwrap.
     const {
         isTransitioningToPast: monthIsTransitioningToPast,
         viewDate: monthViewDate,
@@ -327,17 +326,17 @@
         grabbedId,
 
         registerItem(id, data) {
-            const existing = items.value.findIndex(i => i.id === id);
+            const existingIndex = items.value.findIndex(item => item.id === id);
 
-            if (existing >= 0) {
-                items.value = items.value.map((i, idx) => idx === existing ? data : i);
+            if (existingIndex >= 0) {
+                items.value = items.value.map((item, index) => index === existingIndex ? data : item);
             } else {
                 items.value = [...items.value, data];
             }
         },
 
         unregisterItem(id) {
-            items.value = items.value.filter(i => i.id !== id);
+            items.value = items.value.filter(item => item.id !== id);
         },
 
         registerItemElement(element, id) {
@@ -348,9 +347,8 @@
         unregisterItemElement(element) {
             const info = itemElementRegistry.get(element);
 
-            // When an item moves to an earlier cell, the replacement element registers
-            // before this unmount runs; only drop the id mapping if it still points here,
-            // otherwise focus restoration loses the freshly mounted element.
+            // When an item moves to an earlier cell, its new element registers before the old one
+            // unmounts. Dropping the id then would lose the element that has to regain focus.
             if (info && itemElementsById.get(info.id) === element) {
                 itemElementsById.delete(info.id);
             }
@@ -399,7 +397,6 @@
         }
     });
 
-    // Cancel keyboard-grab when view changes mid-grab.
     watch(resolvedView, () => {
         if (unref(grabbedId) !== null) {
             cancelKeyboardGrab();
@@ -420,9 +417,9 @@
         }
     }, {immediate: true});
 
-    watch(() => initialDate, (d) => {
-        setMonthViewDateRaw(d);
-        setTimeGridViewDate(d);
+    watch(() => initialDate, date => {
+        setMonthViewDateRaw(date);
+        setTimeGridViewDate(date);
     });
 
     onMounted(() => {
@@ -526,7 +523,7 @@
     }
 
     function findItemDate(id: string | number): DateTime | null {
-        return items.value.find(i => i.id === id)?.date ?? null;
+        return items.value.find(item => item.id === id)?.date ?? null;
     }
 
     function handleKeyboardMove(direction: FluxCalendarKeyboardDirection): void {

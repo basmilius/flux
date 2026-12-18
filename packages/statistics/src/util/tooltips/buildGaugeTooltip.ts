@@ -23,17 +23,17 @@ export function buildGaugeTooltip(input: GaugeTooltipInput): EChartsOption {
         const series = getSeries();
         const palette = getPalette();
         const seriesIndex = param.seriesIndex ?? 0;
-        const s = series[seriesIndex];
+        const entry = series[seriesIndex];
 
-        if (!s) {
+        if (!entry) {
             return '';
         }
 
         const color = palette[seriesIndex % palette.length];
-        const title = s.name ? t(String(s.name)) : '';
+        const title = entry.name ? t(String(entry.name)) : '';
 
         const items: FluxStatisticsChartTooltipItem[] = [
-            {name: '', value: s.value, color, icon: s.icon}
+            {name: '', value: entry.value, color, icon: entry.icon}
         ];
 
         return renderTooltip(t, styles, title, items);

@@ -3,22 +3,18 @@ import { getFocusableElements, isSSR } from '@flux-ui/internals';
 import { type ComponentPublicInstance, inject, nextTick, onMounted, onUnmounted, provide, ref, type Ref, watch } from 'vue';
 import { type FluxMenuFlyoutCone, type FluxMenuFlyoutEntry, type FluxMenuFlyoutInjection, FluxMenuFlyoutInjectionKey, type FluxMenuFlyoutPointer } from '~flux/components/data';
 
-// How far back (ms) the cone apex trails the live pointer. A lagged anchor keeps the safe triangle
-// stable and meaningfully sized even during slow diagonal moves, where a single-frame apex collapses.
+// How far (ms) the cone apex lags behind the pointer. With the previous frame as apex, the cone
+// collapses during slow diagonal moves.
 const TRAIL_LAG = 90;
-// EMA smoothing for the pointer velocity (~3 frames @ 60Hz). Dampens jitter, follows real turns.
+
 const EMA_ALPHA = 0.3;
-// A gap larger than this between two samples means the pointer was idle; velocity and trail are stale.
 const MAX_SAMPLE_DT = 100;
-// Base margin (px, on the 3px grid) added above/below the popup's near edge so the cone corners forgive.
 const CONE_EDGE_BUFFER = 9;
-// Extra base margin per px/ms of pointer speed, capped — faster moves get a wider, more forgiving cone.
 const VELOCITY_BUFFER_SCALE = 15;
 const MAX_VELOCITY_BUFFER = 30;
-// How long (ms) after the pointer was last inside a submenu's popup the return cone keeps holding it
-// open while travelling back towards the opener. A time window (rather than instantaneous velocity)
-// lets the return survive slow, curved or paused moves, while a pure column sweep — where the pointer
-// was never inside the popup — never qualifies.
+
+// How long (ms) after leaving a popup the return cone holds it open. A time window also covers slow or
+// paused moves, which a velocity check would miss.
 const RETURN_WINDOW = 400;
 
 type FluxMenuFlyoutConeGeometry = {
@@ -53,10 +49,8 @@ export type UseMenuFlyoutReturn = {
 };
 
 /**
- * Creates and provides the shared menu-flyout context for an entire open menu tree. Used by the
- * outermost menu surface (FluxContextMenu, or a standalone root FluxMenu). Tracks the pointer, the
- * active prediction cone, the keyboard-trap stack and the set of teleported flyout popups so that
- * click-outside and close-all can reason about the whole tree.
+ * Provides one shared context for a whole menu tree. Submenu popups are teleported, so click-outside and
+ * close-all cannot find them through the DOM.
  */
 export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): FluxMenuFlyoutInjection {
     const {onCloseAll} = options;
@@ -70,8 +64,6 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
     let pointerX = 0;
     let pointerY = 0;
 
-    // Timestamped trail of recent pointer samples, used to read the position from ~TRAIL_LAG ago, plus
-    // the EMA velocity state. Reset whenever tracking (re)starts or the pointer goes idle.
     const trail: { t: number; x: number; y: number }[] = [];
     let lastFlushTime = 0;
     let emaVx = 0;
@@ -84,16 +76,13 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
         emaVy = 0;
     }
 
-    // pointermove can fire several times per frame (high-poll-rate mice), and every flyout entry
-    // reacts to the pointer ref with synchronous getBoundingClientRect reads. Coalesce updates to
-    // one per animation frame so those layout reads happen at most once per frame instead of per event.
+    // pointermove can fire several times per frame, and every entry reads layout when the pointer ref changes.
     const flushPointer = animationFrameDebounce(() => {
         const now = performance.now();
         const previous = pointer.value;
         const dt = lastFlushTime === 0 ? 0 : now - lastFlushTime;
 
         if (dt > MAX_SAMPLE_DT) {
-            // The pointer was idle: the previous velocity and trail no longer describe the motion.
             emaVx = 0;
             emaVy = 0;
             trail.length = 0;
@@ -106,9 +95,6 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
 
         trail.push({t: now, x: pointerX, y: pointerY});
 
-        // Keep the newest sample that is still at least TRAIL_LAG old as trail[0] (the anchor), and
-        // drop everything older. When the pointer just started moving, trail[0] is simply the oldest
-        // sample we have, which is a harmless near-pointer fallback.
         const cutoff = now - TRAIL_LAG;
 
         while (trail.length > 1 && trail[1].t <= cutoff) {
@@ -161,9 +147,8 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
         window.removeEventListener('pointerdown', onPointerDown, {capture: true});
     }
 
-    // Finds the open flyout whose popup directly contains `node` — i.e. node's parent flyout. Used to
-    // climb the ancestor chain across teleported popups (each submenu popup is portalled to <body> or
-    // the modal dialog around it, so a grandparent popup never DOM-contains a grandchild trigger).
+    // Each popup teleports to <body> or to the modal dialog around it, so a grandparent popup never
+    // contains a grandchild trigger in the DOM.
     function parentFlyoutOf(node: Node): FluxMenuFlyoutEntry | null {
         for (const entry of entries) {
             if (!entry.isOpen.value) {
@@ -204,8 +189,6 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
         },
 
         closeOthers(self: FluxMenuFlyoutEntry): void {
-            // Keep the whole ancestor chain of `self` open, not just its direct parent: a submenu three
-            // levels deep still lives inside its grandparent's popup, which must not close underneath it.
             const ancestors = new Set<FluxMenuFlyoutEntry>();
 
             let node: HTMLElement | null = self.getTrigger();
@@ -268,8 +251,7 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
                     continue;
                 }
 
-                // Never let an ancestor's cone block one of its own descendants from opening: the
-                // descendant's opener lives inside this popup, so "aiming at this submenu" is meaningless.
+                // The cone of an ancestor must not block its own descendants from opening.
                 if (askTrigger && popup.contains(askTrigger)) {
                     continue;
                 }
@@ -277,10 +259,7 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
                 const t = trigger.getBoundingClientRect();
                 const r = popup.getBoundingClientRect();
 
-                // Aiming into the submenu (forward) or travelling back towards its opener (return) both
-                // count, so a sibling opener never steals the hover while the pointer is in transit. The
-                // return cone only counts while the pointer recently left this submenu's popup, otherwise
-                // a vertical sweep through the column would keep siblings stuck open.
+                // Without wasRecentlyInside() a vertical move through the column would keep siblings open.
                 if (isAimingForward(pointerState, t, r) || (entry.wasRecentlyInside() && isAimingReturn(pointerState, t, r))) {
                     return true;
                 }
@@ -324,6 +303,7 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
         closeAll(): void {
             if (onCloseAll) {
                 onCloseAll();
+
                 return;
             }
 
@@ -340,11 +320,6 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
     return context;
 }
 
-/**
- * Returns the shared menu-flyout context, creating (and providing) a new root context when none
- * exists higher up the tree. Used by FluxMenu so that a standalone menu becomes the root while a
- * menu nested inside a FluxContextMenu or another flyout inherits the existing context.
- */
 export function useMenuFlyoutContext(options: UseMenuFlyoutProviderOptions): FluxMenuFlyoutInjection {
     const parent = inject(FluxMenuFlyoutInjectionKey, null);
 
@@ -356,12 +331,8 @@ export function useMenuFlyoutContext(options: UseMenuFlyoutProviderOptions): Flu
 }
 
 /**
- * Per-flyout open/close and prediction-cone behavior for FluxMenuFlyout. Submenus open instantly on
- * hover. They stay open while the pointer is over the trigger/popup (or an open descendant), aiming at
- * the submenu through the forward cone (a safe triangle whose apex trails the pointer and whose base
- * widens with speed) or travelling back to the opener through the return corridor (briefly, after
- * leaving the popup). The instant any of those stops holding the submenu closes immediately — the
- * trailing anchor and speed-widened cone absorb overshoot, so there is no extra close delay.
+ * Opens a submenu on hover. It stays open while the pointer moves toward the popup, or back to the opener
+ * shortly after leaving the popup.
  */
 export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFlyoutReturn {
     const {triggerRef, popupRef, disabled} = options;
@@ -372,8 +343,6 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
     const openSource = ref<'pointer' | 'keyboard'>('pointer');
     const cone = ref<FluxMenuFlyoutCone | null>(null);
 
-    // performance.now() of the last tick where the pointer was inside this submenu's popup (or an open
-    // descendant). Drives the return cone's "did the pointer just leave this submenu" window.
     let lastInsidePopupTime = 0;
 
     const entry: FluxMenuFlyoutEntry = {
@@ -423,8 +392,6 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
         }
     }
 
-    // Keeps the submenu open but removes its cone overlay (e.g. while the pointer is over the trigger,
-    // the popup itself, or an open descendant — there is nothing left to predict).
     function clearCone(): void {
         cone.value = null;
 
@@ -449,20 +416,20 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
         }
 
         const focusable = popup.querySelector<HTMLElement>('[tabindex="0"]') ?? getFocusableElements(popup)[0];
+
         focusable?.focus();
     }
 
     function onTriggerClick(evt: MouseEvent): void {
         evt.stopPropagation();
 
-        // evt.detail === 0 means the click came from the keyboard (Enter/Space), in which case we
-        // move focus into the submenu.
+        // A detail of 0 means the click came from Enter or Space.
         if (evt.detail === 0) {
             open('keyboard');
+
             return;
         }
 
-        // On touch there is no hover, so the trigger acts as a toggle: tap to open, tap again to close.
         if (context?.pointerType.value === 'touch') {
             if (isOpen.value) {
                 doClose();
@@ -473,7 +440,6 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
             return;
         }
 
-        // A real mouse click keeps focus where it is.
         open('pointer');
     }
 
@@ -496,8 +462,7 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
 
     if (context && !isSSR) {
         watch(context.pointer, () => {
-            // On touch there is no hover: opening/closing is driven entirely by taps (onTriggerClick),
-            // so a swipe or scroll must not open submenus or trigger the prediction-cone close.
+            // Touch has no hover. A swipe or scroll must not open or close a submenu.
             if (context.pointerType.value === 'touch') {
                 return;
             }
@@ -514,10 +479,8 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
             const overTrigger = x >= t.left && x <= t.right && y >= t.top && y <= t.bottom;
 
             if (!isOpen.value) {
-                // A deep submenu popup can be clamped/flipped so it overlaps an ancestor menu, leaving a
-                // sibling opener geometrically under the pointer but visually covered. Hit-test the topmost
-                // element so that covered opener is not treated as hovered — which would wrongly open it
-                // and close the submenu the pointer is actually inside.
+                // A deep popup can flip over an ancestor menu and cover a sibling opener. That opener is
+                // under the pointer by its rect, but opening it would close the popup the pointer is in.
                 const topElement = document.elementFromPoint(x, y);
                 const occludedByOtherPopup = !!topElement && !trigger.contains(topElement) && context.isInsidePopups(topElement);
 
@@ -538,10 +501,8 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
             const overPopup = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
             const insidePopup = overPopup || context.hasOpenDescendant(entry);
 
-            // Over the trigger/popup or with an open descendant: nothing to predict, keep it open. Mark
-            // the popup-side presence so the return cone knows the pointer just left this submenu (being
-            // over the opener alone does not count — that is the ordinary column-hover a sweep produces).
             if (overTrigger || insidePopup) {
+                // The opener alone does not count, because a vertical move through the column hovers it too.
                 if (insidePopup) {
                     lastInsidePopupTime = now;
                 }
@@ -553,8 +514,6 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
 
             const forwardGeom = computeConeGeometry(t, r, speed);
 
-            // Forward: aiming from the opener into the submenu. Apex trails the pointer (recent direction),
-            // base on the popup's near edge.
             if (keepOpenByCone(x, y, tx, ty, forwardGeom)) {
                 cone.value = buildCone(false, tx, ty, x, y, forwardGeom);
                 context.activeCone.value = cone.value;
@@ -562,10 +521,6 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
                 return;
             }
 
-            // Return: travelling back from the submenu towards its opener. The corridor (apex pinned at the
-            // opener, base spanning the whole popup) keeps it open coming back from anywhere in the submenu.
-            // Gated on having recently left this popup, so a (near-)vertical column sweep — where the pointer
-            // was never inside the popup — does not keep this submenu (and its opener) stuck open.
             const returnCone = computeReturnCone(t, r, speed);
 
             if (now - lastInsidePopupTime < RETURN_WINDOW && pointInQuad(x, y, returnCone.ax, returnCone.ay, returnCone.bx, returnCone.by, returnCone.cx, returnCone.cy, returnCone.dx, returnCone.dy)) {
@@ -575,8 +530,6 @@ export default function useMenuFlyout(options: UseMenuFlyoutOptions): UseMenuFly
                 return;
             }
 
-            // The pointer is over neither the trigger/popup nor any cone: close instantly. The trailing
-            // anchor and speed-widened cone already absorb overshoot, so no extra close delay is needed.
             doClose();
         });
     }
@@ -627,10 +580,8 @@ function sign(px: number, py: number, ax: number, ay: number, bx: number, by: nu
 }
 
 /**
- * Builds a prediction-cone base: the edge of `toRect` that faces `fromRect` (so this works for both
- * right- and left-opening submenus), widened above and below by a fixed margin plus a speed-proportional
- * one — faster moves get a more forgiving cone. Pass (trigger, popup) for the forward cone that guards
- * the opener → submenu path, or (popup, trigger) for the return cone that guards submenu → opener.
+ * Builds the base of the forward cone on the edge of `toRect` that faces `fromRect`. The base widens with the
+ * pointer speed.
  */
 function computeConeGeometry(fromRect: DOMRect, toRect: DOMRect, speed: number): FluxMenuFlyoutConeGeometry {
     const edgeX = toRect.left >= fromRect.right ? toRect.left : (toRect.right <= fromRect.left ? toRect.right : toRect.left);
@@ -645,28 +596,17 @@ function computeConeGeometry(fromRect: DOMRect, toRect: DOMRect, speed: number):
     };
 }
 
-/**
- * Whether the live pointer (x, y) still sits inside the safe triangle formed by the trailing anchor
- * (tx, ty) and the cone base. The lagged anchor encodes recent direction; the speed-widened base
- * encodes pace — together they keep a submenu open while the pointer travels diagonally towards it.
- */
 function keepOpenByCone(x: number, y: number, tx: number, ty: number, geom: FluxMenuFlyoutConeGeometry): boolean {
     return pointInTriangle(x, y, tx, ty, geom.bx, geom.by, geom.cx, geom.cy);
 }
 
-/**
- * Whether the pointer is aiming from the opener into the open submenu (the forward safe triangle:
- * apex at the trailing anchor, base on the popup's near edge).
- */
 function isAimingForward(pointer: FluxMenuFlyoutPointer, t: DOMRect, r: DOMRect): boolean {
     return keepOpenByCone(pointer.x, pointer.y, pointer.tx, pointer.ty, computeConeGeometry(t, r, pointer.speed));
 }
 
 /**
- * Builds the return cone: a trapezium corridor between the opener and the submenu. The narrow side
- * spans the opener's full height (on its far edge), the wide side the popup's full height (on its near
- * edge, velocity-buffered) — so travelling back from anywhere inside the submenu stays covered without
- * the triangle pinching to a single point. Works for both right- and left-opening submenus.
+ * Builds the return cone, a trapezoid from the far edge of the opener to the near edge of the popup. A
+ * triangle would narrow to a point at the opener.
  */
 function computeReturnCone(t: DOMRect, r: DOMRect, speed: number): { ax: number; ay: number; bx: number; by: number; cx: number; cy: number; dx: number; dy: number } {
     const opensRight = r.left >= t.right;
@@ -676,12 +616,10 @@ function computeReturnCone(t: DOMRect, r: DOMRect, speed: number): { ax: number;
     const popupBuffer = CONE_EDGE_BUFFER + Math.min(speed * VELOCITY_BUFFER_SCALE, MAX_VELOCITY_BUFFER);
 
     return {
-        // Narrow side: the opener's far edge, full opener height (kept tight, no velocity widening).
         ax: farOpenerX,
         ay: t.top - CONE_EDGE_BUFFER,
         bx: farOpenerX,
         by: t.bottom + CONE_EDGE_BUFFER,
-        // Wide side: the popup's near edge, full popup height.
         cx: nearPopupX,
         cy: r.bottom + popupBuffer,
         dx: nearPopupX,
@@ -689,11 +627,6 @@ function computeReturnCone(t: DOMRect, r: DOMRect, speed: number): { ax: number;
     };
 }
 
-/**
- * Whether the pointer sits inside the return corridor of an open submenu. The caller gates this on the
- * pointer having recently left the popup (entry.wasRecentlyInside) so it only applies while genuinely
- * heading back, not during a vertical sweep that merely grazes the opener.
- */
 function isAimingReturn(pointer: FluxMenuFlyoutPointer, t: DOMRect, r: DOMRect): boolean {
     const cone = computeReturnCone(t, r, pointer.speed);
 
@@ -701,7 +634,7 @@ function isAimingReturn(pointer: FluxMenuFlyoutPointer, t: DOMRect, r: DOMRect):
 }
 
 /**
- * Point-in-convex-quad test, splitting the quad (a, b, c, d, in winding order) along the a–c diagonal.
+ * Expects a convex quad with its corners in winding order.
  */
 function pointInQuad(px: number, py: number, ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number): boolean {
     return pointInTriangle(px, py, ax, ay, bx, by, cx, cy) || pointInTriangle(px, py, ax, ay, cx, cy, dx, dy);

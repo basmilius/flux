@@ -4,10 +4,7 @@
         :offset="offset"
         :position="position">
         <FluxButtonStack>
-            <!-- The flyout wraps the group rather than the zoom level alone: a
-                 wrapper around a single button in the middle would cut the group
-                 in two, since its styling runs on first-child, last-child and
-                 sibling selectors. -->
+            <!-- The flyout wraps the whole group. A wrapper around the middle button alone breaks the first-child, last-child and sibling selectors of the group. -->
             <FluxFlyout :label="zoomLabel ?? translate('flux.flow.zoom')">
                 <template #opener="{isOpen, toggle}">
                     <FluxButtonGroup>
@@ -86,8 +83,6 @@
         readonly zoomOutLabel?: string;
     }>();
 
-    // The levels the flyout offers, from the widest view down. A flow that caps
-    // its own zoom keeps only the ones it can actually reach.
     const ZOOM_PRESETS = [2, 1.5, 1, 0.75, 0.5];
 
     const isFullscreen = shallowRef(false);
@@ -96,10 +91,7 @@
     const translate = useTranslate();
     const controller = useFlowContext();
 
-    // A static flow has nothing to zoom, and a dead row of buttons is worse than
-    // no buttons at all.
     const isStatic = controller.isStatic;
-
     const clip = controller.clipElement;
 
     const fullscreenToggleLabel = computed(() => isFullscreen.value
@@ -116,7 +108,7 @@
 
     onBeforeUnmount(() => document.removeEventListener('fullscreenchange', onFullscreenChange));
 
-    // fitView takes its padding as an argument, so the click event may not reach it.
+    // controller.fitView takes a padding as its first argument, so the click event must not reach it.
     function fitView(): void {
         controller.fitView();
     }
@@ -125,16 +117,14 @@
         return Math.round(zoom * 100);
     }
 
-    // Against this flow's own element, so a second flow on the page does not
-    // light its button up too.
     function onFullscreenChange(): void {
         isFullscreen.value = !!clip.value && document.fullscreenElement === clip.value;
     }
 
     function toggleFullscreen(): void {
-        // The browser may refuse either request; there is nothing to fall back on.
         if (isFullscreen.value) {
             document.exitFullscreen().catch(() => undefined);
+
             return;
         }
 

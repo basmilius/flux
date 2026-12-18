@@ -48,6 +48,7 @@
         medium: $style.isMedium,
         large: $style.isLarge
     };
+
     const ICON_SIZES = {
         small: 14,
         medium: 16,

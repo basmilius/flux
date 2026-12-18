@@ -39,8 +39,6 @@
         readonly progressValue?: number;
     }>();
 
-    // Keyed by FluxColor rather than a loose array, so adding a color to FluxColor
-    // is a compile error here until it is listed.
     const FLUX_COLORS: Record<FluxColor, true> = {
         gray: true,
         primary: true,
@@ -50,11 +48,8 @@
         warning: true
     };
 
-    // Breathing room between a node and the connector touching it.
     const NODE_GAP = 9;
 
-    // Keyed by FluxFlowMarker rather than a loose lookup, so a new marker is a
-    // compile error here until it declares how it is painted.
     const MARKER_FILLS: Record<FluxFlowMarker, FluxFlowMarkerFill> = {
         arrow: 'solid',
         bar: 'stroke',
@@ -96,8 +91,6 @@
         const sourceSide = props.fromSide ?? (sourcePort ? portSide(sourcePort, sourceSize) : autoSource);
         const targetSide = props.toSide ?? (targetPort ? portSide(targetPort, targetSize) : autoTarget);
 
-        // The endpoints sit a gap away from the node, so a line never touches the
-        // card it points at.
         const fromPoint = offsetPoint(endpoint(source, sourcePort, sourceSide, props.fromAlign), sourceSide, NODE_GAP);
         const toPoint = offsetPoint(endpoint(target, targetPort, targetSide, props.toAlign), targetSide, NODE_GAP);
 
@@ -105,8 +98,6 @@
         const waypoints = props.waypoints ?? [];
         const placement = props.labelPlacement ?? 'center';
 
-        // The orthogonal types route around the cards they would otherwise cross,
-        // unless the author already drew the waypoints by hand.
         const routed = waypoints.length === 0 && (type === 'smoothstep' || type === 'step');
         const radius = type === 'step' ? 0 : 15;
         const obstacles = routed ? collectObstacles(controller.nodes.values(), props.from, props.to) : [];
@@ -172,18 +163,10 @@
 
     onBeforeUnmount(() => controller.unregisterEdge(uid));
 
-    /**
-     * A connector onto its own node is not a route between two cards: it leaves
-     * a side and comes back into that same side. It loops on the side a
-     * connector running against the flow would take, so a retry and a step back
-     * read alike.
-     */
     function selfLoop(node: FluxFlowNodeRecord) {
         const position = node.position.value;
         const size = node.size.value;
 
-        // Naming one side loops on that side; naming both routes around the node
-        // from one to the other.
         const fallback: FluxFlowSide = controller.axis.value === 'horizontal' ? 'bottom' : 'right';
         const fromSide = props.fromSide ?? props.toSide ?? fallback;
         const toSide = props.toSide ?? props.fromSide ?? fallback;
@@ -208,22 +191,16 @@
             fromY: fromPoint.y,
             toX: toPoint.x,
             toY: toPoint.y,
-            // The loop reaches past the node it belongs to, so every point of the
-            // route stretches the world rather than being clipped off the edge.
             waypoints: path.points,
             fromMarkerPath: markerPath(markerStart.value, fromPoint, path.fromDirection),
             toMarkerPath: markerPath(markerEnd.value, toPoint, path.toDirection)
         };
     }
 
-    // An unknown port id falls back to the node's own anchor, so a typo drops a
-    // connector back onto the card rather than off the canvas.
     function portOf(node: FluxFlowNodeRecord, id: string | undefined): FluxFlowPortRecord | undefined {
         return id === undefined ? undefined : node.ports.value.get(id);
     }
 
-    // A port fixes where along the side the connector lands, which is what
-    // `align` does for a node without one.
     function endpoint(node: FluxFlowNodeRecord, port: FluxFlowPortRecord | undefined, side: FluxFlowSide, align: FluxFlowAlign | undefined): FluxFlowPosition {
         const position = node.position.value;
         const size = node.size.value;
@@ -237,8 +214,6 @@
         return value ? (isFluxColor(value) ? `var(--${value}-solid)` : value) : fallback;
     }
 
-    // The badge sits in the hole its own connector leaves, so it wears a light
-    // tint of the line's color rather than the line color itself.
     function resolveBadgeBackground(value: string | undefined): string {
         if (!value) {
             return 'var(--gray-soft-hover)';

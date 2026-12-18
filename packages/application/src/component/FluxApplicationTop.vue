@@ -1,7 +1,7 @@
 <template>
     <header :class="isScrolled ? $style.applicationTopScrolled : $style.applicationTop">
         <div :class="$style.applicationTopBar">
-            <FluxApplicationMenuToggle :class="!isDesktopMenuToggleVisible &&$style.applicationTopMenuToggleHidden"/>
+            <FluxApplicationMenuToggle :class="!isDesktopMenuToggleVisible && $style.applicationTopMenuToggleHidden"/>
 
             <slot name="start"/>
 

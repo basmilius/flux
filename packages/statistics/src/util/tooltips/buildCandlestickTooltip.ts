@@ -31,17 +31,17 @@ export function buildCandlestickTooltip(input: CandlestickTooltipInput): ECharts
         const series = getSeries();
         const seriesIndex = param.seriesIndex ?? 0;
         const dataIndex = param.dataIndex ?? 0;
-        const s = series[seriesIndex];
-        const point = s?.data[dataIndex];
+        const entry = series[seriesIndex];
+        const point = entry?.data[dataIndex];
 
-        if (!s || !point) {
+        if (!entry || !point) {
             return '';
         }
 
-        const positive = resolveChartColor(s.positiveColor) ?? 'var(--chart-positive)';
-        const negative = resolveChartColor(s.negativeColor) ?? 'var(--chart-negative)';
+        const positive = resolveChartColor(entry.positiveColor) ?? 'var(--chart-positive)';
+        const negative = resolveChartColor(entry.negativeColor) ?? 'var(--chart-negative)';
         const color = point.close >= point.open ? positive : negative;
-        const seriesName = s.name ? t(String(s.name)) : '';
+        const seriesName = entry.name ? t(String(entry.name)) : '';
         const pointLabel = point.label ? t(String(point.label)) : '';
         const title = [seriesName, pointLabel].filter(Boolean).join(' — ');
 

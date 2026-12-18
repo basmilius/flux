@@ -178,8 +178,7 @@
     const selection = ref<[DateTime | null, DateTime | null]>([null, null]);
     const viewMode = ref<'date' | 'month' | 'year'>('date');
 
-    // Set before a keyboard move, so the date button takes focus once it renders. With
-    // a month change that only happens after the grid transition has finished.
+    // A date in another month only renders after the grid transition, so onDateRef moves the focus.
     let isDateFocusPending = false;
 
     const id = useId();
@@ -212,6 +211,7 @@
     const maxDate = computed(() => (max ?? DateTime.now().endOf('year').plus({year: 100})).startOf('day'));
     const minDate = computed(() => (min ?? DateTime.now().startOf('year').minus({year: 100})).startOf('day'));
     const tabbableYear = computed(() => unref(years).includes(unref(focusedYear)) ? unref(focusedYear) : unref(years)[0]);
+
     const normalizedSelection = computed(() => {
         const [start, end] = unref(selection);
 
@@ -221,9 +221,9 @@
 
         if (start > end) {
             return [end, start];
-        } else {
-            return [start, end];
         }
+
+        return [start, end];
     });
 
     watch(modelValue, () => {
@@ -377,21 +377,18 @@
         }
 
         switch (rangeMode) {
-            case 'range':
+            case 'range': {
                 const [start] = unref(selection);
 
                 if (!start) {
                     selection.value = [date, date];
-                } else {
-                    if (date >= start) {
-                        modelValue.value = clampRange(start, date);
-                    } else {
-                        modelValue.value = clampRange(date, start);
-                    }
-
-                    selection.value = [null, null];
+                    break;
                 }
+
+                modelValue.value = date >= start ? clampRange(start, date) : clampRange(date, start);
+                selection.value = [null, null];
                 break;
+            }
 
             case 'month':
                 modelValue.value = clampRange(date.startOf('month'), date.endOf('month'));

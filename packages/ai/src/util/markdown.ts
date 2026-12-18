@@ -20,8 +20,8 @@ export type LexMarkdownResult = {
 };
 
 /**
- * Lexes markdown into block tokens. The given link reference definitions are
- * visible to the source and the returned set adds the ones it defines itself.
+ * Lexes markdown into block tokens. The source can use the given link definitions.
+ * The returned links also contain the definitions in the source.
  */
 export function lexMarkdown(source: string, links: Links): LexMarkdownResult {
     const lexer = new Lexer(OPTIONS);
@@ -35,11 +35,8 @@ export function lexMarkdown(source: string, links: Links): LexMarkdownResult {
 }
 
 /**
- * Returns the offset up to which the blocks in the source can no longer change
- * when more text is appended: the start of the last line that follows a blank
- * line, starts in the first column, sits outside a code fence and does not
- * continue the block before it. Two list items around a blank line are one loose
- * list, so a bullet only qualifies when it opens a list of its own.
+ * Returns the offset up to which appended text can no longer change the blocks in the source.
+ * List items around a blank line are one loose list, so only the first item can be a boundary.
  */
 export function findBlockBoundary(source: string): number {
     let boundary = 0;
@@ -87,9 +84,8 @@ export function findBlockBoundary(source: string): number {
 }
 
 /**
- * Closes the constructs a stream can be cut off in the middle of, so the tail of
- * a response grows instead of flipping between interpretations. Only the last
- * line is touched, and only when that line is not code.
+ * Closes markdown that the stream has not finished yet, so the last line keeps its formatting as it grows.
+ * Only changes the last line, and only when that line is not code.
  */
 export function repairStreamingTail(source: string): string {
     if (source.length === 0 || openFence(source)) {

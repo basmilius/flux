@@ -7,51 +7,51 @@ function extractValues(data: readonly (number | FluxStatisticsChartCategoryPoint
     return data.map(point => typeof point === 'number' ? point : point.value);
 }
 
-export function toLineSeries(s: FluxStatisticsChartLineSeries, fallbackColor: string): LineSeriesOption {
+export function toLineSeries(series: FluxStatisticsChartLineSeries, fallbackColor: string): LineSeriesOption {
     return {
         ...LINE_SERIES_DEFAULTS,
-        name: s.name,
-        data: extractValues(s.data),
-        color: resolveChartColor(s.color) ?? fallbackColor
+        name: series.name,
+        data: extractValues(series.data),
+        color: resolveChartColor(series.color) ?? fallbackColor
     };
 }
 
-export function toAreaSeries(s: FluxStatisticsChartAreaSeries, fallbackColor: string): LineSeriesOption {
+export function toAreaSeries(series: FluxStatisticsChartAreaSeries, fallbackColor: string): LineSeriesOption {
     return {
         ...AREA_SERIES_DEFAULTS,
-        name: s.name,
-        data: extractValues(s.data),
-        color: resolveChartColor(s.color) ?? fallbackColor
+        name: series.name,
+        data: extractValues(series.data),
+        color: resolveChartColor(series.color) ?? fallbackColor
     };
 }
 
-export function toBarSeries(s: FluxStatisticsChartBarSeries, fallbackColor: string): BarSeriesOption {
+export function toBarSeries(series: FluxStatisticsChartBarSeries, fallbackColor: string): BarSeriesOption {
     return {
         ...BAR_SERIES_DEFAULTS,
-        name: s.name,
-        data: extractValues(s.data),
-        color: resolveChartColor(s.color) ?? fallbackColor
+        name: series.name,
+        data: extractValues(series.data),
+        color: resolveChartColor(series.color) ?? fallbackColor
     };
 }
 
-export function toMixedSeries(s: FluxStatisticsChartMixedSeries, fallbackColor: string): LineSeriesOption | BarSeriesOption {
-    const color = resolveChartColor(s.color) ?? fallbackColor;
-    const values = extractValues(s.data);
+export function toMixedSeries(series: FluxStatisticsChartMixedSeries, fallbackColor: string): LineSeriesOption | BarSeriesOption {
+    const color = resolveChartColor(series.color) ?? fallbackColor;
+    const values = extractValues(series.data);
 
-    if (s.type === 'bar') {
+    if (series.type === 'bar') {
         return {
             ...BAR_SERIES_DEFAULTS,
             barCategoryGap: '55%',
-            name: s.name,
+            name: series.name,
             data: values,
             color
         };
     }
 
-    if (s.type === 'area') {
+    if (series.type === 'area') {
         return {
             ...AREA_SERIES_DEFAULTS,
-            name: s.name,
+            name: series.name,
             data: values,
             color
         };
@@ -60,7 +60,7 @@ export function toMixedSeries(s: FluxStatisticsChartMixedSeries, fallbackColor: 
     return {
         ...LINE_SERIES_DEFAULTS,
         lineStyle: {width: 2},
-        name: s.name,
+        name: series.name,
         data: values,
         color
     };
@@ -123,39 +123,40 @@ export function toRadarSeries(series: readonly FluxStatisticsChartRadarSeries[],
     } as RadarSeriesOption;
 }
 
-export function toScatterSeries(s: FluxStatisticsChartScatterSeries, fallbackColor: string): ScatterSeriesOption {
+export function toScatterSeries(series: FluxStatisticsChartScatterSeries, fallbackColor: string): ScatterSeriesOption {
     return {
         ...SCATTER_SERIES_DEFAULTS,
-        name: s.name,
-        data: s.data.map(point => [point.x, point.y]),
-        color: resolveChartColor(s.color) ?? fallbackColor
+        name: series.name,
+        data: series.data.map(point => [point.x, point.y]),
+        color: resolveChartColor(series.color) ?? fallbackColor
     };
 }
 
-export function toBubbleSeries(s: FluxStatisticsChartBubbleSeries, fallbackColor: string): ScatterSeriesOption {
-    const sizes = s.data.map(p => p.size);
+export function toBubbleSeries(series: FluxStatisticsChartBubbleSeries, fallbackColor: string): ScatterSeriesOption {
+    const sizes = series.data.map(point => point.size);
     const maxSize = Math.max(1, ...sizes);
 
     return {
         ...BUBBLE_SERIES_DEFAULTS,
-        name: s.name,
-        data: s.data.map(point => [point.x, point.y, point.size]),
-        symbolSize: (val: unknown) => {
-            const size = Array.isArray(val) ? (val[2] as number) : 0;
+        name: series.name,
+        data: series.data.map(point => [point.x, point.y, point.size]),
+        symbolSize: (value: unknown) => {
+            const size = Array.isArray(value) ? (value[2] as number) : 0;
+
             return 14 + (size / maxSize) * 30;
         },
-        color: resolveChartColor(s.color) ?? fallbackColor
+        color: resolveChartColor(series.color) ?? fallbackColor
     };
 }
 
-export function toCandlestickSeries(s: FluxStatisticsChartCandlestickSeries): CandlestickSeriesOption {
-    const positive = resolveChartColor(s.positiveColor) ?? 'var(--chart-positive)';
-    const negative = resolveChartColor(s.negativeColor) ?? 'var(--chart-negative)';
+export function toCandlestickSeries(series: FluxStatisticsChartCandlestickSeries): CandlestickSeriesOption {
+    const positive = resolveChartColor(series.positiveColor) ?? 'var(--chart-positive)';
+    const negative = resolveChartColor(series.negativeColor) ?? 'var(--chart-negative)';
 
     return {
         ...CANDLESTICK_SERIES_DEFAULTS,
-        name: s.name,
-        data: s.data.map(point => [point.open, point.close, point.low, point.high]),
+        name: series.name,
+        data: series.data.map(point => [point.open, point.close, point.low, point.high]),
         itemStyle: {
             color: positive,
             color0: negative,
@@ -165,13 +166,13 @@ export function toCandlestickSeries(s: FluxStatisticsChartCandlestickSeries): Ca
     };
 }
 
-export function toBoxPlotSeries(s: FluxStatisticsChartBoxPlotSeries, fallbackColor: string): BoxplotSeriesOption {
-    const color = resolveChartColor(s.color) ?? fallbackColor;
+export function toBoxPlotSeries(series: FluxStatisticsChartBoxPlotSeries, fallbackColor: string): BoxplotSeriesOption {
+    const color = resolveChartColor(series.color) ?? fallbackColor;
 
     return {
         ...BOXPLOT_SERIES_DEFAULTS,
-        name: s.name,
-        data: s.data.map(point => [point.min, point.q1, point.median, point.q3, point.max]),
+        name: series.name,
+        data: series.data.map(point => [point.min, point.q1, point.median, point.q3, point.max]),
         itemStyle: {
             color,
             borderColor: 'var(--foreground-prominent)',
@@ -181,11 +182,11 @@ export function toBoxPlotSeries(s: FluxStatisticsChartBoxPlotSeries, fallbackCol
 }
 
 export function toHeatmapSeries(
-    s: FluxStatisticsChartHeatmapSeries,
+    series: FluxStatisticsChartHeatmapSeries,
     xLabels: readonly (string | number)[],
     yLabels: readonly (string | number)[]
 ): HeatmapSeriesOption {
-    const data = s.data.map(point => {
+    const data = series.data.map(point => {
         const xIdx = typeof point.x === 'number' ? point.x : xLabels.indexOf(point.x);
         const yIdx = typeof point.y === 'number' ? point.y : yLabels.indexOf(point.y);
 
@@ -194,7 +195,7 @@ export function toHeatmapSeries(
 
     return {
         ...HEATMAP_SERIES_DEFAULTS,
-        name: s.name,
+        name: series.name,
         data
     };
 }
@@ -236,20 +237,20 @@ export function toTreemapSeries(
 }
 
 export function toGaugeSeries(
-    s: FluxStatisticsChartGaugeSeries,
+    series: FluxStatisticsChartGaugeSeries,
     fallbackColor: string,
     index: number,
     total: number
 ): GaugeSeriesOption {
-    const color = resolveChartColor(s.color) ?? fallbackColor;
+    const color = resolveChartColor(series.color) ?? fallbackColor;
     const ringStep = total > 1 ? 30 : 0;
-    const baseRadius = s.radius ?? (90 - index * ringStep);
+    const baseRadius = series.radius ?? (90 - index * ringStep);
     const labelOffset = (total - 1 - index) * 22 - 30;
 
     return {
         ...GAUGE_SERIES_DEFAULTS,
         radius: `${baseRadius}%`,
-        data: [{value: s.value, name: s.name, itemStyle: {color}}],
+        data: [{value: series.value, name: series.name, itemStyle: {color}}],
         progress: {
             show: true,
             width: 14,

@@ -82,7 +82,6 @@
         margin-inline: -3px;
         padding-inline: 3px;
         gap: 27px;
-
         -webkit-mask-image: var(--mask);
         mask-image: var(--mask);
 
@@ -125,7 +124,7 @@
 
         @include mixin.focus-ring-pseudo(before, -2px);
 
-        // Inset, so the focus ring is not clipped away by the `overflow: auto` on .tabBarTabs.
+        // Inset, because the `overflow: auto` on .tabBarTabs would clip the focus ring.
         &::before {
             outline-offset: -2px;
         }

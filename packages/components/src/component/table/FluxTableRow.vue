@@ -94,24 +94,14 @@
 
     const dragIdRef = toRef(() => dragId);
 
-    // The rows after a draggable row that carry no drag id of their own, such as
-    // the children of a tree node, belong to it: they move along and take its drop.
-    // So do the rows of a group nested under it.
     onUnmounted(registerDragRow(row, dragIdRef, toRef(() => dragGroup)));
 
     provide(FluxTableRowInjectionKey, {
         dragId: dragIdRef
     });
 
-    // A row with a link is a real link: an invisible anchor over the whole row, so modifier
-    // clicks, the context menu and the status bar URL work. The anchor takes the row's place
-    // as tab stop.
     const isLinked = computed(() => to != null || (href != null && href !== ''));
 
-    // Roving tabindex: before any row is focused, every clickable row is a
-    // tab stop; afterwards only the last-focused row is, so Tab leaves the
-    // table instead of walking every row. A hidden row (collapsed group kept
-    // mounted) drops its tabindex so the roving query and Tab both skip it.
     const tabindex = computed(() => {
         if ((!isClickable && !isLinked.value) || isHidden) {
             return undefined;
@@ -120,9 +110,6 @@
         return activeRow.value === null || activeRow.value === row.value ? 0 : -1;
     });
 
-    // Hiding the active row would leave every remaining row at tabindex -1,
-    // making the table unreachable by Tab; release the roving anchor so the
-    // visible rows become tab stops again (mirrors onUnmounted).
     watch(() => isHidden, hidden => {
         if (hidden && activeRow.value === row.value) {
             activeRow.value = null;
@@ -154,7 +141,6 @@
     }
 
     function onClick(event: MouseEvent): void {
-        // A linked row is followed, not clicked.
         if (isLinked.value) {
             return;
         }
@@ -177,7 +163,6 @@
             return;
         }
 
-        // A link follows itself on Enter; only a plain clickable row needs the click.
         if ((event.key === 'Enter' || event.key === ' ') && !isLinked.value) {
             event.preventDefault();
             current.click();

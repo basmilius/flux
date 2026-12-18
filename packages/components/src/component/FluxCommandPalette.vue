@@ -192,8 +192,6 @@
     const inputRef = useTemplateRef<HTMLInputElement>('inputRef');
     const itemRefs = useTemplateRef<InstanceType<typeof FluxCommandPaletteItem>[]>('itemRefs');
 
-    // Combobox wiring: the input owns the focus and points at the active option through
-    // aria-activedescendant, so each rendered option needs a stable, unique id derived from this base.
     const listboxId = useId();
 
     const isOpen = ref(false);
@@ -250,6 +248,7 @@
     });
 
     const isExpanded = computed(() => unref(totalItems) > 0);
+
     const activeDescendant = computed(() => {
         const index = unref(highlightedIndex);
 

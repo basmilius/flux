@@ -105,8 +105,6 @@
 
     watch(() => isActive, value => {
         if (value) {
-            // Also covers re-activating while the fade-out is still running: cancel the
-            // fade, otherwise its animationend would turn the beam off for good.
             isFading.value = false;
             isRunning.value = true;
         } else if (isRunning.value && !isFading.value) {
@@ -114,9 +112,7 @@
         }
     });
 
-    // The pulse-outside glow geometry is authored in fixed pixels for a reference
-    // element of ~350x140; measure the wrapped element and scale the glow per-axis
-    // so the halo fits any component it's applied to.
+    // The pulse-outside glow in BorderBeam.module.scss has fixed sizes for an element of 350x140.
     watch([wrapperRef, () => variant], (_, __, onCleanup) => {
         glowScale.value = null;
 

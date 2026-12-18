@@ -63,8 +63,8 @@ export function buildHeatmapChartOptions(input: HeatmapChartOptionsInput): EChar
         ? buildHeatmapTooltip({t, styles, getSeries: () => series})
         : {tooltip: {show: false}};
 
-    const echartsSeries = series.map(s =>
-        toHeatmapSeries({...s, name: s.name ? t(String(s.name)) : undefined}, xLabels, yLabels)
+    const echartsSeries = series.map(entry =>
+        toHeatmapSeries({...entry, name: entry.name ? t(String(entry.name)) : undefined}, xLabels, yLabels)
     );
 
     return merge({}, base, tooltipOptions, advancedOptions, {series: echartsSeries});

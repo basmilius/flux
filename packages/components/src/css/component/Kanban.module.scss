@@ -193,8 +193,6 @@
         }
     }
 
-    /* region swimlanes */
-
     .kanban:has(> .kanbanSwimlane) {
         grid-auto-flow: row;
         grid-template-rows: none;
@@ -285,6 +283,4 @@
 
         @include mixin.intent($color);
     }
-
-    /* endregion */
 }

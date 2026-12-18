@@ -139,14 +139,12 @@
         window.removeEventListener('drop', onWindowDrop, {capture: true});
     });
 
-    // The zone is announced as a button, so a plain click should open the picker just like
-    // Enter/Space does. Clicks on interactive slot content (e.g. action buttons that call
-    // showPicker themselves) are left alone.
     function onClick(evt: MouseEvent): void {
         const interactive = evt.target instanceof Element
             ? evt.target.closest('a, button, input, select, textarea, [role="button"]')
             : null;
 
+        // The zone is a button itself, so only another control inside it is left alone.
         if (interactive && interactive !== evt.currentTarget) {
             return;
         }
@@ -166,8 +164,7 @@
             return;
         }
 
-        // Count enter/leave pairs so dragging across child element boundaries
-        // doesn't toggle the over-state (which would make the border flicker).
+        // Every child boundary fires its own enter and leave, so count the pairs.
         ++dragDepth;
         isDraggingOver.value = true;
         evt.preventDefault();
@@ -182,8 +179,6 @@
     }
 
     function onDragLeave(): void {
-        // Each dragenter on a child increments the depth; only when every
-        // matching leave has fired (depth back to zero) do we leave the zone.
         dragDepth = Math.max(0, dragDepth - 1);
 
         if (dragDepth === 0) {
@@ -265,9 +260,6 @@
         const all = Array.from(fileList);
         const accepted = all.filter(matchesAccept);
         const rejected = all.filter(file => !accepted.includes(file));
-
-        // Surface files that don't match `accept`, or extras that were dropped
-        // when only a single file is allowed, so the consumer can give feedback.
         const extras = isMultiple ? [] : accepted.slice(1);
         const allRejected = [...rejected, ...extras];
 
@@ -291,7 +283,7 @@
             return;
         }
 
-        let input: HTMLInputElement | undefined = document.createElement('input');
+        const input = document.createElement('input');
         input.accept = accept ?? '*';
         input.multiple = isMultiple ?? false;
         input.type = 'file';

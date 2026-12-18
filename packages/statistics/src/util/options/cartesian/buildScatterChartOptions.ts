@@ -38,11 +38,11 @@ export function buildScatterChartOptions(input: ScatterChartOptionsInput): EChar
     });
 
     const tooltipOptions: EChartsOption = tooltip
-        ? buildCartesianTooltip({t, styles, getSeriesIcons: () => series.map(s => s.icon), valueFormatter: tooltipValueFormatter})
+        ? buildCartesianTooltip({t, styles, getSeriesIcons: () => series.map(entry => entry.icon), valueFormatter: tooltipValueFormatter})
         : {tooltip: {show: false}};
 
-    const echartsSeries = series.map((s, i) =>
-        toScatterSeries({...s, name: s.name ? t(String(s.name)) : undefined}, palette[i])
+    const echartsSeries = series.map((entry, i) =>
+        toScatterSeries({...entry, name: entry.name ? t(String(entry.name)) : undefined}, palette[i])
     );
 
     return merge({}, base, tooltipOptions, advancedOptions, {series: echartsSeries, color: palette});

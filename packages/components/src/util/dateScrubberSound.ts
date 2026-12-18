@@ -71,8 +71,8 @@ function recreateContext(): AudioContext | undefined {
 }
 
 /**
- * Browsers only start audio from a user gesture, and iOS sometimes leaves a
- * context suspended forever; after two failed resumes it gets replaced.
+ * Browsers only start audio from a user gesture. iOS sometimes never resumes a
+ * suspended context, so two failed resumes replace it.
  */
 export function unlockDateScrubberAudio(): void {
     const audio = context ?? createContext();
@@ -83,6 +83,7 @@ export function unlockDateScrubberAudio(): void {
 
     if (audio.state === 'running') {
         failedResumes = 0;
+
         return;
     }
 
@@ -116,11 +117,13 @@ function reviveContext(): void {
 
     if (audio.state === 'closed') {
         recreateContext();
+
         return;
     }
 
     if (audio.state !== 'running') {
         audio.resume();
+
         return;
     }
 
@@ -157,7 +160,6 @@ function runningContext(): AudioContext | undefined {
     return context && context.state === 'running' ? context : undefined;
 }
 
-// A highpassed noise burst with two decaying partials on top, normalized to peak at 1.
 function synthesize(sampleRate: number, pitch: number, decay: number): Float32Array {
     const length = Math.round(sampleRate * 0.04 * Math.max(1, decay));
     const samples = new Float32Array(length);
@@ -240,8 +242,8 @@ function schedule(audio: AudioContext, kind: DateScrubberSound, level: number, a
 }
 
 /**
- * Plays one click. A trail queues clicks back to back (scrolling past items),
- * otherwise clicks within the minimum gap collapse into the latest one.
+ * Plays one click. With `trail`, clicks queue one after another. Without it,
+ * only the latest click within the minimum gap plays.
  */
 export function playDateScrubberSound(kind: DateScrubberSound, level: number = 1, trail: boolean = false): void {
     const audio = runningContext();
@@ -257,6 +259,7 @@ export function playDateScrubberSound(kind: DateScrubberSound, level: number = 1
 
         if (deferredContext !== suspended) {
             deferredContext = suspended;
+
             suspended.addEventListener('statechange', () => {
                 if (suspended.state !== 'running' || !deferred) {
                     return;
@@ -290,6 +293,7 @@ export function playDateScrubberSound(kind: DateScrubberSound, level: number = 1
         trailEnd = at + TRAIL_GAP;
         lastStart = Math.max(lastStart, at);
         schedule(audio, kind, level, at);
+
         return;
     }
 
@@ -297,6 +301,7 @@ export function playDateScrubberSound(kind: DateScrubberSound, level: number = 1
 
     if (!clear && audio.currentTime < busyUntil) {
         pending = {kind, level};
+
         pendingTimer ||= window.setTimeout(() => {
             pendingTimer = 0;
             const next = pending;
@@ -306,6 +311,7 @@ export function playDateScrubberSound(kind: DateScrubberSound, level: number = 1
                 playDateScrubberSound(next.kind, next.level);
             }
         }, (busyUntil - audio.currentTime) * 1000 + 1);
+
         return;
     }
 

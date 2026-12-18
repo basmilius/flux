@@ -81,7 +81,7 @@
         default(): VNode[];
     }>();
 
-    // Gap between list items, mirrors `.breadcrumbList { gap }` in the stylesheet.
+    // Must match the gap of `.breadcrumbList` in the stylesheet.
     const GAP = 3;
 
     provide(FluxBreadcrumbSeparatorInjectionKey, toRef(() => separator));
@@ -115,10 +115,9 @@
         const count = widths.length;
         const start = startCount();
 
-        // Nothing to collapse: too few items to hide anything between the pinned
-        // start and the always-visible last item.
         if (count <= start + 1) {
             hasCollapse.value = false;
+
             return;
         }
 
@@ -127,6 +126,7 @@
 
         if (totalAll <= available) {
             hasCollapse.value = false;
+
             return;
         }
 
@@ -149,7 +149,6 @@
             return width + (units - 1) * GAP;
         };
 
-        // Grow the visible tail backwards from the last item while it keeps fitting.
         let from = count - 1;
 
         while (from - 1 >= start && selectionWidth(from - 1) <= available) {
@@ -177,12 +176,10 @@
 
     watch(() => collapse, reflow);
 
-    // A changed trail (added/removed/reordered items) re-renders the hidden measurer
-    // without necessarily resizing it, so re-run the fit after every update too.
+    // A changed trail re-renders the hidden measurer without necessarily resizing it.
     onUpdated(reflow);
 
-    // Re-read the slot on every access rather than memoising: a route-driven trail
-    // swaps its items reactively and a cached VNode list would go stale.
+    // Not a computed. A route-driven trail swaps its items, which would leave a cached VNode list stale.
     function collectItems(): VNode[] {
         return flattenVNodeTree(slots.default?.() ?? []);
     }

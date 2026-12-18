@@ -94,8 +94,7 @@
         sizeToContent();
     }, {immediate: true});
 
-    // The immediate watch above runs during setup, before the <input> is mounted, so its sizeToContent()
-    // call bails on a null ref. Size once more after mount so the input has the correct width on pageload.
+    // The immediate watch runs before the input exists, so the first size is set here.
     onMounted(() => {
         sizeToContent();
     });

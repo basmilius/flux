@@ -23,8 +23,8 @@
 
     const expandables: { [key: string]: ComponentInternalInstance; } = {};
 
-    // Go through the exposed close()/open() functions instead of writing to the exposed
-    // isExpanded model, so a sibling that is opening can keep itself open.
+    // Calls close() instead of writing to the exposed isExpanded model.
+    // That way an item that is opening can ignore the call and stay open.
     function closeAll(): void {
         Object.values(expandables).forEach(expandable => {
             (expandable.exposed?.close as (() => void) | undefined)?.();

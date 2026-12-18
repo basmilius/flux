@@ -1,8 +1,8 @@
 @use 'sass:list';
 @use 'sass:map';
 
-// A stop is the same color in both themes; themes differ in the semantic layer. The hex
-// beside each one is the sRGB it converts to, not a source of truth.
+// A stop is the same color in both themes. The themes differ in the semantic layer.
+// The hex next to a stop is its sRGB conversion. The OKLCH value is the source.
 $palette: (
     'gray': (
         25:  (1 0 0),                 // #ffffff
@@ -94,8 +94,8 @@ $palette: (
     @return list.nth(map.get($palette, $scale, $stop), 2);
 }
 
-// A stop as a literal color, for `@mixin palette` alone: everything else refers to the
-// stop, which is what makes overriding `--palette-gray-600` reshade what is built on it.
+// Only for `@mixin palette`. Everything else refers to the custom property of the stop,
+// so an override of `--palette-gray-600` also changes the tokens built on it.
 @function literal($scale, $stop) {
     $value: map.get($palette, $scale, $stop);
 

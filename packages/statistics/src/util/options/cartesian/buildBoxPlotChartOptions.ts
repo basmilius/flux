@@ -27,10 +27,11 @@ function resolveBoxPlotLabels(
         return labels;
     }
 
-    for (const s of series) {
-        const fromPoints = s.data.map(p => p.label ?? '').filter(Boolean);
+    for (const entry of series) {
+        const fromPoints = entry.data.map(point => point.label ?? '').filter(Boolean);
+
         if (fromPoints.length > 0) {
-            return s.data.map(p => p.label ?? '');
+            return entry.data.map(point => point.label ?? '');
         }
     }
 
@@ -47,6 +48,7 @@ export function buildBoxPlotChartOptions(input: BoxPlotChartOptionsInput): EChar
 
     const xLabels = resolveBoxPlotLabels(series, labels);
     const base = buildCartesianBaseOptions({xAxisLabels, yAxisLabels, splitLines, minPadding: 12});
+
     const xAxisOverride: EChartsOption | undefined = xLabels
         ? {xAxis: {type: 'category', data: xLabels as string[]}}
         : undefined;
@@ -55,8 +57,8 @@ export function buildBoxPlotChartOptions(input: BoxPlotChartOptionsInput): EChar
         ? buildBoxPlotTooltip({t, styles, getSeries: () => series, getPalette: () => palette})
         : {tooltip: {show: false}};
 
-    const echartsSeries = series.map((s, i) =>
-        toBoxPlotSeries({...s, name: s.name ? t(String(s.name)) : undefined}, palette[i])
+    const echartsSeries = series.map((entry, i) =>
+        toBoxPlotSeries({...entry, name: entry.name ? t(String(entry.name)) : undefined}, palette[i])
     );
 
     return merge({}, base, xAxisOverride ?? {}, tooltipOptions, advancedOptions, {series: echartsSeries, color: palette});

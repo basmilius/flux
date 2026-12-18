@@ -5,10 +5,12 @@ import { isFluxFormSelectGroup, isFluxFormSelectOption } from '~flux/components/
 export default function (modelValue: Ref<FluxFormSelectValue>, isMultiple: MaybeRefOrGetter<boolean | undefined>, options: Ref<FluxFormSelectEntry[]>, searchQuery?: Ref<string>, selectionOptions: Ref<FluxFormSelectEntry[]> = options) {
     const values = computed(() => {
         const model = unref(modelValue);
+
         return Array.isArray(model) ? model : [model];
     });
 
     const selectedValues = computed(() => new Set(unref(values)));
+
     const optionByValue = computed(() => {
         const index = new Map<FluxFormSelectOption['value'], FluxFormSelectOption>();
 
@@ -26,8 +28,8 @@ export default function (modelValue: Ref<FluxFormSelectValue>, isMultiple: Maybe
         const search = unref(searchQuery)?.trim().toLowerCase();
 
         const available = unref(options)
-            .filter(o => isFluxFormSelectGroup(o) || (!search || o.label.toLowerCase().includes(search)))
-            .filter(o => isFluxFormSelectGroup(o) || !toValue(isMultiple) || !unref(selectedValues).has(o.value));
+            .filter(entry => isFluxFormSelectGroup(entry) || (!search || entry.label.toLowerCase().includes(search)))
+            .filter(entry => isFluxFormSelectGroup(entry) || !toValue(isMultiple) || !unref(selectedValues).has(entry.value));
 
         if (available.length === 0) {
             return [];
@@ -67,7 +69,7 @@ export default function (modelValue: Ref<FluxFormSelectValue>, isMultiple: Maybe
     });
 
     const selected = computed(() => unref(values)
-        .map(v => unref(optionByValue).get(v))
+        .map(value => unref(optionByValue).get(value))
         .filter(isFluxFormSelectOption));
 
     return {

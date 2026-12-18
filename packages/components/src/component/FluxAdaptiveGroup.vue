@@ -78,7 +78,6 @@
     });
 
     watchEffect(() => {
-        // Touch reactive values so this effect tracks them.
         void gap;
 
         for (const child of children.values()) {

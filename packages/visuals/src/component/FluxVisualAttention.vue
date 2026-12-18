@@ -29,11 +29,11 @@
 
             let restartFrame = 0;
 
-            // Drop the effect class and re-add it two frames later so the animation
-            // restarts cleanly, even when the same effect is played back to back.
+            // The browser only restarts the animation after a frame without the effect class, so this waits two frames.
             function play(): void {
                 if (prefersReducedMotion()) {
                     emit('finish');
+
                     return;
                 }
 

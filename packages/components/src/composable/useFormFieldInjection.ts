@@ -27,7 +27,6 @@ export default function ({isLabelable = true}: UseFormFieldInjectionOptions = {}
         return ids.length > 0 ? ids.join(' ') : undefined;
     });
 
-    // An aria-label of the control itself names it better than its column header.
     const labelledBy = computed(() => (field?.isLabelledBy || !isLabelable) && !attrs['aria-label'] && !attrs['aria-labelledby'] ? field?.labelId : undefined);
 
     const isInvalid = computed(() => field?.isInvalid?.value ?? false);

@@ -67,8 +67,6 @@
         menu(props: { close(): void }): VNode[];
     }>();
 
-    // A touch long-press opens the menu after this delay, as long as the finger stays within
-    // MOVE_TOLERANCE pixels — moving further means the user is scrolling, not pressing.
     const LONG_PRESS_DURATION = 500;
     const MOVE_TOLERANCE = 10;
 
@@ -82,6 +80,7 @@
     let pressTimer = 0;
     let pressX = 0;
     let pressY = 0;
+
     const virtualAnchor = {
         $el: {
             getBoundingClientRect: () => new DOMRect(cursor.x, cursor.y, 0, 0)
@@ -117,8 +116,6 @@
         }
     }, {capture: true});
 
-    // Scroll closes the menu, except when scrolling inside the menu itself (the popup has its own
-    // overflow), so a long list can be scrolled without dismissing the menu.
     useEventListener(dismissTarget, 'scroll', (evt: Event) => {
         if (!isInsideMenu(evt.target as Node | null)) {
             close();
@@ -134,8 +131,7 @@
 
         evt.preventDefault();
 
-        // On touch the menu is opened by the long-press in onPointerDown. The native contextmenu event
-        // that some platforms (e.g. Android) still emit after a long-press must not open a second menu.
+        // Some platforms (e.g. Android) still emit contextmenu after the long-press that already opened the menu.
         if (lastPointerType.value === 'touch') {
             return;
         }

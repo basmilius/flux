@@ -2,7 +2,7 @@
 @use '~flux/components/css/mixin';
 
 @layer flux-component {
-    // color-mix, because `rgb(from ...)` would freeze the token's `light-dark()` to one theme.
+    // `rgb(from ...)` would keep the `light-dark()` of the token in one theme, so this uses `color-mix()`.
     .applicationTop {
         position: sticky;
         top: 0;

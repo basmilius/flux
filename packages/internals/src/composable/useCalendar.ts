@@ -39,7 +39,7 @@ export default function (initialDate: DateTime, options?: UseCalendarOptions): U
 
     const days = computed(() => unref(dates)
         .slice(0, 7)
-        .map(d => d.toLocaleString({weekday: options?.weekDayLength ?? 'short'})));
+        .map(date => date.toLocaleString({weekday: options?.weekDayLength ?? 'short'})));
 
     const viewDateNext = computed(() => unref(viewDate).plus({month: 1}));
     const viewDatePrevious = computed(() => unref(viewDate).minus({month: 1}));

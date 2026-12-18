@@ -8,8 +8,7 @@
             :style="style"/>
     </Teleport>
 
-    <!-- The title rides in the foreground layer, above the connectors, so a line
-         drawn through the group never paints over it. -->
+    <!-- The title goes into the foreground layer, so connectors do not paint over it. -->
     <Teleport
         v-if="foreground && box && title"
         :to="foreground">
@@ -41,10 +40,7 @@
         readonly title?: string;
     }>();
 
-    // The strip the title rides in, at the top of the frame: its own 30px and
-    // 30px of air before the first node, so the connector stays visible below the
-    // label. The frame already reserves the padding the title is set in by, so
-    // that is not counted twice.
+    // The 30px height of the title in FlowGroup.module.scss plus 30px before the first node.
     const TITLE_BAND = 60;
 
     const controller = useFlowContext();
@@ -52,8 +48,6 @@
     const backdrop = controller.backdropElement;
     const foreground = controller.foregroundElement;
 
-    // An unknown id is skipped rather than reported: a group is decoration, and
-    // a frame around the nodes that do exist is the useful outcome.
     const box = computed(() => {
         const bounds = boundsOfNodes(nodes
             .map(id => controller.getNode(id))
@@ -63,8 +57,6 @@
             return null;
         }
 
-        // The title rides inside the frame, so the frame reaches a band further
-        // up than the padding alone and the nodes stay clear of the label.
         const band = title ? TITLE_BAND : 0;
 
         return {
@@ -77,8 +69,6 @@
 
     const {style} = useFlowBox(() => box.value);
 
-    // Placed in world coordinates, set in by the group's own padding so the label
-    // lines up with the cards standing inside the frame.
     const titleStyle = computed<CSSProperties>(() => ({
         transform: `translate(${(box.value?.x ?? 0) + padding}px, ${(box.value?.y ?? 0) + padding}px)`
     }));

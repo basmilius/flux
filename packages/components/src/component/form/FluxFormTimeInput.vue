@@ -125,14 +125,12 @@
     const disabled = useDisabled(toRef(() => componentDisabled));
     const translate = useTranslate();
 
-    // The date of the last DateTime model, so a cleared DateTime model gets a DateTime again.
     let lastDate: DateTime | null = null;
 
     const parts = computed(() => parseTime(unref(modelValue)));
     const minParts = computed(() => parseTime(min));
     const maxParts = computed(() => parseTime(max));
 
-    // Every minute is too long a list; the popup lists 5 minutes apart unless the step is coarser.
     const minutes = computed(() => {
         const interval = step >= 5 ? step : 5;
 
@@ -170,8 +168,6 @@
         unref(flyoutRef)?.close();
     }
 
-    // A DateTime model keeps its own date. A cleared one gets the last date it had, or today
-    // with is-date-time. Any other model gets an HH:mm string.
     function setTime(next: FluxTimeParts): void {
         const date = lastDate ?? (isDateTime ? DateTime.now().startOf('day') : null);
 
@@ -181,7 +177,6 @@
     function onInput(value: DateTime | object | string | number | null): void {
         if (value === null) {
             modelValue.value = null;
-
             return;
         }
 
@@ -194,8 +189,6 @@
         setTime(next);
     }
 
-    // Centers the selected hour and minute in their columns and focuses the hour. Each
-    // column scrolls itself, since scrollIntoView would scroll the page along.
     async function onOpen(): Promise<void> {
         await nextTick();
 
@@ -208,6 +201,7 @@
                 return;
             }
 
+            // scrollIntoView would also scroll the page.
             column.scrollTop = item.offsetTop - (column.clientHeight - item.offsetHeight) / 2;
         });
 

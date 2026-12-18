@@ -104,7 +104,8 @@
             return;
         }
 
-        const value: DateTime = (localValue.value ?? DateTime.now().startOf('day'));
+        const value: DateTime = localValue.value ?? DateTime.now().startOf('day');
+
         localValue.value = value.set({
             day: dateTime.day,
             month: dateTime.month,
@@ -112,7 +113,6 @@
         });
     }
 
-    // A date and time without a time is not a value, so an emptied time falls back to the start of the day.
     function setTime(time: DateTime | string | null): void {
         if (time === null) {
             localValue.value = unref(localValue)?.startOf('day') ?? null;
@@ -125,7 +125,8 @@
             return;
         }
 
-        const value: DateTime = (localValue.value ?? DateTime.now().startOf('day'));
+        const value: DateTime = localValue.value ?? DateTime.now().startOf('day');
+
         localValue.value = value.set({
             hour: parts.hour,
             minute: isHourOnly ? 0 : parts.minute,

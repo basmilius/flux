@@ -57,6 +57,7 @@
 
     const children = computed(() => flattenVNodeTree(slots.default?.() ?? [])
         .filter(child => child.type !== Comment && child.type !== Text));
+
     const steps = computed(() => unref(children).length);
     const view = computed(() => unref(children)[unref(modelValue)] ?? null);
 

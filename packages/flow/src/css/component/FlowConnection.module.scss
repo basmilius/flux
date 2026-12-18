@@ -17,16 +17,12 @@
         stroke-linecap: round;
         stroke-linejoin: round;
 
-        // A zero gap renders solid, but expresses the solid state as a dash pattern so
-        // toggling to isDashed/isDotted morphs the gaps instead of snapping.
+        // Renders as a solid line. With a dash pattern here, the change to isDashed or isDotted can transition.
         stroke-dasharray: 6 0;
         transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
     }
 
-    // A plain gray connector fades its whole group as one, so a colored group frame
-    // it runs across shows through instead of being cut by a hard gray line. The
-    // opacity sits on the group rather than the stroke, so overlapping legs of the
-    // same connector never double up into a darker seam.
+    // The opacity is on the group. On the stroke, overlapping parts of one connector become darker.
     .flowConnectionGroup.isNeutral {
         opacity: 0.75;
     }
@@ -43,7 +39,7 @@
         stroke-dasharray: 1 9;
     }
 
-    // One full pattern cycle per iteration, so the dashes never visibly jump.
+    // The offset is the length of one dash plus one gap, so the loop has no visible jump.
     @keyframes flowConnectionDashed {
         to {
             stroke-dashoffset: -15px;
@@ -64,7 +60,6 @@
         animation: flowConnectionDotted 750ms linear infinite;
     }
 
-    // A hollow port: the canvas shows through the shape, with a colored rim.
     .flowConnectionMarkerOutline {
         fill: var(--surface);
         stroke: var(--connection-marker);
@@ -77,7 +72,6 @@
         stroke: var(--connection-progress-color);
     }
 
-    // A filled head, painted in the line's own color.
     .flowConnectionMarkerSolid {
         fill: var(--connection-color);
         stroke: none;
@@ -88,7 +82,6 @@
         fill: var(--connection-progress-color);
     }
 
-    // An open shape drawn with the same stroke as the line it caps.
     .flowConnectionMarkerStroke {
         fill: none;
         stroke: var(--connection-color);
@@ -104,9 +97,8 @@
 
     .flowConnectionProgress {
         fill: none;
-        // The round cap paints a dot even on a zero-length dash, which would mark
-        // every unfilled connector. Opacity clamps to 1, so any progress above zero
-        // still draws at full strength.
+        // A round cap paints a dot even on a zero-length dash, so the opacity is 0 without progress.
+        // The browser clamps opacity to 1.
         opacity: calc(var(--connection-progress) * 1000);
         stroke: var(--connection-progress-color);
         stroke-width: 2px;
@@ -130,12 +122,8 @@
         }
     }
 
-    // The badge is cut out of its own connector, so the line already ends flush
-    // against it: a border would draw an edge the canvas cannot match.
     .flowConnectionBadge {
         position: absolute;
-        // FluxBadge pulls itself onto a 24px text line with a negative block margin,
-        // which here would offset it inside the hole cut for it.
         margin: 0;
         background: var(--connection-badge-background);
         border: 0;
@@ -143,14 +131,11 @@
         transform: translate(-50%, -50%);
     }
 
-    // FluxBadge paints its own label and icon, which here follow the connector. The
-    // doubled class outranks the badge's own `.badgeGray .badgeLabel` rule.
+    // The doubled class wins over the colors FluxBadge sets on its own label and icon.
     .flowConnectionBadge.flowConnectionBadge :is(span, svg, i) {
         color: inherit;
     }
 
-    // An icon without a label stands on the line itself: the badge keeps measuring
-    // and positioning it, but paints nothing around it.
     .flowConnectionBadge.isBare {
         height: auto;
         padding: 0;
@@ -158,15 +143,12 @@
         border: 0;
     }
 
-    // The empty label FluxBadge always renders. Out of the flex flow, so the badge's
-    // own gap never widens the icon's box either. Direct child only: an icon font
-    // draws its duotone layers with spans of its own.
+    // FluxBadge always renders a label span, even when it is empty.
+    // Only the direct child, because an icon font uses spans for its duotone layers.
     .flowConnectionBadge.isBare > span {
         display: none;
     }
 
-    // FluxBadge sizes its icon for a pill and pulls it into the padding, neither of
-    // which applies to an icon that is the whole element.
     .flowConnectionBadge.isBare :is(svg, i) {
         margin: 0;
         font-size: 20px;

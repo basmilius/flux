@@ -118,13 +118,8 @@
     const errorBaseId = useId();
 
     const isRaw = computed(() => 'content' in slots);
-
-    // A cell can link somewhere else than its row, like a count that opens its own view.
     const isLinked = computed(() => to != null || (href != null && href !== ''));
     const columnSpan = computed(() => Math.max(colspan ?? 1, 1));
-
-    // Spanning cells cover multiple columns, so their column's definition
-    // (pinning, alignment, formatting) does not apply to them.
     const column = computed(() => colspan ? undefined : unref(columns)[columnIndex.value]);
 
     const effectiveAlign = computed(() => align ?? column.value?.align);
@@ -148,8 +143,6 @@
         return column.value?.pinned ?? null;
     });
 
-    // A spanning cell is the edge as soon as it covers the edge column, not only
-    // when it starts there.
     const isPinnedEdge = computed(() => {
         if (!pinnedSide.value) {
             return false;
@@ -198,8 +191,6 @@
         }
 
         if (pinnedSide.value) {
-            // The offsets are measured per column, from the edge the column is
-            // pinned to; a spanning cell sits at the offset of the column it ends on.
             const offsetIndex = pinnedSide.value === 'start' ? columnIndex.value : columnIndex.value + columnSpan.value - 1;
             const offset = pinnedOffsets.value.get(offsetIndex) ?? 0;
 
@@ -213,8 +204,6 @@
         return style;
     });
 
-    // In an editable table the cell is the field: the column header labels its
-    // control, and its error marks the control invalid.
     if (isEditable.value) {
         let controlCount = 0;
 

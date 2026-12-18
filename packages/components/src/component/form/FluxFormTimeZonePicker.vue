@@ -47,9 +47,11 @@
 
         for (const timeZone of TIME_ZONES) {
             const timeZoneOptions = Intl.DateTimeFormat(navigator.language, {timeZone}).resolvedOptions();
-            const offsetPart = new Intl.DateTimeFormat(navigator.language, {timeZone, timeZoneName: 'longOffset'}).formatToParts().find(p => p.type === 'timeZoneName')?.value ?? '';
-            // Strip a leading GMT/UTC prefix when present; some Intl implementations omit it entirely.
+            const offsetPart = new Intl.DateTimeFormat(navigator.language, {timeZone, timeZoneName: 'longOffset'}).formatToParts().find(part => part.type === 'timeZoneName')?.value ?? '';
+
+            // Some Intl implementations omit the GMT/UTC prefix.
             const timeZoneOffset = offsetPart.replace(/^(GMT|UTC)/, '');
+
             const label = timeZoneOptions.timeZone
                 .replaceAll('_', ' ')
                 .replaceAll('/', ' / ');
@@ -62,13 +64,13 @@
 
             groups[group] ??= [];
 
-            if (groups[group].find(go => go.label === label)) {
+            if (groups[group].find(option => option.label === label)) {
                 continue;
             }
 
             groups[group].push({
                 command: timeZoneOffset,
-                label: label,
+                label,
                 value: timeZone
             });
         }
@@ -76,14 +78,14 @@
         const sortedGroups = Object.fromEntries(
             Object.entries(groups)
                 .sort(([a], [b]) => {
-                    const ai = TIME_ZONE_GROUP_ORDER.indexOf(a as FluxTranslation);
-                    const bi = TIME_ZONE_GROUP_ORDER.indexOf(b as FluxTranslation);
+                    const indexA = TIME_ZONE_GROUP_ORDER.indexOf(a as FluxTranslation);
+                    const indexB = TIME_ZONE_GROUP_ORDER.indexOf(b as FluxTranslation);
 
-                    if (ai > bi) {
+                    if (indexA > indexB) {
                         return 1;
                     }
 
-                    if (bi > ai) {
+                    if (indexB > indexA) {
                         return -1;
                     }
 
@@ -98,7 +100,7 @@
                 label: translate(group as FluxTranslation)
             });
 
-            groupOptions.forEach(go => options.push(go));
+            groupOptions.forEach(option => options.push(option));
         }
 
         return options;

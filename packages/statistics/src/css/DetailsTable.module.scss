@@ -11,7 +11,6 @@
     }
 
     .detailsTableRow {
-        // 24px keeps the row a 30px hover target; small's own 21px would shrink it.
         @include mixin.text(small, $line-height: var(--line-height-default));
 
         display: flex;

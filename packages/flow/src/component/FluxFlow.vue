@@ -23,8 +23,6 @@
             <div
                 :class="$style.flowWorld"
                 :style="worldStyle">
-                <!-- Sits beneath the nodes, so it captures hover for the edge
-                     highlight without ever shadowing interactive card content. -->
                 <svg
                     aria-hidden="true"
                     :class="$style.flowEdgesHit">
@@ -37,8 +35,7 @@
                         @pointerleave="hoveredEdge = null"/>
                 </svg>
 
-                <!-- The layer a FluxFlowGroup and a FluxFlowLane draw in, so a
-                     backdrop written between the nodes still renders behind them. -->
+                <!-- FluxFlowGroup and FluxFlowLane teleport their rectangle in here, so it renders behind every node. -->
                 <div
                     ref="backdrop"
                     :class="$style.flowBackdrop"/>
@@ -49,14 +46,8 @@
                     aria-hidden="true"
                     :class="clsx($style.flowEdges, resolvedEdgeLayer === 'under' && $style.isUnder)">
                     <defs>
-                        <!-- Cuts every label out of every connector, so a line ends
-                             flush against a badge instead of running behind it,
-                             whether the badge is its own or a crossing one's.
-
-                             The region is spelled out rather than left to default:
-                             a mask defaults to 120% of the element's bounding box,
-                             which under userSpaceOnUse resolves against the SVG
-                             viewport an interactive flow pans its world out from. -->
+                        <!-- The default mask region is 120% of the SVG viewport under userSpaceOnUse.
+                             An interactive flow pans its world outside that region. -->
                         <mask
                             v-if="labelBoxes.size > 0"
                             :id="`${uid}-labels`"
@@ -108,16 +99,14 @@
                     </g>
                 </svg>
 
-                <!-- The layer a FluxFlowGroup teleports its title into, above the
-                     connectors, so a line drawn through the group never paints
-                     over the label. -->
+                <!-- FluxFlowGroup teleports its title in here, so it renders above the connectors. -->
                 <div
                     ref="foreground"
                     :class="$style.flowForeground"/>
 
                 <div :class="$style.flowEdgeLabels">
                     <FluxBadge
-                        v-for="edge of labelledEdges"
+                        v-for="edge of labeledEdges"
                         :key="edge.id"
                         :ref="element => setLabelElement(edge.id, element)"
                         :class="clsx($edge.flowConnectionBadge, !edge.spec.label && $edge.isBare)"
@@ -128,8 +117,7 @@
             </div>
         </div>
 
-        <!-- The layer a FluxFlowPanel draws in: above the world, but outside it,
-             so what it holds stays put while the flow pans and zooms below. -->
+        <!-- FluxFlowPanel teleports in here. The layer sits outside the world, so it does not pan or zoom. -->
         <div
             ref="overlay"
             :class="$style.flowOverlay"/>
@@ -167,12 +155,14 @@
         gridSize = 24
     } = defineProps<{
         readonly align?: 'start' | 'center';
+
         /**
-         * The axis connectors leave and enter their nodes on. Without one every
-         * connector picks the shorter of the two, which is the wrong one as soon
-         * as a row of nodes is wider than the gap between two rows.
+         * The axis connectors leave and enter their nodes on. Without one, every
+         * connector uses the axis on which its two nodes are furthest apart.
+         * That is wrong when a row of nodes is wider than the gap between two rows.
          */
         readonly axis?: FluxFlowDirection;
+
         readonly background?: 'dots' | 'grid' | 'none';
         readonly isInteractive?: boolean;
         readonly start?: string;
@@ -216,8 +206,6 @@
 
     provide(FluxFlowInjectionKey, controller);
 
-    // Connectors draw under the cards. An enclosing element (the docs playground)
-    // can flip that for the flows inside it by providing the edge-layer key.
     const parentEdgeLayer = inject(FluxFlowEdgeLayerInjectionKey, null);
     const resolvedEdgeLayer = computed(() => parentEdgeLayer?.value ?? 'under');
 
@@ -239,9 +227,7 @@
 
     const {boxes: labelBoxes, setElement: setLabelElement} = useFlowLabels(() => edgeList.value);
 
-    // SVG has no z-index, so paint order is stacking order: plain gray lines
-    // first, colored ones over them, and the hovered edge last of all. A stable
-    // sort keeps each band in registration order.
+    // SVG has no z-index, so the order in the DOM decides which edge is on top.
     const orderedEdges = computed(() => {
         const rank = (edge: FluxFlowEdgeRecord): number => {
             if (edge.id === hoveredEdge.value) {
@@ -256,23 +242,20 @@
 
     const hitEdges = computed(() => drawable(edgeList.value));
     const drawnEdges = computed(() => drawable(orderedEdges.value));
-    const labelledEdges = computed(() => hitEdges.value.filter(edge => edge.spec.label || edge.spec.icon));
+    const labeledEdges = computed(() => hitEdges.value.filter(edge => edge.spec.label || edge.spec.icon));
 
     const flowStyle = computed<CSSProperties | undefined>(() => (isInteractive ? {height: '100%'} : undefined));
 
     const scrollStyle = computed<CSSProperties>(() => (isInteractive
         ? {height: '100%', overflow: 'hidden'}
-        // Center the flow when the container is wider than it, but fall back to
-        // the start (scrollable) when it overflows.
         : {display: 'flex', justifyContent: 'safe center', overflowX: 'auto', overflowY: 'hidden'}));
 
     const worldStyle = computed<CSSProperties>(() => {
         if (isInteractive) {
             const {x, y, zoom} = controller.viewport.value;
+
             return {
                 transform: `translate(${x}px, ${y}px) scale(${zoom})`,
-                // Animate a stepped zoom, but never lag behind a viewport that is
-                // being steered by hand, or behind the initial view.
                 transition: isReady.value && !controller.isTracking.value ? 'transform 210ms var(--swift-out-curve)' : 'none'
             };
         }
@@ -283,8 +266,6 @@
             return {position: 'relative'};
         }
 
-        // Natural layout: the world sizes to its content (so the flow scrolls when
-        // it overflows) and starts at the top-left, offset by the padding.
         return {
             position: 'relative',
             width: `${Math.ceil(bounds.maxX - bounds.minX + padding * 2)}px`,
@@ -295,8 +276,6 @@
 
     const backgroundStyle = computed<CSSProperties>(() => ({
         backgroundSize: `${gridSize}px ${gridSize}px`,
-        // The backdrop follows the viewport pan so it stays aligned with the
-        // content, but never scales with the zoom.
         backgroundPosition: isInteractive
             ? `${controller.viewport.value.x}px ${controller.viewport.value.y}px`
             : '0 0'
@@ -320,8 +299,6 @@
         controller.setForegroundElement(foreground.value);
         controller.setOverlayElement(overlay.value);
 
-        // Natural layout drives its own view through worldStyle; only an interactive
-        // viewport needs an initial view.
         if (!isInteractive) {
             return;
         }
@@ -329,6 +306,7 @@
         if (viewport.value) {
             controller.setViewport(viewport.value);
             initialFrame = requestAnimationFrame(() => (isReady.value = true));
+
             return;
         }
 
@@ -337,17 +315,15 @@
             const rect = clip.value?.getBoundingClientRect();
 
             if (startNode && rect) {
-                // Center the viewport on the designated start card, at 100% zoom.
                 const {x, y} = startNode.position.value;
                 const {width, height} = startNode.size.value;
+
                 controller.setViewport({
                     x: rect.width / 2 - (x + width / 2),
                     y: rect.height / 2 - (y + height / 2),
                     zoom: 1
                 });
             } else {
-                // Start at 100% zoom, at the top of the flow: centered horizontally
-                // when there is room to spare, against its left edge when not.
                 const bounds = controller.bounds.value;
 
                 if (bounds) {
@@ -367,8 +343,6 @@
 
     onBeforeUnmount(() => cancelAnimationFrame(initialFrame));
 
-    // Only an edge that has resolved its geometry can be drawn: a connector
-    // naming a node that does not exist publishes no spec.
     function drawable(edges: readonly FluxFlowEdgeRecord[]): DrawnEdge[] {
         return edges.flatMap(edge => (edge.spec.value ? [{id: edge.id, spec: edge.spec.value}] : []));
     }

@@ -107,8 +107,8 @@
     setup>
     import { useScrollPosition } from '@basmilius/common';
     import { animationFrameDebounce } from '@basmilius/utils';
-    import { computed, inject, onMounted, onScopeDispose, provide, type Ref, ref, shallowReactive, shallowRef, unref, useId, useTemplateRef, type VNode, watch, watchEffect } from 'vue';
     import type { FluxTableMoveEvent } from '@flux-ui/types';
+    import { computed, inject, onMounted, onScopeDispose, provide, type Ref, ref, shallowReactive, shallowRef, unref, useId, useTemplateRef, type VNode, watch, watchEffect } from 'vue';
     import { countColumns, getColumnSpan, useKeyboardGrabMessages, useTableDrag, useTableTree } from '~flux/components/composable/private';
     import { FluxEditableTableInjectionKey, type FluxTableColumnDef, FluxTableInjectionKey, type FluxTablePinnedEdges } from '~flux/components/data';
     import { subscribeToRootFontSize } from '~flux/components/util';
@@ -173,6 +173,9 @@
     const pinnedOffsets = shallowRef(new Map<number, number>());
     const columnRegistrations = shallowReactive(new Set<ColumnRegistration>());
 
+    let appliedHeadHeight: number | null = null;
+    let measuredTemplate: string | null = null;
+
     const {measureTree, registerTreeNode, treeLines} = useTableTree(bodyRef);
     const {dropIndicatorTop, grabbedRowId, hasDragRows, onBodyDragLeave, onBodyFocusOut, onHandleDragEnd, onHandleDragStart, onHandleKeyDown, onRowDragOver, onRowDrop, registerDragRow} = useTableDrag(bodyRef, event => emit('move', event), useKeyboardGrabMessages());
 
@@ -182,9 +185,7 @@
     const sortedColumns = computed(() => {
         const registrations = Array.from(columnRegistrations);
 
-        // Headers register during setup, before their element mounts. At that
-        // point registration order matches render order, which keeps the
-        // column template correct from the very first frame.
+        // Headers register during setup, before their element mounts. Registration order is render order then.
         if (registrations.some(registration => registration.element.value === null)) {
             return registrations.map(registration => registration.column.value);
         }
@@ -225,7 +226,6 @@
             .join(' ');
     });
 
-    // The grips push the tree markers aside without resizing anything.
     watch(hasDragRows, () => measureTree(), {flush: 'post'});
 
     watchEffect(() => {
@@ -266,19 +266,12 @@
         style.borderBottomRightRadius = footHeight.value > 0 ? '0' : '';
     });
 
-    // The columns registered during setup only reach the DOM with the next
-    // template patch, which lands after ancestors' mounted hooks. Write the
-    // template immediately so mounted-time measurements see the real layout.
+    // Written before the next patch, because ancestors measure the table in their mounted hook.
     onMounted(() => {
         unref(base)?.style.setProperty('--flux-table-columns', gridTemplateColumns.value);
     });
 
-    // The filler and empty rows are their own 1fr row tracks, so the layout
-    // engine hands them the remaining height synchronously instead of a
-    // measurement pass doing so a frame later. Slot presence is not reactive,
-    // so this resolves during render instead of in a cached computed; a
-    // late-appearing empty slot would otherwise never get its 1fr track.
-    // The empty row takes over from the filler, so the two never split the height.
+    // Not a computed: slot presence is not reactive, so a cached value would miss a late empty slot.
     function resolveGridTemplateRows(): string | undefined {
         const rows: string[] = [];
 
@@ -359,8 +352,6 @@
                 const isStart = cell.classList.contains($style.isPinnedStart);
                 const isEnd = cell.classList.contains($style.isPinnedEnd);
 
-                // Both lists hold columns, not cells: a spanning cell pins every
-                // column it covers, and each of those needs its own offset.
                 for (let covered = index; covered < index + span; covered++) {
                     if (isStart) {
                         startIndices.push(covered);
@@ -428,11 +419,8 @@
         }
     }
 
-    let measuredTemplate: string | null = null;
-
-    // WebKit does not recompute subgrid row heights after the resolved column
-    // template changes; touching the rowgroup style after layout forces that
-    // recomputation.
+    // WebKit does not recompute subgrid row heights after the resolved column template changes.
+    // Changing the rowgroup style after layout forces it to.
     function nudgeSubgridRows(resolvedTemplate: string): void {
         if (resolvedTemplate === measuredTemplate) {
             return;
@@ -446,8 +434,6 @@
             }
         }
     }
-
-    let appliedHeadHeight: number | null = null;
 
     const measure = animationFrameDebounce(() => {
         const gridEl = unref(gridRef);
@@ -497,8 +483,6 @@
 
     onScopeDispose(subscribeToRootFontSize(measure));
 
-    // FluxEditableTable and FluxEditableDataTable mark the table below them; a table nested
-    // in one of its cells is a normal table again.
     const isEditable = inject(FluxEditableTableInjectionKey, false);
 
     provide(FluxEditableTableInjectionKey, false);

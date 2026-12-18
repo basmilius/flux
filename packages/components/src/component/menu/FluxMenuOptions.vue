@@ -32,9 +32,7 @@
         default(): VNode[];
     }>();
 
-    // Options menus stay open while selecting by default (isPersistent defaults to true). The behavior
-    // is injected directly as a prop on each item rather than via the FluxMenuPersistentInjectionKey
-    // provider, because the cloned option vnodes do not resolve a provide from this component.
+    // Sets isPersistent per item, because a cloned vnode does not resolve a provide from this component.
     const items = computed(() => flattenVNodeTree(slots.default())
         .map((item: VNode, index: number) => {
             const identity = identityOf(item, index);
@@ -48,9 +46,6 @@
             });
         }));
 
-    // Each item is identified by its vnode key when it is a string or number, falling back to its
-    // position. Keying the items makes the selection survive conditional or reordered items — without a
-    // usable key the index is the only stable handle, so it keeps working for simple static lists.
     function identityOf(item: VNode, index: number): string | number {
         const key = item.key;
 

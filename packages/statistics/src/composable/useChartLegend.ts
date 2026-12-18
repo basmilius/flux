@@ -35,7 +35,7 @@ export function useChartLegendItems(legendContext: ChartLegendContext | null, it
         legendContext.items.value = published;
     });
 
-    // Another chart may have taken over the legend in the meantime, its items must stay.
+    // Another chart may have replaced the legend items by now. Those have to stay.
     onScopeDispose(() => {
         if (legendContext.items.value !== published) {
             return;

@@ -33,9 +33,8 @@
     --foreground-inverse: #{theme.theme(theme.neutral(.9, .008), palette.stop('gray', 700))};
     --foreground-inverse-secondary: #{theme.theme(theme.neutral(.72, .012), theme.neutral(.5, .0408))};
 
-    // Dark takes a shorter step and a lower alpha than its light twin: lightness moves
-    // faster per unit of light there. Muted is boxed in between `--surface-hover` and
-    // `--surface-active`.
+    // In dark, lightness changes faster per unit of light, so the step is smaller than in light.
+    // Muted has to stay between `--surface-hover` and `--surface-active`.
     --surface-stroke-muted: #{theme.theme(palette.stop('gray', 100), theme.neutral(.295, .016))};
     --surface-stroke: #{theme.theme(palette.stop('gray', 200), theme.neutral(.303, .018))};
     --surface-stroke-hover: #{theme.theme(palette.stop('gray', 300), theme.neutral(.395, .02))};

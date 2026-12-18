@@ -12,6 +12,7 @@ export default function (currentDate: Ref<DateTime>, displayLength: 'short' | 'l
                 date: current,
                 label: current.toLocaleString({month: displayLength})
             });
+
             current = current.plus({months: 1});
         }
 

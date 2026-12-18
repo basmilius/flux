@@ -26,26 +26,27 @@ function resolveCandlestickLabels(
         return labels;
     }
 
-    for (const s of series) {
-        const fromPoints = s.data.map(p => p.label ?? '').filter(Boolean);
+    for (const entry of series) {
+        const fromPoints = entry.data.map(point => point.label ?? '').filter(Boolean);
+
         if (fromPoints.length > 0) {
-            return s.data.map(p => p.label ?? '');
+            return entry.data.map(point => point.label ?? '');
         }
     }
 
     return undefined;
 }
 
-export function candlestickLegendItemBuilder(s: FluxStatisticsChartCandlestickSeries, _color: string, index: number): readonly ChartLegendItem[] {
+export function candlestickLegendItemBuilder(series: FluxStatisticsChartCandlestickSeries, _color: string, index: number): readonly ChartLegendItem[] {
     return [
         {
-            color: resolveChartColor(s.positiveColor) ?? 'var(--chart-positive)',
-            icon: s.icon,
+            color: resolveChartColor(series.positiveColor) ?? 'var(--chart-positive)',
+            icon: series.icon,
             label: 'Up',
             seriesIndex: index
         },
         {
-            color: resolveChartColor(s.negativeColor) ?? 'var(--chart-negative)',
+            color: resolveChartColor(series.negativeColor) ?? 'var(--chart-negative)',
             label: 'Down',
             seriesIndex: index
         }
@@ -62,6 +63,7 @@ export function buildCandlestickChartOptions(input: CandlestickChartOptionsInput
 
     const xLabels = resolveCandlestickLabels(series, labels);
     const base = buildCartesianBaseOptions({scale: true, xAxisLabels, yAxisLabels, splitLines, minPadding: 12});
+
     const xAxisOverride: EChartsOption | undefined = xLabels
         ? {xAxis: {type: 'category', data: xLabels as string[]}}
         : undefined;
@@ -70,8 +72,8 @@ export function buildCandlestickChartOptions(input: CandlestickChartOptionsInput
         ? buildCandlestickTooltip({t, styles, getSeries: () => series})
         : {tooltip: {show: false}};
 
-    const echartsSeries = series.map(s =>
-        toCandlestickSeries({...s, name: s.name ? t(String(s.name)) : undefined})
+    const echartsSeries = series.map(entry =>
+        toCandlestickSeries({...entry, name: entry.name ? t(String(entry.name)) : undefined})
     );
 
     return merge({}, base, xAxisOverride ?? {}, tooltipOptions, advancedOptions, {series: echartsSeries});

@@ -73,7 +73,6 @@
     }
 
     @include mixin.breakpoint-down(md) {
-
         .applicationMenuBackdrop {
             display: block;
         }

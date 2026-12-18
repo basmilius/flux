@@ -21,8 +21,8 @@
         background: var(--surface-active);
     }
 
-    // Geometry mirrors the table tree, so these numbers move with useTableTree.ts: a level
-    // is a column whose center carries the guide line, the marker sits centered in it.
+    // Keep these numbers equal to the ones in useTableTree.ts.
+    // A level is a column with the guide line and the marker in its center.
     .treeIndent {
         position: relative;
         width: 24px;

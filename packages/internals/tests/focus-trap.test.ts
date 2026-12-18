@@ -38,6 +38,7 @@ test('enables the focus trap that opened last, not the one that mounted last', a
 test('removes capturing focus listeners when a component unmounts', async () => {
     const previousDocument = globalThis.document;
     const listeners: {type: string; listener: EventListener; capture: boolean}[] = [];
+
     globalThis.document = {
         activeElement: null,
         addEventListener(type: string, listener: EventListener, options?: AddEventListenerOptions) {
@@ -67,6 +68,7 @@ test('removes capturing focus listeners when a component unmounts', async () => 
             const app = renderer.createApp(defineComponent({
                 setup() {
                     useFocusTrap(ref(null), {disable: ref(true)});
+
                     return () => null;
                 }
             }));

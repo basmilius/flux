@@ -47,7 +47,7 @@ export type FluxStore = FluxState & {
 };
 
 export type FluxSnackbarOptions = Omit<FluxSnackbarObject, 'id'> & {
-    /** Milliseconds before the snackbar closes itself; zero or `Infinity` keeps it open. */
+    /** Milliseconds before the snackbar closes itself. Zero or `Infinity` keeps it open. */
     readonly duration?: number;
 
     /** Aborting it closes the snackbar, the way its close button does. */
@@ -171,7 +171,7 @@ export function registerDialog(): FluxDialogRegistration {
 }
 
 export function removeAlert(id: number): void {
-    const index = state.alerts.findIndex(a => a.id === id);
+    const index = state.alerts.findIndex(alert => alert.id === id);
 
     if (index < 0) {
         return;
@@ -181,7 +181,7 @@ export function removeAlert(id: number): void {
 }
 
 export function removeConfirm(id: number): void {
-    const index = state.confirms.findIndex(c => c.id === id);
+    const index = state.confirms.findIndex(confirm => confirm.id === id);
 
     if (index < 0) {
         return;
@@ -191,7 +191,7 @@ export function removeConfirm(id: number): void {
 }
 
 export function removePrompt(id: number): void {
-    const index = state.prompts.findIndex(c => c.id === id);
+    const index = state.prompts.findIndex(prompt => prompt.id === id);
 
     if (index < 0) {
         return;
@@ -209,7 +209,7 @@ export function removeSnackbar(id: number): void {
 
     snackbarTimers.delete(id);
 
-    const index = state.snackbars.findIndex(s => s.id === id);
+    const index = state.snackbars.findIndex(snackbar => snackbar.id === id);
 
     if (index < 0) {
         return;
@@ -219,7 +219,7 @@ export function removeSnackbar(id: number): void {
 }
 
 export function removeTooltip(id: number): void {
-    const index = state.tooltips.findIndex(t => t.id === id);
+    const index = state.tooltips.findIndex(tooltip => tooltip.id === id);
 
     if (index < 0) {
         return;
@@ -229,7 +229,7 @@ export function removeTooltip(id: number): void {
 }
 
 export function updateSnackbar(id: number, spec: Partial<Omit<FluxSnackbarObject, 'id'>>): void {
-    const index = state.snackbars.findIndex(s => s.id === id);
+    const index = state.snackbars.findIndex(snackbar => snackbar.id === id);
 
     if (index < 0) {
         return;
@@ -239,7 +239,7 @@ export function updateSnackbar(id: number, spec: Partial<Omit<FluxSnackbarObject
 }
 
 export function updateTooltip(id: number, spec: Partial<Omit<FluxTooltipObject, 'id'>>): void {
-    const index = state.tooltips.findIndex(s => s.id === id);
+    const index = state.tooltips.findIndex(tooltip => tooltip.id === id);
 
     if (index < 0) {
         return;
@@ -358,7 +358,6 @@ export async function showSnackbar({duration, signal, ...spec}: FluxSnackbarOpti
             timer.timeout = setTimeout(finish, totalDuration);
         }
 
-        // Aborting the signal closes the snackbar from outside, like its close button does.
         signal?.addEventListener('abort', finish, {once: true});
     });
 }

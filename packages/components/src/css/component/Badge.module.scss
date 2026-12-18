@@ -10,7 +10,6 @@
         display: inline-flex;
         height: 24px;
         width: max-content;
-
         padding-inline: 6px;
         align-items: center;
         gap: 6px;
@@ -221,8 +220,8 @@
         color: var(--intent-text);
     }
 
-    // Reads the intent tokens directly rather than through `--intent-*`: the group border has
-    // to stay uniform across child badges, which each rebind the local contract.
+    // Uses the global intent tokens, because each child badge sets its own `--intent-*`.
+    // Through those, the group border would differ per badge.
     @include mixin.color-variants(badgeGroup) using ($color) {
         composes: badge#{mixin.color-suffix($color)};
         composes: badgeGroup;

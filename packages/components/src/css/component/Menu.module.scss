@@ -45,9 +45,7 @@
         padding: 9px;
     }
 
-    // A control has no hover background of its own, so it lines up with the edge of the one on the items
-    // around it rather than with their padding. Only the icon and the label keep that padding, matching
-    // the sub header; a row that is nothing but the control lines up on both sides.
+    // A control lines up with the edge of the hover background on the items around it, not with their padding.
     .menuControl {
         display: flex;
         min-height: var(--control-height-medium);

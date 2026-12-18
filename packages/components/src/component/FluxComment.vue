@@ -70,11 +70,15 @@
 
     const isJustNowVisible = computed(() => {
         void timeTick.value;
+
         return postedOn && Math.abs(postedOn.diffNow().as('seconds')) < 15;
     });
+
     const iso = computed(() => postedOn?.toISO() ?? null);
+
     const relative = computed(() => {
         void timeTick.value;
+
         return postedOn?.toRelative() ?? null;
     });
 

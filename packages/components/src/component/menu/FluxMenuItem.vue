@@ -105,9 +105,7 @@
     const persistentPolicy = inject(FluxMenuPersistentInjectionKey, null);
     const menu = inject(FluxMenuFlyoutInjectionKey, null);
 
-    // Boolean props coerce to false when absent (never undefined), so a `??` cascade can never reach
-    // the policy. Instead persistence flows down as an OR: the item stays open when its own prop is
-    // true or the nearest container (FluxMenu / FluxMenuOptions / FluxContextMenu) opts in.
+    // Not a `??` cascade, because Vue turns an absent boolean prop into false.
     const isPersistentResolved = computed(() => isPersistent || (persistentPolicy?.value ?? false));
 
     function onClick(evt: MouseEvent): void {

@@ -166,8 +166,6 @@
 
     let dragStart = 0;
 
-    // Each bound eases toward its committed value so the fill and the value
-    // read glide together on a snap; a live scrub feeds them instantly.
     const animatedLower = ref(unref(modelValue)[0]);
     const animatedUpper = ref(unref(modelValue)[1]);
     const lowerAnimator = createFaderAnimator(animatedLower);
@@ -228,13 +226,12 @@
     const thumbStyleLower = computed<CSSProperties>(() => direction === 'vertical' ? {bottom: `${unref(percentageLower) * 100}%`} : {left: `${unref(percentageLower) * 100}%`});
     const thumbStyleUpper = computed<CSSProperties>(() => direction === 'vertical' ? {bottom: `${unref(percentageUpper) * 100}%`} : {left: `${unref(percentageUpper) * 100}%`});
 
-    // Bar centers along the track for the dodge test, in the axis `isDodging`
-    // expects (px from left when horizontal, px from top when vertical).
     const lowerBarCenter = computed(() => {
         const edge = faderClampPark(unref(percentageLower) * unref(trackLength) + FADER_BAR_INSET, unref(trackLength));
 
         return direction === 'vertical' ? unref(trackLength) - edge : edge;
     });
+
     const upperBarCenter = computed(() => {
         const edge = faderClampPark(unref(percentageUpper) * unref(trackLength) - FADER_BAR_INSET, unref(trackLength));
 
@@ -258,15 +255,11 @@
         const [lower, upper] = unref(modelValue);
         const lowerEdge = unref(percentageLower) * length;
         const upperEdge = unref(percentageUpper) * length;
-        // Bar centers measured from the fill start (bottom when vertical), to
-        // match markPx below; the dodge test flips to top-relative separately.
         const lowerCenter = faderClampPark(unref(percentageLower) * length + FADER_BAR_INSET, length);
         const upperCenter = faderClampPark(unref(percentageUpper) * length - FADER_BAR_INSET, length);
 
         const marks = [];
 
-        // Walk the real step values between min and max, so a non-divisible
-        // range still places its detents at their true positions.
         for (let index = 1; ; ++index) {
             const value = min + index * step;
 
@@ -285,10 +278,10 @@
             } else {
                 const markPx = (percent / 100) * length;
                 const dodgePx = vertical ? length - markPx : markPx;
-                filledOpacity = Math.min(Math.min(1, Math.max(0, (markPx - lowerEdge) / 8)), Math.min(1, Math.max(0, (upperEdge - markPx) / 8)));
                 const hideLower = Math.min(1, Math.max(0, (Math.abs(markPx - lowerCenter) - 10) / 6));
                 const hideUpper = Math.min(1, Math.max(0, (Math.abs(markPx - upperCenter) - 10) / 6));
-                // Hide marks under a bar or under the label/value text.
+
+                filledOpacity = Math.min(Math.min(1, Math.max(0, (markPx - lowerEdge) / 8)), Math.min(1, Math.max(0, (upperEdge - markPx) / 8)));
                 visibility = isDodging(dodgePx) ? 0 : Math.min(hideLower, hideUpper);
             }
 
@@ -304,6 +297,7 @@
         lowerAnimator.animate(lower, immediate);
         upperAnimator.animate(upper, immediate);
     });
+
     watch([() => unref(modelValue)[0], () => unref(modelValue)[1], () => label], () => nextTick(measureZones));
 
     onBeforeUnmount(() => {
@@ -442,14 +436,12 @@
 
         updateOverdrag(coord, start, start + size);
 
-        // Bottom is the minimum when vertical, so invert the fraction.
         const fraction = vertical
             ? Math.max(0, Math.min(1, 1 - (coord - start) / size))
             : Math.max(0, Math.min(1, (coord - start) / size));
+
         const target = snap(fraction * unref(span) + min);
 
-        // When the track is pressed without grabbing a thumb, start dragging
-        // the thumb closest to the pointer.
         if (!isDraggingLower.value && !isDraggingUpper.value) {
             const [lower, upper] = unref(modelValue);
 

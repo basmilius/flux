@@ -18,35 +18,10 @@ export type HighlighterGroupContext = {
 
 const FluxVisualHighlighterGroupInjectionKey: InjectionKey<HighlighterGroupContext> = Symbol('flux-visual-highlighter-group');
 
-/**
- * Injects the enclosing highlighter group, if any. A `FluxVisualHighlighter`
- * that finds a group registers its annotation with it and lets the group drive
- * the cascade instead of drawing itself.
- *
- * @author Bas Milius <bas@mili.us>
- * @since 1.0.0
- */
 export function useHighlighterGroupInjection(): HighlighterGroupContext | null {
     return inject(FluxVisualHighlighterGroupInjectionKey, null);
 }
 
-/**
- * Collects the annotations of the descendant highlighters and reveals them as a
- * single rough-notation group, so they draw one after another in document order
- * rather than all at once. The draw is debounced so the initial burst of child
- * registrations (and any surrounding chrome settling its layout) coalesces into
- * one cascade, and — when `whenInView` is set — it waits until the first
- * highlighter scrolls into view. rough-notation keeps the drawn annotations
- * aligned on later resizes itself.
- *
- * The reactive props object is provided as `defaults` on the group context, so
- * descendant highlighters can inherit annotation props they don't set themselves.
- *
- * @param props The reactive props of the group component.
- *
- * @author Bas Milius <bas@mili.us>
- * @since 1.0.0
- */
 export default function useHighlighterGroup(props: FluxVisualHighlighterGroupProps): void {
     const whenInView = props.whenInView ?? false;
     const entries = new Set<HighlighterGroupEntry>();
@@ -75,8 +50,7 @@ export default function useHighlighterGroup(props: FluxVisualHighlighterGroupPro
             return;
         }
 
-        // annotationGroup writes cumulative animation delays onto the annotations,
-        // so a fresh group is rebuilt whenever the members change.
+        // annotationGroup writes cumulative delays onto the annotations, so a change of members needs a new group.
         group?.hide();
         group = annotationGroup(annotations);
         group.show();
@@ -94,8 +68,7 @@ export default function useHighlighterGroup(props: FluxVisualHighlighterGroupPro
         settleObserver = null;
     }
 
-    // Draw the first cascade only once the surrounding layout has stopped moving,
-    // so the animation plays over the text instead of where it sat pre-layout.
+    // Every resize delays the first draw. Otherwise the animation plays at the old position of the text.
     function watchSettle(): void {
         if (settleObserver || typeof ResizeObserver === 'undefined') {
             return;

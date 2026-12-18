@@ -9,11 +9,8 @@ export type ElasticResistanceOptions = {
 };
 
 /**
- * The resistance curve every elastic surface in the library shares: past
- * `deadZone` the result keeps growing with `distance`, ever slower, closing in
- * on `max` without ever reaching it. That reads as "the edge is here" while the
- * surface still answers the pointer. The sign of `distance` is preserved, so a
- * single call covers both bounds of an axis.
+ * Past `deadZone` the result approaches `max` without reaching it. It keeps the sign of `distance`, so one
+ * call covers both bounds of an axis.
  */
 export function elasticResistance(distance: number, options: ElasticResistanceOptions = {}): number {
     const {deadZone = 0, max = 8, range = 120} = options;
@@ -24,26 +21,15 @@ export function elasticResistance(distance: number, options: ElasticResistanceOp
 }
 
 type UseElasticOverdragOptions = {
-    /** The scrub axis; the stretch follows it (default horizontal). */
     direction?(): FluxDirection;
-    /** Pointer distance past the edge before resistance engages, px. */
     readonly deadZone?: number;
-    /** Maximum stretch at full overdrag, px. */
     readonly maxStretch?: number;
-    /** Damping range of the resistance curve (larger = softer), px. */
     readonly range?: number;
 };
 
 /**
- * Elastic overdrag: dragging past a scrubbed surface's bounds stretches it with
- * exponentially damped resistance, then springs home on release or re-entry —
- * "boundary reached, input heard, no more range". The stretch is transform-only
- * (`scaleX`/`scaleY`, anchored to the opposite edge), so it composes cleanly
- * with the rest of a control's layout.
- *
- * The consumer owns the pointer session; feed the pointer's main-axis coordinate
- * (`clientX` when horizontal, `clientY` when vertical) to `update` together with
- * the (unscaled) bounds it may travel between, and call `reset` on release.
+ * Stretches an element while a drag is past its bounds. The consumer passes the main-axis coordinate and the
+ * unscaled bounds to `update`, and calls `reset` on release.
  */
 export function useElasticOverdrag(options: UseElasticOverdragOptions = {}) {
     const {
@@ -123,8 +109,7 @@ export function useElasticOverdrag(options: UseElasticOverdragOptions = {}) {
             return;
         }
 
-        // Refresh the origin on every overdrag frame, not only on entry, so a
-        // jump from one edge straight to the other re-anchors to the right side.
+        // The pointer can jump from one edge to the other without passing through the bounds.
         outside = true;
 
         if (past > 0) {

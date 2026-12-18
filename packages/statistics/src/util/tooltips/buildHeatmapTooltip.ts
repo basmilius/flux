@@ -28,14 +28,14 @@ export function buildHeatmapTooltip(input: HeatmapTooltipInput): EChartsOption {
         const series = getSeries();
         const seriesIndex = param.seriesIndex ?? 0;
         const dataIndex = param.dataIndex ?? 0;
-        const s = series[seriesIndex];
-        const point = s?.data[dataIndex];
+        const entry = series[seriesIndex];
+        const point = entry?.data[dataIndex];
 
-        if (!s || !point) {
+        if (!entry || !point) {
             return '';
         }
 
-        const seriesName = s.name ? t(String(s.name)) : '';
+        const seriesName = entry.name ? t(String(entry.name)) : '';
         const xLabel = t(String(point.x));
         const yLabel = t(String(point.y));
         const title = [seriesName, `${xLabel} · ${yLabel}`].filter(Boolean).join(' — ');

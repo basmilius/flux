@@ -46,7 +46,6 @@
         readonly src: string;
     }>();
 
-    // Touch devices cannot hover to reveal the delete button, so it stays visible there.
     const canHover = ref(true);
     const isDeleteVisible = ref(false);
 

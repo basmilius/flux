@@ -42,10 +42,7 @@
         readonly stagger?: number;
     }>();
 
-    // Rendered once for SSR / first paint only. The engine owns the span's text
-    // after mount, so this must NOT be reactive - a reactive {{ text }} would make
-    // Vue re-patch the text node every frame and wipe the scramble. The accessible
-    // name stays current through the reactive :aria-label binding.
+    // Not reactive, because a reactive {{ text }} makes Vue overwrite the text that scramble() writes.
     const initialText = text;
 
     const labelRef = useTemplateRef('label');
@@ -68,16 +65,13 @@
         return characters.charAt(Math.floor(Math.random() * characters.length));
     }
 
-    // Decode `toText` character by character. Each cell holds its old glyph until
-    // its staggered start, cycles through random glyphs, then settles on its
-    // final glyph. `force` re-scrambles even unchanged cells, for replay().
     function scramble(element: HTMLElement, fromText: string, toText: string, force = false): void {
         cancel();
 
-        // Reduced motion or no duration: swap straight to the final text.
         if (duration <= 0 || prefersReducedMotion()) {
             element.textContent = toText;
             emit('finish');
+
             return;
         }
 
@@ -93,6 +87,7 @@
 
             if (!force && skipUnchanged && from !== '' && from === to) {
                 cells.push({from, to, start: 0, end: 0, char: to, lastSwap: 0, fixed: true});
+
                 continue;
             }
 
@@ -104,6 +99,7 @@
 
         const step = (now: number): void => {
             const elapsed = now - startTime;
+
             let output = '';
             let done = 0;
 
@@ -128,6 +124,7 @@
             if (done === cells.length) {
                 frame = 0;
                 emit('finish');
+
                 return;
             }
 
@@ -137,7 +134,6 @@
         frame = requestAnimationFrame(step);
     }
 
-    // Decode toward new text permanently, scrambling from the text on screen.
     function set(toText: string): void {
         const element = labelRef.value;
 
@@ -150,7 +146,6 @@
         scramble(element, fromText, toText);
     }
 
-    // Re-run the decode on the current text without changing it.
     function replay(): void {
         const element = labelRef.value;
 

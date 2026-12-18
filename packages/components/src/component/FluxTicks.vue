@@ -40,5 +40,5 @@
     }>();
 
     const ticks = computed(() => generateStepTicks(lower, upper, 5));
-    const smallTicks = computed(() => generateStepTicks(lower, upper, 50, true).filter(s => !ticks.value.includes(s)));
+    const smallTicks = computed(() => generateStepTicks(lower, upper, 50, true).filter(tick => !ticks.value.includes(tick)));
 </script>

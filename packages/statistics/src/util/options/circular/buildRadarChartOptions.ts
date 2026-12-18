@@ -22,7 +22,7 @@ export function buildRadarChartOptions(input: RadarChartOptionsInput): EChartsOp
 
     const radarConfig: EChartsOption = {
         radar: {
-            indicator: indicators.map(i => ({name: t(String(i.name)), max: i.max})),
+            indicator: indicators.map(indicator => ({name: t(String(indicator.name)), max: indicator.max})),
             splitLine: {lineStyle: {color: 'var(--chart-grid)'}},
             splitArea: {show: false},
             axisLine: {lineStyle: {color: 'var(--chart-grid)'}},
@@ -45,7 +45,7 @@ export function buildRadarChartOptions(input: RadarChartOptionsInput): EChartsOp
         : {tooltip: {show: false}};
 
     const echartsSeries = [toRadarSeries(
-        series.map(s => ({...s, name: s.name ? t(String(s.name)) : undefined})),
+        series.map(entry => ({...entry, name: entry.name ? t(String(entry.name)) : undefined})),
         palette
     )];
 

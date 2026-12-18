@@ -1,8 +1,8 @@
 import type { IconName as FontAwesome } from '@fortawesome/fontawesome-common-types';
 
 /**
- * Empty on purpose. An app augments it with the names of the icons it registers
- * itself, and each key becomes a valid `FluxIconName`.
+ * Empty on purpose. An app augments it with the names of the icons it registers itself.
+ * Each key becomes a valid `FluxIconName`.
  */
 export interface FluxCustomIcons {
 }

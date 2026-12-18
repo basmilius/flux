@@ -11,12 +11,7 @@
             var(--shimmer-color, var(--foreground-prominent)) 50%,
             var(--shimmer-base, var(--foreground-subtle)) calc(50% + var(--shimmer-spread, 15) * 1%)
         );
-        // Both edges of the gradient are the base color, so tiling it seamlessly
-        // keeps the text fully painted at every step: outside the moving highlight
-        // band the text is always covered by the base color instead of falling off
-        // the single tile into a transparent (clipped) gap. A no-repeat background
-        // only covers the text for background-position 0%..100%; past that the tile
-        // slides off and the text vanishes.
+        // The background is the only paint on the text. With no-repeat, the text disappears when the tile moves past it.
         background-repeat: repeat;
         background-position: 100% center;
         background-clip: text;
@@ -24,8 +19,6 @@
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
 
-        // No sweep when reduced motion is requested: fall back to a plain, solid
-        // text color so the label stays legible without animating.
         @media (prefers-reduced-motion: reduce) {
             animation: none;
             color: var(--shimmer-base, var(--foreground-subtle));
@@ -34,9 +27,7 @@
         }
     }
 
-    // The 100% to -100% travel shifts the background by exactly one tile width
-    // (background-size is 200%), so the repeated pattern lands back on itself and
-    // the loop restarts without a jump.
+    // With a background-size of 200%, this moves the background by one tile, so the loop has no visible jump.
     @keyframes textShimmerSweep {
         from {
             background-position: 100% center;

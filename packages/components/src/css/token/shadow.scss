@@ -1,6 +1,6 @@
 @use 'theme';
 
-// One geometry for both themes: `light-dark()` carries colors, not lengths.
+// Both themes share the shadow sizes, because `light-dark()` only accepts colors.
 @function color($light-alpha, $dark-alpha) {
     @return theme.theme(theme.neutral(.36, .02, $light-alpha), 'oklch(0 0 0 / #{$dark-alpha})');
 }

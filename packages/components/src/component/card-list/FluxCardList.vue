@@ -77,7 +77,7 @@
         unregister: uid => void closers.delete(uid)
     });
 
-    // Also after a page arrived, since a short page can leave the end in view.
+    // A short page can leave the end in view. isAtEnd does not change then, so the loading flags trigger the next load.
     watch([isAtEnd, () => hasMore, () => isLoading, () => isLoadingMore], () => {
         if (isAtEnd.value && hasMore && !isLoading && !isLoadingMore) {
             emit('loadMore');

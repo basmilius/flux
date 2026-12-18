@@ -40,15 +40,13 @@
         readonly y?: number;
     }>();
 
-    // The strip the title rides in, at the head of the lane.
+    // Matches the 30px title in FlowLane.module.scss.
     const GUTTER = 30;
 
     const controller = useFlowContext();
 
     const backdrop = controller.backdropElement;
 
-    // `y` and `height` describe a row, `x` and `width` a column. The pair you
-    // give is the lane's own axis; the other one spans the whole flow.
     const isRow = computed(() => height !== undefined);
 
     const band = computed(() => {

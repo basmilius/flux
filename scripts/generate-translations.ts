@@ -1,10 +1,7 @@
 #!/usr/bin/env bun
 
-// Writes the pre-translated yaml and json blocks on the translations pages from
-// the English dictionary that ships with each package plus the translations kept
-// in `docs/.vitepress/data/translations`. Run with `--check` to fail instead of
-// write, which is what CI does to keep the pages from drifting away from the
-// strings the packages actually hold.
+// Writes the yaml and json blocks on the translations pages of the docs.
+// With `--check` it writes nothing and fails when a page is out of date. CI runs it that way.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -79,6 +76,7 @@ for (const target of TARGETS) {
         if (missing.length > 0 || extra.length > 0) {
             hasFailed = true;
             console.error(`✗ ${target.name} (${code}): ${describeDifference(missing, extra)}`);
+
             return null;
         }
 
@@ -142,8 +140,6 @@ function describeDifference(missing: readonly string[], extra: readonly string[]
     ].filter(Boolean).join('; ');
 }
 
-// Dotted keys are what the components ask for, nested objects are what vue-i18n
-// wants in its message files.
 function toTree(entries: readonly (readonly [string, string])[]): Record<string, unknown> {
     const tree: Record<string, unknown> = {};
 

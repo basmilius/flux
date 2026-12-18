@@ -78,6 +78,7 @@
         if (unref(isDisabled)) {
             evt.preventDefault();
             evt.stopPropagation();
+
             return;
         }
 

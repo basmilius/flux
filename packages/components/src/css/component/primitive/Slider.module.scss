@@ -33,7 +33,7 @@
         cursor: grab;
         outline: 0;
         translate: -50% -50%;
-        // Undo the track's overdrag stretch, so the thumb rides the stretched edge without deforming.
+        // Undoes the overdrag stretch of the track, so the thumb keeps its shape.
         transform: scaleX(calc(1 / var(--slider-overdrag-scale, 1)));
 
         @include mixin.focus-ring-transition(2px);

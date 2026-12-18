@@ -3,7 +3,6 @@ import type { Token, Tokens } from 'marked';
 import { cloneVNode, defineComponent, h, type PropType, type VNode } from 'vue';
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
-
 const WORD = /\s*\S+|\s+/g;
 
 export type MarkdownChild = VNode | string;
@@ -33,10 +32,8 @@ const MarkdownBlock = defineComponent({
 });
 
 /**
- * Turns marked's block tokens into vnodes. Nothing here ever produces an HTML
- * string: text lands in text vnodes and `html` tokens are rendered as the source
- * they were written as, so markup in a response can never become markup on the
- * page.
+ * Turns marked's block tokens into vnodes. Security boundary, so never build an HTML string here.
+ * `html` tokens render as plain text, so markup in a response cannot become markup on the page.
  */
 export function renderMarkdown(tokens: Token[], context: MarkdownContext, keyOffset: number): VNode[] {
     const nodes: VNode[] = [];
@@ -240,8 +237,7 @@ function renderTable(table: Tokens.Table, context: MarkdownContext, key: number)
 }
 
 /**
- * Splits text into fading words while the response is still being written, and
- * hands it over as one string once the block it sits in has settled.
+ * Splits text into words that fade in. Without a `fadeClass` the text stays one string.
  */
 export function renderText(text: string, fade: WordFade): MarkdownChild[] {
     const {fadeClass} = fade;

@@ -35,6 +35,7 @@
                         <span :class="$style.modelSelectName">
                             {{ model.name }}
                         </span>
+
                         <FluxBadge
                             v-if="model.badge"
                             :class="$style.modelSelectBadge"

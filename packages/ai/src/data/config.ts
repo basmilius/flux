@@ -30,9 +30,8 @@ export const aiConfig: FluxAiConfig = reactive({
 });
 
 /**
- * Overrides how the components in this package behave. Every section is merged,
- * so naming one option leaves the others as they are. What they say is a
- * translation, not a configuration.
+ * Overrides how the components in this package behave. Options that are left out keep their value.
+ * The texts of the components are translations and are not set here.
  */
 export function configureAi(options: ConfigureAiOptions): void {
     if (options.streaming) {

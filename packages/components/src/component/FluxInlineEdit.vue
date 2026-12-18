@@ -178,20 +178,20 @@
         if (evt.key === 'Escape') {
             evt.preventDefault();
             cancel();
+
             return;
         }
 
-        if (evt.key === 'Enter') {
-            if (isMultiline) {
-                if (evt.metaKey || evt.ctrlKey) {
-                    evt.preventDefault();
-                    save();
-                }
-            } else {
-                evt.preventDefault();
-                save();
-            }
+        if (evt.key !== 'Enter') {
+            return;
         }
+
+        if (isMultiline && !evt.metaKey && !evt.ctrlKey) {
+            return;
+        }
+
+        evt.preventDefault();
+        save();
     }
 
     function onDisplayKeyDown(evt: KeyboardEvent): void {

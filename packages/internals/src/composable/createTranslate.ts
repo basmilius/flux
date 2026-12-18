@@ -5,10 +5,8 @@ export type TranslateParams = Record<string, string | number>;
 export type TranslateFunction<K extends string> = (key: K | (string & {}), params?: TranslateParams) => string;
 
 /**
- * Builds the composable a package uses to translate its own strings. Keys are
- * looked up in the app's vue-i18n messages first and fall back to the English
- * dictionary that ships with the package, so an app that translated nothing
- * still reads English instead of key paths.
+ * Builds the composable a package uses to translate its own strings. A key comes from the vue-i18n
+ * messages of the app, or from the English dictionary of the package when the app has no message for it.
  */
 export function createTranslate<T extends Record<string, string>>(english: T = {} as T): () => TranslateFunction<keyof T & string> {
     return () => {

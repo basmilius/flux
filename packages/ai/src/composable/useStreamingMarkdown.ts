@@ -14,10 +14,8 @@ export type UseStreamingMarkdownReturn = {
 };
 
 /**
- * Renders growing markdown without paying for the whole document on every token.
- * Blocks behind the last hard boundary are lexed and rendered once and then kept
- * as the same vnodes, which the renderer skips instead of patching, so the work
- * per token stays proportional to the block that is still being written.
+ * Renders markdown that is still being written. Finished blocks are lexed and rendered once.
+ * They keep the same vnodes, so Vue skips them and each token only costs the last block.
  */
 export default function useStreamingMarkdown(options: UseStreamingMarkdownOptions): UseStreamingMarkdownReturn {
     let links: Links = Object.create(null);

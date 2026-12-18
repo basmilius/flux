@@ -15,9 +15,8 @@ const SWIMLANE_COLLAPSED_SELECTOR = '[data-kanban-swimlane-collapsed]';
 export const KANBAN_CELL_SELECTOR = `[${CELL_ATTRIBUTE}]`;
 
 /**
- * Tracks every (column, swimlane) cell on a board. The board reads it to size its
- * grid and to translate the cell ids used by the drag engine back into the column
- * and swimlane ids the consumer knows about.
+ * Tracks every (column, swimlane) cell on a board, and translates the cell ids of the drag engine back
+ * into the column and swimlane ids the consumer knows about.
  */
 export function useKanbanLayout(): FluxKanbanLayoutInjection {
     const cells = reactive(new Map<string | number, FluxKanbanCell>());
@@ -69,7 +68,6 @@ export function toKanbanCellId(columnId: string | number, swimlaneId: string | n
 }
 
 /**
- * Resolves the cell and insert position an arrow key should move a card to.
  * Left and right walk the columns of the current swimlane, up and down walk the
  * cards of the current cell and continue into the neighboring swimlane.
  */

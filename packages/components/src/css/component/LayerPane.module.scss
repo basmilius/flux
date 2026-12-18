@@ -54,8 +54,6 @@
         border-bottom-right-radius: 0;
     }
 
-    // Panes that sit a little inside the layer instead of on its edge, each with
-    // corners of its own; panes stacked on each other still join.
     .layerPane.isInset > .basePaneStructure {
         margin-inline: 3px;
         border-radius: calc(var(--radius) - 3px);

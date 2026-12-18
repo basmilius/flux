@@ -12,17 +12,17 @@ type FlowControllerOptions = {
     fitPadding(): number;
 };
 
-// Slack past the viewport edge, so resting against it reads as an edge rather
-// than a snag and a flow smaller than its viewport can still be moved.
 const PAN_OVERSCROLL = 300;
 
-const sameBounds = (a: FluxFlowBounds | null, b: FluxFlowBounds | null): boolean => a === b
-    || (!!a && !!b && a.minX === b.minX && a.minY === b.minY && a.maxX === b.maxX && a.maxY === b.maxY);
+function sameBounds(a: FluxFlowBounds | null, b: FluxFlowBounds | null): boolean {
+    if (a === b) {
+        return true;
+    }
 
-/**
- * Hands the previous box back when nothing moved, so a box that is rebuilt on
- * every render does not measure and render forever.
- */
+    return !!a && !!b && a.minX === b.minX && a.minY === b.minY && a.maxX === b.maxX && a.maxY === b.maxY;
+}
+
+// Returns the previous object when nothing moved. A new object on every render causes an endless render loop.
 function stableBounds(measure: () => FluxFlowBounds | null): ComputedRef<FluxFlowBounds | null> {
     let previous: FluxFlowBounds | null = null;
 
@@ -34,10 +34,7 @@ function stableBounds(measure: () => FluxFlowBounds | null): ComputedRef<FluxFlo
     });
 }
 
-/**
- * Picks the public controller out of the context, so a consumer cannot reach
- * the registries even past the type.
- */
+// Copies the public members, so a consumer cannot reach the internal ones at runtime either.
 export function toFlowController(context: FluxFlowContext): FluxFlowController {
     return {
         viewport: context.viewport,
@@ -106,11 +103,6 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
         viewport.value = {x: x + dx, y: y + dy, zoom};
     }
 
-    /**
-     * Pans, but never so far that the world leaves the viewport behind, and
-     * reports how far it actually moved. A wheel gesture uses that to hand the
-     * scroll back to the page once the flow sits against its own edge.
-     */
     function panBounded(dx: number, dy: number): FluxFlowPosition {
         const rect = getRect();
         const box = bounds.value;
@@ -121,10 +113,7 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
 
         const view = viewport.value;
 
-        const axis = (offset: number, delta: number, min: number, max: number, extent: number): number => {
-            // The two positions where the world rests flush against the viewport;
-            // whichever way round they sit, the room between them plus the
-            // overscroll on either side is where the world may go.
+        const panAxis = (offset: number, delta: number, min: number, max: number, extent: number): number => {
             const start = -min * view.zoom;
             const end = extent - max * view.zoom;
 
@@ -135,8 +124,8 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
             );
         };
 
-        const x = axis(view.x, dx, box.minX, box.maxX, rect.width);
-        const y = axis(view.y, dy, box.minY, box.maxY, rect.height);
+        const x = panAxis(view.x, dx, box.minX, box.maxX, rect.width);
+        const y = panAxis(view.y, dy, box.minY, box.maxY, rect.height);
 
         if (x === view.x && y === view.y) {
             return {x: 0, y: 0};
@@ -185,8 +174,6 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
     const bounds = stableBounds(() => {
         let {minX, minY, maxX, maxY} = nodeBounds.value ?? {minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity};
 
-        // A routed connector may swing wide of every node, so its waypoints
-        // stretch the world too instead of being clipped off it.
         for (const edge of edges.values()) {
             for (const {x, y} of edge.spec.value?.waypoints ?? []) {
                 minX = Math.min(minX, x);
@@ -196,8 +183,6 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
             }
         }
 
-        // The same for a group frame or a lane band: it is drawn behind the
-        // nodes, but it still belongs to the world.
         for (const box of boxes.values()) {
             const value = box.bounds.value;
 
@@ -229,6 +214,7 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
 
         if (!rect || !box) {
             viewport.value = {x: 0, y: 0, zoom: 1};
+
             return;
         }
 
@@ -243,8 +229,6 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
             options.maxZoom()
         );
 
-        // The padding has done its work in the zoom above; what is left over is
-        // shared evenly, so the flow sits in the middle of its viewport.
         centerBounds(rect, box, zoom);
     }
 
@@ -255,6 +239,7 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
 
         if (!rect || !box) {
             viewport.value = {x: 0, y: 0, zoom: clamped};
+
             return;
         }
 

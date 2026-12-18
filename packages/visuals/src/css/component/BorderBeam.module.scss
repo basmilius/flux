@@ -75,10 +75,8 @@
 }
 
 /*
- * Palette data, ported from github.com/Jakubantalik/border-beam. Geometry is
- * shared between palettes; only the colors differ. The ring geometry doubles as
- * the pulse perimeter, where each blob is assigned to a breathing size region
- * (1-3) and an opacity quadrant (tl/tr/bl/br).
+ * Palette data, ported from github.com/Jakubantalik/border-beam.
+ * `region` and `quad` select the --beam-b* custom properties that useBorderBeamPulse writes.
  */
 
 $ring-geometry: (
@@ -279,7 +277,6 @@ $pulse-outer-bloom: (
     @return ' + #{$value}px';
 }
 
-// Static blobs around the perimeter (medium & small stroke/inner layers).
 @function blobs($colors, $geometry, $alphas: null, $scale: 1) {
     $grads: ();
     @for $i from 1 through list.length($geometry) {
@@ -299,7 +296,6 @@ $pulse-outer-bloom: (
     @return $grads;
 }
 
-// Traveling blobs along the bottom edge (line stroke/inner layers).
 @function line-blobs($colors, $geometry, $alphas: null) {
     $grads: ();
     @for $i from 1 through list.length($geometry) {
@@ -313,7 +309,6 @@ $pulse-outer-bloom: (
     @return $grads;
 }
 
-// Breathing blobs whose size, drift and opacity are driven from JS (pulse layers).
 @function pulse-blobs($entries) {
     $grads: ();
     @each $e in $entries {
@@ -326,9 +321,8 @@ $pulse-outer-bloom: (
     @return $grads;
 }
 
-// Frozen variant of the pulse blobs: literal sizes/positions with the time-average
-// alpha, so the heavily blurred bloom bitmap is painted once and cached instead of
-// being re-rasterized every frame.
+// These blobs do not animate, so the browser paints the blurred bloom once and caches it.
+// --beam-pulse-frozen is the average alpha of the animated blobs.
 @function pulse-blobs-frozen($entries) {
     $grads: ();
     @each $e in $entries {
@@ -339,7 +333,6 @@ $pulse-outer-bloom: (
     @return $grads;
 }
 
-// The 9-blob pulse perimeter, with palette geometry and colors.
 @function pulse-ring($palette) {
     $entries: ();
     @for $i from 1 through list.length($ring-geometry) {
@@ -348,7 +341,6 @@ $pulse-outer-bloom: (
     @return $entries;
 }
 
-// Same perimeter with the smaller inner sizes.
 @function pulse-ring-resized($palette) {
     $ring: pulse-ring($palette);
     $entries: ();
@@ -359,7 +351,7 @@ $pulse-outer-bloom: (
     @return $entries;
 }
 
-// Resolve a gradient table (ci references the palette ring) to emit-ready entries.
+// `ci` is the index of the blob in $ring-geometry and $ring-colors.
 @function pulse-table($palette, $table) {
     $ring: pulse-ring($palette);
     $entries: ();
@@ -387,7 +379,6 @@ $pulse-outer-bloom: (
     @return $entries;
 }
 
-// The desynced spike/glow stack at the bottom edge (line bloom layer).
 @function line-bloom($palette, $theme) {
     $is-dark: $theme == dark;
     $is-mono: $palette == mono;
@@ -396,9 +387,6 @@ $pulse-outer-bloom: (
     $secondary: map.get($spikes-def, secondary);
     $pairs: map.get($line-bloom-spikes, $palette, $theme);
 
-    // Mono uses uniform gray, so thin spikes at full opacity look like harsh
-    // bars. Attenuate the opacity and widen the thin gradients so they appear
-    // as soft glows instead.
     $sc1: spike-color($primary);
     $sc2: spike-color($secondary);
     $sc1-mid: $sc1;
@@ -427,10 +415,10 @@ $pulse-outer-bloom: (
         $thin-w3: 12px;
         $thin-w4: 10px;
 
-        // The light theme widens the last thin spike further for mono.
         @if not $is-dark {
             $thin-w4: 12px;
         }
+
         $thin-h1: 42px;
         $thin-h2: 38px;
         $thin-h3: 40px;
@@ -493,8 +481,7 @@ $pulse-outer-bloom: (
     @return $grads;
 }
 
-// A conic window around the perimeter. Every stop maps its position to a
-// (light, dark) alpha: black on a light surface, white on a dark one.
+// Every stop maps a position to a (light, dark) pair of alphas.
 @function rotate-window($start, $stops, $end) {
     $result: 'conic-gradient(from var(--beam-angle), transparent 0%, transparent #{$start}';
 
@@ -505,17 +492,13 @@ $pulse-outer-bloom: (
     @return string.unquote('#{$result}, transparent #{$end})');
 }
 
-// Blends a numeric value between the light and the dark theme. Only colors can
-// go through light-dark(), so opacities, filters and blurs read --visual-is-dark.
+// light-dark() only accepts colors, so numeric values use --visual-is-dark.
 @function themed($light, $dark) {
     @return calc(#{$light} * (1 - var(--visual-is-dark)) + #{$dark} * var(--visual-is-dark));
 }
 
-// Gradients that reference animated custom properties (--beam-angle, --beam-x,
-// --beam-w, ...) must be declared directly on the layer that paints them.
-// Routing them through an intermediate custom property breaks per-frame
-// updates of the dependent value in Chromium and WebKit, which makes the
-// animation stutter.
+// Gradients that use animated custom properties (--beam-angle, --beam-x) must be set on the element that paints them.
+// Through another custom property, Chromium and WebKit do not update them every frame and the animation stutters.
 $rotate-highlight: rotate-window(54%, (57%: (.08, .1), 60%: (.2, .3), 63%: (.4, .6), 66%: (.55, .75), 69%: (.4, .6), 72%: (.2, .3), 75%: (.08, .1)), 78%);
 $rotate-bloom: rotate-window(58%, (62%: (.02, .03), 65%: (.08, .08), 67%: (.2, .2), 69%: (.4, .45), 70%: (.6, .85), 70.5%: (.6, .85), 71.5%: (.4, .45), 73%: (.2, .2), 75%: (.08, .08), 78%: (.02, .03)), 82%);
 $line-highlight-light: string.unquote('radial-gradient(ellipse calc(35px * var(--beam-w)) calc(28px * var(--beam-h)) at calc(var(--beam-x) * 100%) calc(100% + 2px), rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 35%, transparent 70%)');
@@ -529,8 +512,7 @@ $line-window: string.unquote('radial-gradient(ellipse calc(78px * var(--beam-w))
 $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--beam-w)) calc(110px * var(--beam-h)) at calc(var(--beam-x) * 100%) 100%, white 0%, rgba(255, 255, 255, 0.5) 35%, transparent 100%)');
 
 @layer flux-component {
-    // Follows the nearest [light] or [dark] ancestor, like color-scheme does, so a
-    // light island inside a dark tree gets the light values.
+    // [light] resets the value, so a light element inside a dark one gets the light values.
     :root,
     [light] {
         --visual-is-dark: 0;
@@ -596,8 +578,7 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
             }
         }
 
-        // The dark line layers differ in geometry, not only in color, so they
-        // cannot go through light-dark().
+        // The dark layers also have a different geometry, and light-dark() only accepts colors.
         @container style(--visual-is-dark: 1) {
             .#{$palette}.line::after {
                 background: #{$line-highlight-dark}, #{line-blobs(map.get($line-colors, $palette, dark), $line-geometry-dark)};
@@ -608,11 +589,6 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
             }
         }
     }
-
-    /*
-     * Rotate family — a soft conic window travels around the perimeter and reveals
-     * the colorful blobs, with a hot highlight inside the window.
-     */
 
     .medium,
     .small {
@@ -725,11 +701,6 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
         }
     }
 
-    /*
-     * Line — a glow that travels along the bottom edge, with breathing width/height
-     * and desynced bloom spikes.
-     */
-
     .line {
         overflow: hidden;
 
@@ -808,11 +779,6 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
             filter: blur(6px);
         }
     }
-
-    /*
-     * Pulse family — a breathing glow without rotation. The motion is driven from a
-     * shared, frame-rate-capped JS loop that writes the --beam-b* custom properties.
-     */
 
     .pulseInner,
     .pulseOutside {
@@ -974,8 +940,7 @@ $line-bloom-window: string.unquote('radial-gradient(ellipse calc(84px * var(--be
             animation: none !important;
         }
 
-        // Without the fade-in the beam would stay invisible, so an active beam
-        // holds still at full strength instead.
+        // The fade-in animation normally sets this, and reduced motion disables it.
         .borderBeam.isActive {
             --beam-opacity: 1;
         }

@@ -9,8 +9,6 @@
         gap: 15px;
     }
 
-    // Every line of the tracker lives in this one overlay, drawn between the markers
-    // that are actually rendered. Nothing is masked, so it works on any surface.
     .trackerLine {
         position: absolute;
         inset: 0;
@@ -35,7 +33,6 @@
         grid-template-columns: 42px minmax(0, 1fr);
     }
 
-    // The marker follows the palette of a boxed icon: a soft tint with a deep glyph.
     .trackerEntry {
         --color: var(--gray-muted);
         --color-deep: var(--gray-text);
@@ -67,7 +64,6 @@
         grid-column: 1;
     }
 
-    // Padded so the title lines up with the center of the marker, whatever follows it.
     .trackerEntryBody {
         display: flex;
         padding: 9px 0;
@@ -133,8 +129,7 @@
         text-transform: uppercase;
     }
 
-    // The branches leaving and rejoining the rail need room above and below; their
-    // height is the block margin.
+    // The block margin has to match `BRANCH_HEIGHT` in `useTracker`.
     .trackerSteps {
         display: flex;
         margin: 24px 0 24px 3px;

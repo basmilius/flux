@@ -99,7 +99,6 @@
     const fetchRelevant = computed(() => loaded(fetchRelevantProp));
     const fetchSearch = computed(() => loaded(fetchSearchProp));
 
-    // Until the debounced search runs, the options on screen belong to the previous query.
     const isSearchPending = computed(() => unref(isOpen) && unref(modelSearch) !== unref(debouncedModelSearch));
 
     watch(values, async values => {
@@ -120,7 +119,6 @@
     }, {immediate: true});
 
     watch(debouncedModelSearch, async searchQuery => {
-        // Clearing the query on close needs no results; opening fetches them again.
         if (!unref(isOpen)) {
             return;
         }
@@ -137,7 +135,7 @@
 
     function onDeselect(id: string | number | null): void {
         if (isMultiple) {
-            modelValue.value = unref(values).filter(v => v !== id);
+            modelValue.value = unref(values).filter(value => value !== id);
         }
     }
 

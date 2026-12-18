@@ -35,8 +35,6 @@
 
     const overlay = controller.overlayElement;
 
-    // The corner the panel hangs in decides which two insets it is set by; the
-    // other two are left alone, so a wide panel grows away from its own corner.
     const style = computed<CSSProperties>(() => ({
         [position.startsWith('top') ? 'top' : 'bottom']: `${offset}px`,
         [position.endsWith('left') ? 'left' : 'right']: `${offset}px`

@@ -1,8 +1,6 @@
 @use '~flux/components/css/layers';
 
 @layer flux-component {
-    // A knot in the wiring rather than a step: the same hollow shape the connectors
-    // end in, sized so a line reads as passing through it.
     .flowJunction {
         display: block;
         box-sizing: border-box;

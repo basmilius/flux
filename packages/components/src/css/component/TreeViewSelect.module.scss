@@ -41,8 +41,7 @@
             }
         }
 
-        // Dimmed through a class rather than the disabled attribute: `pointer-events: none` would
-        // kill the expand toggle on a locked node.
+        // A class instead of the disabled attribute, so the expand toggle keeps working.
         &.isDisabled {
             color: var(--foreground-secondary);
             cursor: default;

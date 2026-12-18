@@ -47,14 +47,14 @@ export function pickFilterCommon<T extends FluxFilterSpec>(props: T): FluxFilter
 }
 
 export function generateMultiOptionsLabel(translate: FluxTranslate, options: FluxFilterOptionItem[], values: FluxFilterValueSingle[]): string | null {
-    const selected = options.filter(o => values.includes(o.value)).length;
+    const selected = options.filter(option => values.includes(option.value)).length;
 
     if (selected <= 0) {
         return null;
     }
 
     if (selected === 1) {
-        return options.find(o => values.includes(o.value))!.label;
+        return options.find(option => values.includes(option.value))!.label;
     }
 
     return translate('flux.nSelected', {

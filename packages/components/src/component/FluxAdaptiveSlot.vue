@@ -62,21 +62,21 @@
 
     const priorityRef = toRef(() => priority);
 
-    watch([defaultMeasurerRef, fallbackMeasurerRef], ([def, fb], _, onCleanup) => {
-        if (!def) {
+    watch([defaultMeasurerRef, fallbackMeasurerRef], ([defaultMeasurer, fallbackMeasurer], _, onCleanup) => {
+        if (!defaultMeasurer) {
             return;
         }
 
         const update = () => {
-            desiredDefaultWidth.value = def.offsetWidth;
-            desiredFallbackWidth.value = fb?.offsetWidth ?? 0;
+            desiredDefaultWidth.value = defaultMeasurer.offsetWidth;
+            desiredFallbackWidth.value = fallbackMeasurer?.offsetWidth ?? 0;
         };
 
         const observer = new ResizeObserver(update);
-        observer.observe(def);
+        observer.observe(defaultMeasurer);
 
-        if (fb) {
-            observer.observe(fb);
+        if (fallbackMeasurer) {
+            observer.observe(fallbackMeasurer);
         }
 
         observer.observe(document.documentElement);
@@ -102,12 +102,7 @@
             group.unregister(instance.uid);
         });
     } else {
-        // Standalone: self-measurement with parent-observer hysteresis.
-        //
-        // Re-expansion requires the parent to be meaningfully wider than the
-        // width at which we last collapsed. The threshold (in px) keeps tiny
-        // sub-pixel ResizeObserver deltas from toggling default/fallback back
-        // and forth (oscillation).
+        // In pixels. Without it, sub-pixel ResizeObserver changes toggle between default and fallback.
         const REEXPAND_THRESHOLD = 3;
 
         let lastFailedParentWidth = -1;
@@ -139,10 +134,8 @@
 
             const observer = new ResizeObserver(entries => {
                 for (const entry of entries) {
-                    if (entry.target === parent && !isDefaultVisible.value) {
-                        if (parent.clientWidth > lastFailedParentWidth + REEXPAND_THRESHOLD) {
-                            isDefaultVisible.value = true;
-                        }
+                    if (entry.target === parent && !isDefaultVisible.value && parent.clientWidth > lastFailedParentWidth + REEXPAND_THRESHOLD) {
+                        isDefaultVisible.value = true;
                     }
                 }
 
@@ -162,9 +155,7 @@
             });
         }, {immediate: true});
 
-        // Default content shrank: it may now fit again, so forget the failure
-        // history and retry. Growth while collapsed is ignored — re-expanding
-        // then would immediately collapse again (oscillation).
+        // Only when the content shrank. Expanding after growth would collapse again at once.
         watch(desiredDefaultWidth, (width, previous) => {
             if (width < previous) {
                 lastFailedParentWidth = -1;

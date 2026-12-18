@@ -42,9 +42,8 @@ export function formatTime(parts: FluxTimeParts | null): string | null {
 }
 
 /**
- * Sets a time on the current model value. A `DateTime` keeps its date. Without one, the time
- * goes on `date` when given, so a cleared `DateTime` model stays a `DateTime`, and otherwise
- * becomes an `HH:mm` string.
+ * Sets a time on the current model value. A `DateTime` keeps its date. Without one the time goes on `date`,
+ * so a cleared `DateTime` model stays a `DateTime`. Without both it becomes an `HH:mm` string.
  */
 export function applyTime(current: FluxTimeValue | undefined, parts: FluxTimeParts | null, date: DateTime | null = null): FluxTimeValue {
     if (!parts) {

@@ -39,8 +39,6 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         ? useRemembered<number[] | null>(`split-view/${options.rememberKey}`, null)
         : null;
 
-    // The available space the current pixel sizes were computed for, so a resize of
-    // the container can scale them along.
     let measuredSpace = 0;
 
     const availableSpace = (): number => {
@@ -60,7 +58,7 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         const available = availableSpace();
         const persistedValue = persisted?.value;
 
-        // Sizes are remembered as fractions of the available space; an older value in pixels is ignored.
+        // Older versions stored pixels instead of fractions. Those values are ignored.
         if (persistedValue && persistedValue.length === options.panes.value.length && persistedValue.every(fraction => fraction >= 0 && fraction <= 1)) {
             return clampSizes(persistedValue.map(fraction => fraction * available));
         }
@@ -95,6 +93,7 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
             const pane = options.panes.value[i];
             const min = pane.minSize;
             const max = pane.maxSize ?? Infinity;
+
             return Math.min(Math.max(size, min), max);
         });
     };
@@ -118,8 +117,6 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         }
 
         const nextPanes = options.panes.value;
-
-        // No panes were removed and none added — keep current sizes untouched.
         const isSameSet = nextPanes.length === previousKeys.length && nextPanes.every((pane, i) => pane.key === previousKeys[i]);
 
         if (isSameSet) {
@@ -127,9 +124,6 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         }
 
         const hadAnySize = previousSizes.length > 0;
-
-        // Reuse the remembered size for panes that persist across the change (keyed by their stable
-        // `key`), so toggling a `v-if` pane does not discard user resizes of the other panes.
         const reused = nextPanes.map(pane => previousByKey.get(pane.key));
         const fresh = computeInitialSizes();
 
@@ -241,8 +235,6 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         sizes.value = clampSizes(next);
     }
 
-    // Cleanup for an in-progress drag. Invoked from `onUp` and, as a safety net, from `onUnmounted`
-    // so listeners and pointer-capture never leak when the component is torn down mid-drag.
     let activeDrag: (() => void) | null = null;
 
     function onHandlePointerDown(evt: PointerEvent, handleIndex: number): void {
@@ -251,6 +243,7 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         }
 
         evt.preventDefault();
+
         const target = evt.currentTarget as HTMLElement;
         const pointerId = evt.pointerId;
         const controller = new AbortController();

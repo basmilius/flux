@@ -96,12 +96,9 @@
         opener(): VNode[];
     }>();
 
-    // Draws the prediction cone while developing the submenu behavior.
     const DEBUG_CONE = false;
 
-    // The top chrome of a menu inside a pane: 1px pane border + 9px menu margin
-    // (see `.basePane > .menu` in Menu.module.scss). Subtracting it aligns the first
-    // submenu item with the opener item instead of dropping it lower.
+    // The pane border plus the menu margin of `.basePane > .menu` in Menu.module.scss.
     const MENU_CHROME_TOP = 10;
 
     const triggerRef = useTemplateRef<ComponentPublicInstance>('trigger');
@@ -137,6 +134,7 @@
     const teleport = useTeleportTarget(triggerRef, isOpen);
 
     const showDebugCone = computed(() => DEBUG_CONE && isOpen.value && !!cone.value);
+
     const conePoints = computed(() => {
         const value = cone.value;
 
@@ -148,6 +146,7 @@
 
         return value.dx !== undefined && value.dy !== undefined ? `${points} ${value.dx},${value.dy}` : points;
     });
+
     const coneApex = computed(() => ({x: cone.value?.ax ?? 0, y: cone.value?.ay ?? 0}));
     const coneHead = computed(() => ({x: cone.value?.hx ?? 0, y: cone.value?.hy ?? 0}));
 </script>

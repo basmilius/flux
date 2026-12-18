@@ -1,9 +1,7 @@
 /**
- * Asserts the color contract against the built `dist/index.css` rather than the Sass
- * source, because what regresses is the emitted value. Every token is resolved twice, once
- * per scheme, by taking the matching branch of every `light-dark()` it passes through.
+ * Checks the color contract against the built CSS, once per scheme.
+ * Build both packages first. Without that, it measures the previous values and gives no warning.
  *
- * Run after building both packages, or it measures the previous values without saying so:
  *   bun run --cwd packages/components build
  *   bun run --cwd packages/statistics build
  *   bun scripts/check-contrast.ts
@@ -12,8 +10,6 @@
 // @ts-ignore
 import { readFileSync } from 'node:fs';
 
-// Two bundles: the chart tokens ship from their own package while the grounds they read
-// sit in the components one. Reading only the first is how `chart.scss` escaped the gate.
 const CSS_PATHS = ['packages/components/dist/index.css', 'packages/statistics/dist/index.css'] as const;
 
 const COLORED = ['primary', 'danger', 'info', 'success', 'warning'] as const;
@@ -24,15 +20,6 @@ const SCHEMES = ['light', 'dark'] as const;
 type Scheme = (typeof SCHEMES)[number];
 type Rgba = readonly [number, number, number, number];
 
-// ---------------------------------------------------------------------------
-// Parsing
-// ---------------------------------------------------------------------------
-
-/**
- * Reads the custom properties out of the first `:root` block. Splits on the first colon
- * only, because a value carries nested parentheses and commas, and finds the end by
- * matching braces, because `@layer flux-base` wraps everything.
- */
 function readTokens(css: string, path: string): Map<string, string> {
     const start = css.indexOf(':root {');
 
@@ -68,7 +55,7 @@ function readTokens(css: string, path: string): Map<string, string> {
         const colon = trimmed.indexOf(':');
         const name = trimmed.slice(0, colon).trim();
 
-        // CSS silently resolves a token declared twice to the last one.
+        // CSS uses the last declaration of a token and gives no warning.
         if (tokens.has(name)) {
             throw new Error(`${name} is declared twice in the :root block`);
         }
@@ -79,10 +66,6 @@ function readTokens(css: string, path: string): Map<string, string> {
     return tokens;
 }
 
-/**
- * Every bundle's tokens in one map. A name arriving twice is refused rather than merged:
- * whichever bundle a page loads last would win, and nothing here knows that order.
- */
 function readAllTokens(): Map<string, string> {
     const tokens = new Map<string, string>();
 
@@ -190,14 +173,9 @@ function resolve(value: string, scheme: Scheme, tokens: Map<string, string>, see
     throw new Error(`could not resolve "${value}"`);
 }
 
-// ---------------------------------------------------------------------------
-// Color
-// ---------------------------------------------------------------------------
-
 /**
- * Refuses what `Number` cannot read instead of handing NaN on: every comparison here is
- * `false` for NaN, so an unreadable value would pass every check by being unreadable.
- * `oklch(99% 0 0)` and `oklch(.99 none 0)` are legal CSS and used to slip through.
+ * Throws on a value that `Number` cannot read, such as `99%` or `none`.
+ * Every comparison with NaN is false, so such a value would pass every check.
  */
 function readNumber(input: string, label: string): number {
     const value = input.trim() === '' ? Number.NaN : Number(input);
@@ -216,8 +194,6 @@ function parseColor(input: string): Rgba {
         return [0, 0, 0, 0];
     }
 
-    // Everything below works in linear sRGB and a hex is gamma encoded, so it has to be
-    // decoded on the way in.
     if (value.startsWith('#')) {
         const hex = value.slice(1);
 
@@ -237,8 +213,8 @@ function parseColor(input: string): Rgba {
 
     const oklch = findCall(value, 'oklch');
 
-    // The call has to be the whole value: `color-mix(in srgb, oklch(...) 15%, transparent)`
-    // would otherwise read back as the opaque color it mixes from.
+    // The call has to be the whole value. Without this check, `color-mix(in srgb, oklch(...) 15%, transparent)`
+    // would read as the opaque color in it.
     if (oklch === null || oklch.start !== 0 || oklch.end !== value.length) {
         throw new Error(`unsupported color "${input}"`);
     }
@@ -263,11 +239,7 @@ function parseAbsolute(args: string): Rgba {
     return toRgba(lightness, chroma, hue, alphaPart);
 }
 
-/**
- * `oklch(from <color> <l> <c> <h> [/ <a>])`. A dark neutral keeps its solved lightness
- * while taking hue and chroma off the stop it is anchored to, which is what lets a palette
- * override reshade a theme with no stops to land on.
- */
+/** Parses `oklch(from <color> <l> <c> <h> [/ <a>])`. */
 function parseRelative(args: string): Rgba {
     const rest = args.trimStart().slice('from '.length);
     const originEnd = findColorEnd(rest);
@@ -284,10 +256,7 @@ function parseRelative(args: string): Rgba {
     return toRgba(lightness, chroma, hue, alphaPart);
 }
 
-/**
- * Channels are one of: a literal, the passthrough keyword `l` / `c` / `h`, or
- * `calc(<keyword> * <factor>)`. That is the entire grammar the token layer emits.
- */
+/** The tokens only use a number, the keyword `l`, `c` or `h`, or `calc(<keyword> * <factor>)`. */
 function evaluateChannel(channel: string, origin: readonly [number, number, number], index: number): number {
     const keyword = ['l', 'c', 'h'][index];
     const trimmed = channel.trim();
@@ -354,8 +323,8 @@ function parseAlpha(input: string): number {
 }
 
 /**
- * OKLCH -> OKLab -> LMS -> linear sRGB, then clipped per channel. Not what CSS Color 4
- * specifies, which reduces chroma instead, but what all three engines actually paint.
+ * Clips per channel, because that is what all three browser engines paint.
+ * CSS Color 4 specifies a chroma reduction instead.
  */
 function oklchToLinearSrgb(lightness: number, chroma: number, hue: number): [number, number, number] {
     return clipAll(oklchToUnbounded(lightness, chroma, hue));
@@ -411,13 +380,8 @@ function oklchOf(color: Rgba): readonly [number, number, number] {
     return [lightness, Math.hypot(labA, labB), ((Math.atan2(labB, labA) * 180) / Math.PI + 360) % 360];
 }
 
-/**
- * Composites a possibly translucent color over an opaque backdrop: a token like
- * `--ink-hover` has no contrast until it sits on something. The blend happens on the gamma
- * encoded values, because that is where a browser does it.
- */
+/** Blends the gamma encoded values, because a browser does that too. */
 function over(foreground: Rgba, background: Rgba): Rgba {
-    // A translucent backdrop has to be painted onto something opaque first.
     if (background[3] !== 1) {
         throw new Error(`cannot measure against a translucent backdrop (alpha ${background[3]})`);
     }
@@ -440,20 +404,11 @@ function luminance([red, green, blue]: Rgba): number {
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-/**
- * OKLab lightness. A contrast ratio answers "can this be read"; an interaction state is
- * noticed rather than read, and at the dark end a ratio exaggerates what the eye barely
- * registers.
- */
 function lightness(color: Rgba): number {
     return oklab(color)[0];
 }
 
-/**
- * How far apart two colors are, as a distance in OKLab rather than along one axis. The
- * measure for a fill against its ground: those separate on hue as much as on brightness,
- * and a luminance ratio is blind to hue.
- */
+/** The distance in OKLab, for colors that differ in hue. A luminance ratio does not measure hue. */
 function distance(first: Rgba, second: Rgba): number {
     const [firstL, firstA, firstB] = oklab(first);
     const [secondL, secondA, secondB] = oklab(second);
@@ -468,15 +423,7 @@ function contrast(foreground: Rgba, background: Rgba): number {
     return (Math.max(composited, base) + 0.05) / (Math.min(composited, base) + 0.05);
 }
 
-// ---------------------------------------------------------------------------
-// Reading the tokens
-// ---------------------------------------------------------------------------
-
-/**
- * The layers under a color, painted bottom up; an opaque token is a stack of one. This is
- * what keeps a translucent token like `--surface-inverse` honest: reading it as opaque
- * flatters whatever sits on top of it.
- */
+/** Token names from the bottom layer up. The bottom one has to be opaque. */
 type Stack = readonly string[];
 
 function loadColors(): (token: string, scheme: Scheme) => Rgba {
@@ -518,8 +465,6 @@ type Gate = {
     readonly fail: (scheme: Scheme, message: string) => void;
 };
 
-// --- Contrast: what has to be readable --------------------------------------
-
 type Check = {
     readonly label: string;
     readonly foreground: string;
@@ -551,18 +496,13 @@ function buildChecks(): Check[] {
         add(`surface-stroke on ${elevation}`, '--surface-stroke', [elevation], 1.1);
         add(`surface-stroke-hover on ${elevation}`, '--surface-stroke-hover', [elevation], 1.1);
 
-        // The inverse surface is translucent and floats over anything, so its text is
-        // measured over every level rather than over the token alone.
         for (const foreground of ['--foreground-inverse-prominent', '--foreground-inverse', '--foreground-inverse-secondary']) {
             add(`${foreground.slice(2)} on surface-inverse over ${elevation}`, foreground, [elevation, '--surface-inverse'], 4.5);
         }
 
-        // Selected text is still text.
         add(`foreground on selection over ${elevation}`, '--foreground', [elevation, '--selection'], 4.5);
     }
 
-    // The translucent hairline the elevation mixin draws. A border paints over the
-    // element's own background, so the ground is the level itself.
     for (const level of ['--surface-sunken', '--surface', '--surface-raised']) {
         add(`surface-stroke-out around ${level}`, '--surface-stroke-out', [level], 1.1);
         add(`surface-stroke-out-hover around ${level}`, '--surface-stroke-out-hover', [level], 1.1);
@@ -592,13 +532,6 @@ function checkContrast(gate: Gate): void {
     }
 }
 
-// --- Separation: what must not read as one surface --------------------------
-
-// The pairs say "these are apart", not "this one is darker": `--surface-sunken` moves
-// down from the card in light and up from it in dark, and a ratio has no direction.
-//
-// It is checked against `--surface-raised` as well because in dark it sits between the
-// two: a table head and a menu floating over it must not land on the same color.
 const SEPARATION: readonly (readonly [string, string])[] = [
     ['--surface-sunken', '--surface'],
     ['--surface-sunken', '--surface-raised'],
@@ -607,9 +540,7 @@ const SEPARATION: readonly (readonly [string, string])[] = [
     ['--surface-canvas', '--surface']
 ];
 
-// Dark carries elevation in the lightness of the layer, so a raised layer has to be apart
-// from the one under it. Light keeps them white and lets the shadow work, so both pairs
-// only hold in dark.
+// Only in dark. Light keeps these layers white and separates them with a shadow.
 const DARK_SEPARATION: readonly (readonly [string, string])[] = [
     ['--surface-sunken', '--background'],
     ['--surface-raised', '--surface']
@@ -644,27 +575,18 @@ function checkSeparation(gate: Gate): void {
     }
 }
 
-// --- Steps: what has to be noticed ------------------------------------------
-
-/**
- * A step in OKLab lightness. `direction` is for the tokens whose contract is which way
- * they move, not how far: a shimmer is lighter than what it sweeps across, a scrim is
- * darker.
- */
 type Step = Apart & {
     readonly direction?: 'lighter' | 'darker';
 };
 
-// The step at which a change of state reads at all, set just under the tightest pair the
-// library ships: `--surface-stroke-muted` against `--surface-hover` in dark.
+// Just under the smallest step in the library, `--surface-stroke-muted` against `--surface-hover` in dark.
 const STATE_FLOOR = 0.018;
 
 function buildSteps(): Step[] {
     const steps: Step[] = [];
     const add = (label: string, from: Stack, to: Stack, floor: number, direction?: 'lighter' | 'darker') => steps.push({label, from, to, floor, direction});
 
-    // The opaque pair only claims to work against `--surface`, which is why the ink pair
-    // exists. That one has to hold everywhere, so it is measured on all three.
+    // The opaque states are only for use on `--surface`. The ink states have to work on all three grounds.
     for (const state of ['--surface-hover', '--surface-active', '--surface-disabled']) {
         add(`${state} on --surface`, ['--surface'], ['--surface', state], STATE_FLOOR);
     }
@@ -675,8 +597,7 @@ function buildSteps(): Step[] {
         }
     }
 
-    // The muted stroke has to survive the row under it changing state. `--surface-active`
-    // is left out on purpose: no component draws a muted stroke on a pressed fill.
+    // Leaves out `--surface-active`, because no component draws a muted stroke on a pressed fill.
     for (const ground of ['--surface', '--surface-raised', '--surface-sunken', '--surface-hover']) {
         add(`surface-stroke-muted against ${ground}`, [ground], ['--surface-stroke-muted'], STATE_FLOOR);
     }
@@ -686,15 +607,12 @@ function buildSteps(): Step[] {
 
     for (const intent of INTENTS) {
         add(`${intent}: soft to soft-hover`, [`--${intent}-soft`], [`--${intent}-soft-hover`], STATE_FLOOR);
-
-        // Pressing happens while hovering, so the step that has to read is hover to active.
         add(`${intent}: solid to solid-hover`, [`--${intent}-solid`], [`--${intent}-solid-hover`], STATE_FLOOR);
         add(`${intent}: solid-hover to solid-active`, [`--${intent}-solid-hover`], [`--${intent}-solid-active`], STATE_FLOOR);
     }
 
     add('selection against surface', ['--surface'], ['--surface', '--selection'], STATE_FLOOR);
 
-    // A scrim darkens what is behind it, and the two of them are a ladder.
     for (const ground of ['--surface', '--surface-canvas']) {
         for (const overlay of ['--overlay-secondary', '--overlay']) {
             add(`${overlay} over ${ground}`, [ground], [ground, overlay], STATE_FLOOR, 'darker');
@@ -703,9 +621,7 @@ function buildSteps(): Step[] {
 
     add('overlay is deeper than overlay-secondary', ['--surface', '--overlay-secondary'], ['--surface', '--overlay'], 0, 'darker');
 
-    // The skeleton sweep, over the one ground it has: `FluxSkeleton` fills itself with
-    // `--surface-sunken` and moves the shimmer across that. Its contract is a direction
-    // rather than a distance, and it is animated, so a small step still reads.
+    // No minimum step, because the shimmer of `FluxSkeleton` moves and a small step is visible then.
     add('shimmer over --surface-sunken', ['--surface-sunken'], ['--surface-sunken', '--shimmer'], 0, 'lighter');
 
     return steps;
@@ -734,25 +650,16 @@ function checkSteps(gate: Gate): void {
     }
 }
 
-// --- Distances: what has to separate, whichever axis carries it -------------
-
-// What "apart" means for a fill against the surface it lies on. Deliberately the same
-// number as the step above: both answer whether the eye registers a difference at all,
-// only along a different axis, so there is no reason for them to disagree.
 const TINT_FLOOR = STATE_FLOOR;
 
 function buildDistances(): Apart[] {
     const distances: Apart[] = [];
 
     for (const intent of INTENTS) {
-        // A badge or chip turns up inside a menu or modal as readily as on a card, so
-        // `--surface-raised` is a ground its fill has to separate from too.
         for (const ground of ['--surface', '--surface-raised']) {
             distances.push({label: `${intent}: soft against ${ground}`, from: [ground], to: [`--${intent}-soft`], floor: TINT_FLOOR});
         }
 
-        // Measured as a distance like the tint itself: a colored border mostly separates
-        // from its fill on hue.
         distances.push({label: `${intent}: border against soft`, from: [`--${intent}-soft`], to: [`--${intent}-border`], floor: TINT_FLOOR});
     }
 
@@ -780,20 +687,12 @@ function checkDistances(gate: Gate): void {
     }
 }
 
-// --- Muted: one weight shared by six intents --------------------------------
-
-// The weight is read off the colored solids at run time rather than written down here,
-// so reshading the palette moves the target with it.
-//
-// Half a step of the lightness ramp: inside it a neighboring stop is a matter of taste,
-// outside it the role has been pointed at the wrong idea.
+// Half a step of the lightness scale of the palette.
 const MUTED_BAND = 0.06;
 
 /**
- * The weight the muted role has to carry: how far the colored solids sit from `--surface`.
- * The median, because warning's ramp runs above the rest and drags a mean along with it.
- * Averaged over the middle pair on an even count, or a half index would read back
- * `undefined` and take every muted check with it, since `NaN > MUTED_BAND` is false.
+ * The median lightness distance between the colored solids and `--surface`.
+ * Not the mean, because the warning scale is lighter than the rest and would shift it.
  */
 function mutedWeight(gate: Gate, scheme: Scheme): number {
     const surface = lightness(gate.paint(['--surface'], scheme));
@@ -822,8 +721,6 @@ function checkMuted(gate: Gate): void {
     }
 }
 
-// --- Ramps: what has to keep its order --------------------------------------
-
 /** Tokens that have to keep their order on one ground, strongest first. */
 type Ramp = {
     readonly label: string;
@@ -831,8 +728,6 @@ type Ramp = {
     readonly tokens: readonly string[];
 };
 
-// Three ladders that carry meaning through their order. No threshold: the failure they
-// catch is two values swapped, or one edited until it overtakes its neighbor.
 const RAMPS: readonly Ramp[] = [
     {
         label: 'text ramp',
@@ -875,11 +770,8 @@ function checkRamps(gate: Gate): void {
     }
 }
 
-// --- Transparent pairs: what has to fade out on its own hue -----------------
-
-// A ring that fades in has to start on its own hue: `transparent` is black at zero alpha
-// and fades through gray, and deriving the pair with relative color syntax freezes the
-// theme.
+// A ring that fades in from `transparent` passes through gray, because `transparent` is black at zero alpha.
+// Relative color syntax cannot replace the pair, because the token would stay in one theme.
 const TRANSPARENT_PAIRS: readonly (readonly [string, string])[] = [
     ['--focus-ring-transparent', '--focus-ring']
 ];
@@ -903,35 +795,27 @@ function checkTransparent(gate: Gate): void {
     }
 }
 
-// --- Charts: the one set that hands its colors to a canvas ------------------
-
-// A chart draws inside a `FluxPane`, so the ground is `--surface` in both themes.
 const CHART_CATEGORICAL = Array.from({length: 8}, (_, index) => `--chart-${index + 1}`);
 const CHART_RAMP = Array.from({length: 4}, (_, index) => `--chart-ramp-${index + 1}`);
 const CHART_WIDE = Array.from({length: 17}, (_, index) => `--chart-colorful-${index + 1}`);
 
-// The graphical-object floor rather than the text one, because that is what these are.
 const CHART_FLOOR = 2.1;
 
-// What an area series paints under its line. The floor sits above the tint one so the
-// check can fail on its own.
+// The opacity of the fill under the line of an area series.
 const CHART_AREA_ALPHA = 0.25;
 const CHART_AREA_FLOOR = 0.08;
 
-// A distance rather than a ratio, because the wide set separates on hue alone. Per set,
-// because that set trades distance for count by design.
+// The wide set has more colors, so they are closer together by design.
 const CHART_APART = {categorical: 0.08, wide: 0.04} as const;
 
 function checkCharts(gate: Gate): void {
     for (const scheme of SCHEMES) {
         const surface = gate.paint(['--surface'], scheme);
 
-        // Painted rather than read raw: a token carrying its own alpha measures further
-        // from the ground the fainter it gets.
+        // Without the paint step, a translucent token would measure further from the ground as it gets fainter.
         const onSurface = (token: string) => gate.paint(['--surface', token], scheme);
 
-        // Keyed by name, not by color. Two chart tokens resolving to one color is the
-        // regression this set exists to catch, and a color keyed dedup would drop it.
+        // The key is the token name. A key on the color would skip the second of two tokens with the same color.
         const against = (label: string, token: string, target: number) => {
             if (!gate.once(`chart|${scheme}|${token}|${target}`)) {
                 return;
@@ -962,14 +846,10 @@ function checkCharts(gate: Gate): void {
             apart('chart-grid on surface', '--chart-grid', '--surface', TINT_FLOOR);
         }
 
-        // Nothing else measures these two against each other, and a candlestick that
-        // paints both the same reads as neither.
         if (gate.once(`chart-direction|${scheme}`)) {
             apart('chart-positive against chart-negative', '--chart-positive', '--chart-negative', CHART_APART.categorical);
         }
 
-        // A scale rather than a set: only the top has to carry, but every step has to
-        // move the same direction or a heatmap stops reading as an order.
         if (gate.once(`chart-ramp|${scheme}`)) {
             const ratios = CHART_RAMP.map(token => contrast(gate.colorOf(token, scheme), surface));
 
@@ -985,13 +865,10 @@ function checkCharts(gate: Gate): void {
                 gate.fail(scheme, `chart-ramp top — ${top.toFixed(2)}, needs ${CHART_FLOOR}`);
             }
 
-            // Deliberately faint, but a cell holding a value still has to differ from
-            // one holding none.
             apart('chart-ramp-1 on surface', CHART_RAMP[0], '--surface', TINT_FLOOR);
         }
 
-        // The largest thing a line chart paints, and the only part a ratio never sees.
-        // A translucent series fades twice, so its own alpha carries through.
+        // The fill multiplies its opacity with the alpha of the series color.
         for (const token of CHART_CATEGORICAL) {
             if (!gate.once(`chart-area|${scheme}|${token}`)) {
                 continue;
@@ -1006,7 +883,6 @@ function checkCharts(gate: Gate): void {
             }
         }
 
-        // Only the closest pair: every other one is further apart by definition.
         for (const [set, tokens, floor] of [['categorical', CHART_CATEGORICAL, CHART_APART.categorical], ['wide', CHART_WIDE, CHART_APART.wide]] as const) {
             if (!gate.once(`chart-apart|${scheme}|${set}`)) {
                 continue;
@@ -1029,10 +905,7 @@ function checkCharts(gate: Gate): void {
     }
 }
 
-// --- Anchors: what says the script itself is right --------------------------
-
-// The three numbers the proof of concept published. If the script cannot reproduce
-// these, the script is wrong, not the tokens.
+// Numbers published with the proof of concept. If these differ, the script is wrong and not the tokens.
 const ANCHORS: readonly (readonly [string, Scheme, string, string, number])[] = [
     ['primary button label, dark', 'dark', '--primary-on-solid', '--primary-solid', 5.61],
     ['focus ring, dark', 'dark', '--focus-ring', '--surface', 6.75],
@@ -1053,12 +926,7 @@ function checkAnchors(colorOf: (token: string, scheme: Scheme) => Rgba): string[
     return drift;
 }
 
-// `--surface-loader` is absent from everything above: it is `--surface` at .75 alpha over
-// `--surface`, so every measurement of it is zero by construction. What hides the content
-// under it is the `backdrop-filter` blur, which no color check can see.
-
-// ---------------------------------------------------------------------------
-
+// No check covers `--surface-loader`. It is `--surface` at .75 alpha over `--surface`, so it always measures zero.
 function main(): number {
     const colorOf = loadColors();
     const failures: string[] = [];
@@ -1069,9 +937,7 @@ function main(): number {
         colorOf,
         paint: (stack, scheme) => paintStack(colorOf, stack, scheme),
 
-        // In light several elevation tokens hold the same value, so a good part of the
-        // grid collapses onto identical pairs. Counted once per distinct pair and target,
-        // or the total would claim more than it measures.
+        // In light, several elevation tokens have the same value. This counts each distinct pair once.
         once: key => {
             if (seen.has(key)) {
                 return false;
@@ -1082,6 +948,7 @@ function main(): number {
 
             return true;
         },
+
         fail: (scheme, message) => failures.push(`${scheme.padEnd(5)} ${message}`)
     };
 

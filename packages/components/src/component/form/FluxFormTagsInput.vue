@@ -136,6 +136,7 @@
     }
 
     const isMaxReached = computed(() => max !== undefined && modelValue.value.length >= max);
+
     const filteredSuggestions = computed(() => {
         if (!suggestions) {
             return [];

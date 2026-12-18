@@ -56,7 +56,6 @@
 
     const separator = inject(FluxBreadcrumbSeparatorInjectionKey, ref<FluxIconName>('angle-right'));
 
-    // Only this subtree renders collapsed items, so the flag lives here — not on
-    // FluxBreadcrumb, whose provide would also reach the visible trail items.
+    // Not provided by FluxBreadcrumb, since that would also reach the visible trail items.
     provide(FluxBreadcrumbCollapsedInjectionKey, ref(true));
 </script>

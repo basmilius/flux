@@ -5,7 +5,6 @@
         tabindex="0"
         :aria-activedescendant="activeDescendant"
         @keydown="onKeyDown">
-
         <div
             v-for="(node, nodeIndex) in visibleNodes"
             ref="nodeElements"
@@ -25,13 +24,11 @@
             :aria-owns="ownedIds(node)"
             @click="onNodeClick(node)"
             @dblclick="onNodeDblClick(node)">
-
             <TreeNodeRenderer
                 :node="node"
                 :is-expanded="expandedIds.has(node.id)"
                 :level-colors="levelColors"
                 @expand-click="onExpandClick(node, $event)">
-
                 <template
                     v-if="slots.trailing"
                     #trailing="trailingProps">
@@ -85,8 +82,7 @@
 
     const visibleNodes = computed(() => flattenVisible(options, 0, unref(expandedIds)));
 
-    // Compare the seed by content: a re-render that hands over a new but equal options array must
-    // not wipe a manual expand or collapse.
+    // Compares content, so a new but equal options array keeps what the user expanded.
     watch(() => unref(expandedSeed).join(' '), () => {
         expandedIds.value = new Set(unref(expandedSeed));
     }, {immediate: true});
@@ -99,6 +95,7 @@
 
     const activeDescendant = computed(() => {
         const id = unref(highlightedId);
+
         return id !== null ? nodeId(id) : undefined;
     });
 
@@ -106,9 +103,6 @@
         return `${treeId}-node-${id}`;
     }
 
-    // Express the parent → child relationship for assistive tech. The flat DOM places expanded
-    // children as siblings, so aria-owns lists each expanded node's direct visible children by id —
-    // the spec-sanctioned way to convey tree grouping without nested role="group" wrappers.
     function ownedIds(node: FlatNode): string | undefined {
         if (!node.children?.length || !unref(expandedIds).has(node.id)) {
             return undefined;
@@ -117,7 +111,6 @@
         return node.children.map(child => nodeId(child.id)).join(' ');
     }
 
-    // Strip the flattening-only fields so consumers get their own option back.
     function toOption(node: FlatNode): FluxTreeViewOption {
         const {ancestorIds: _ancestorIds, depth: _depth, hasChildren: _hasChildren, isLast: _isLast, lineGuides: _lineGuides, ...option} = node;
 
@@ -129,7 +122,7 @@
             return;
         }
 
-        const index = unref(visibleNodes).findIndex(n => n.id === node.id);
+        const index = unref(visibleNodes).findIndex(visibleNode => visibleNode.id === node.id);
         highlightedIndex.value = index;
 
         emit('select', toOption(node));

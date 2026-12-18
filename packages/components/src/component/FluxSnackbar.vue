@@ -160,8 +160,8 @@
         id.value = addSnackbar(buildSpec());
     });
 
-    // The store is module state shared by every request on the server, so a declarative
-    // snackbar only joins it once it mounts in the browser.
+    // The store is module state that all requests on the server share.
+    // Register on mount, so a snackbar only enters the store in the browser.
     onMounted(() => {
         if (!isRendered) {
             id.value = addSnackbar(buildSpec());

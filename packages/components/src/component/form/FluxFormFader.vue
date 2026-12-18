@@ -132,8 +132,6 @@
 
     let dragStart = 0;
 
-    // `animated` eases toward the committed value so the fill and the value
-    // read glide together on a snap; a live scrub feeds it instantly.
     const animated = ref(unref(modelValue));
     const animator = createFaderAnimator(animated);
 
@@ -185,13 +183,12 @@
         ? {bottom: unref(barLeft)}
         : {left: unref(barLeft)});
 
-    // Bar center along the track for the dodge test, in the axis `isDodging`
-    // expects (px from left when horizontal, px from top when vertical).
     const barCenter = computed(() => {
         const edge = faderClampPark(faderFillEdgePx(unref(percentage) * 100, unref(trackLength)) - FADER_BAR_INSET, unref(trackLength));
 
         return direction === 'vertical' ? unref(trackLength) - edge : edge;
     });
+
     const barState = computed(() => faderBarStateClass(isDodging(unref(barCenter)), unref(isDragging), unref(focusVisible)));
 
     const ticks = computed(() => {
@@ -210,8 +207,6 @@
 
         const marks = [];
 
-        // Walk the real step values between min and max, so a non-divisible
-        // range still places its detents at their true positions.
         for (let index = 1; ; ++index) {
             const value = min + index * step;
 
@@ -229,11 +224,9 @@
                 visibility = Math.abs(percent - unref(percentage) * 100) < 0.001 ? 0 : 1;
             } else {
                 const markPx = (percent / 100) * length;
-                // The mark's px is measured from the fill's start (bottom when
-                // vertical); `isDodging` reads from the top there, so flip it.
                 const dodgePx = vertical ? length - markPx : markPx;
+
                 filledOpacity = Math.min(1, Math.max(0, (fillEdge - markPx) / 8));
-                // Hide marks that sit under the bar or under the label/value text.
                 visibility = isDodging(dodgePx) ? 0 : Math.min(1, Math.max(0, (Math.abs(markPx - center) - 10) / 6));
             }
 
@@ -366,7 +359,6 @@
             isScrubbing.value = true;
         }
 
-        // Bottom is the minimum when vertical, so invert the fraction.
         const fraction = vertical
             ? 1 - (coord - start) / size
             : (coord - start) / size;

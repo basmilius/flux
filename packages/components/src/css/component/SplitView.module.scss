@@ -38,13 +38,11 @@
     .splitViewHandle {
         appearance: none;
         position: relative;
-
         display: block;
         touch-action: none;
         border: 0;
         margin: 0;
         padding: 0;
-
         background: transparent;
         cursor: col-resize;
 
@@ -59,7 +57,7 @@
             transition: background .15s var(--swift-out-curve);
         }
 
-        // The bar is the focus indicator, since the handle drops its own outline below.
+        // The bar is the focus indicator, because the handle removes its own outline below.
         &:focus-visible::before {
             background: var(--focus-ring);
         }

@@ -21,6 +21,7 @@ export default function <T>(
     watch(localValue, value => {
         if (isExternalUpdate) {
             isExternalUpdate = false;
+
             return;
         }
 

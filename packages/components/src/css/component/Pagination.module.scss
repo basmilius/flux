@@ -48,13 +48,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
         height: 30px;
         min-width: 30px;
         padding: 0 6px;
-
         color: var(--foreground-secondary);
-
         pointer-events: none;
         user-select: none;
     }

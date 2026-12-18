@@ -49,10 +49,10 @@
             const {scale} = getComputedStyle(element);
             const {top, left, width: originWidth, height: originHeight} = origin.getBoundingClientRect();
 
-            let s = Number(scale ?? 1);
-            s = isNaN(s) ? 1 : s;
-            height /= s;
-            width /= s;
+            let scaleFactor = Number(scale ?? 1);
+            scaleFactor = isNaN(scaleFactor) ? 1 : scaleFactor;
+            height /= scaleFactor;
+            width /= scaleFactor;
 
             if (direction === 'horizontal') {
                 position.value = calculateHorizontalPosition(top, left, width, height, originWidth, originHeight, margin, safeZone);

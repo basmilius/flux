@@ -255,7 +255,6 @@
         return style;
     });
 
-    // With sort options the active field decides the icon, as each can hold another kind of value.
     const activeDataType = computed(() => sortOptions?.find(option => option.value === sortField)?.dataType ?? dataType);
 
     const sortingIcon = computed((): FluxIconName => {

@@ -1,20 +1,18 @@
 /**
- * Fails on any reference to the palette scales this library used to ship. Those names are
- * gone, so `var(--gray-100)` resolves to nothing and paints as if the declaration were
- * absent, which fails quietly.
+ * Fails on any reference to the removed palette scales. A browser ignores a declaration
+ * with `var(--gray-100)` and gives no error.
  *
  *   bun scripts/check-palette-refs.ts
  */
 
-import {readdirSync, readFileSync, statSync} from 'node:fs';
-import {join, relative} from 'node:path';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
 const ROOTS = ['packages', 'docs'];
 const EXTENSIONS = ['.scss', '.css', '.ts', '.tsx', '.js', '.vue', '.md'];
-
 const SKIP_DIRECTORIES = ['node_modules', 'dist', '.vitepress/cache', '.vitepress/dist', '.git'];
 
-// Matched as whole path segments: a substring test would also skip `distance.ts`.
+// Compares whole path segments, because a substring test would also skip `distance.ts`.
 function isSkipped(path: string): boolean {
     return SKIP_DIRECTORIES.some(skip => path === skip || path.startsWith(`${skip}/`) || path.includes(`/${skip}/`) || path.endsWith(`/${skip}`));
 }
@@ -31,7 +29,6 @@ const PATTERNS: readonly RegExp[] = [
     new RegExp(`var\\(\\s*--\\$\\{[^}]+\\}-(?:${STOPS})\\b`, 'g')
 ];
 
-// Every budget is zero, so this reads as a hard gate.
 const BUDGET: Record<string, number> = {
     'packages/ai': 0,
     'packages/components': 0,
@@ -40,8 +37,8 @@ const BUDGET: Record<string, number> = {
     'packages/visuals': 0,
     'packages/application': 0,
     docs: 0,
-    // Anything the buckets above do not name, or a hit in `packages/types` lands in a
-    // bucket with no budget and passes.
+
+    // Without this bucket, a hit in a path that is not listed above, such as `packages/types`, would pass.
     other: 0
 };
 

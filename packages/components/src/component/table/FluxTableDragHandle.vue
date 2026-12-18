@@ -43,8 +43,6 @@
         readonly rows?: number;
     }>();
 
-    // A row that cannot move keeps the room of the grip, so the content after it
-    // lines up with the rows that can.
     const {grabbedRowId, hasDragRows, onHandleDragEnd, onHandleDragStart, onHandleKeyDown} = useTableInjection();
     const {dragId} = inject(FluxTableRowInjectionKey, {dragId: ref(undefined)});
 

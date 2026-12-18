@@ -61,6 +61,7 @@ function ensureLiveRegion(): HTMLElement {
     region.style.cssText = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0';
     document.body.appendChild(region);
     liveRegion = region;
+
     return region;
 }
 
@@ -72,15 +73,15 @@ export function defaultAnnounce(message: string): void {
     }
 
     region.textContent = '';
+
     requestAnimationFrame(() => {
         region.textContent = message;
     });
 }
 
 /**
- * Generic keyboard-grab state machine. Maps Space/Enter/Escape/Arrow keys
- * onto grab/commit/cancel/move callbacks. The actual movement logic is
- * delegated to `onMove` since it depends on the host component's topology.
+ * Moves an item with the keyboard. Space and Enter grab and drop it, Escape cancels, and the arrow keys
+ * call `onMove`, where the component does the move itself.
  */
 export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TPos>): UseKeyboardGrabReturn {
     const origin = ref<TPos | null>(null);
@@ -147,10 +148,8 @@ export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TP
                 announce('movedRight');
                 break;
 
-            // The grabbed state is owned by the shared `grabbedId` ref (already checked
-            // above); `origin` is instance-local and is lost when the host component
-            // remounts mid-grab (e.g. a calendar item that moved to another cell), so it
-            // must not gate the commit/cancel — it's passed along as best-effort data.
+            // `origin` is null when the component remounted during the grab, as a calendar item does
+            // when it moves to another cell. Commit and cancel still have to run then.
             case ' ':
             case 'Enter': {
                 evt.preventDefault();

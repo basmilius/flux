@@ -2,21 +2,8 @@ import type { FluxFlowBounds, FluxFlowLabelPlacement, FluxFlowNodeRecord, FluxFl
 import { isVerticalSide } from './geometry';
 import { type FluxFlowPath, labelPoint, offsetPoint, roundedPath, unitVector } from './path';
 
-/**
- * Obstacle-aware connector routing: it keeps an orthogonal line clear of the
- * cards it would otherwise cross. It leans on the manual `waypoints` prop for
- * the cases it cannot solve cleanly, and the connectors draw under the cards
- * regardless, so a route that still clips one tucks away behind it.
- */
-
-// How far a routed line stands off a card it passes, on top of the gap the
-// endpoint already keeps.
 const OBSTACLE_MARGIN = 12;
 
-/**
- * The cards a connector between `fromId` and `toId` should keep clear of: every
- * other node, grown by `margin` so the line does not graze a corner.
- */
 export function collectObstacles(nodes: Iterable<FluxFlowNodeRecord>, fromId: string, toId: string, margin: number = OBSTACLE_MARGIN): FluxFlowBounds[] {
     const obstacles: FluxFlowBounds[] = [];
 
@@ -38,12 +25,6 @@ export function collectObstacles(nodes: Iterable<FluxFlowNodeRecord>, fromId: st
     return obstacles;
 }
 
-/**
- * The orthogonal channel a smoothstep would draw, with the rail it turns on slid
- * to whichever position keeps all three legs clear of the cards. It handles the
- * common case of a card sitting in one channel; a route it cannot untangle is
- * still drawn under the cards, and the author can fall back to manual waypoints.
- */
 export function routeAvoid(from: FluxFlowPosition, fromSide: FluxFlowSide, to: FluxFlowPosition, toSide: FluxFlowSide, obstacles: readonly FluxFlowBounds[], placement: FluxFlowLabelPlacement = 'center', offset: number = 15, radius: number = 15): FluxFlowPath {
     const fromStub = offsetPoint(from, fromSide, offset);
     const toStub = offsetPoint(to, toSide, offset);
@@ -70,11 +51,6 @@ function toPath(points: readonly FluxFlowPosition[], radius: number, placement: 
     };
 }
 
-/**
- * The two turning points of a channel route, on the axis the two stubs face.
- * When the stubs line up there is no rail to slide, so the run steps sideways
- * around any card blocking the straight shot instead.
- */
 function channel(from: FluxFlowPosition, to: FluxFlowPosition, obstacles: readonly FluxFlowBounds[], orientation: 'vertical' | 'horizontal'): FluxFlowPosition[] {
     const vertical = orientation === 'vertical';
     const alongFrom = vertical ? from.x : from.y;
@@ -82,8 +58,6 @@ function channel(from: FluxFlowPosition, to: FluxFlowPosition, obstacles: readon
     const acrossFrom = vertical ? from.y : from.x;
     const acrossTo = vertical ? to.y : to.x;
 
-    // Stubs aligned on the travel axis: the rail collapses onto a straight run,
-    // so escape to the side of whatever blocks it rather than slide the rail.
     if (Math.abs(alongFrom - alongTo) < 1) {
         const blocking = obstacles.filter(obstacle => segmentIntersectsRect(from, to, obstacle));
 
@@ -106,11 +80,6 @@ function channel(from: FluxFlowPosition, to: FluxFlowPosition, obstacles: readon
         : [{x: rail, y: from.y}, {x: rail, y: to.y}];
 }
 
-/**
- * The rail position closest to the middle that keeps the three legs of a channel
- * route clear, trying the far edge of each obstacle before giving up on the
- * middle.
- */
 function clearRail(preferred: number, obstacles: readonly FluxFlowBounds[], from: FluxFlowPosition, to: FluxFlowPosition, vertical: boolean): number {
     const isClear = (rail: number): boolean => {
         const [a, b] = vertical
@@ -140,9 +109,6 @@ function clearRail(preferred: number, obstacles: readonly FluxFlowBounds[], from
     return preferred;
 }
 
-/**
- * The nearer side to pass a bundle of blocking cards on, one margin clear of it.
- */
 function escape(along: number, blocking: readonly FluxFlowBounds[], vertical: boolean): number {
     const near = Math.min(...blocking.map(obstacle => vertical ? obstacle.minX : obstacle.minY)) - OBSTACLE_MARGIN;
     const far = Math.max(...blocking.map(obstacle => vertical ? obstacle.maxX : obstacle.maxY)) + OBSTACLE_MARGIN;
@@ -150,19 +116,11 @@ function escape(along: number, blocking: readonly FluxFlowBounds[], vertical: bo
     return along - near <= far - along ? near : far;
 }
 
-/**
- * The single corner an L-route turns, for a connector leaving on one axis and
- * arriving on the other.
- */
 function elbow(from: FluxFlowPosition, to: FluxFlowPosition, fromVertical: boolean): FluxFlowPosition[] {
     return [fromVertical ? {x: from.x, y: to.y} : {x: to.x, y: from.y}];
 }
 
-/**
- * Whether the segment `a`-`b` passes through the rectangle, by Liang-Barsky
- * clipping: the run is kept where it stays inside every edge's slab, and a slab
- * that clips it away entirely means it misses.
- */
+// Liang-Barsky line clipping.
 function segmentIntersectsRect(a: FluxFlowPosition, b: FluxFlowPosition, rect: FluxFlowBounds): boolean {
     if (rect.maxX <= rect.minX || rect.maxY <= rect.minY) {
         return false;
@@ -170,6 +128,7 @@ function segmentIntersectsRect(a: FluxFlowPosition, b: FluxFlowPosition, rect: F
 
     const dx = b.x - a.x;
     const dy = b.y - a.y;
+
     const limits = [
         [-dx, a.x - rect.minX],
         [dx, rect.maxX - a.x],

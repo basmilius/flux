@@ -13,24 +13,24 @@
 
         <template v-if="!isCompact">
             <template
-                v-for="(p, index) of visiblePages"
+                v-for="(visiblePage, index) of visiblePages"
                 :key="index">
                 <span
-                    v-if="p === 'dots'"
+                    v-if="visiblePage === 'dots'"
                     :class="$style.paginationDots"
                     aria-hidden="true">…</span>
 
                 <FluxPaginationButton
-                    v-else-if="p === page"
+                    v-else-if="visiblePage === page"
                     is-current
-                    :label="`${p}`"
+                    :label="`${visiblePage}`"
                     aria-current="page"/>
 
                 <FluxPaginationButton
                     v-else
-                    :aria-label="translate('flux.goToPage', {page: p})"
-                    :label="`${p}`"
-                    @click="navigate(p)"/>
+                    :aria-label="translate('flux.goToPage', {page: visiblePage})"
+                    :label="`${visiblePage}`"
+                    @click="navigate(visiblePage)"/>
             </template>
         </template>
 

@@ -21,28 +21,16 @@ type MeasuredNode = {
 };
 
 /**
- * Draws the guide lines for every tree cell inside a table as a single SVG path.
- * Tree cells register their branch element and level; the path is (re)measured
- * from the cells that are actually rendered, so collapsing a branch — rendering
- * fewer cells — keeps the lines correct on its own. Because the geometry is
- * measured, the connectors can bend into their marker with a real rounded corner.
- *
- * Measuring is the expensive half: it reads the layout of every registered cell.
- * Every trigger therefore runs through one animation-frame debounce, so a table
- * mounting a thousand rows measures once instead of once per mount or resize.
+ * Draws the guide lines of every tree cell in a table as a single SVG path. Measuring reads the layout of every
+ * registered cell, so all triggers share one animation frame debounce.
  */
 export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
-    // A plain Set: the registrations are only ever read from `measure`, which is
-    // driven by explicit calls rather than by an effect. A reactive proxy would
-    // only tax the mount, where every tree cell adds one entry.
+    // No effect reads this set, so a reactive proxy would only slow down the mount.
     const registrations = new Set<TreeNodeRegistration>();
     const treeLines = ref('');
 
     let measured: MeasuredNode[] = [];
 
-    // Nothing about the path changes unless a cell moved, resized or (un)registered.
-    // Bailing out here keeps a resize that only nudged the row group from rebuilding
-    // a path string that runs into the tens of thousands of characters.
     function isUnchanged(nodes: MeasuredNode[]): boolean {
         if (nodes.length !== measured.length) {
             return false;
@@ -66,11 +54,11 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
         if (!root || registrations.size === 0) {
             measured = [];
             treeLines.value = '';
+
             return;
         }
 
-        // A hidden table has no layout to read. Keep the previous path so the lines
-        // are already correct the moment it becomes visible again.
+        // A hidden table has no layout to read, so it keeps the previous path.
         if (root.offsetParent === null || root.offsetHeight === 0) {
             return;
         }
@@ -109,9 +97,8 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
 
     let observer: ResizeObserver | null = null;
 
-    // Reordering rows moves cells without resizing the row group, so the
-    // resize observer alone would leave the lines where the rows used to be. The
-    // rows of a FluxTableGroup sit one level deeper, hence the subtree.
+    // Reordering rows does not resize the row group, so the resize observer misses it. The rows of a
+    // FluxTableGroup sit one level deeper, which is why this observes the subtree.
     let mutationObserver: MutationObserver | null = null;
 
     onMounted(() => {
@@ -155,13 +142,8 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
     return {measureTree: measure, registerTreeNode, treeLines};
 }
 
-// offsetTop/offsetLeft are relative to the offsetParent, which is normally the row
-// group itself. A pinned cell is sticky and therefore becomes the offsetParent of
-// its own branch, so walk up until the container is reached. Unlike
-// getBoundingClientRect() these ignore transforms — the path stays correct inside a
-// scale transition — and they report the layout position rather than the
-// sticky-shifted one, which is what the path, absolutely positioned in the row
-// group, is drawn against.
+// getBoundingClientRect() includes transforms and the sticky shift, while the path is drawn against the
+// layout position. A pinned cell is sticky and becomes the offsetParent of its own branch.
 function measureNode(registration: TreeNodeRegistration, root: HTMLElement): MeasuredNode | null {
     const element = registration.element.value;
 
@@ -195,10 +177,7 @@ function columnX(node: MeasuredNode, column: number): number {
     return node.x + column * TREE_STEP + TREE_STEP / 2;
 }
 
-// Walk bottom-up: at any index `open` still describes the nodes below it, which is
-// exactly what decides whether that node is the last of its siblings and which
-// ancestor branches still need a guide line. Segments come out bottom-up, which is
-// harmless — each one starts with its own move command.
+// Walks from the bottom up, so at any index `open` describes the nodes below it.
 function buildPath(nodes: MeasuredNode[]): string {
     const open: boolean[] = [];
     const segments: string[] = [];
@@ -219,16 +198,14 @@ function buildPath(nodes: MeasuredNode[]): string {
 
         if (level > 0) {
             const x = columnX(node, level - 1);
-            // Stop the connector a small gap short of the marker; the rounded
-            // stroke cap then gives the line end a soft finish next to the dot.
             const endX = columnX(node, level) - MARKER_RADIUS - MARKER_GAP;
+
             segments.push(`M${x} ${top}V${isLast ? centerY - CORNER_RADIUS : bottom}`);
             segments.push(`M${x} ${centerY - CORNER_RADIUS}Q${x} ${centerY} ${x + CORNER_RADIUS} ${centerY}H${endX}`);
         }
 
         if (hasChildren) {
             const x = columnX(node, level);
-            // Same gap below the marker before the line drops to its children.
             segments.push(`M${x} ${centerY + MARKER_RADIUS + MARKER_GAP}V${bottom}`);
         }
 

@@ -80,9 +80,7 @@
     const rootRef = useTemplateRef<HTMLFieldSetElement>('root');
     const fieldRefs = useTemplateRef<HTMLInputElement[]>('fields');
 
-    // The fields render from this buffer instead of from the model, so a cleared middle digit
-    // stays a gap instead of shifting the trailing digits to the left (which would corrupt the
-    // entered code). The model itself is a gapless string and cannot represent that gap.
+    // The model is a gapless string. Rendering from it would shift the trailing digits left when a middle one is cleared.
     const digits = ref<string[]>([]);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
@@ -182,6 +180,7 @@
                 if (evt.key.length === 1 && !/^[0-9]$/.test(evt.key)) {
                     evt.preventDefault();
                 }
+
                 break;
         }
     }

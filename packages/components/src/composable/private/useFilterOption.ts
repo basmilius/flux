@@ -47,7 +47,7 @@ export function useFilterOptionMulti(name: string): FilterOptionMulti {
         let values = Array.from(unref(currentValue));
 
         if (values.includes(value)) {
-            values = values.filter(v => v !== value);
+            values = values.filter(entry => entry !== value);
         } else {
             values.push(value);
         }

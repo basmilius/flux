@@ -1,6 +1,5 @@
-// Two things freeze a token to one theme: registering it through `@property` with
-// `syntax: '<color>'`, and relative color syntax over a token holding a `light-dark()`.
-// Over a palette stop that syntax is fine.
+// A token stays in one theme when `@property` registers it with `syntax: '<color>'`, or when relative
+// color syntax reads a token that holds a `light-dark()`. That syntax is safe over a palette stop.
 
 @use 'sass:math';
 @use 'palette';

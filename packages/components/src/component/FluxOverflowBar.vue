@@ -73,8 +73,8 @@
     const itemSizes = ref<number[]>([]);
     const visibleItems = ref(0);
 
-    const hiddenItems = computed(() => unref(items).slice(unref(visibleItems)));
     const items = computed(() => flattenVNodeTree(slots.default?.() ?? []));
+    const hiddenItems = computed(() => unref(items).slice(unref(visibleItems)));
 
     const reflow = animationFrameDebounce(() => {
         const bar = unref(barRef);
@@ -86,11 +86,11 @@
         }
 
         availableSize.value = direction === 'horizontal' ? bar.offsetWidth : bar.offsetHeight;
+
         itemSizes.value = Array.from(measurer.children)
             .filter(item => item instanceof HTMLElement)
             .map(item => {
                 const {display} = getComputedStyle(item);
-
                 const content = display === 'contents' ? item.firstElementChild : item;
 
                 if (!(content instanceof HTMLElement)) {
@@ -110,7 +110,7 @@
                 .map(item => getComputedStyle(item).display === 'contents' ? item.children[0] : item)
                 .filter(item => item instanceof HTMLElement)
                 .map(item => direction === 'horizontal' ? item.offsetWidth : item.offsetHeight)
-                .reduce((acc, curr, index) => acc + curr + (index === 0 ? 0 : gap), 0);
+                .reduce((total, itemSize, index) => total + itemSize + (index === 0 ? 0 : gap), 0);
         }
 
         for (let i = 0; i < itemSizes.value.length; i++) {
@@ -135,8 +135,7 @@
         const observer = new ResizeObserver(reflow);
         observer.observe(bar);
         observer.observe(measurer);
-        observer.observe(document.documentElement); // observe font-size changes.
-
+        observer.observe(document.documentElement);
         onCleanup(() => {
             observer.disconnect();
         });

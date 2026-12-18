@@ -13,7 +13,7 @@ $ladder-dark: (500, 400, 300);
 $soft-lightness: (.265, .305, .385);
 $soft-chroma: (.22, .3, .5);
 
-// Warning's ramp runs higher than the other five, the single cause of all three exceptions.
+// The warning scale is lighter than the other five, so it needs a darker stop.
 $text-stop-light: ('warning': 800);
 $muted-stop-light: ('warning': 700);
 $muted-stop-dark: ('warning': 600);

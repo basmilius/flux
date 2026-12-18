@@ -7,14 +7,14 @@ export type TeleportTarget = {
 };
 
 /**
- * Where a popup teleports: a host inside the open modal dialog around its anchor (a FluxFlyout),
- * or the body. A modal dialog makes everything outside it inert, so a popup opened from inside
- * one must become its descendant to receive clicks and focus. The target is resolved each time
- * the popup opens, and stays put while it closes so a leave transition is not moved.
+ * Returns a host inside the open modal dialog around the anchor (a FluxFlyout), or the body. A modal
+ * dialog makes everything outside it inert, so a popup opened from inside one must become its
+ * descendant to receive clicks and focus. The target only changes when the popup opens, so a
+ * leave transition is not moved.
  *
- * Bind both fields: `<Teleport :key="teleport.key" :to="teleport.to">`. Changing `to` on a
+ * Bind both fields, as in `<Teleport :key="teleport.key" :to="teleport.to">`. Changing `to` on a
  * mounted Teleport moves its end anchor in front of its content, after which Vue inserts and
- * removes nodes against the wrong anchor; a new key mounts a fresh Teleport instead.
+ * removes nodes against the wrong anchor. A new key mounts a fresh Teleport instead.
  */
 export default function useTeleportTarget(anchorRef: Readonly<Ref<ComponentPublicInstance | HTMLElement | null>>, isOpen: WatchSource<boolean>): Readonly<Ref<TeleportTarget>> {
     const target = shallowRef<TeleportTarget>({key: 0, to: 'body'});
@@ -35,7 +35,7 @@ export default function useTeleportTarget(anchorRef: Readonly<Ref<ComponentPubli
     return target;
 }
 
-// Teleporting into the dialog itself breaks Vue: a v-if among the dialog's own children takes a
+// Teleporting into the dialog itself breaks Vue. A v-if among the dialog's own children takes a
 // teleported node as its insert anchor, which is gone again once the popup unmounts in the same
 // patch. A host that is never removed keeps those anchors valid.
 function dialogHost(dialog: HTMLDialogElement): HTMLElement {

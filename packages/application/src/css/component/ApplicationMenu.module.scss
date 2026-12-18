@@ -220,7 +220,7 @@
 
     .applicationMenuContext {
         display: flex;
-        // Keep text wrapping stable while the menu rail animates its width.
+        // A fixed width, so the text does not rewrap while the menu animates its width.
         width: calc(var(--application-menu-width) - 1px);
         margin-top: -12px;
         margin-inline: -12px;

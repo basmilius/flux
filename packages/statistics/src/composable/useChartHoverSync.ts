@@ -29,6 +29,7 @@ export default function useChartHoverSync(
 
     const toItemIndex = (seriesIndex: number): number => {
         const mapped = legendContext.items.value.findIndex(item => item.seriesIndex === seriesIndex);
+
         return mapped !== -1 ? mapped : seriesIndex;
     };
 

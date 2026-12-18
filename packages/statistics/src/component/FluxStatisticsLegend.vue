@@ -44,9 +44,7 @@
     const slots = useSlots();
     const legendContext = inject(FluxStatisticsChartLegendInjectionKey, null);
 
-    // One tab stop for the whole legend; arrow keys move focus between items. Bidirectional handles
-    // every layout (detailed column, compact row/wrap/column) since it resolves the next item
-    // geometrically. Focusing an item drives the same hover sync as the mouse.
+    // Bidirectional finds the next item by its position on screen, so it works for every legend layout.
     useFocusZone(listRef, {direction: 'bidirectional'});
 
     provide(FluxStatisticsLegendVariantInjectionKey, toRef(() => variant));

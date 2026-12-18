@@ -20,9 +20,8 @@ export type TreeFlatNode<TOption extends TreeBaseOption = TreeBaseOption> = TOpt
 
 export const INITIAL_HIGHLIGHTED_INDEX = -1;
 
-// Guides cover the levels *above* a node's direct parent — the parent link itself is drawn by the
-// connector. Root children therefore get no guide, which keeps every connector elbow aligned with
-// its parent's marker instead of one indent step to the right.
+// The connector draws the link to the direct parent, so guides only cover the levels above it and root
+// children get none.
 function childGuides(depth: number, parentGuides: boolean[], isLast: boolean): boolean[] {
     return depth === 0 ? [] : [...parentGuides, !isLast];
 }
@@ -58,8 +57,7 @@ export function flattenAll<TOption extends TreeBaseOption>(
     ]);
 }
 
-// `depth` counts the levels that are visible without interaction: 1 = roots only, so every node
-// with children above `depth - 1` is expanded. `Infinity` expands the whole tree.
+// `depth` counts the levels that are visible without interaction. With 1 only the roots show.
 export function collectExpandedIds<TOption extends TreeBaseOption>(
     nodes: TOption[],
     depth: number,
@@ -89,10 +87,6 @@ function subtreeMatches(node: TreeBaseOption, query: string, matches: WeakMap<Tr
     return matched;
 }
 
-// Ancestor-preserving search: keep a node when it (or a descendant) matches, so a match and its
-// ancestors stay visible while the hierarchy is preserved. Non-matching branches are pruned, and a
-// match's subtree is shown expanded without touching the expand state. `hasChildren` reflects the
-// remaining visible children, so a matched leaf shows a dot rather than a stray chevron.
 export function flattenSearch<TOption extends TreeBaseOption>(
     nodes: TOption[],
     query: string,
@@ -118,6 +112,7 @@ function flattenMatchingNodes<TOption extends TreeBaseOption>(
         const children = node.children?.length
             ? flattenMatchingNodes(node.children as TOption[], query, matches, depth + 1, childGuides(depth, parentGuides, isLast), [...ancestorIds, node.id])
             : [];
+
         const flatNode = {...node, depth, isLast, hasChildren: children.length > 0, lineGuides: parentGuides, ancestorIds} as TreeFlatNode<TOption>;
 
         return [flatNode, ...children];
@@ -138,6 +133,7 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
     const highlightedIndex = ref(INITIAL_HIGHLIGHTED_INDEX);
     const highlightedId = computed(() => {
         const index = unref(highlightedIndex);
+
         return index >= 0 ? (unref(params.visibleNodes)[index]?.id ?? null) : null;
     });
 
@@ -176,6 +172,7 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
                 highlightedIndex.value = current === INITIAL_HIGHLIGHTED_INDEX
                     ? 0
                     : Math.min(nodes.length - 1, current + 1);
+
                 return true;
 
             case 'ArrowUp':
@@ -183,12 +180,15 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
                 highlightedIndex.value = current === INITIAL_HIGHLIGHTED_INDEX
                     ? nodes.length - 1
                     : Math.max(0, current - 1);
+
                 return true;
 
             case 'ArrowRight':
                 evt.preventDefault();
+
                 if (current >= 0) {
                     const node = nodes[current];
+
                     if (node.children?.length) {
                         if (!unref(params.expandedIds).has(node.id)) {
                             toggleExpand(node.id);
@@ -197,12 +197,15 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
                         }
                     }
                 }
+
                 return true;
 
             case 'ArrowLeft':
                 evt.preventDefault();
+
                 if (current >= 0) {
                     const node = nodes[current];
+
                     if (node.children?.length && unref(params.expandedIds).has(node.id)) {
                         toggleExpand(node.id);
                     } else if (node.depth > 0) {
@@ -214,28 +217,35 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
                         }
                     }
                 }
+
                 return true;
 
             case 'Enter':
             case ' ':
                 evt.preventDefault();
+
                 if (current >= 0 && nodes[current]) {
                     onActivate(nodes[current]);
                 }
+
                 return true;
 
             default:
                 if (evt.key.length === 1) {
                     const lowerKey = evt.key.toLowerCase();
-                    let matchIndex = nodes.findIndex((n, i) => i > current && n.label.toLowerCase().startsWith(lowerKey));
+                    let matchIndex = nodes.findIndex((node, i) => i > current && node.label.toLowerCase().startsWith(lowerKey));
+
                     if (matchIndex < 0) {
-                        matchIndex = nodes.findIndex(n => n.label.toLowerCase().startsWith(lowerKey));
+                        matchIndex = nodes.findIndex(node => node.label.toLowerCase().startsWith(lowerKey));
                     }
+
                     if (matchIndex >= 0) {
                         highlightedIndex.value = matchIndex;
+
                         return true;
                     }
                 }
+
                 return false;
         }
     }
@@ -248,9 +258,6 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
         nextTick(() => unref(params.nodeElementRefs)?.[index]?.scrollIntoView({block: 'nearest'}));
     });
 
-    // Keep the highlight pinned to the same node by identity. When the visible set changes (e.g. a
-    // node above the highlight collapses) the positional index would otherwise jump to an unrelated
-    // node, so we re-derive the index from the previously highlighted node's id.
     watch(params.visibleNodes, (nodes, previousNodes) => {
         const current = unref(highlightedIndex);
 
@@ -265,6 +272,7 @@ export function useTreeView<TNode extends TreeFlatNode>(params: {
 
             if (nextIndex >= 0) {
                 highlightedIndex.value = nextIndex;
+
                 return;
             }
         }

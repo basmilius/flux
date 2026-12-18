@@ -14,6 +14,7 @@
             v-if="isTicksVisible"
             :lower="min"
             :upper="max"/>
+
         <slot/>
     </div>
 </template>
@@ -108,7 +109,6 @@
         const coord = vertical ? evt.clientY : evt.clientX;
         const start = vertical ? rect.top : rect.left;
 
-        // Bottom is the minimum when vertical, so invert: dragging up raises the value.
         const fraction = vertical
             ? 1 - (coord - start) / size
             : (coord - start) / size;

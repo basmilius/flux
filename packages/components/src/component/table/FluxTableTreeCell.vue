@@ -85,9 +85,6 @@
         ...(isFluxColor(color) ? {} : {'--tree-marker-color': color})
     }));
 
-    // Register the branch so the table can measure it and draw this node's guide
-    // lines. Expansion state stays with the consuming application, which decides
-    // which rows are rendered.
     const cleanup = registerTreeNode(branch, toRef(() => level));
     onUnmounted(cleanup);
 </script>

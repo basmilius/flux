@@ -1,8 +1,8 @@
 import { animationFrameDebounce } from '@basmilius/utils';
 import { onScopeDispose, ref, type Ref } from 'vue';
 
-// Case-insensitive: a custom property keeps the token stream exactly as it was
-// authored, so `getComputedStyle` can hand back `LIGHT-DARK(a, b)`.
+// These patterns ignore case, because a custom property keeps its value as the author wrote it.
+// `getComputedStyle` can return `LIGHT-DARK(a, b)`.
 const LIGHT_DARK_PATTERN = /light-dark\(/gi;
 const VAR_PATTERN = /var\(/gi;
 const RESOLVABLE_PATTERN = /(?:var|light-dark)\(/i;
@@ -28,12 +28,11 @@ function subscribe(): void {
         themeVersion.value++;
     });
 
-    // A pane can carry `[dark]` inside a light page, so the whole subtree is watched
-    // rather than the root alone.
+    // A pane can have `[dark]` inside a light page, so this observes the whole subtree.
     const observer = new MutationObserver(bump);
     observer.observe(document.documentElement, {attributes: true, attributeFilter: ['dark', 'light'], subtree: true});
 
-    // An app on `color-scheme: light dark` follows the OS, and that flip changes no attribute.
+    // An app on `color-scheme: light dark` follows the OS. That switch changes no attribute.
     const query = typeof window !== 'undefined'
         ? window.matchMedia('(prefers-color-scheme: dark)')
         : null;
@@ -57,8 +56,8 @@ function unsubscribe(): void {
     teardown = null;
 }
 
-// Refcounted rather than subscribed once per module: a hot reload replaces the module
-// and the old instance would keep observing for components that have moved on.
+// The last subscriber disconnects the observer. With one subscription per module,
+// the old module would keep observing after a hot reload.
 export function useCssVarVersion(): Ref<number> {
     subscribe();
     onScopeDispose(unsubscribe, true);
@@ -66,8 +65,6 @@ export function useCssVarVersion(): Ref<number> {
     return themeVersion;
 }
 
-// Splits the arguments of the call whose `(` sits at `open`, leaving nested calls alone.
-// Null when the call is never closed; the slices are raw, so a comma join is lossless.
 function readArguments(input: string, open: number): { args: string[]; end: number } | null {
     const args: string[] = [];
     let depth = 0;
@@ -95,8 +92,6 @@ function readArguments(input: string, open: number): { args: string[]; end: numb
     return null;
 }
 
-// Rewrites every call the pattern matches, outermost first. `replace` hands back the
-// text to put in its place, or null to stop and leave the rest of the input alone.
 function replaceCalls(input: string, pattern: RegExp, replace: (args: string[], original: string) => string | null): string {
     let output = '';
     let cursor = 0;
@@ -124,8 +119,8 @@ function replaceCalls(input: string, pattern: RegExp, replace: (args: string[], 
     return output + input.slice(cursor);
 }
 
-// A fallback can hold a call of its own, so `var(--x, oklch(.5 .1 200))` has to come back
-// as the whole `oklch()`. That is why this walks the string instead of matching a pattern.
+// A fallback can contain another call, as in `var(--x, oklch(.5 .1 200))`.
+// A single regular expression cannot match the nested parentheses.
 function resolveVars(input: string, style: CSSStyleDeclaration): string {
     return replaceCalls(input, VAR_PATTERN, (args, original) => {
         const name = args[0].trim();
@@ -140,16 +135,14 @@ function resolveVars(input: string, style: CSSStyleDeclaration): string {
     });
 }
 
-// A color token is an unregistered custom property, so its computed value still holds a
-// verbatim `light-dark()` that a canvas cannot parse. Registering it would resolve that
-// eagerly on `:root` and freeze the page to one theme, so the pair is picked here.
+// The computed value of a color token still contains `light-dark()`, which a canvas cannot parse.
+// Registering the token would resolve it on `:root` and fix the page to one theme.
 function resolveLightDark(input: string, isDark: boolean): string {
     return replaceCalls(input, LIGHT_DARK_PATTERN, args => {
         if (args.length < 2) {
             return null;
         }
 
-        // The winning side can hold a `light-dark()` of its own, substituted in from a token.
         return resolveLightDark(args[isDark ? 1 : 0].trim(), isDark);
     });
 }
@@ -231,7 +224,6 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 function deepResolveWithStyle<T>(value: T, style: CSSStyleDeclaration, isDark: boolean): T {
     if (typeof value === 'string') {
-        // A token that only holds a `light-dark()` never goes through `var()`.
         const resolved = RESOLVABLE_PATTERN.test(value) ? resolveWithStyle(value, style, isDark) : value;
 
         return (MODERN_COLOR_TEST.test(resolved) ? resolveModernColors(resolved) : resolved) as T;
@@ -275,8 +267,8 @@ function deepResolveWithStyle<T>(value: T, style: CSSStyleDeclaration, isDark: b
     return (changed ? out : value) as T;
 }
 
-// `root` is the element the chart renders in, so a chart inside a `[dark]` subtree
-// resolves against that subtree. It is null until mount; the document holds until then.
+// `root` is the element the chart renders in, so a chart inside a `[dark]` subtree gets the colors of that subtree.
+// It is null until mount, and the document element is used until then.
 export function deepResolveCssVars<T>(value: T, root?: HTMLElement | null): T {
     if (typeof document === 'undefined') {
         return value;

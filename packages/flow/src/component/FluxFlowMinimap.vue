@@ -68,11 +68,6 @@
 
     const isStatic = controller.isStatic;
 
-    /**
-     * What the map fits: the nodes alone, so panning past them does not shrink
-     * every block. One factor for both axes, so the map keeps the proportions
-     * of the flow rather than stretching it into its own box.
-     */
     const view = computed(() => {
         const bounds = controller.nodeBounds.value;
 
@@ -87,8 +82,6 @@
 
         return {
             scale,
-            // What is left over after the flow is drawn, split evenly, so the
-            // map sits centered on the axis that did not decide the scale.
             x: (width - (bounds.maxX - bounds.minX) * scale) / 2 - bounds.minX * scale,
             y: (height - (bounds.maxY - bounds.minY) * scale) / 2 - bounds.minY * scale
         };
@@ -115,11 +108,6 @@
         });
     });
 
-    /**
-     * The slice of the world the viewport shows, drawn on the map. It is allowed
-     * to run off the edge: that is what says the flow reaches further than what
-     * is on screen.
-     */
     const frame = computed(() => {
         const value = view.value;
         const rect = controller.clipElement.value?.getBoundingClientRect();
@@ -140,8 +128,6 @@
 
     function onPointerDown(event: PointerEvent): void {
         (event.currentTarget as Element).setPointerCapture(event.pointerId);
-        // The canvas jumps straight to where the map is pressed for as long as the
-        // drag lasts, rather than easing towards every point along the way.
         controller.setTracking(true);
         centerOn(event);
     }
@@ -157,10 +143,6 @@
         controller.setTracking(false);
     }
 
-    /**
-     * Moves the viewport so the point pressed on the map ends up in the middle
-     * of the canvas.
-     */
     function centerOn(event: PointerEvent): void {
         const value = view.value;
         const rect = controller.clipElement.value?.getBoundingClientRect();

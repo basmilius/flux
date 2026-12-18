@@ -255,9 +255,11 @@
     }>();
 
     const selected = defineModel<SelectionValue>('selected');
+
     const expanded = defineModel<SelectionId[]>('expanded', {
         default: () => []
     });
+
     const collapsedGroups = defineModel<SelectionId[]>('collapsedGroups', {
         default: () => []
     });
@@ -387,8 +389,6 @@
     }>();
 
     const IGNORED_SLOTS: string[] = ['filter', 'header', 'footer', 'pagination', 'expandable', 'group', 'empty', 'loading', 'selection'];
-
-    // Long enough to skip the rows a pointer only passes over on its way.
     const INTENT_DELAY = 150;
     const EXPAND_DURATION = 280;
 
@@ -423,8 +423,10 @@
 
         return columns?.[unref(leadingColumnCount)]?.pinned === 'start';
     });
+
     const columnCount = computed(() => {
         const userColumns = Object.keys(slots).filter(name => !IGNORED_SLOTS.includes(name)).length;
+
         return userColumns + unref(leadingColumnCount);
     });
 
@@ -462,9 +464,6 @@
         const chunks: RenderChunk[] = [];
 
         for (const [id, bucket] of buckets) {
-            // In 'hide' mode the rows of a collapsed group stay mounted and are
-            // hidden by FluxTableRow; in the default 'unmount' mode they are
-            // dropped entirely so the group re-mounts on every toggle.
             const isCollapsed = unref(collapsedGroupSet).has(id);
 
             chunks.push({
@@ -558,8 +557,8 @@
         }
     });
 
-    // Also after a page arrived, since a short page can leave the end in view, and
-    // after a load that failed or came back empty, since the end never left the view.
+    // A short page, an empty page or a failed load can leave the end in view.
+    // isAtEnd does not change then, so the other sources trigger the next load.
     watch([isAtEnd, () => items.length, () => hasMore, () => isLoading, () => isLoadingMore], () => {
         if (pagination === 'infinite' && isAtEnd.value && hasMore && !isLoading && !isLoadingMore) {
             emit('loadMore');
@@ -621,14 +620,13 @@
         animateExpand(element, 'reverse', done);
     }
 
-    // The row is display: contents, so the content inside it carries the animation. It runs
-    // to the measured height and then falls back to its natural one, which lets content that
-    // arrives later (a loaded detail) take its own height.
+    // The row is display: contents, so the content inside it carries the animation.
     function animateExpand(element: Element, direction: PlaybackDirection, done: () => void): void {
         const content = element.querySelector<HTMLElement>(`.${$style.tableExpandContent}`);
 
         if (!content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             done();
+
             return;
         }
 
@@ -637,6 +635,7 @@
 
         if (running) {
             running.finished.then(done, done);
+
             return;
         }
 
@@ -664,11 +663,13 @@
 
         if (expandTrigger === 'row' && isRowExpandable(item)) {
             toggleExpand(item);
+
             return;
         }
 
         if (selectionMode) {
             onSelectRow(item);
+
             return;
         }
 
@@ -684,9 +685,11 @@
 
         if (selectionMode === 'multiple') {
             const current = Array.isArray(unref(selected)) ? unref(selected) as SelectionId[] : [];
+
             selected.value = current.includes(id)
-                ? current.filter(v => v !== id)
+                ? current.filter(selectedId => selectedId !== id)
                 : [...current, id];
+
             return;
         }
 
@@ -706,6 +709,7 @@
         if (value) {
             const additions = ids.filter(id => !current.includes(id));
             selected.value = [...current, ...additions];
+
             return;
         }
 
@@ -726,6 +730,7 @@
         }
 
         const id = getItemId(item);
+
         return id !== undefined && unref(expandedSet).has(id);
     }
 
@@ -743,7 +748,8 @@
         const current = unref(expanded);
 
         if (current.includes(id)) {
-            expanded.value = current.filter(v => v !== id);
+            expanded.value = current.filter(expandedId => expandedId !== id);
+
             return;
         }
 
@@ -758,7 +764,7 @@
         const current = unref(collapsedGroups);
 
         collapsedGroups.value = current.includes(id)
-            ? current.filter(v => v !== id)
+            ? current.filter(collapsedId => collapsedId !== id)
             : [...current, id];
     }
 

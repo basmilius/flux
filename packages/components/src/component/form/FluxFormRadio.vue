@@ -82,8 +82,6 @@
 
     const generatedName = useId();
 
-    // Without a group, radios that share a name and model form one group, also across
-    // table rows where a group element cannot wrap them.
     const group = inject(FluxFormRadioGroupInjectionKey, null) ?? {
         get name() {
             return name ?? generatedName;
@@ -96,6 +94,7 @@
             modelValue.value = selected;
         }
     };
+
     const itemControl = inject(FluxItemControlInjectionKey, null);
     const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const disabled = useDisabled(toRef(() => componentDisabled || unref(group.disabled)));

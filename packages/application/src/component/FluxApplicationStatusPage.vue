@@ -105,6 +105,7 @@
     function onBackClick(): void {
         if (router) {
             router.back();
+
             return;
         }
 

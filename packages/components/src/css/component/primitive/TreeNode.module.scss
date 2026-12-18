@@ -2,9 +2,8 @@
 @use '~flux/components/css/mixin';
 
 @layer flux-component {
-    // Sizing, spacing and typography deliberately match .menuItem (Menu.module.scss). Mirrored rather
-    // than composed: .menuItem builds on the base button, whose `[aria-disabled=true]` rule sets
-    // `pointer-events: none` and would kill the expand marker on disabled nodes.
+    // Copies the sizes of .menuItem (Menu.module.scss) instead of composing it. The base button sets
+    // `pointer-events: none` on `[aria-disabled=true]`, which would disable the expand marker too.
     .treeNode {
         @include mixin.text(default);
 

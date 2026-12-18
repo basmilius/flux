@@ -33,15 +33,15 @@ export function buildBoxPlotTooltip(input: BoxPlotTooltipInput): EChartsOption {
         const palette = getPalette();
         const seriesIndex = param.seriesIndex ?? 0;
         const dataIndex = param.dataIndex ?? 0;
-        const s = series[seriesIndex];
-        const point = s?.data[dataIndex];
+        const entry = series[seriesIndex];
+        const point = entry?.data[dataIndex];
 
-        if (!s || !point) {
+        if (!entry || !point) {
             return '';
         }
 
         const color = palette[seriesIndex % palette.length];
-        const seriesName = s.name ? t(String(s.name)) : '';
+        const seriesName = entry.name ? t(String(entry.name)) : '';
         const pointLabel = point.label ? t(String(point.label)) : '';
         const title = [seriesName, pointLabel].filter(Boolean).join(' — ');
 

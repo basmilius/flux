@@ -55,6 +55,7 @@
         messages: useKeyboardGrabMessages(),
         onGrab() {
             dragContext?.onItemKeyboardGrab(data.id, data.date);
+
             return data.date;
         },
         onMove(direction) {
@@ -76,7 +77,7 @@
         data.allDay && $style.isAllDay
     ));
 
-    watch(() => data.id, (_newId, _oldId) => {
+    watch(() => data.id, () => {
         if (!root.value) {
             return;
         }

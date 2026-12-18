@@ -76,10 +76,12 @@
     const itemUnwatchers = new Map<Element, () => void>();
 
     useEventListener(tabBarRef, 'scroll', () => checkScroll(), {passive: true});
+
     useMutationObserver(tabBarRef, () => {
         checkScroll();
         updateHighlight();
     }, {characterData: true, childList: true, subtree: true});
+
     useResizeObserver(tabBarRef, () => {
         checkScroll();
         updateHighlight();
@@ -198,6 +200,7 @@
 
     function scrollToEnd(): void {
         const tabBar = unwrapElement(tabBarRef)!;
+
         tabBar.scrollBy({
             behavior: 'smooth',
             left: tabBar.offsetWidth / 1.5
@@ -206,6 +209,7 @@
 
     function scrollToStart(): void {
         const tabBar = unwrapElement(tabBarRef)!;
+
         tabBar.scrollBy({
             behavior: 'smooth',
             left: tabBar.offsetWidth / -1.5

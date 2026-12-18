@@ -119,8 +119,7 @@
                 follow();
             }
 
-            // Growing content moves the bottom away without a scroll event, which
-            // is what shows the jump button when the conversation does not follow.
+            // Content that grows does not fire a scroll event, so this decides if the jump button shows.
             measureBottom();
         });
 
@@ -200,8 +199,8 @@
         lastScrollTop = scrollTop;
         measureBottom();
 
-        // Within the threshold an upward scroll still counts as at the bottom, so
-        // only a downward scroll that reaches it may pick following back up.
+        // A short upward scroll can stay within the bottom threshold.
+        // Only a downward scroll may turn following on again.
         if (isScrollingUp) {
             isFollowing = false;
         } else if (isScrollingDown && isAtBottom.value) {

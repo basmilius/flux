@@ -63,7 +63,6 @@
     const contexts = computed(() => contextStack.value);
     const totalLevels = computed(() => 1 + matchedMenuRoutes.value.length);
 
-    // Without a router there is nothing to navigate, so the shell keeps its level.
     if (route) {
         watch(() => route.fullPath, () => {
             viewIndex.value = totalLevels.value - 1;
@@ -81,12 +80,10 @@
         rememberedMenuCollapsed.value = collapsed;
     });
 
-    watch(totalLevels, (next) => {
+    watch(totalLevels, next => {
         viewIndex.value = clampViewIndex(viewIndex.value);
 
-        // On initial route resolve, totalLevels jumps from 1 to its
-        // real value. Snap to the deepest level so the user lands on
-        // the right context without seeing a slide animation.
+        // The first route resolve raises totalLevels from 1. This opens the deepest level without a slide.
         if (viewIndex.value === 0 && next > 1) {
             viewIndex.value = next - 1;
         }
@@ -110,7 +107,7 @@
         window.addEventListener('keydown', onKeyDown);
         window.addEventListener('resize', onResize, {passive: true});
 
-        // Restore the remembered menu state before enabling sub-header transitions.
+        // The second frame runs after the remembered menu state has painted, so that change does not animate.
         readyFrame = requestAnimationFrame(() => {
             readyFrame = requestAnimationFrame(() => {
                 readyFrame = undefined;
@@ -146,10 +143,13 @@
         if (target < 0) {
             return 0;
         }
+
         const max = totalLevels.value - 1;
+
         if (target > max) {
             return max;
         }
+
         return target;
     }
 

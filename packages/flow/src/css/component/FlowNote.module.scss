@@ -2,8 +2,6 @@
 @use '~flux/components/css/mixin';
 
 @layer flux-component {
-    // An annotation, not a step: a flat tinted slip without the stroke and the
-    // shadow every other node on the canvas carries.
     .flowNote {
         @include mixin.text(small);
 

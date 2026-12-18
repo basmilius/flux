@@ -2,7 +2,6 @@
 @use '~flux/components/css/mixin';
 
 @layer flux-component {
-    // Square on a single character, growing into a lozenge once a word is used.
     .flowStep {
         @include mixin.text(small);
         @include mixin.surface;

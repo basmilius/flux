@@ -12,8 +12,8 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
     const {disable = ref(false), disableReturn = ref(false), attachTo = null} = options;
     const isLocked = useFocusTrapLock(() => options.isOpen === undefined ? !!unwrapElement(containerRef) : toValue(options.isOpen));
 
-    // A disabled trap keeps its place in the stack, so a trap below it stays off while, for
-    // example, a submenu of a context menu holds the keyboard.
+    // A disabled trap keeps its place in the stack, so the trap below it stays off.
+    // A context menu needs that while one of its submenus has the keyboard.
     const enabled = computed(() => isLocked.value && !unref(disable));
 
     useFocusTrapReturn(containerRef, disableReturn);
@@ -48,8 +48,8 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
                 return;
             }
 
-            // Focus that moves to another element is judged by onFocusIn. Judging it here by the element
-            // that loses focus would pull it back while it returns from a dialog that just closed.
+            // onFocusIn handles focus that moves to another element. A check here on the element that
+            // loses focus would pull focus back while it returns from a dialog that just closed.
             if (evt.relatedTarget && evt.relatedTarget !== document.body) {
                 return;
             }

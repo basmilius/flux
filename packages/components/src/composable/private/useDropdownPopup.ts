@@ -20,14 +20,6 @@ export type UseDropdownPopupReturn = {
     readonly onKeyDownBase: (evt: KeyboardEvent) => boolean;
 };
 
-/**
- * Shared dropdown-popup infrastructure for select-like components. Manages:
- * - open/close state
- * - click-outside (close when clicking outside popup + anchor)
- * - focus-back-to-anchor on close
- * - focus-the-inner-focus-element on open
- * - Escape/Tab keyboard handling
- */
 export default function useDropdownPopup(options: UseDropdownPopupOptions): UseDropdownPopupReturn {
     const isOpen = ref(false);
 
@@ -60,14 +52,16 @@ export default function useDropdownPopup(options: UseDropdownPopupOptions): UseD
             evt.preventDefault();
             isOpen.value = false;
             focusAnchor();
+
             return true;
         }
 
         if (evt.key === 'Tab' && unref(isOpen)) {
-            // A search input inside the anchor disappears on close; tabbing on from the anchor keeps
+            // A search input inside the anchor disappears on close. Tabbing on from the anchor keeps
             // Shift+Tab from landing on the anchor itself.
             unwrapElement(options.anchorRef)?.focus();
             isOpen.value = false;
+
             return true;
         }
 
@@ -82,6 +76,7 @@ export default function useDropdownPopup(options: UseDropdownPopupOptions): UseD
     watch(isOpen, opened => {
         if (!opened) {
             options.onClose?.();
+
             return;
         }
 

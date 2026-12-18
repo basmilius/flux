@@ -178,8 +178,6 @@
         dragging.value = null;
     }
 
-    // A cancelled drag (OS interruption, second touch point, context menu) never fires
-    // pointerup; discard the in-progress value so the editor keeps following the model.
     function onPointerCancel(): void {
         const editor = unref(editorRef);
 

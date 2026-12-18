@@ -29,7 +29,7 @@
             ...pickFilterCommon(p),
             type: 'option',
             async getValueLabel(value) {
-                return items.find(o => o.value === value)?.label ?? null;
+                return items.find(item => item.value === value)?.label ?? null;
             }
         };
     });
@@ -44,5 +44,5 @@
     const {currentValue, onSelect} = useFilterOptionSingle(name);
 
     const filteredOptions = computed(() => options
-        .filter(o => isFluxFilterOptionHeader(o) || unref(modelSearch).length === 0 || o.label.toLowerCase().includes(unref(modelSearch).toLowerCase())));
+        .filter(option => isFluxFilterOptionHeader(option) || unref(modelSearch).length === 0 || option.label.toLowerCase().includes(unref(modelSearch).toLowerCase())));
 </script>

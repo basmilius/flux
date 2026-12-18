@@ -6,8 +6,8 @@
         @include mixin.elevation('surface');
     }
 
-    // Longhand on purpose: the `background` shorthand also resets the padding-box clip the
-    // level painted with, and the fill then runs under the stroke.
+    // Longhand, because the `background` shorthand also resets `background-clip: padding-box`.
+    // The fill would then show under the translucent border.
     .basePaneRaised {
         composes: basePane;
 

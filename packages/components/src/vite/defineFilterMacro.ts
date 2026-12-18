@@ -34,6 +34,7 @@ function defineFilterMacro(): Plugin {
 
                     if (merged === null) {
                         this.warn(`defineFilter() could not be merged into the existing defineOptions() call in ${id}. The filter definition is ignored; pass the factory to defineOptions() manually via __filterDefinitionFactory.`);
+
                         return match;
                     }
 
@@ -47,6 +48,7 @@ function defineFilterMacro(): Plugin {
                 }
 
                 transformed = true;
+
                 return `<script${before}setup${after}>${wrapped}</script>`;
             });
 

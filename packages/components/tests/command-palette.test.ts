@@ -27,8 +27,10 @@ function createPalette() {
         key: 'local', label: 'Local', tab: true,
         items: [{id: 'local', label: 'Local item', onActivate() {}}]
     }]);
+
     const scope = effectScope();
     scopes.push(scope);
+
     const palette = scope.run(() => useCommandPalette({sources, itemRefs: ref([])}))!;
 
     return {palette, requests, sources, scope};
@@ -61,14 +63,20 @@ describe('command palette async searches', () => {
 
         expect(palette.filteredItems.value).toEqual([]);
         expect(palette.isLoading.value).toBe(true);
+
         await waitFor(() => requests.length === 2);
+
         expect(requests[1].query).toBe('ab');
+
         requests[1].resolve(result('New result'));
         await Bun.sleep(0);
+
         expect(palette.filteredItems.value.map(item => item.item.label)).toEqual(['New result']);
         expect(palette.isLoading.value).toBe(false);
+
         let activated: string | undefined;
         palette.onKeyNavigate({key: 'Enter', preventDefault() {}} as KeyboardEvent, () => {}, item => activated = item.label);
+
         expect(activated).toBe('New result');
     });
 
@@ -79,13 +87,17 @@ describe('command palette async searches', () => {
         palette.setSearch('');
         requests[0].resolve(result('Old result'));
         await Bun.sleep(0);
+
         expect(palette.isLoading.value).toBe(false);
 
         palette.setSearch('a');
+
         expect(palette.filteredItems.value.filter(item => item.sourceKey === 'remote')).toEqual([]);
+
         await waitFor(() => requests.length === 2);
         requests[1].resolve(result('Fresh result'));
         await Bun.sleep(0);
+
         expect(palette.filteredItems.value[0].item.label).toBe('Fresh result');
     });
 
@@ -99,7 +111,9 @@ describe('command palette async searches', () => {
 
         expect(palette.filteredItems.value.map(item => item.item.label)).toEqual(['Local item']);
         expect(palette.isLoading.value).toBe(false);
+
         palette.setSearch('Local');
+
         expect(palette.isLoading.value).toBe(false);
     });
 
@@ -110,6 +124,7 @@ describe('command palette async searches', () => {
         palette.reset();
         requests[0].resolve(result('Before reset'));
         await Bun.sleep(0);
+
         expect(palette.filteredItems.value.map(item => item.item.label)).toEqual(['Local item']);
 
         palette.setSearch('ab');
@@ -117,6 +132,7 @@ describe('command palette async searches', () => {
         scope.stop();
         requests[1].resolve(result('After disposal'));
         await Bun.sleep(0);
+
         expect(palette.filteredItems.value).toEqual([]);
     });
 
@@ -127,6 +143,7 @@ describe('command palette async searches', () => {
         sources.value = [{key: 'new', label: 'New', items: [], fetchSearch: async () => result('Replacement')}];
         requests[0].resolve(result('Old source'));
         await Bun.sleep(0);
+
         expect(palette.filteredItems.value.map(item => item.item.label)).toEqual(['Replacement']);
         expect(palette.isLoading.value).toBe(false);
     });

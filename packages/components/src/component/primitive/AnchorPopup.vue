@@ -2,10 +2,10 @@
     <div
         ref="popup"
         :style="{
-                '--x': `${state.x}px`,
-                '--y': `${state.y}px`,
-                '--width': state.width ? `${state.width}px` : undefined
-            }">
+            '--x': `${state.x}px`,
+            '--y': `${state.y}px`,
+            '--width': state.width ? `${state.width}px` : undefined
+        }">
         <slot/>
     </div>
 </template>
@@ -51,6 +51,8 @@
         width: null as number | null
     });
 
+    const repositionDebounced = animationFrameDebounce(reposition);
+
     useMutationObserver(popupRef, () => {
         reposition();
     }, {childList: true, subtree: true});
@@ -89,8 +91,7 @@
             return;
         }
 
-        // Measure without the cap of an earlier reposition, so there is room to grow again. Lifting
-        // the cap clamps the scroll position, so it is put back afterwards.
+        // The browser clamps the scroll position when the max height is removed. It is restored below.
         const scrollTop = popup.scrollTop;
         popup.style.maxHeight = '';
 
@@ -177,6 +178,7 @@
                     px = x + width / 2 - popupWidth / 2;
                     py = placeVertically(popup, y, height, popupHeight);
                 }
+
                 break;
         }
 
@@ -202,8 +204,6 @@
         popup.scrollTop = scrollTop;
     }
 
-    // The popup never covers its anchor: it goes below when it fits, above when only that
-    // fits, and otherwise on the roomier side with its height capped to that space.
     function placeVertically(popup: HTMLElement, y: number, height: number, popupHeight: number): number {
         const spaceBelow = innerHeight - y - height - margin * 2;
         const spaceAbove = y - margin * 2;
@@ -235,9 +235,6 @@
         reposition();
     }
 
-    const repositionDebounced = animationFrameDebounce(reposition);
-
-    // Scrolling inside the popup leaves its position unchanged.
     function onScroll(evt: Event): void {
         if (evt.target instanceof Node && unref(popupRef)?.contains(evt.target)) {
             return;

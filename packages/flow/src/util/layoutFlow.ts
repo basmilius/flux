@@ -2,16 +2,17 @@ import type { FluxFlowDirection, FluxFlowPosition, FluxFlowSide } from '~flux/fl
 
 export type FluxFlowLayoutNode = {
     readonly id: string;
-    /**
-     * The measured size of the node. Without one the layout falls back to
-     * `nodeWidth` and `nodeHeight`, since it runs without a DOM.
-     */
+
+    /** The measured width of the node. The default is the `nodeWidth` option. */
     readonly width?: number;
+
+    /** The measured height of the node. The default is the `nodeHeight` option. */
     readonly height?: number;
+
     /**
-     * The measured center of the node's anchor, relative to its own top-left.
-     * Only a trunk uses it, to line one node's icon up with another's; without
-     * one it falls back to the same inset a `start` connector does.
+     * The measured center of the anchor of the node, relative to its top-left.
+     * Only `layoutFlowTrunk` uses it. Without one, it uses the same inset as a
+     * `start` connector.
      */
     readonly anchor?: FluxFlowPosition | null;
 };
@@ -22,8 +23,8 @@ export type FluxFlowLayoutEdge = {
 };
 
 /**
- * One edge, with the sides that suit the layout it was placed in. Spread it
- * straight onto a `FluxFlowConnection`.
+ * One edge, with the sides that fit the layout. Bind it to a
+ * `FluxFlowConnection` with `v-bind`.
  */
 export type FluxFlowLayoutConnection = {
     readonly from: string;
@@ -41,31 +42,32 @@ export type FluxFlowLayoutOptions = {
     /** The top-left corner the layout starts from. */
     readonly x?: number;
     readonly y?: number;
+
     /** `vertical` runs top to bottom, `horizontal` runs left to right. */
     readonly direction?: FluxFlowDirection;
+
     /** The gap between two layers. */
     readonly layerGap?: number;
+
     /** The gap between two nodes inside one layer. */
     readonly nodeGap?: number;
+
     readonly nodeWidth?: number;
     readonly nodeHeight?: number;
 };
 
 /**
- * Lays out a directed graph in layers and returns a position per node id plus
- * the connections between them, ready to hand to `FluxFlowNode` and
- * `FluxFlowConnection`. It is a plain function: no component, no DOM and no
- * reactivity, so it also runs on the server or in a build step.
+ * Lays out a directed graph in layers. Returns a position per node id for
+ * `FluxFlowNode`, and the connections for `FluxFlowConnection`. It needs no DOM,
+ * so it also runs on the server or in a build step.
  *
- * A node lands one layer past its furthest source, and every layer is centered
- * against the widest one, so a run of single nodes lines up dead straight.
- * Edges to unknown nodes and edges from a node to itself are dropped, and an
- * edge that would close a cycle is cut rather than followed, so a graph that is
- * not a DAG still lays out.
+ * A node lands one layer past its furthest source. Every layer is centered
+ * against the widest one. The layout drops edges to unknown nodes and edges from
+ * a node to itself. It accepts graphs with cycles.
  *
- * Each connection carries the sides that suit the layout. A cut edge runs back
- * against the flow, so it leaves and enters on the off axis and loops around
- * the diagram instead of cutting across it.
+ * An edge that closes a cycle runs against the direction of the flow. It leaves
+ * and enters on the right in a vertical layout, and on the bottom in a horizontal
+ * one.
  *
  * ```ts
  * const {positions, connections} = layoutFlow(
@@ -92,8 +94,6 @@ export function layoutFlow(nodes: readonly FluxFlowLayoutNode[], edges: readonly
 
     const sizes = new Map(nodes.map(node => [node.id, {width: node.width ?? nodeWidth, height: node.height ?? nodeHeight}]));
 
-    // `across` measures a node along the axis its layer runs on, `along`
-    // measures it along the axis the layers stack on.
     const across = (id: string): number => (isVertical ? sizes.get(id)!.width : sizes.get(id)!.height);
     const along = (id: string): number => (isVertical ? sizes.get(id)!.height : sizes.get(id)!.width);
 
@@ -118,9 +118,6 @@ export function layoutFlow(nodes: readonly FluxFlowLayoutNode[], edges: readonly
         main += Math.max(0, ...layer.map(along)) + layerGap;
     });
 
-    // Along the flow: out of the trailing side into the leading one. Against it:
-    // out of and into the same off-axis side, so the line loops around the
-    // diagram rather than back through it.
     const [forwardFrom, forwardTo]: readonly [FluxFlowSide, FluxFlowSide] = isVertical ? ['bottom', 'top'] : ['right', 'left'];
     const backSide: FluxFlowSide = isVertical ? 'right' : 'bottom';
 
@@ -131,11 +128,6 @@ export function layoutFlow(nodes: readonly FluxFlowLayoutNode[], edges: readonly
     return {positions, connections};
 }
 
-/**
- * The node ids grouped per layer, in the order they were given, plus the edges
- * cut to get there: a node sits one layer past its furthest source, and an edge
- * reaching back into the settled layers closes a cycle and is cut.
- */
 function layerNodes(order: readonly string[], edges: readonly FluxFlowLayoutEdge[]): { layers: string[][]; cut: Set<FluxFlowLayoutEdge> } {
     const outgoing = new Map<string, FluxFlowLayoutEdge[]>(order.map(id => [id, []]));
     const indegree = new Map<string, number>(order.map(id => [id, 0]));
@@ -149,13 +141,14 @@ function layerNodes(order: readonly string[], edges: readonly FluxFlowLayoutEdge
 
     const settled = new Set<string>();
     const queue = order.filter(id => indegree.get(id) === 0);
+
     let queueHead = 0;
 
     while (settled.size < order.length) {
         if (queueHead === queue.length) {
-            // Everything left is caught in a cycle. Release the node closest to
-            // being ready and carry on, rather than stalling on it.
+            // Every node left is part of a cycle, so this releases the one with the fewest open sources.
             const next = order.filter(id => !settled.has(id)).reduce((best, id) => (indegree.get(id)! < indegree.get(best)! ? id : best));
+
             indegree.set(next, 0);
             queue.push(next);
         }
@@ -171,10 +164,9 @@ function layerNodes(order: readonly string[], edges: readonly FluxFlowLayoutEdge
         for (const edge of outgoing.get(id)!) {
             const to = edge.to;
 
-            // An edge back into a layer that is already settled closes a cycle.
-            // Cutting it here is what keeps the run finite.
             if (settled.has(to)) {
                 cut.add(edge);
+
                 continue;
             }
 
@@ -191,6 +183,7 @@ function layerNodes(order: readonly string[], edges: readonly FluxFlowLayoutEdge
 
     for (const id of order) {
         const index = layer.get(id)!;
+
         let group = grouped.get(index);
 
         if (!group) {

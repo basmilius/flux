@@ -25,11 +25,8 @@ const DRAGGING_ATTRIBUTE = 'data-flux-table-dragging';
 const GROUP_ROW_ATTRIBUTE = 'data-flux-table-group-row';
 
 /**
- * Splits rows into the blocks that move together. A row with a drag id starts
- * a block that runs until the next row of its own group or of a group above
- * it. A group that is not open yet nests under the block before it, so the
- * order of the rows defines the nesting. Blocks of the same group under the
- * same parent are siblings.
+ * Splits rows into the blocks that move together. A row with a drag id starts a block that runs until the next
+ * row of its own group or of a group above it. A group that is not open yet nests under the block before it.
  */
 export function buildDragBlocks<T>(rows: Iterable<DragRow<T>>): DragBlock<T>[] {
     const blocks: DragBlock<T>[] = [];
@@ -71,14 +68,8 @@ export function siblingBlocks<T>(blocks: readonly DragBlock<T>[], id: string | n
 }
 
 /**
- * Lets the rows of a table be reordered by a drag handle, with the pointer or
- * with the keyboard. A row with a drag id starts a block; the rows after it
- * without one, such as the children of a tree node, belong to that block. A
- * block moves as a whole among its siblings, and a drop anywhere on a sibling
- * lands before or after it. See {@link buildDragBlocks} for drag groups.
- *
- * The table renders slots, so it never owns the rows: it only reports the move
- * and leaves the reordering to the data behind them.
+ * Moves the blocks of {@link buildDragBlocks} among their siblings, with the pointer or the keyboard. The table
+ * renders slots and does not own the rows, so it only reports a move.
  */
 export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (event: FluxTableMoveEvent) => void, messages?: MaybeRefOrGetter<Partial<KeyboardGrabMessages>>) {
     const registrations = shallowReactive(new Set<DragRowRegistration>());
@@ -97,8 +88,6 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         return false;
     });
 
-    // A pointer drag never changes the rows while it runs, so the siblings of the
-    // dragged block are read once at its start instead of on every dragover.
     let siblings: DragBlock<HTMLElement>[] = [];
     let siblingOfRow = new Map<Element, number>();
     let dropIndex: number | null = null;
@@ -123,7 +112,6 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
 
             const ids = siblingIds(rowId);
             const index = ids.indexOf(rowId);
-
             const isAtEdge = direction === 'up' ? index <= 0 : index === -1 || index === ids.length - 1;
 
             if (isAtEdge) {
@@ -178,9 +166,8 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
 
         const rows: DragRow<HTMLElement>[] = [];
 
-        // A FluxTableGroup nests its rows in a section of its own, while a nested
-        // table has a body of its own; the closest row group tells them apart. The
-        // header of a group belongs to no block.
+        // A nested table has a row group of its own, while the rows of a FluxTableGroup still belong to
+        // this body.
         for (const row of bodyElement.querySelectorAll<HTMLElement>('[role="row"]')) {
             if (row.closest('[role="rowgroup"]') !== bodyElement || row.hasAttribute(GROUP_ROW_ATTRIBUTE)) {
                 continue;
@@ -219,8 +206,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         nextTick(() => findHandle(id)?.focus());
     }
 
-    // A plain row is display: contents and has no box of its own; its first cell
-    // stands in for it.
+    // A plain row is `display: contents` and has no box of its own, so this measures its first cell.
     function rowRect(row: HTMLElement): DOMRect | null {
         const rect = row.getBoundingClientRect();
 
@@ -233,7 +219,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         return cellRect && cellRect.height > 0 ? cellRect : null;
     }
 
-    function blockBounds(block: DragBlock<HTMLElement>):{ readonly top: number; readonly bottom: number } | null {
+    function blockBounds(block: DragBlock<HTMLElement>): { readonly top: number; readonly bottom: number } | null {
         let top: number | null = null;
         let bottom: number | null = null;
 
@@ -290,8 +276,6 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
             evt.dataTransfer.effectAllowed = 'move';
             evt.dataTransfer.setData('text/plain', String(id));
 
-            // The handle alone makes a poor drag image; the cell it sits in
-            // usually names the row.
             const cell = (evt.currentTarget as HTMLElement).closest<HTMLElement>('[role="cell"]');
 
             if (cell) {
@@ -299,8 +283,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
             }
         }
 
-        // The browser takes its drag image after this handler; dimming the rows
-        // right away would dim the image along with them.
+        // The browser takes its drag image after this handler, so dimming the rows now would dim the image too.
         requestAnimationFrame(() => {
             if (draggedRowId.value === id) {
                 setDragging(block.rows);
@@ -328,7 +311,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
 
         const index = siblingOfRow.get(row);
 
-        // Outside the siblings the drop is refused, so the browser shows it can't land there.
+        // Without preventDefault() the browser refuses the drop and shows that in the cursor.
         if (index === undefined) {
             clearDropTarget();
 
@@ -352,7 +335,6 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         const target = isBefore ? index : index + 1;
         const from = siblings.findIndex(block => block.id === draggedRowId.value);
 
-        // Dropping right before or right after itself leaves the block where it is.
         if (target === from || target === from + 1) {
             clearDropTarget();
 
@@ -389,8 +371,8 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
             return;
         }
 
-        // A move re-renders the rows, which blurs the handle until refocus() gives
-        // the focus back; only a focus that stays elsewhere commits the grab.
+        // A move re-renders the rows, which blurs the handle until refocus() gives the focus back. Only a
+        // focus that stays elsewhere commits the grab.
         setTimeout(() => {
             if (grabbedRowId.value !== rowId || document.activeElement === findHandle(rowId)) {
                 return;

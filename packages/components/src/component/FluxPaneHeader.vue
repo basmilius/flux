@@ -55,7 +55,6 @@
     const dialog = inject(FluxDialogInjectionKey, null);
     const titleId = useId();
 
-    // The first titled header in a dialog names it; a header nested deeper leaves it alone.
     watch(() => title, (title, _, onCleanup) => {
         if (!dialog || !title || dialog.labelledBy.value) {
             return;

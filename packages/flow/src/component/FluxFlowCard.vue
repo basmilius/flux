@@ -77,7 +77,5 @@
     const defaults = computed(() => VARIANT_DEFAULTS[props.variant ?? 'default']);
     const effectiveColor = computed<FluxColor>(() => props.color ?? defaults.value.color);
     const effectiveIcon = computed<FluxIconName>(() => props.icon ?? defaults.value.icon);
-
-    // A bare <FluxFlowConditionCard/> still reads as "Condition".
     const effectiveTitle = computed<string>(() => props.title ?? props.label ?? translate(defaults.value.label));
 </script>

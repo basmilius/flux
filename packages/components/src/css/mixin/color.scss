@@ -1,6 +1,6 @@
 @use 'sass:string';
 
-// Quoted: bare `gray` would resolve to the CSS named color, not to a name we can slice.
+// Quoted, because Sass reads a bare `gray` as the CSS color and not as a string.
 $colors: 'gray', 'primary', 'danger', 'info', 'success', 'warning';
 
 @function color-suffix($color) {

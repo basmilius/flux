@@ -30,28 +30,28 @@ export default function (container: HTMLElement, currentElement: HTMLElement, di
 function calculateBidirectionalDistances(elementInfos: BidirectionalInfo[], currentIndex: number, direction: 'up' | 'down' | 'left' | 'right'): void {
     const current = elementInfos[currentIndex];
 
-    elementInfos.forEach(r => {
-        let point = r.center;
+    elementInfos.forEach(info => {
+        let point = info.center;
 
         switch (direction) {
             case 'up':
-                point = {x: point.x, y: r.top + r.height};
+                point = {x: point.x, y: info.top + info.height};
                 break;
 
             case 'down':
-                point = {x: point.x, y: r.top};
+                point = {x: point.x, y: info.top};
                 break;
 
             case 'left':
-                point = {x: r.left + r.width, y: point.y};
+                point = {x: info.left + info.width, y: point.y};
                 break;
 
             case 'right':
-                point = {x: r.left, y: point.y};
+                point = {x: info.left, y: point.y};
                 break;
         }
 
-        r.distance = Math.sqrt(Math.pow(current.center.x - point.x, 2) + Math.pow(current.center.y - point.y, 2));
+        info.distance = Math.sqrt(Math.pow(current.center.x - point.x, 2) + Math.pow(current.center.y - point.y, 2));
     });
 }
 
@@ -61,19 +61,19 @@ function determineBidirectionalCandidate(currentIndex: number, direction: 'up' |
 
     switch (direction) {
         case 'up':
-            distances = elementInfos.map((r, index) => index === currentIndex || r.top + r.height > current.top ? Number.MAX_SAFE_INTEGER : r.distance);
+            distances = elementInfos.map((info, index) => index === currentIndex || info.top + info.height > current.top ? Number.MAX_SAFE_INTEGER : info.distance);
             break;
 
         case 'down':
-            distances = elementInfos.map((r, index) => index === currentIndex || r.top < current.top + current.height ? Number.MAX_SAFE_INTEGER : r.distance);
+            distances = elementInfos.map((info, index) => index === currentIndex || info.top < current.top + current.height ? Number.MAX_SAFE_INTEGER : info.distance);
             break;
 
         case 'left':
-            distances = elementInfos.map((r, index) => index === currentIndex || r.left + r.width > current.left ? Number.MAX_SAFE_INTEGER : r.distance);
+            distances = elementInfos.map((info, index) => index === currentIndex || info.left + info.width > current.left ? Number.MAX_SAFE_INTEGER : info.distance);
             break;
 
         case 'right':
-            distances = elementInfos.map((r, index) => index === currentIndex || r.left < current.left + current.width ? Number.MAX_SAFE_INTEGER : r.distance);
+            distances = elementInfos.map((info, index) => index === currentIndex || info.left < current.left + current.width ? Number.MAX_SAFE_INTEGER : info.distance);
             break;
     }
 

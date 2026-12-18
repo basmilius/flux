@@ -1,13 +1,9 @@
 @use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
-// A cell of an editable table is the field: its control fills the cell and the table
-// lines become its border. Only direct children, so controls in popups keep their look.
+// Only direct children, so controls in popups keep their own styles.
 $-cell-controls: '> .formInput, > .flyout > .formInput, > .formDateTimeInput > .formInput';
 
-// The field takes over the cell's inline padding, which is larger in the edge columns of a
-// table in a pane or an application layout. Its text starts and its buttons and icons end
-// where the content of a normal cell would.
 $-cell-padding-start: var(--flux-table-cell-padding-start);
 $-cell-padding-end: var(--flux-table-cell-padding-end);
 
@@ -191,7 +187,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         font-weight: 600;
     }
 
-    // Next to a label that wraps, the marker stays whole and lines up with its first line.
     .formFieldOptional {
         @include mixin.text(xsmall);
 
@@ -569,8 +564,8 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
                 -webkit-appearance: none;
             }
 
-            // Firefox draws a picker button of its own and exposes no pseudo-element to hide it,
-            // so it is clipped away instead: https://bugzil.la/1812397
+            // Firefox draws its own picker button and has no pseudo-element to hide it, so this clips it.
+            // See https://bugzil.la/1812397
             @supports (-moz-appearance: none) {
                 &[type="date"] {
                     clip-path: inset(0 calc(9px + 1.5em) 0 0);
@@ -631,7 +626,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         }
     }
 
-    // The options carry their own focus ring, so the scrolling column does not need one.
     .formTimePickerColumn {
         position: relative;
         padding: 9px;
@@ -720,7 +714,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         }
     }
 
-    // A colored option shows as its tag, which may wrap instead of being cut off.
     .formSelectTag {
         height: auto;
         min-height: 24px;
@@ -890,7 +883,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         flex-shrink: 0;
         align-items: flex-start;
         gap: 9px;
-
         line-height: var(--line-height-default);
         outline: 0;
 
@@ -1154,7 +1146,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         flex-shrink: 0;
         align-items: flex-start;
         gap: 9px;
-
         line-height: var(--line-height-default);
         outline: 0;
         cursor: pointer;
@@ -1463,7 +1454,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
 
         &.isChecked {
             border-color: transparent;
-
             background: var(--primary-solid);
 
             .formToggleInput::after {
@@ -1521,7 +1511,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
     .formToggleInput {
         -webkit-appearance: none;
         appearance: none;
-
         position: relative;
         display: block;
         margin: 0;
@@ -1625,20 +1614,17 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
             padding: 0;
         }
 
-        // Medium buttons and button groups fit the 42px row without growing it.
         &:has(> :is(.button, .buttonGroup, .formQuantitySelector, .segmentedControl)) {
             padding-block: 3px;
         }
 
-        // The 6px track sits on the middle of the 24px first line.
+        // Centers the 6px track on the 24px first line.
         > .slider {
             flex: 1 1 auto;
             margin-block: 9px;
         }
 
-        // Compact controls center on the 24px first line, which centers them in a 42px row
-        // and keeps them at the top when a text area grows the row. The 18px box of a
-        // checkbox or radio sits 2px down in its 20px line.
+        // Centers the 18px box on the 24px first line. The box starts 2px down in its own 20px line.
         > :is(.formCheckbox, .formRadio) {
             margin-block: 1px 3px;
         }
@@ -1651,7 +1637,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
             align-self: flex-start;
         }
 
-        // Actions match the buttons inside fields, 6px from the top of the row.
         > .tableActions {
             margin-block: calc(var(--flux-table-cell-button-inset) - var(--flux-table-cell-padding-block));
 
@@ -1689,7 +1674,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
             background: transparent;
         }
 
-        // The fill, focus ring and error border of a field in a corner follow the table's corner.
         @at-root .tableBody > .tableRow:last-child > & {
             &:first-of-type {
                 > .formInput,
@@ -1708,8 +1692,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
             }
         }
 
-        // Buttons sit inset in the top row of the cell, at the size of the other cell buttons,
-        // so they read as buttons and not as extra columns.
         .formInputGroup > .button,
         .formInputGroup > .buttonGroup > .button,
         .formInputGroup .formDateInputButton {
@@ -1731,7 +1713,6 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
             padding: 0;
         }
 
-        // The divider between the date and the time part is an inner edge with the normal padding.
         .formDateTimeInput > .formInputGroup:not(:last-child) .button {
             margin-right: var(--flux-table-cell-padding-inline);
         }
@@ -1762,7 +1743,7 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
             padding-right: calc(#{$-cell-padding-end} + var(--flux-table-cell-button-size) + 9px);
         }
 
-        // The placeholder and tags keep their own 3px inline margin.
+        // The placeholder and tags have their own 3px inline margin.
         .formSelect,
         .formTagsInput {
             padding-inline-start: calc(#{$-cell-padding-start} - 3px);
@@ -1817,4 +1798,3 @@ $-cell-padding-end: var(--flux-table-cell-padding-end);
         white-space: nowrap;
     }
 }
-

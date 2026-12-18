@@ -4,21 +4,12 @@ import type { FluxFlowEdgeRecord, FluxFlowPosition, FluxFlowSize } from '~flux/f
 type FlowLabelBox = FluxFlowSize & FluxFlowPosition;
 
 type FlowLabels = {
-    /**
-     * The hole each label punches in its own connector: its own box, widened so
-     * the line visibly breaks around it instead of ending under its edge.
-     */
     readonly boxes: Readonly<Ref<ReadonlyMap<number, FlowLabelBox>>>;
     setElement(id: number, instance: Element | ComponentPublicInstance | null): void;
 };
 
-// Air between a connector label and the two line ends it separates.
 const LABEL_GAP = 6;
 
-/**
- * Measures the badge of every labelled connector and reports the box its
- * connector is masked against.
- */
 export default function useFlowLabels(edges: () => readonly FluxFlowEdgeRecord[]): FlowLabels {
     const sizes = shallowRef(new Map<number, FluxFlowSize>());
     const elements = new Map<number, HTMLElement>();

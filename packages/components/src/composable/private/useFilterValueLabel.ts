@@ -16,6 +16,7 @@ export function useFilterValueLabel(
 
     watch([getItem, getValue], async ([, nextValue], _prev, onCleanup) => {
         let cancelled = false;
+
         onCleanup(() => {
             cancelled = true;
         });

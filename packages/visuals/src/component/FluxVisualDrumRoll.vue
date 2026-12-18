@@ -24,10 +24,11 @@
         readonly stagger?: number;
     }>();
 
-    // The cells own the DOM after mount; a reactive {{ text }} would wipe them on every change.
+    // Not reactive, because a reactive {{ text }} makes Vue replace the cells on every change.
     const initialText = text;
 
     const labelRef = useTemplateRef('label');
+
     let cells: DrumRollCell[] = [];
 
     watch(() => text, (next, previous) => roll(next, previous));
@@ -57,7 +58,6 @@
 
         const chars = Array.from(next);
 
-        // Cells align at the end, so units stay on units when a number gains a digit.
         while (cells.length < chars.length) {
             const cell = createDrumRollReel(label, $style.cell);
             cell('', 0);
@@ -67,6 +67,7 @@
 
         const offset = cells.length - chars.length;
         const sign = resolveDirection(next, previous);
+
         let rolled = 0;
 
         cells.forEach((cell, i) => {
@@ -76,7 +77,6 @@
         });
     }
 
-    // Auto compares the digits of both strings; text without digits rolls up.
     function resolveDirection(next: string, previous: string): number {
         if (direction !== 'auto') {
             return direction === 'up' ? 1 : -1;

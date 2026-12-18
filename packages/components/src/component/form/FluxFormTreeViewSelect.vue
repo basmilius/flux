@@ -219,10 +219,8 @@
     const listId = useId();
     const radioName = useId();
 
-    // The checkbox / radio only visualises the selection — the option row itself stays the control,
-    // keeping the listbox semantics intact. Marking them as this item's control drops their own
-    // label wrapper, and providing the radio group contract here gives the radios their context
-    // without a role="radiogroup" element inside the listbox.
+    // The option row is the control. The checkbox or radio only shows its state.
+    // A FluxFormRadioGroup would put a role="radiogroup" element inside the listbox.
     provide(FluxItemControlInjectionKey, {
         isControl: toRef(() => true),
         register: () => undefined
@@ -264,7 +262,6 @@
     const teleport = useTeleportTarget(anchorRef, isPopupOpen);
     const isSearchOpen = computed(() => isSearchable && unref(isPopupOpen) && !unref(disabled));
 
-    // While searching, the input is the combobox and takes over the field's id, so the label names it.
     const searchInputAttributes = computed((): InputHTMLAttributes => ({
         class: $formStyle.formSelectSearchInput,
         id,
@@ -323,15 +320,13 @@
             return;
         }
 
-        // Seed the default expansion before the selection is expanded, so a deeper selection opens
-        // on top of it. Merging keeps expansion from an earlier open intact.
         expandedIds.value = new Set([...unref(expandedIds), ...collectExpandedIds(options, expandedDepth)]);
 
         autoExpandSelected();
 
         nextTick(() => {
             const ids = unref(selectedIds);
-            const firstSelectedIndex = unref(visibleNodes).findIndex(n => ids.has(n.id));
+            const firstSelectedIndex = unref(visibleNodes).findIndex(node => ids.has(node.id));
 
             if (firstSelectedIndex >= 0) {
                 highlightedIndex.value = firstSelectedIndex;
@@ -345,8 +340,6 @@
         highlightedIndex.value = unref(isPopupOpen) ? firstResultIndex() : INITIAL_HIGHLIGHTED_INDEX;
     });
 
-    // The first selectable node whose own label matches, so Enter picks it instead of the
-    // ancestor that is only shown to keep the hierarchy readable.
     function firstResultIndex(): number {
         const nodes = unref(visibleNodes);
         const query = unref(searchQuery).toLowerCase().trim();
@@ -363,8 +356,9 @@
     function select(nodeId: string | number): void {
         if (unref(isMultiple)) {
             const current = [...unref(selectedIds)];
+
             if (current.includes(nodeId)) {
-                modelValue.value = current.filter(v => v !== nodeId);
+                modelValue.value = current.filter(id => id !== nodeId);
             } else {
                 modelValue.value = [...current, nodeId];
             }
@@ -376,15 +370,14 @@
 
     function deselect(nodeId: string | number): void {
         const current = unref(modelValue);
+
         if (Array.isArray(current)) {
-            modelValue.value = current.filter(v => v !== nodeId);
+            modelValue.value = current.filter(id => id !== nodeId);
         }
+
         nextTick(() => unref(focusElement)?.focus());
     }
 
-    // Selecting a parent implicitly covers its whole subtree, so its descendants are locked — but
-    // only in multi-select mode, since single-select nodes stay independently selectable. Locked
-    // nodes render as checked without entering the model value; only explicit picks do.
     function isLocked(node: FlatNode): boolean {
         if (!isCascading || !isMultiple) {
             return false;
@@ -406,6 +399,7 @@
 
         if (node.selectable !== false) {
             select(node.id);
+
             if (node.hasChildren && !unref(expandedIds).has(node.id)) {
                 toggleExpand(node.id);
             }
@@ -415,7 +409,7 @@
     }
 
     function onKeyDown(evt: KeyboardEvent): void {
-        // Keys that confirm or browse an IME composition belong to the input method.
+        // The input method handles the keys that confirm or browse an IME composition.
         if (evt.isComposing || evt.keyCode === 229) {
             return;
         }
@@ -426,6 +420,7 @@
                 evt.preventDefault();
                 isPopupOpen.value = true;
             }
+
             return;
         }
 
@@ -447,12 +442,11 @@
             return;
         }
 
-        // Letters, and a space typed into the search input, belong to the search query.
         if (isSearchable && evt.key.length === 1 && (evt.key !== ' ' || evt.target === unref(searchInputRef))) {
             return;
         }
 
-        // Without results there is nothing to activate, and the search input must not submit the form.
+        // Enter in the search input would submit the form.
         if (evt.key === 'Enter') {
             evt.preventDefault();
         }
@@ -462,24 +456,28 @@
 
     function autoExpandSelected(): void {
         const ids = unref(selectedIds);
+
         if (ids.size === 0) {
             return;
         }
 
         const expanded = new Set(unref(expandedIds));
 
-        function expandAncestors(nodes: FluxFormTreeViewSelectOption[], targetId: string | number): boolean {
+        const expandAncestors = (nodes: FluxFormTreeViewSelectOption[], targetId: string | number): boolean => {
             for (const node of nodes) {
                 if (node.id === targetId) {
                     return true;
                 }
+
                 if (node.children && expandAncestors(node.children, targetId)) {
                     expanded.add(node.id);
+
                     return true;
                 }
             }
+
             return false;
-        }
+        };
 
         for (const selectedId of ids) {
             expandAncestors(options, selectedId);

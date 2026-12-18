@@ -11,6 +11,7 @@ const BREAKPOINTS = {
 type Breakpoint = keyof typeof BREAKPOINTS;
 
 const currentBreakpoint = ref<Breakpoint | null>(null);
+
 const breakpointRefs = Object.fromEntries(
     Object.keys(BREAKPOINTS).map((key) => [key, ref(false)])
 ) as Record<Breakpoint, Ref<boolean>>;
@@ -21,10 +22,7 @@ function updateBreakpoints(): void {
     const width = window.innerWidth;
     let activeBreakpoint: Breakpoint | null = null;
 
-    for (const [key, value] of Object.entries(BREAKPOINTS) as [
-        Breakpoint,
-        number
-    ][]) {
+    for (const [key, value] of Object.entries(BREAKPOINTS) as [Breakpoint, number][]) {
         const isActive = width >= value;
         breakpointRefs[key].value = isActive;
 

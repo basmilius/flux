@@ -115,7 +115,6 @@
 
     const hasError = ref(false);
 
-    const color = computed(() => fallbackColors[unref(colorSeed) % fallbackColors.length]);
     const colorSeed = computed(() => {
         let seed = 6;
 
@@ -131,6 +130,8 @@
 
         return seed;
     });
+
+    const color = computed(() => fallbackColors[unref(colorSeed) % fallbackColors.length]);
 
     watch(() => src, () => hasError.value = false);
 </script>

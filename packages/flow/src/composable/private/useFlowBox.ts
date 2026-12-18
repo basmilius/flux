@@ -9,11 +9,6 @@ type FlowBox = {
     readonly style: ComputedRef<CSSProperties>;
 };
 
-/**
- * Registers a rectangle drawn behind the nodes, such as a `FluxFlowGroup` frame
- * or a `FluxFlowLane` band, so the canvas sizes itself on it, and hands back the
- * style that places it in the world.
- */
 export default function useFlowBox(rect: () => FlowRect | null): FlowBox {
     const uid = getCurrentInstance()!.uid;
     const controller = useFlowContext();

@@ -1,5 +1,4 @@
 import { escapeAttr, escapeHtml, formatNumber } from '@basmilius/utils';
-
 import { renderIconSvg } from '../icons';
 import type { FluxStatisticsChartTooltipItem, FluxStatisticsChartTooltipValueFormatter, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
@@ -25,8 +24,8 @@ export function renderTooltip(
         const isActive = !hasActive || idx === activeIndex;
         const activeClass = isActive ? ` ${styles.isActive}` : '';
         const translatedName = item.name ? t(String(item.name)) : '';
-
         const safeColor = escapeAttr(item.color);
+
         const marker = item.icon
             ? `<div class="${styles.statisticsChartTooltipSeriesIcon}${activeClass}" style="color: ${safeColor}">${renderIconSvg(item.icon, item.color, 14)}</div>`
             : `<div class="${styles.statisticsChartTooltipSeriesColor}${activeClass}" style="background: ${safeColor}"></div>`;
@@ -46,6 +45,7 @@ export function renderTooltip(
 export function extractValue(value: TooltipParam['value']): number | string {
     if (Array.isArray(value)) {
         const last = value[value.length - 1];
+
         return typeof last === 'number' || typeof last === 'string' ? last : '';
     }
 
@@ -55,6 +55,7 @@ export function extractValue(value: TooltipParam['value']): number | string {
 export function formatValue(value: TooltipParam['value']): string {
     if (Array.isArray(value)) {
         const last = value[value.length - 1];
+
         return formatValue(last);
     }
 

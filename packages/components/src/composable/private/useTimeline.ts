@@ -13,11 +13,8 @@ type MeasuredMarker = {
 };
 
 /**
- * Draws the connecting line of a timeline as a single SVG path. Each item
- * registers its marker element; the line is measured from the markers that are
- * actually rendered and drawn as vertical segments between consecutive markers,
- * leaving a gap around each one. Because the line lives in a single overlay it
- * never has to be masked against the background, so it works on any surface.
+ * Draws the connecting line of a timeline as a single SVG path with a gap around each marker, so it
+ * never has to be masked against the background and works on any surface.
  */
 export function useTimeline(container: Readonly<Ref<HTMLElement | null>>) {
     const registrations = shallowReactive(new Set<MarkerRegistration>());
@@ -40,6 +37,7 @@ export function useTimeline(container: Readonly<Ref<HTMLElement | null>>) {
 
         if (!root) {
             linePath.value = '';
+
             return;
         }
 

@@ -30,7 +30,7 @@
         async getValueLabel(value) {
             const items = (await p.fetchOptions([value])).filter(isFluxFilterOptionItem);
 
-            return items.find(o => o.value === value)?.label ?? null;
+            return items.find(item => item.value === value)?.label ?? null;
         }
     }));
 

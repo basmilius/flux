@@ -105,6 +105,7 @@
         }
 
         const {left, width} = (evt.currentTarget as HTMLElement).getBoundingClientRect();
+
         return evt.clientX - left < width / 2 ? star - 0.5 : star;
     }
 
@@ -112,8 +113,6 @@
         modelValue.value = value;
     }
 
-    // The stars are aria-hidden mouse targets; keep focus on the role="slider" root so
-    // assistive technology and the focus ring stay on the slider after a click.
     function onStarMouseDown(evt: MouseEvent): void {
         evt.preventDefault();
         rootRef.value?.focus();
@@ -173,6 +172,7 @@
                     evt.preventDefault();
                     commit(null);
                 }
+
                 break;
 
             default:
@@ -184,6 +184,7 @@
                         commit(digit);
                     }
                 }
+
                 break;
         }
     }

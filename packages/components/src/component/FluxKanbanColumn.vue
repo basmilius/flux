@@ -141,10 +141,12 @@
 
         if (state.beforeItemId === null) {
             const last = items[items.length - 1];
+
             return last ? last.offsetTop + last.offsetHeight + 4 : 4;
         }
 
-        const target = items.find(el => kanban.getItemInfo(el)?.itemId === state.beforeItemId);
+        const target = items.find(item => kanban.getItemInfo(item)?.itemId === state.beforeItemId);
+
         return target ? target.offsetTop - 5 : null;
     });
 
@@ -172,6 +174,7 @@
         }
 
         const hasContent = flattenVNodeTree(defaultSlot).some(vnode => vnode.type !== Comment && vnode.type !== Text);
+
         return !hasContent;
     });
 
@@ -287,6 +290,7 @@
 
                 if (info) {
                     kanban.updateColumnDropTarget(info.columnId);
+
                     return;
                 }
 
@@ -352,7 +356,6 @@
             const next = getSiblingColumnElement(self, 'next');
 
             if (next) {
-                // Land after the next column: drop before the column following it, or at the end (null).
                 const afterNext = getSiblingColumnElement(next, 'next');
                 reorderColumn(afterNext ? kanban.getColumnInfo(afterNext)!.columnId : null);
             }

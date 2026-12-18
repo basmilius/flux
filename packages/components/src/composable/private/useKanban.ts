@@ -19,11 +19,6 @@ const DRAG_LEAVE_GRACE_MS = 50;
 const WITHIN_COLUMN_DELTA: Record<'up' | 'down', -1 | 1> = {up: -1, down: 1};
 const ACROSS_COLUMN_DELTA: Record<'left' | 'right', -1 | 1> = {left: -1, right: 1};
 
-/**
- * Internal composable for managing kanban drag-and-drop state.
- * Provides item registration, drag tracking, drop target management,
- * keyboard drag-and-drop, column reordering, drop validation and auto-scroll.
- */
 export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
     const dragState = ref<FluxKanbanDragState | null>(null);
     const columnDragState = ref<FluxKanbanColumnDragState | null>(null);
@@ -45,12 +40,14 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         getBoardElement: () => boardElement,
         getVerticalTarget: () => {
             const state = unref(dragState);
+
             return state && state.dropColumnId !== null ? columnBodyById.get(state.dropColumnId) ?? null : null;
         }
     });
 
     const grabbedId = computed<string | number | null>(() => {
         const state = unref(dragState);
+
         return state !== null && state.mode === 'keyboard' ? state.itemId : null;
     });
 
@@ -58,6 +55,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
     const isDropAllowed = computed(() => {
         const event = unref(currentMoveEvent);
+
         return event === null || validateMove(event);
     });
 
@@ -76,6 +74,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
     function validateMove(event: FluxKanbanMoveEvent): boolean {
         const validate = unref(options.canMove);
+
         return validate ? validate(event) : true;
     }
 
@@ -105,6 +104,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
     function getColumnByIndex(index: number): { readonly columnId: string | number } | null {
         const elm = getColumnElements()[index];
+
         return elm ? columnRegistry.get(elm)! : null;
     }
 
@@ -195,6 +195,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
         if (next > 0) {
             dragEnterCounts.set(columnId, next);
+
             return;
         }
 
@@ -213,6 +214,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         }
 
         clearTimerIfAny();
+
         dragState.value = {
             mode: 'pointer',
             itemId,
@@ -246,6 +248,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         }
 
         clearTimerIfAny();
+
         clearTimer = setTimeout(() => {
             clearTimer = null;
 
@@ -268,14 +271,13 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
         if (!validateMove(event)) {
             options.onAnnounce(translate('flux.kanbanDropNotAllowed'));
+
             return;
         }
 
         options.onMove(event);
         options.onAnnounce(translate('flux.kanbanItemMoved', {label: getColumnLabel(event.toColumnId)}));
     }
-
-    /* region keyboard */
 
     function findCurrentColumnId(itemId: string | number): string | number | null {
         for (const columnId of columnElementsById.keys()) {
@@ -313,6 +315,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
             beforeItemId: null,
             originBeforeItemId: findCurrentBeforeItemId(itemId, fromColumnId)
         };
+
         options.onAnnounce(translate('flux.grabbedAnnounce'));
     }
 
@@ -347,6 +350,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
         if (!validateMove(event)) {
             options.onAnnounce(translate('flux.kanbanMoveNotAllowed'));
+
             return;
         }
 
@@ -378,6 +382,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
         if (!validateMove(event)) {
             options.onAnnounce(translate('flux.kanbanMoveNotAllowed'));
+
             return;
         }
 
@@ -414,7 +419,6 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
             return null;
         }
 
-        // For "down" we want the item to land after items[targetIdx], so beforeItemId is items[targetIdx + 1]; for "up" it's items[targetIdx].
         const beforeItemId = direction === 'up' ? items[targetIdx] : items[targetIdx + 1] ?? null;
 
         return {
@@ -495,12 +499,9 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
     function isItemGrabbed(itemId: string | number): boolean {
         const state = unref(dragState);
+
         return state !== null && state.mode === 'keyboard' && state.itemId === itemId;
     }
-
-    /* endregion */
-
-    /* region columns */
 
     function startColumnDrag(columnId: string | number): void {
         if (!unref(options.reorderableColumns) || unref(options.disabled)) {
@@ -533,6 +534,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
         if (state.dropBeforeColumnId === state.columnId) {
             columnDragState.value = null;
+
             return;
         }
 
@@ -543,6 +545,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
         if (fromIdx !== -1 && beforeIdx === fromIdx + 1) {
             columnDragState.value = null;
+
             return;
         }
 
@@ -550,10 +553,9 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
             columnId: state.columnId,
             beforeColumnId: state.dropBeforeColumnId ?? undefined
         });
+
         columnDragState.value = null;
     }
-
-    /* endregion */
 
     function cancelAll(): void {
         cancelKeyboardDrop();

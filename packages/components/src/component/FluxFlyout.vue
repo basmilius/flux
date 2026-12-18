@@ -104,8 +104,8 @@
 
     useEventListener(() => window, 'resize', () => unref(isOpen) && reposition());
 
-    // A popup inside the flyout (a menu, a select) that handled Escape marks it as handled,
-    // so only that popup closes.
+    // A menu or select inside the flyout prevents the default when it handles Escape.
+    // Only that popup closes then.
     useHotKey('esc', evt => {
         if (evt.defaultPrevented) {
             return;
@@ -283,7 +283,7 @@
             return;
         }
 
-        // A menu can expose just one roving tab stop; Tab must stay inside the flyout.
+        // A menu can have a single roving tab stop. Tab must stay inside the flyout then too.
         const elements = getFocusableElements(pane).filter(element => element.tabIndex >= 0);
         const boundary = evt.shiftKey ? elements[0] : elements.at(-1);
 
@@ -301,8 +301,8 @@
     }
 
     function onDialogClose(): void {
-        // The browser may close the dialog itself (a repeated Escape without user activation
-        // ignores the cancel); no close animation runs then, so settle the state here.
+        // The browser ignores the prevented cancel on a repeated Escape without user activation.
+        // It then closes the dialog itself, without a close animation to reset the state.
         if (!unref(isOpen) || unref(dialogRef)?.open) {
             return;
         }

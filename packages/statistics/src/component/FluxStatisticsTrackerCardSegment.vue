@@ -49,7 +49,6 @@
 
     const colorValue = computed(() => resolveChartColor(color));
 
-    // Only read while the segment is active; the other states are either full or empty.
     const progress = computed(() => {
         const range = max - min;
 

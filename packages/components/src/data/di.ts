@@ -197,11 +197,12 @@ export type FluxItemControlInjection = {
 export type FluxMenuFlyoutPointer = {
     readonly x: number;
     readonly y: number;
-    // Trailing "anchor" point: the pointer position from roughly TRAIL_LAG ago. Used as the apex
-    // of the prediction cone so the safe triangle stays stable even when the pointer moves slowly.
+
+    // An earlier pointer position, used as the apex of the prediction cone.
     readonly tx: number;
     readonly ty: number;
-    // Smoothed pointer velocity in px/ms (EMA), with its precomputed magnitude.
+
+    // Smoothed, in px/ms.
     readonly vx: number;
     readonly vy: number;
     readonly speed: number;
@@ -209,22 +210,21 @@ export type FluxMenuFlyoutPointer = {
 
 export type FluxMenuFlyoutCone = {
     readonly id: number;
-    // Polygon corners. The forward cone is a triangle (a, b, c); the return cone is a trapezium
-    // corridor that also uses the optional fourth corner (d).
     readonly ax: number;
     readonly ay: number;
     readonly bx: number;
     readonly by: number;
     readonly cx: number;
     readonly cy: number;
-    // Fourth corner, only present for the return corridor (absent → forward triangle).
+
+    // Only the return cone has a fourth corner.
     readonly dx?: number;
     readonly dy?: number;
-    // Pointer "head" position, used to draw the velocity vector in the debug overlay.
+
+    // The pointer position, for the debug overlay.
     readonly hx: number;
     readonly hy: number;
-    // True for the return cone (aiming back from the submenu towards its opener) rather than the
-    // forward cone (aiming from the opener into the submenu).
+
     readonly back: boolean;
 };
 
@@ -233,9 +233,6 @@ export type FluxMenuFlyoutEntry = {
     getTrigger(): HTMLElement | null;
     getPopup(): HTMLElement | null;
     readonly isOpen: Ref<boolean>;
-    // Whether the pointer was inside this submenu's popup (or an open descendant) within the return
-    // window — i.e. the pointer is genuinely travelling back from this submenu, not merely sweeping
-    // past its opener. Gates the return cone so a vertical sweep through the column never sticks.
     wasRecentlyInside(): boolean;
     close(): void;
 };
@@ -252,8 +249,6 @@ export type FluxMenuFlyoutInjection = {
     hasOpenDescendant(self: FluxMenuFlyoutEntry): boolean;
     isAimingAtOpenSubmenu(askTrigger: HTMLElement | null): boolean;
     isInsidePopups(target: Node | null): boolean;
-    // Returns the trigger element of the flyout that currently owns the active cone, so a menu can tell
-    // whether that cone belongs to one of its own items (and should dim only that menu's siblings).
     getActiveConeTrigger(): HTMLElement | null;
     closeAll(): void;
 };
@@ -265,6 +260,7 @@ export type FluxFormFieldInjection = {
     readonly hintId?: Readonly<Ref<string | undefined>>;
     readonly isGroup?: boolean;
     readonly isInvalid?: Readonly<Ref<boolean>>;
+
     // The label is an element elsewhere, like a column header, not a <label for>.
     readonly isLabelledBy?: boolean;
 

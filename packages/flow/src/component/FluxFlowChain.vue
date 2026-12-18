@@ -14,7 +14,7 @@
     import { flattenVNodeTree } from '@flux-ui/internals';
     import { computed, provide, shallowReactive, useSlots } from 'vue';
     import { type FluxFlowAlign, type FluxFlowDirection, FluxFlowPlacementInjectionKey, type FluxFlowPlacementLink, type FluxFlowPosition } from '~flux/flow/data';
-    import { LABELLED_GAP } from '~flux/flow/util';
+    import { LABELED_GAP } from '~flux/flow/util';
     import FluxFlowConnection from './FluxFlowConnection.vue';
 
     const {
@@ -66,10 +66,6 @@
         return placed;
     });
 
-    /**
-     * The pairs the chain wires up itself: every two neighboring links, minus
-     * the ones a connector of your own already covers.
-     */
     const autoConnections = computed(() => {
         if (!autoConnect) {
             return [];
@@ -83,11 +79,6 @@
             .filter(pair => !claimed.has(`${pair.from} ${pair.to}`));
     });
 
-    /**
-     * The `from` / `to` pairs written inside the chain, against whether that
-     * connector carries a badge: one of your own replaces the automatic one
-     * instead of doubling it, and a labelled one also widens its segment.
-     */
     const claimedPairs = computed(() => {
         const claimed = new Map<string, boolean>();
 
@@ -114,10 +105,6 @@
         }
     });
 
-    /**
-     * The space after the link at `index`, widened once its connector carries a
-     * badge: the standard gap leaves no room for one.
-     */
     function gapAfter(index: number): number {
         const next = links[index + 1];
 
@@ -125,13 +112,9 @@
             return gap;
         }
 
-        return Math.max(labelGap ?? LABELLED_GAP[direction], gap);
+        return Math.max(labelGap ?? LABELED_GAP[direction], gap);
     }
 
-    /**
-     * Where a link of `extent` sits across the run. Centring keeps the
-     * connectors straight when a 300px card and a pill share a chain.
-     */
     function crossOffset(widest: number, extent: number): number {
         switch (align) {
             case 'start':

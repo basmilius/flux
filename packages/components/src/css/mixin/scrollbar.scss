@@ -1,4 +1,4 @@
-// scrollbar-width covers Firefox and Chromium; the pseudo-element is still needed for Safari.
+// `scrollbar-width` covers Firefox and Chromium. Safari still needs the pseudo-element.
 @mixin hide-scrollbar {
     scrollbar-width: none;
 

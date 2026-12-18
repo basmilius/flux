@@ -2,8 +2,6 @@
 @use '~flux/components/css/mixin';
 
 @layer flux-component {
-    // A diamond, drawn as a rotated square in an even-sized box so its center lands on
-    // a whole pixel and its four points touch the sides a connector attaches to.
     .flowGate {
         position: relative;
         display: flex;

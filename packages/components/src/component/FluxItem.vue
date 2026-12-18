@@ -22,8 +22,6 @@
 
     const controlId = ref<string>();
 
-    // When the item acts as a control, the contained form control (toggle, checkbox or radio) renders
-    // without its own label and registers its input id here, so the whole item becomes its label.
     provide(FluxItemControlInjectionKey, {
         isControl: toRef(() => isControl ?? false),
         register: id => {

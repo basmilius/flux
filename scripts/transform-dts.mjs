@@ -13,39 +13,46 @@ const TARGET_DIRS = [
     'packages/ai/dist'
 ];
 
-function walk(dir) {
-    const out = [];
+function walk(directory) {
+    const files = [];
+
     try {
-        statSync(dir);
+        statSync(directory);
     } catch {
-        return out;
+        return files;
     }
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        const path = join(dir, entry.name);
+
+    for (const entry of readdirSync(directory, {withFileTypes: true})) {
+        const path = join(directory, entry.name);
+
         if (entry.isDirectory()) {
-            out.push(...walk(path));
+            files.push(...walk(path));
         } else if (entry.isFile() && path.endsWith('.vue.d.ts')) {
-            out.push(path);
+            files.push(path);
         }
     }
-    return out;
+
+    return files;
 }
 
 function findBalancedSemicolon(text, start) {
     let depth = 0;
+
     for (let i = start; i < text.length; i++) {
-        const c = text[i];
-        const prev = text[i - 1];
-        if (c === '<' || c === '{' || c === '(' || c === '[') {
+        const character = text[i];
+        const previous = text[i - 1];
+
+        if (character === '<' || character === '{' || character === '(' || character === '[') {
             depth++;
-        } else if (c === '>' && prev !== '=' && prev !== '-') {
+        } else if (character === '>' && previous !== '=' && previous !== '-') {
             depth--;
-        } else if (c === '}' || c === ')' || c === ']') {
+        } else if (character === '}' || character === ')' || character === ']') {
             depth--;
-        } else if (c === ';' && depth === 0) {
+        } else if (character === ';' && depth === 0) {
             return i;
         }
     }
+
     return -1;
 }
 
@@ -54,43 +61,46 @@ function transform(source) {
         return source;
     }
 
-    const declMatch = /^declare const __VLS_export:\s*/m.exec(source);
-    if (!declMatch) {
+    const declaration = /^declare const __VLS_export:\s*/m.exec(source);
+
+    if (!declaration) {
         return source;
     }
 
-    const bodyStart = declMatch.index + declMatch[0].length;
-    const semiIndex = findBalancedSemicolon(source, bodyStart);
-    if (semiIndex === -1) {
+    const bodyStart = declaration.index + declaration[0].length;
+    const bodyEnd = findBalancedSemicolon(source, bodyStart);
+
+    if (bodyEnd === -1) {
         return source;
     }
 
-    const body = source.slice(bodyStart, semiIndex).trim();
+    const body = source.slice(bodyStart, bodyEnd).trim();
+    let declarationEnd = bodyEnd + 1;
 
-    let declEnd = semiIndex + 1;
-    if (source[declEnd] === '\n') {
-        declEnd++;
+    if (source[declarationEnd] === '\n') {
+        declarationEnd++;
     }
 
-    const withoutExport = source.slice(0, declMatch.index) + source.slice(declEnd);
+    const withoutExport = source.slice(0, declaration.index) + source.slice(declarationEnd);
+    const defaultPattern = /declare const _default: typeof __VLS_export;/;
 
-    const defaultRe = /declare const _default: typeof __VLS_export;/;
-    if (!defaultRe.test(withoutExport)) {
+    if (!defaultPattern.test(withoutExport)) {
         return source;
     }
 
-    return withoutExport.replace(defaultRe, `declare const _default: ${body};`);
+    return withoutExport.replace(defaultPattern, `declare const _default: ${body};`);
 }
 
 let scanned = 0;
 let transformed = 0;
 
-for (const dir of TARGET_DIRS) {
-    const files = walk(join(ROOT, dir));
-    for (const file of files) {
+for (const directory of TARGET_DIRS) {
+    for (const file of walk(join(ROOT, directory))) {
         scanned++;
+
         const source = readFileSync(file, 'utf8');
         const result = transform(source);
+
         if (result !== source) {
             writeFileSync(file, result, 'utf8');
             transformed++;

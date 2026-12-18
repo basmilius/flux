@@ -194,16 +194,16 @@
 
     const total = computed(() => items.value.length);
     const currentItem = computed(() => items.value[step.value]);
+
     const currentContent = computed(() => {
         const content = currentItem.value?.content?.();
+
         return content ? h(Fragment, content) : null;
     });
 
     const virtualAnchor = {
         $el: {
             getBoundingClientRect: () => {
-                // Without a target the popover sits in the middle of the viewport: placed 'bottom'
-                // of this point, it lands centered on both axes.
                 if (isTargetMissing.value) {
                     const height = unwrapElement(popover)?.getBoundingClientRect().height ?? 0;
 
@@ -222,17 +222,20 @@
     } as unknown as ComponentPublicInstance;
 
     watch(step, (newStep, oldStep) => {
-        if (isActive.value && newStep !== oldStep) {
-            if (bodyViewport.value) {
-                bodyViewport.value.style.height = `${bodyViewport.value.offsetHeight}px`;
-            }
-
-            isStepping.value = true;
-            clearTimeout(steppingTimer);
-            steppingTimer = setTimeout(() => {
-                isStepping.value = false;
-            }, 300);
+        if (!isActive.value || newStep === oldStep) {
+            return;
         }
+
+        if (bodyViewport.value) {
+            bodyViewport.value.style.height = `${bodyViewport.value.offsetHeight}px`;
+        }
+
+        isStepping.value = true;
+        clearTimeout(steppingTimer);
+
+        steppingTimer = setTimeout(() => {
+            isStepping.value = false;
+        }, 300);
     });
 
     watch([isActive, step], async () => {

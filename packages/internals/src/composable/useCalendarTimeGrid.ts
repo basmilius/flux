@@ -37,7 +37,6 @@ export default function (
     const isTransitioningToPast = ref(false);
     const viewDate = ref<DateTime>(getAnchor(initialDate, toValue(dayCount)));
 
-    // Re-anchor on dayCount change (e.g. switching from week to two-days view).
     watch(() => toValue(dayCount), (count) => {
         viewDate.value = getAnchor(unref(viewDate), count);
     });
@@ -45,13 +44,13 @@ export default function (
     const viewDates = computed<DateTime[]>(() => {
         const anchor = unref(viewDate);
         const count = toValue(dayCount);
-        const out: DateTime[] = [];
+        const dates: DateTime[] = [];
 
         for (let i = 0; i < count; ++i) {
-            out.push(anchor.plus({day: i}));
+            dates.push(anchor.plus({day: i}));
         }
 
-        return out;
+        return dates;
     });
 
     const rangeLabel = computed<string>(() => {
@@ -67,14 +66,15 @@ export default function (
         const sameMonth = first.month === last.month;
         const sameYear = first.year === last.year;
 
-        const firstFmt = first.toLocaleString(
+        const firstLabel = first.toLocaleString(
             sameMonth && sameYear
                 ? {weekday: 'short', day: 'numeric'}
                 : {weekday: 'short', day: 'numeric', month: 'short'}
         );
-        const lastFmt = last.toLocaleString({weekday: 'short', day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric'});
 
-        return `${firstFmt} – ${lastFmt}`;
+        const lastLabel = last.toLocaleString({weekday: 'short', day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric'});
+
+        return `${firstLabel} – ${lastLabel}`;
     });
 
     function setViewDate(date: DateTime): void {

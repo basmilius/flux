@@ -10,10 +10,10 @@
                     <div :class="$style.timeGridHeaderGutter"/>
                     <div :class="$style.timeGridHeaderDays">
                         <template
-                            v-for="d of viewDates"
-                            :key="d.toISODate() ?? undefined">
-                            <div :class="clsx($style.timeGridHeaderDay, isToday(d) && $style.isToday)">
-                                {{ formatDayHeader(d) }}
+                            v-for="date of viewDates"
+                            :key="date.toISODate() ?? undefined">
+                            <div :class="clsx($style.timeGridHeaderDay, isToday(date) && $style.isToday)">
+                                {{ formatDayHeader(date) }}
                             </div>
                         </template>
                     </div>
@@ -25,18 +25,18 @@
                     </div>
                     <div :class="$style.timeGridAllDayDays">
                         <template
-                            v-for="d of viewDates"
-                            :key="d.toISODate() ?? undefined">
+                            v-for="date of viewDates"
+                            :key="date.toISODate() ?? undefined">
                             <div
                                 :class="clsx(
                                     $style.timeGridAllDayCell,
-                                    isDraggable && dropTargetAllDay === d.toSQLDate() && $style.isDropTarget
+                                    isDraggable && dropTargetAllDay === date.toSQLDate() && $style.isDropTarget
                                 )"
-                                @dragover="isDraggable ? onAllDayDragOver(d, $event) : undefined"
-                                @dragleave="isDraggable ? onAllDayDragLeave(d) : undefined"
-                                @drop="isDraggable ? onAllDayDrop(d, $event) : undefined">
+                                @dragover="isDraggable ? onAllDayDragOver(date, $event) : undefined"
+                                @dragleave="isDraggable ? onAllDayDragLeave(date) : undefined"
+                                @drop="isDraggable ? onAllDayDrop(date, $event) : undefined">
                                 <FluxCalendarItemDisplay
-                                    v-for="item of getAllDayItems(d)"
+                                    v-for="item of getAllDayItems(date)"
                                     :key="item.id"
                                     :data="item"/>
                             </div>
@@ -59,19 +59,19 @@
 
                     <div :class="$style.timeGridDays">
                         <template
-                            v-for="d of viewDates"
-                            :key="d.toISODate() ?? undefined">
+                            v-for="date of viewDates"
+                            :key="date.toISODate() ?? undefined">
                             <div
                                 :class="clsx(
                                     $style.timeGridDay,
-                                    isDraggable && dropTargetDay === d.toSQLDate() && $style.isDropTarget
+                                    isDraggable && dropTargetDay === date.toSQLDate() && $style.isDropTarget
                                 )"
                                 :style="{height: `${totalHeight}px`}"
-                                @dragover="isDraggable ? onColumnDragOver(d, $event) : undefined"
-                                @dragleave="isDraggable ? onColumnDragLeave(d) : undefined"
-                                @drop="isDraggable ? onColumnDrop(d, $event) : undefined">
+                                @dragover="isDraggable ? onColumnDragOver(date, $event) : undefined"
+                                @dragleave="isDraggable ? onColumnDragLeave(date) : undefined"
+                                @drop="isDraggable ? onColumnDrop(date, $event) : undefined">
                                 <template
-                                    v-for="positioned of getTimedItems(d)"
+                                    v-for="positioned of getTimedItems(date)"
                                     :key="positioned.id">
                                     <div
                                         :class="clsx(
@@ -102,7 +102,7 @@
                                 </template>
 
                                 <div
-                                    v-if="dropTargetDay === d.toSQLDate() && dropTargetMinutes !== null"
+                                    v-if="dropTargetDay === date.toSQLDate() && dropTargetMinutes !== null"
                                     :class="$style.timeGridDropIndicator"
                                     :style="{top: `${(dropTargetMinutes - hourRange[0] * 60) * pixelsPerMinute}px`}"/>
                             </div>
@@ -180,14 +180,18 @@
     const resizeState = ref<ResizeState | null>(null);
     const resizePreview = ref<{ id: string | number; date: DateTime; duration: number } | null>(null);
 
+    let cachedDropTarget: HTMLElement | null = null;
+    let cachedDropRect: DOMRect | null = null;
+    let scrollListenerElement: HTMLElement | null = null;
+
     const translate = useTranslate();
 
     const hours = computed<number[]>(() => {
         const [from, to] = hourRange;
         const out: number[] = [];
 
-        for (let h = from; h < to; ++h) {
-            out.push(h);
+        for (let hour = from; hour < to; ++hour) {
+            out.push(hour);
         }
 
         return out;
@@ -203,26 +207,22 @@
 
     const viewKey = computed<string>(() => `${dayCount}-${viewDates[0].toISODate() ?? ''}`);
 
-    // Precompute the positioned items per day so re-renders caused by drag-hover state
-    // (dropTargetMinutes updates on every dragover) don't redo the lane layout for all columns.
     const timedItemsByDay = computed(() => {
         const map = new Map<string | null, Positioned[]>();
 
-        for (const d of viewDates) {
-            map.set(d.toSQLDate(), computeTimedItems(d));
+        for (const date of viewDates) {
+            map.set(date.toSQLDate(), computeTimedItems(date));
         }
 
         return map;
     });
 
-    // Precompute the all-day items per day, depending only on items + viewDates, so drag-hover
-    // state changes (which update resizePreview / dropTargetMinutes) don't refilter every column.
     const allDayItemsByDay = computed(() => {
         const map = new Map<string | null, FluxCalendarItemData[]>();
 
-        for (const d of viewDates) {
-            const dStr = d.toSQLDate();
-            map.set(dStr, items.filter(item => item.allDay && item.date.toSQLDate() === dStr));
+        for (const date of viewDates) {
+            const dateKey = date.toSQLDate();
+            map.set(dateKey, items.filter(item => item.allDay && item.date.toSQLDate() === dateKey));
         }
 
         return map;
@@ -244,32 +244,33 @@
         clearDropTargetCache();
     });
 
-    function isToday(d: DateTime): boolean {
-        return d.hasSame(DateTime.now(), 'day');
+    function isToday(date: DateTime): boolean {
+        return date.hasSame(DateTime.now(), 'day');
     }
 
-    function formatDayHeader(d: DateTime): string {
+    function formatDayHeader(date: DateTime): string {
         if (dayCount === 1) {
-            return d.toLocaleString({weekday: 'long', day: 'numeric', month: 'long'});
+            return date.toLocaleString({weekday: 'long', day: 'numeric', month: 'long'});
         }
 
         if (dayCount === 2) {
-            return d.toLocaleString({weekday: 'long', day: 'numeric', month: 'short'});
+            return date.toLocaleString({weekday: 'long', day: 'numeric', month: 'short'});
         }
 
-        return d.toLocaleString({weekday: 'short', day: 'numeric'});
+        return date.toLocaleString({weekday: 'short', day: 'numeric'});
     }
 
-    function getAllDayItems(d: DateTime): FluxCalendarItemData[] {
-        return unref(allDayItemsByDay).get(d.toSQLDate()) ?? [];
+    function getAllDayItems(date: DateTime): FluxCalendarItemData[] {
+        return unref(allDayItemsByDay).get(date.toSQLDate()) ?? [];
     }
 
-    function getTimedItems(d: DateTime): Positioned[] {
-        return unref(timedItemsByDay).get(d.toSQLDate()) ?? [];
+    function getTimedItems(date: DateTime): Positioned[] {
+        return unref(timedItemsByDay).get(date.toSQLDate()) ?? [];
     }
 
-    function computeTimedItems(d: DateTime): Positioned[] {
-        const dStr = d.toSQLDate();
+    function computeTimedItems(date: DateTime): Positioned[] {
+        const dateKey = date.toSQLDate();
+
         const matching = items
             .map(item => {
                 if (item.allDay) {
@@ -280,7 +281,7 @@
                 const effectiveDate = preview && preview.id === item.id ? preview.date : item.date;
                 const effectiveDuration = preview && preview.id === item.id ? preview.duration : (item.duration ?? 60);
 
-                if (effectiveDate.toSQLDate() !== dStr) {
+                if (effectiveDate.toSQLDate() !== dateKey) {
                     return null;
                 }
 
@@ -296,15 +297,15 @@
 
         const lanes = assignLanes(matching);
 
-        const [fromH, toH] = hourRange;
-        const viewportStartMin = fromH * 60;
-        const viewportEndMin = toH * 60;
+        const [fromHour, toHour] = hourRange;
+        const viewportStartMin = fromHour * 60;
+        const viewportEndMin = toHour * 60;
 
         const out: Positioned[] = [];
 
-        matching.forEach((m, idx) => {
-            const start = m.date.hour * 60 + m.date.minute;
-            const end = start + m.duration;
+        matching.forEach((entry, index) => {
+            const start = entry.date.hour * 60 + entry.date.minute;
+            const end = start + entry.duration;
 
             if (end <= viewportStartMin || start >= viewportEndMin) {
                 return;
@@ -315,15 +316,15 @@
             const top = (clampedStart - viewportStartMin) * pixelsPerMinute;
             const height = Math.max(2, (clampedEnd - clampedStart) * pixelsPerMinute);
 
-            const {lane, totalLanes} = lanes[idx];
+            const {lane, totalLanes} = lanes[index];
             const width = 100 / totalLanes;
             const left = lane * width;
 
             out.push({
-                id: m.id,
-                data: m.data,
-                date: m.date,
-                duration: m.duration,
+                id: entry.id,
+                data: entry.data,
+                date: entry.date,
+                duration: entry.duration,
                 top,
                 height,
                 left,
@@ -337,9 +338,10 @@
     }
 
     function assignLanes(matching: ReadonlyArray<{ readonly date: DateTime; readonly duration: number }>): { lane: number; totalLanes: number }[] {
-        const intervals = matching.map(m => {
-            const start = m.date.hour * 60 + m.date.minute;
-            return {start, end: start + m.duration};
+        const intervals = matching.map(entry => {
+            const start = entry.date.hour * 60 + entry.date.minute;
+
+            return {start, end: start + entry.duration};
         });
 
         const clusters: number[] = [];
@@ -361,18 +363,18 @@
         const clusterLaneEnds = new Map<number, number[]>();
 
         for (let i = 0; i < intervals.length; ++i) {
-            const cid = clusters[i];
+            const clusterId = clusters[i];
 
-            if (!clusterLaneEnds.has(cid)) {
-                clusterLaneEnds.set(cid, []);
+            if (!clusterLaneEnds.has(clusterId)) {
+                clusterLaneEnds.set(clusterId, []);
             }
 
-            const ends = clusterLaneEnds.get(cid)!;
+            const ends = clusterLaneEnds.get(clusterId)!;
             let assigned = -1;
 
-            for (let li = 0; li < ends.length; ++li) {
-                if (ends[li] <= intervals[i].start) {
-                    assigned = li;
+            for (let laneIndex = 0; laneIndex < ends.length; ++laneIndex) {
+                if (ends[laneIndex] <= intervals[i].start) {
+                    assigned = laneIndex;
                     break;
                 }
             }
@@ -389,8 +391,8 @@
 
         const clusterTotal = new Map<number, number>();
 
-        for (const [cid, ends] of clusterLaneEnds) {
-            clusterTotal.set(cid, ends.length);
+        for (const [clusterId, ends] of clusterLaneEnds) {
+            clusterTotal.set(clusterId, ends.length);
         }
 
         return intervals.map((_, i) => ({
@@ -403,13 +405,9 @@
         return Math.round(minutes / snapMinutes) * snapMinutes;
     }
 
-    function dateAtMinutes(d: DateTime, minutes: number): DateTime {
-        return d.set({hour: Math.floor(minutes / 60), minute: minutes % 60, second: 0, millisecond: 0});
+    function dateAtMinutes(date: DateTime, minutes: number): DateTime {
+        return date.set({hour: Math.floor(minutes / 60), minute: minutes % 60, second: 0, millisecond: 0});
     }
-
-    let cachedDropTarget: HTMLElement | null = null;
-    let cachedDropRect: DOMRect | null = null;
-    let scrollListenerElement: HTMLElement | null = null;
 
     function invalidateDropRect(): void {
         cachedDropRect = null;
@@ -469,7 +467,7 @@
         return Math.max(hourRange[0] * 60, Math.min(hourRange[1] * 60 - snapMinutes, snapped));
     }
 
-    function onColumnDragOver(d: DateTime, evt: DragEvent): void {
+    function onColumnDragOver(date: DateTime, evt: DragEvent): void {
         if (!hasActiveDrag) {
             return;
         }
@@ -480,31 +478,32 @@
             evt.dataTransfer.dropEffect = 'move';
         }
 
-        dropTargetDay.value = d.toSQLDate();
+        dropTargetDay.value = date.toSQLDate();
         dropTargetMinutes.value = calculateDropMinutes(evt);
         dropTargetAllDay.value = null;
     }
 
-    function onColumnDragLeave(d: DateTime): void {
-        if (unref(dropTargetDay) === d.toSQLDate()) {
+    function onColumnDragLeave(date: DateTime): void {
+        if (unref(dropTargetDay) === date.toSQLDate()) {
             dropTargetDay.value = null;
             dropTargetMinutes.value = null;
             clearDropTargetCache();
         }
     }
 
-    function onColumnDrop(d: DateTime, evt: DragEvent): void {
+    function onColumnDrop(date: DateTime, evt: DragEvent): void {
         evt.preventDefault();
 
         const minutes = calculateDropMinutes(evt, true) ?? hourRange[0] * 60;
-        const toDate = dateAtMinutes(d, minutes);
+        const toDate = dateAtMinutes(date, minutes);
+
         emit('timeGridDrop', toDate);
         dropTargetDay.value = null;
         dropTargetMinutes.value = null;
         clearDropTargetCache();
     }
 
-    function onAllDayDragOver(d: DateTime, evt: DragEvent): void {
+    function onAllDayDragOver(date: DateTime, evt: DragEvent): void {
         if (!hasActiveDrag) {
             return;
         }
@@ -515,20 +514,20 @@
             evt.dataTransfer.dropEffect = 'move';
         }
 
-        dropTargetAllDay.value = d.toSQLDate();
+        dropTargetAllDay.value = date.toSQLDate();
         dropTargetDay.value = null;
         dropTargetMinutes.value = null;
     }
 
-    function onAllDayDragLeave(d: DateTime): void {
-        if (unref(dropTargetAllDay) === d.toSQLDate()) {
+    function onAllDayDragLeave(date: DateTime): void {
+        if (unref(dropTargetAllDay) === date.toSQLDate()) {
             dropTargetAllDay.value = null;
         }
     }
 
-    function onAllDayDrop(d: DateTime, evt: DragEvent): void {
+    function onAllDayDrop(date: DateTime, evt: DragEvent): void {
         evt.preventDefault();
-        emit('allDayDrop', d.startOf('day'));
+        emit('allDayDrop', date.startOf('day'));
         dropTargetAllDay.value = null;
     }
 
@@ -547,6 +546,7 @@
             originalDuration: positioned.duration,
             startY: evt.clientY
         };
+
         resizePreview.value = {
             id: positioned.id,
             date: positioned.date,
@@ -576,6 +576,7 @@
             const newDuration = Math.max(minDuration, state.originalDuration + snappedDelta);
             const startMin = state.originalDate.hour * 60 + state.originalDate.minute;
             const clampedDuration = Math.min(newDuration, rangeEndMin - startMin);
+
             resizePreview.value = {
                 id: state.id,
                 date: state.originalDate,
@@ -584,10 +585,10 @@
         } else {
             const originalStartMin = state.originalDate.hour * 60 + state.originalDate.minute;
             const originalEndMin = originalStartMin + state.originalDuration;
-            let newStartMin = originalStartMin + snappedDelta;
-            newStartMin = Math.max(rangeStartMin, Math.min(originalEndMin - minDuration, newStartMin));
+            const newStartMin = Math.max(rangeStartMin, Math.min(originalEndMin - minDuration, originalStartMin + snappedDelta));
             const newDuration = originalEndMin - newStartMin;
             const newDate = dateAtMinutes(state.originalDate, newStartMin);
+
             resizePreview.value = {
                 id: state.id,
                 date: newDate,

@@ -99,6 +99,7 @@
         if (unref(disabled) || isLoading) {
             evt.preventDefault();
             evt.stopPropagation();
+
             return;
         }
 

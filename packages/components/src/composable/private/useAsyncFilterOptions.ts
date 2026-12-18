@@ -34,18 +34,18 @@ export default function (params: UseAsyncFilterOptionsParams) {
         const selected = unref(selectedOptions);
         const visible = unref(visibleOptions);
 
-        visible.forEach(vo => options.push(vo));
+        visible.forEach(option => options.push(option));
 
-        selected.forEach(so => {
-            if (isFluxFilterOptionItem(so) && visible.find(vo => isFluxFilterOptionItem(vo) && vo.value === so.value)) {
+        selected.forEach(option => {
+            if (isFluxFilterOptionItem(option) && visible.find(candidate => isFluxFilterOptionItem(candidate) && candidate.value === option.value)) {
                 return;
             }
 
-            if (isFluxFilterOptionItem(so) && !so.label.toLowerCase().includes(search.toLowerCase())) {
+            if (isFluxFilterOptionItem(option) && !option.label.toLowerCase().includes(search.toLowerCase())) {
                 return;
             }
 
-            options.push(so);
+            options.push(option);
         });
 
         return options;
@@ -56,10 +56,10 @@ export default function (params: UseAsyncFilterOptionsParams) {
 
     watch(params.currentValueIds, async ids => {
         if (ids.length === 0) {
-            // Invalidate any in-flight fetch and drop the previous selection, otherwise
-            // deselected options linger in the list (or get written back by a stale fetch).
+            // A fetch still in flight would write the deselected options back.
             ++selectedGeneration;
             selectedOptions.value = [];
+
             return;
         }
 

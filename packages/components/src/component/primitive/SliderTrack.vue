@@ -3,6 +3,7 @@
         <div
             :class="$style.sliderTrackValue"
             :style="style"/>
+
         <slot/>
     </div>
 </template>

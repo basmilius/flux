@@ -28,7 +28,7 @@
         flex-flow: row nowrap;
         gap: 9px;
         color: inherit;
-        // font: inherit must stay ahead of the mixin; the shorthand resets the pair.
+        // Keep this above the mixin. The shorthand resets the font size and line height.
         font: inherit;
 
         @include mixin.text(small);
@@ -109,7 +109,7 @@
         flex-flow: row nowrap;
         gap: 6px;
         color: inherit;
-        // font: inherit must stay ahead of the mixin; the shorthand resets the pair.
+        // Keep this above the mixin. The shorthand resets the font size and line height.
         font: inherit;
 
         @include mixin.text(small, $line-height: 1);

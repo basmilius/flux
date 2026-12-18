@@ -12,9 +12,8 @@ export function isFluxColor(value: unknown): value is FluxColor {
 }
 
 /**
- * Props that color a {@link FluxTag} with a `FluxColor` name or any CSS color. A name takes the tag's own
- * intent; a CSS color fills the intent roles, while the text keeps the neutral intent because bright colors
- * do not read on their own tint.
+ * Returns the props that color a {@link FluxTag}. With a CSS color the text keeps the neutral intent, because
+ * bright colors do not read on their own tint.
  */
 export function tagColor(color?: FluxColor | string): FluxTagColor {
     if (!color) {

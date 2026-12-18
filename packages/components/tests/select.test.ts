@@ -31,6 +31,7 @@ describe('select', () => {
         expect(groups.value).toEqual([[{label: 'People'}, [{value: 2, label: 'Bob'}]]]);
 
         model.value = [2];
+
         expect(selected.value.map(option => option.label)).toEqual(['Bob']);
         expect(groups.value[1][1].map(option => option.label)).toEqual(['Charlie']);
     });
@@ -40,7 +41,9 @@ describe('select', () => {
         const {selected} = useFormSelect(ref(['1']), false, options);
 
         expect(selected.value[0].label).toBe('String');
+
         options.value[1].label = 'Updated';
+
         expect(selected.value[0].label).toBe('Updated');
     });
 });

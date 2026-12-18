@@ -1,8 +1,6 @@
 import { createDrumRollReel, drumRoll } from '@flux-ui/internals';
 import { installDateScrubberAudio, playDateScrubberSound as play, unlockDateScrubberAudio } from './dateScrubberSound';
 
-// Constants are tuned by feel; the layout assumes a fixed-height zone with the tick line at CENTER_Y.
-
 export type DateScrubberClasses = {
     readonly cap: string;
     readonly current: string;
@@ -66,11 +64,10 @@ type Press = {
     moved: boolean;
 };
 
+// The tick line in px from the top. It depends on the fixed height of the zone in the stylesheet.
 const CENTER_Y = 58;
 
-// The original follows a horizontally scrolling strip of cards; this port scrolls a virtual strip instead.
 const CARD = 240;
-
 const PULL_SHIFT = 4.5;
 const TOUCH_RUBBER_BASE = 0.2;
 const RUBBER_OMEGA = 2 * Math.PI * 3.2;
@@ -148,7 +145,7 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         entry.suffix = join(parts.slice(dayIndex + 1));
     }
 
-    // Virtual strip: one card per item, a viewport exactly one card wide.
+    // The scroll position is virtual, with one card per item in a viewport of one card wide.
     const maxScroll = Math.max(0, (count - 1) * CARD);
     const cardVisibility = new Float32Array(count);
     let scrollLeft = 0;
@@ -230,6 +227,7 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             glide = null;
             scrollTo(to);
             requestFrame();
+
             return;
         }
 
@@ -256,7 +254,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         requestFrame(400);
     };
 
-    // Slow scrubbing snaps between items, fast scrubbing tracks the pointer directly.
     const smoothScrub = (fractional: number): number => {
         const base = clamp(Math.floor(fractional), 0, count - 2);
         const fraction = clamp(fractional - base, 0, 1);
@@ -355,7 +352,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
                 const now = performance.now();
                 const monthChanged = direction !== 0 && entry.month !== entries[shown].month;
 
-                // Within the same month, wait for a running month roll to finish first.
                 if (direction && !monthChanged && now < monthRollUntil) {
                     return;
                 }
@@ -388,7 +384,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
 
     zone.style.setProperty('--tl-reach', '32px');
 
-    // Months, ticks and separators.
     const monthOf = new Int16Array(count);
 
     for (let i = 1; i < count; i++) {
@@ -433,7 +428,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
     const separatorElements = monthStarts.map(() => element(zone, classes.separator));
     separatorElements.forEach(separator => separator.style.width = '3px');
 
-    // Fine mode: a label per day and per month boundary.
     const dayLabels = Array.from({length: count}, () => element(zone, classes.fineLabel));
     const times = entries.map(entry => entry.ms);
     const isNewDay = times.map((ms, i) => i === 0 || new Date(ms).getDate() !== new Date(times[i - 1]).getDate() || new Date(ms).getMonth() !== new Date(times[i - 1]).getMonth());
@@ -622,7 +616,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
     const halfLabel = (i: number, scale: number): number => ((groupWidth[i] - 12) * groupScale[i]) / 2 / scale;
     const windowFirst = (shift: number = windowShift): number => clamp(currentGroup - 2 - shift, 0, Math.max(0, groupTotal - 4 - 1));
 
-    // Places the five-label window around the current group, shifted inward when it would leave the strip.
     const placeWindow = (scale: number, anchor: number): void => {
         const left = Math.min(tickX[0], itemX[0]) - 4 / scale;
         const right = Math.max(tickX[tickCount - 1], itemX[count - 1]) + 4 / scale;
@@ -678,7 +671,7 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         }
     };
 
-    // Builds a piecewise-linear warp from strip x to label x, so ticks spread out under the fine labels.
+    // Builds a piecewise linear map from the x of a strip to the x of a label.
     const buildWarp = (scale: number, dt: number): void => {
         layoutGroups();
 
@@ -820,7 +813,7 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         return elapsed < 0 || elapsed > 260 ? 0 : Math.exp(-elapsed / 60) * Math.cos((2 * Math.PI * elapsed) / 200);
     };
 
-    // Integral of a gaussian bump around the hold point: a fisheye that spreads items near it.
+    // The integral of a gaussian around the hold point.
     const fisheyeIntegral = (x: number): number => {
         const offset = x - fineCenter;
 
@@ -865,7 +858,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             return {ks, slots, s: (state.W - 48) / slots};
         };
 
-        // Merge items into shared ticks until every slot is at least 7px wide.
         let fit = budget(count);
 
         for (let total = count - 1; fit.s < 7 && total >= monthCount; total--) {
@@ -958,7 +950,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         }
 
         if (stickyIndex < 0 && hover.inside && !state.key.active && amt > 0.02) {
-            // The pointer stays in its month until it passes the separator by a margin, then strains against the edge.
             let month = hover.month;
             const monthFirst = (): number => itemX[monthBounds[month]];
             const monthLast = (): number => itemX[monthBounds[month + 1] - 1];
@@ -1000,7 +991,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             }
         }
 
-        // Pulling past either end stretches the strip like a rubber band.
         const rubberLimit = press?.touch ? 22 : 14;
         const rubberBase = press?.touch ? TOUCH_RUBBER_BASE : 0.45;
         const rubberTarget = rubberBand(edgeOverflow, rubberLimit);
@@ -1058,7 +1048,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
                 } else if (Math.abs(pointer - scrubPivot) * scale > 2) {
                     const direction = Math.sign(pointer - scrubPivot);
 
-                    // Reversing direction rebases the curve where the pointer turned.
                     if (scrubDirection !== 0 && direction !== scrubDirection) {
                         origin = scrubPivot;
                         scrubBase += scrubStep;
@@ -1232,7 +1221,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             }
         }
 
-        // While gliding the visible range brightens toward the leading edge.
         const trailSpan = trailLast - trailFirst;
         const markerItem = clamp(Math.round(state.markerTarget), 0, count - 1);
         let markerTrail = 0;
@@ -1301,7 +1289,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             visibleGroups.push(i);
         }
 
-        // Ticks and separators fade where they would collide with a fine label.
         let clearance = 1;
 
         const labelClearance = (x: number, halfWidth: number): number => {
@@ -1357,7 +1344,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             const isCurrent = tick === tickOfItem[current];
             let spread = 1;
 
-            // In fine mode ticks that bunch up thin out, and ticks next to a separator step aside.
             if (fineAmount > 0.01 && hiddenAmount < 0.5) {
                 let gap = (lens(x) - lastPlaced) / scale;
 
@@ -1518,7 +1504,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         fineChrome = easeHide(fineChrome, +ringsActive);
         labelsDirty = hidingMoved || ringsMoving || Math.abs(fineChrome - +ringsActive) > 0.002 || (warpCount >= 2 && (windowMoving || Math.abs(windowAnchor - groupCenter[windowCenter]) > 0.05));
 
-        // Two caps grow out of the current tick and settle above and below the current fine label.
         const capProgress = capReveal();
         const capStyles = [capTop.style, capBottom.style];
 
@@ -1566,6 +1551,7 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
     const frame = (now: number): void => {
         if (!alive) {
             running = false;
+
             return;
         }
 
@@ -1664,7 +1650,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
         const leanTarget = hover.inside && !keyboard ? (press?.touch ? Math.tanh(offsetY / leanRange) : clamp(offsetY / leanRange, -1, 1)) : 0;
         hover.lean = approach(hover.lean, leanTarget, 60, dt);
 
-        // Near the strip but not on it, ticks lean toward the pointer like iron filings to a magnet.
         const distance = distanceToStrip(hover.raw, hover.rawY);
 
         if (hover.over && !hover.inside && !keyboard && state.W > 0 && distance.d <= 20) {
@@ -1689,7 +1674,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
             lastRaw = hover.raw;
             let holding = false;
 
-            // A still press opens fine mode once the hold completes.
             if (press && !fineOpen && hover.inside) {
                 if (press.touch && edgeOverflow !== 0) {
                     holdStart = -1;
@@ -1754,7 +1738,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
                 }
             }
 
-            // Fine mode closes on a quick flick (touch) or a fast pointer move.
             let flicked = false;
 
             if (fineOpen && press?.touch) {
@@ -1791,7 +1774,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
                 fineReveal = Math.max(revealTarget, fineReveal - dt / 144);
             }
 
-            // The strip squeezes while the hold charges and springs back once it opens.
             if (reducedMotion) {
                 squeeze = 0;
                 squeezeVelocity = 0;
@@ -2035,7 +2017,6 @@ export function createDateScrubber(zone: HTMLElement, options: DateScrubberOptio
 
         const touch = evt.pointerType === 'touch';
 
-        // Throw: project the scrub velocity forward and settle on the nearest item.
         if (press.moved && scrub.on && maxScroll > 0) {
             const projected = clamp(scrub.x + scrub.v * 150, 0, maxScroll);
             const index = fineOpen && hoveredIndex >= 0 ? hoveredIndex : clamp(Math.round(indexOfScroll(projected)), 0, count - 1);

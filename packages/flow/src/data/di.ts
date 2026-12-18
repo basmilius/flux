@@ -26,32 +26,24 @@ export type FluxFlowBounds = {
 
 export type FluxFlowSide = 'top' | 'right' | 'bottom' | 'left';
 
-/**
- * The corner of the viewport a `FluxFlowPanel` hangs in.
- */
 export type FluxFlowPanelPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
 
 /**
- * Where along a side a connector attaches. `start` and `end` are meant in
- * reading direction: left and right on a horizontal side, top and bottom on a
- * vertical one.
+ * Where along a side a connector attaches. `start` and `end` are left and right
+ * on a horizontal side, and top and bottom on a vertical side.
  */
 export type FluxFlowAlign = 'start' | 'center' | 'end';
 
 export type FluxFlowConnectionType = 'bezier' | 'smoothstep' | 'step' | 'straight';
 
 /**
- * Where the label of a bent connector rides. `center` puts it halfway along the
- * run, `first-leg` and `last-leg` put it on the middle of the leg leaving the
- * source or entering the target, which is how two branches out of the same node
- * keep their labels apart instead of stacking them on the leg they share.
+ * Where the label of a bent connector sits. `center` puts it halfway along the
+ * route. `first-leg` puts it on the middle of the leg that leaves the source,
+ * and `last-leg` on the middle of the leg that enters the target. Use a leg to
+ * keep the labels of two branches from the same node apart.
  */
 export type FluxFlowLabelPlacement = 'center' | 'first-leg' | 'last-leg';
 
-/**
- * A `FluxFlowPort` signing itself up with the node that contains it. The node
- * measures the element and republishes it as a `FluxFlowPortRecord`.
- */
 export type FluxFlowPortRegistration = {
     readonly id: string;
     readonly element: Readonly<Ref<HTMLElement | null>>;
@@ -60,9 +52,8 @@ export type FluxFlowPortRegistration = {
 
 /**
  * A named point on a node. `offset` is the center of the port relative to the
- * node's top-left, in the node's own layout pixels; it fixes where along a side
- * a connector lands. `side` names the edge it lands on, or is left out to take
- * the edge the port sits closest to.
+ * top-left of the node, in layout pixels. `side` is the edge a connector lands
+ * on. Without a `side`, the connector uses the edge closest to the port.
  */
 export type FluxFlowPortRecord = {
     readonly id: string;
@@ -75,16 +66,15 @@ export type FluxFlowNodeRecord = {
     readonly position: Readonly<Ref<FluxFlowPosition>>;
     readonly size: Readonly<Ref<FluxFlowSize>>;
     readonly element: Readonly<Ref<HTMLElement | null>>;
+
     /**
-     * The center of the node's `[data-flow-anchor]` element, relative to its own
-     * top-left, or `null` when it has none. A `start` connector lands on it, so
-     * a card and a pill each anchor on their own icon rather than on a shared
-     * guess at where an icon sits.
+     * The center of the `[data-flow-anchor]` element in the node, relative to
+     * the top-left of the node, or `null` without such an element. A `start`
+     * connector lands on it.
      */
     readonly anchor: Readonly<Ref<FluxFlowPosition | null>>;
-    /**
-     * The measured `FluxFlowPort` elements inside the node, keyed by their id.
-     */
+
+    /** The measured `FluxFlowPort` elements inside the node, keyed by their id. */
     readonly ports: Readonly<Ref<ReadonlyMap<string, FluxFlowPortRecord>>>;
 };
 
@@ -96,9 +86,9 @@ export type FluxFlowNodeContext = {
 export type FluxFlowMarker = 'arrow' | 'bar' | 'chevron' | 'diamond' | 'dot' | 'square' | 'none';
 
 /**
- * How a marker is painted. `outline` shapes read as ports: a hole in the
- * surface with a colored rim. `solid` shapes are filled arrow heads. `stroke`
- * shapes are open lines that continue the connector.
+ * How a marker is painted. `outline` shapes have a colored border and the
+ * surface color inside. `solid` shapes are filled. `stroke` shapes are open
+ * lines.
  */
 export type FluxFlowMarkerFill = 'outline' | 'solid' | 'stroke';
 
@@ -110,12 +100,10 @@ export type FluxFlowEdgeSpec = {
     readonly fromY: number;
     readonly toX: number;
     readonly toY: number;
-    /**
-     * The points the connector is routed through, in world coordinates. The
-     * canvas sizes itself on these too, so a connector that swings wide of
-     * every node is not clipped away.
-     */
+
+    /** In world coordinates. These count towards the bounds of the flow, so it does not clip a wide route. */
     readonly waypoints: readonly FluxFlowPosition[];
+
     readonly styleVars: Record<string, string>;
     readonly isAnimated: boolean;
     readonly isDashed: boolean;
@@ -127,11 +115,6 @@ export type FluxFlowEdgeSpec = {
     readonly fromActive: boolean;
     readonly toActive: boolean;
     readonly hasProgress: boolean;
-    /**
-     * Whether the connector carries a color of its own. A colored line draws
-     * above the plain gray ones, so a highlighted path is never buried under the
-     * default connectors it crosses.
-     */
     readonly isColored: boolean;
     readonly label?: string;
     readonly icon?: FluxIconName;
@@ -142,20 +125,14 @@ export type FluxFlowEdgeRecord = {
     readonly spec: Readonly<Ref<FluxFlowEdgeSpec | null>>;
 };
 
-/**
- * A rectangle drawn behind the nodes, such as a `FluxFlowGroup` frame or a
- * `FluxFlowLane` band. It only contributes to the world it is drawn in: the
- * canvas sizes itself on it, but nothing anchors to it.
- */
 export type FluxFlowBoxRecord = {
     readonly id: number;
     readonly bounds: Readonly<Ref<FluxFlowBounds | null>>;
 };
 
 /**
- * The part of a flow a consumer may steer: the live viewport, what the flow
- * measured and the methods that move the viewport. `useFlowInjection()` and the
- * `controller` a `FluxFlow` exposes both return this.
+ * The public controller of a flow. `useFlowInjection()` returns it, and
+ * `FluxFlow` exposes it as `controller`.
  */
 export type FluxFlowController = {
     readonly viewport: Readonly<Ref<FluxFlowViewport>>;
@@ -175,55 +152,33 @@ export type FluxFlowController = {
     setViewport(viewport: FluxFlowViewport): void;
 };
 
-/**
- * Everything the components of a flow share through `FluxFlowInjectionKey`,
- * the registries included. Internal: a consumer gets a `FluxFlowController`.
- */
+/** Internal to the package. A consumer gets a `FluxFlowController`. */
 export type FluxFlowContext = {
     readonly viewport: Ref<FluxFlowViewport>;
-    /**
-     * The axis connectors leave and enter their nodes on, or `undefined` to let
-     * each connector pick the shorter of the two.
-     */
     readonly axis: Readonly<Ref<FluxFlowDirection | undefined>>;
     readonly isStatic: Readonly<Ref<boolean>>;
     readonly minZoom: Readonly<Ref<number>>;
     readonly maxZoom: Readonly<Ref<number>>;
-    /**
-     * Whether the viewport is being driven live, by a pan, a trackpad gesture or
-     * a drag on the minimap. The canvas then follows the pointer instead of
-     * easing after it.
-     */
     readonly isTracking: Readonly<Ref<boolean>>;
     readonly nodes: ShallowReactive<Map<string, FluxFlowNodeRecord>>;
     readonly edges: ShallowReactive<Map<number, FluxFlowEdgeRecord>>;
     readonly boxes: ShallowReactive<Map<number, FluxFlowBoxRecord>>;
     readonly bounds: Readonly<Ref<FluxFlowBounds | null>>;
-    /**
-     * The box around the nodes alone. A backdrop that spans the flow, such as a
-     * lane, measures itself against this rather than against `bounds`, which
-     * counts the backdrops themselves.
-     */
+
+    /** The bounds of the nodes alone. A lane measures against this, because `bounds` includes the lanes. */
     readonly nodeBounds: Readonly<Ref<FluxFlowBounds | null>>;
+
     readonly clipElement: Readonly<Ref<HTMLElement | null>>;
-    /**
-     * The layer behind the nodes. A `FluxFlowGroup` and a `FluxFlowLane`
-     * teleport their rectangle into it, so a backdrop written between the nodes
-     * still renders underneath every one of them.
-     */
+
+    /** Teleport target behind the nodes, for `FluxFlowGroup` and `FluxFlowLane`. */
     readonly backdropElement: Readonly<Ref<HTMLElement | null>>;
-    /**
-     * The layer above the connectors, inside the world. A `FluxFlowGroup`
-     * teleports its title into it, so a connector drawn through the group never
-     * paints over the label.
-     */
+
+    /** Teleport target above the connectors, for the title of a `FluxFlowGroup`. */
     readonly foregroundElement: Readonly<Ref<HTMLElement | null>>;
-    /**
-     * The layer above the world. A `FluxFlowPanel` teleports itself into it, so
-     * what it holds stays pinned to the viewport instead of panning and zooming
-     * along with the nodes.
-     */
+
+    /** Teleport target outside the world, for a `FluxFlowPanel`. It does not pan or zoom. */
     readonly overlayElement: Readonly<Ref<HTMLElement | null>>;
+
     registerNode(record: FluxFlowNodeRecord): void;
     unregisterNode(id: string): void;
     getNode(id: string): FluxFlowNodeRecord | undefined;
@@ -239,21 +194,13 @@ export type FluxFlowContext = {
     screenToFlow(clientX: number, clientY: number): FluxFlowPosition;
     flowToScreen(x: number, y: number): FluxFlowPosition;
     panBy(dx: number, dy: number): void;
-    /**
-     * Pans within the bounds of the world and returns the delta it actually
-     * applied, which is zero on an axis that has nowhere left to go. A trackpad
-     * gesture pans through this, so it can hand the scroll back to the page once
-     * the flow sits against its own edge.
-     */
+
+    /** Returns the delta it applied, which is zero on an axis where the flow is already at its edge. */
     panBounded(dx: number, dy: number): FluxFlowPosition;
+
     zoomAt(clientX: number, clientY: number, factor: number): void;
     zoomIn(): void;
     zoomOut(): void;
-    /**
-     * Zooms to an absolute level about the middle of the viewport, so what is
-     * being looked at stays where it is instead of the world jumping back to
-     * its own center.
-     */
     zoomTo(zoom: number): void;
     resetZoom(): void;
     fitView(padding?: number): void;
@@ -263,36 +210,22 @@ export type FluxFlowContext = {
 
 export type FluxFlowDirection = 'horizontal' | 'vertical';
 
-/**
- * A node inside something that places it, such as a `FluxFlowChain` or a
- * `FluxFlowGraph`. It publishes its own measured size, and the placer hands back
- * the position it lays out for it.
- */
 export type FluxFlowPlacementLink = {
     readonly id: Readonly<Ref<string>>;
     readonly size: Readonly<Ref<FluxFlowSize>>;
-    /**
-     * The node's own anchor, so a placer can line one node's icon up with
-     * another's rather than guess at where a connector will attach.
-     */
     readonly anchor: Readonly<Ref<FluxFlowPosition | null>>;
 };
 
 export type FluxFlowPlacementContext = {
-    /**
-     * The position laid out for one of the links, or `null` while the link is
-     * unknown.
-     */
     positionOf(id: string): FluxFlowPosition | null;
     registerLink(link: FluxFlowPlacementLink): void;
     unregisterLink(link: FluxFlowPlacementLink): void;
 };
 
 /**
- * Whether the drawn connectors sit over or under the cards. They draw under by
- * default, so a line that still crosses a card tucks behind it. An enclosing
- * element can flip that for the flows inside it by providing this key; the docs
- * playground uses it to compare, and it is the only supported override.
+ * Whether the connectors draw over or under the nodes. The default is `under`.
+ * An ancestor can change that for the flows inside it by providing
+ * `FluxFlowEdgeLayerInjectionKey`.
  */
 export type FluxFlowEdgeLayer = 'over' | 'under';
 

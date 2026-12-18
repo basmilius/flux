@@ -11,10 +11,6 @@ export type UseKanbanAutoScrollReturn = {
     stop(): void;
 };
 
-/**
- * Drives horizontal (board) and vertical (column body) auto-scroll while a drag
- * is in progress. Reads the active scroll containers via the option callbacks.
- */
 export function useKanbanAutoScroll(options: UseKanbanAutoScrollOptions): UseKanbanAutoScrollReturn {
     let frame: number | null = null;
     let deltaX = 0;
@@ -54,6 +50,7 @@ export function useKanbanAutoScroll(options: UseKanbanAutoScrollOptions): UseKan
 
             if (deltaX === 0 && deltaY === 0) {
                 frame = null;
+
                 return;
             }
 
@@ -83,11 +80,13 @@ function computeScrollDelta(rect: DOMRect, position: number, axis: 'horizontal' 
 
     if (position < start + AUTOSCROLL_ZONE) {
         const distance = Math.max(0, position - start);
+
         return -Math.round(((AUTOSCROLL_ZONE - distance) / AUTOSCROLL_ZONE) * AUTOSCROLL_MAX_SPEED);
     }
 
     if (position > end - AUTOSCROLL_ZONE) {
         const distance = Math.max(0, end - position);
+
         return Math.round(((AUTOSCROLL_ZONE - distance) / AUTOSCROLL_ZONE) * AUTOSCROLL_MAX_SPEED);
     }
 

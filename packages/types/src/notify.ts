@@ -44,12 +44,10 @@ export type FluxSnackbarObject = {
 
     /** `close` dismisses the snackbar the same way its close button does. */
     onAction?(actionKey: string, close: () => void): void;
+
     onClose?(): void;
 
-    /**
-     * Renders in place of the icon, a loading snackbar keeps its spinner. Returns what a Vue
-     * render function returns; typed loosely because this package does not depend on Vue.
-     */
+    /** Renders in place of the icon. A loading snackbar keeps its spinner. Returns what a Vue render function returns. */
     renderIcon?(): unknown;
 
     /** Renders in place of the plain-text message, like {@link renderIcon}. */

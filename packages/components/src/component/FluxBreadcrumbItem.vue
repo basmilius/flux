@@ -96,8 +96,5 @@
         return 'none';
     });
 
-    // Defaults to "current" when the item has no link, but can be set explicitly
-    // so a linked last item can still be the current page, and a non-linked
-    // intermediate item is not wrongly marked as current.
     const isCurrent = computed(() => isCurrentProp ?? componentType.value === 'none');
 </script>

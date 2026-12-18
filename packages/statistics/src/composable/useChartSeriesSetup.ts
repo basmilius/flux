@@ -31,16 +31,18 @@ export interface UseChartSeriesSetupReturn {
     readonly chartInstance: ComputedRef<EChartsInstance | null>;
 }
 
-const defaultLegendItem = <S extends ChartSeriesShape>(
-    s: S,
+function defaultLegendItem<S extends ChartSeriesShape>(
+    series: S,
     color: FluxStatisticsChartColor,
     _index: number,
     t: Translator
-): ChartLegendItem => ({
-    color,
-    icon: s.icon,
-    label: s.name ? t(String(s.name)) : ''
-});
+): ChartLegendItem {
+    return {
+        color,
+        icon: series.icon,
+        label: series.name ? t(String(series.name)) : ''
+    };
+}
 
 export default function useChartSeriesSetup<S extends ChartSeriesShape>(
     seriesGetter: () => readonly S[],
@@ -55,12 +57,13 @@ export default function useChartSeriesSetup<S extends ChartSeriesShape>(
     useChartHoverSync(chartInstance, legendContext, {mode});
 
     const palette = computed<readonly FluxStatisticsChartColor[]>(() =>
-        seriesGetter().map((s, i) => resolveChartColor(s.color) ?? CHART_DEFAULT_COLORS[i % CHART_DEFAULT_COLORS.length])
+        seriesGetter().map((series, i) => resolveChartColor(series.color) ?? CHART_DEFAULT_COLORS[i % CHART_DEFAULT_COLORS.length])
     );
 
     const legendItems = computed<readonly ChartLegendItem[]>(() =>
-        seriesGetter().flatMap((s, i) => {
-            const item = getLegendItem(s, palette.value[i], i, t);
+        seriesGetter().flatMap((series, i) => {
+            const item = getLegendItem(series, palette.value[i], i, t);
+
             return Array.isArray(item) ? item : [item as ChartLegendItem];
         })
     );

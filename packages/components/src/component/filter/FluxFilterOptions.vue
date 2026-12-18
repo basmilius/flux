@@ -50,5 +50,5 @@
     const {currentValue, onSelect} = useFilterOptionMulti(name);
 
     const filteredOptions = computed(() => options
-        .filter(o => isFluxFilterOptionHeader(o) || unref(modelSearch).length === 0 || o.label.toLowerCase().includes(unref(modelSearch).toLowerCase())));
+        .filter(option => isFluxFilterOptionHeader(option) || unref(modelSearch).length === 0 || option.label.toLowerCase().includes(unref(modelSearch).toLowerCase())));
 </script>

@@ -171,9 +171,7 @@
     const hsv = ref<[number, number, number]>([0, 0, 0]);
     const isDragging = ref(false);
 
-    // Tracks the last value emitted from the outgoing hsv watcher so the
-    // incoming modelValue watcher can ignore its own echo, preventing a
-    // feedback loop with rounding drift.
+    // Lets the modelValue watcher skip values this component emitted. Reading them back adds rounding errors in a loop.
     let lastEmitted: string | null = null;
 
     const translate = useTranslate();
@@ -249,6 +247,7 @@
                 if (isAlphaEnabled && expanded.length === 9) {
                     alpha.value = parseInt(expanded.slice(7, 9), 16) / 255;
                 }
+
                 break;
             }
 
@@ -331,11 +330,9 @@
             if (isAlphaEnabled && expanded.length === 9) {
                 alpha.value = parseInt(expanded.slice(7, 9), 16) / 255;
             }
-
-            hexInput.value = hsvToHex(unref(hsv));
-        } else {
-            hexInput.value = hsvToHex(unref(hsv));
         }
+
+        hexInput.value = hsvToHex(unref(hsv));
     }
 
     function generateComputedInput(index: number, fromHSV?: (a: number, b: number, c: number) => [number, number, number], toHSV?: (a: number, b: number, c: number) => [number, number, number]): ComputedRef<number> {

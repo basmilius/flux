@@ -54,7 +54,7 @@
 
     function onDeselect(id: string | number | null): void {
         if (isMultiple) {
-            modelValue.value = unref(values).filter(v => v !== id);
+            modelValue.value = unref(values).filter(value => value !== id);
         }
     }
 

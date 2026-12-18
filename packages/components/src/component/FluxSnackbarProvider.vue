@@ -37,5 +37,6 @@
     import $style from '~flux/components/css/component/Snackbar.module.scss';
 
     const {snackbars} = useFluxStore();
+
     const reversedSnackbars = computed(() => snackbars.toReversed());
 </script>

@@ -13,18 +13,14 @@
     import $style from '~flux/visuals/css/component/NumberFlow.module.scss';
 
     type NumberFlowEasingKeyword = 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out';
-
     type NumberFlowEasingFunction = (t: number) => number;
-
     type NumberFlowEasing = NumberFlowEasingKeyword | `cubic-bezier(${string})` | NumberFlowEasingFunction;
 
     const {
         value,
         animateOnMount = true,
         duration = 800,
-        // The default matches the --swift-out-curve custom property from @flux-ui/components
-        // (packages/components/src/css/variables.scss). Keep these control points in
-        // sync with that variable so the tween matches the rest of the design system.
+        // The value of --swift-out-curve in packages/components/src/css/variables.scss.
         easing = 'cubic-bezier(0.55, 0, 0.1, 1)',
         format,
         locale
@@ -37,8 +33,6 @@
         readonly locale?: string;
     }>();
 
-    // Named easing curves for the rAF tween. A CSS easing string cannot be
-    // sampled per frame, so the value tween uses these functions instead.
     const EASINGS: Record<NumberFlowEasingKeyword, NumberFlowEasingFunction> = {
         'linear': progress => progress,
         'ease-in': progress => progress * progress,
@@ -48,7 +42,6 @@
 
     const CUBIC_BEZIER_PATTERN = /^cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)$/;
 
-    // Fallback for an unrecognized easing value, matching the --swift-out-curve default.
     const swiftOutEasing = cubicBezier(0.55, 0, 0.1, 1);
 
     const labelRef = useTemplateRef('label');
@@ -56,9 +49,6 @@
     let frame = 0;
     let current = animateOnMount ? 0 : value;
 
-    // Resolve the easing prop to a plain (t) => number function the tween can
-    // sample: functions pass through, keywords map to the table above and a
-    // cubic-bezier(...) string is parsed into a solver, falling back to swift-out.
     const easingFunction = computed<NumberFlowEasingFunction>(() => {
         if (typeof easing === 'function') {
             return easing;
@@ -73,25 +63,14 @@
         return parseCubicBezier(easing) ?? swiftOutEasing;
     });
 
-    // Default to whole numbers so a mid-tween value never sprouts stray decimals.
-    // Currency, percentage and fractional displays opt in through `format`.
     const formatter = computed(() => new Intl.NumberFormat(locale, format ?? {maximumFractionDigits: 0}));
 
-    // Rendered once for SSR / first paint only. The engine owns the span's text
-    // after mount, so this must NOT be reactive - a reactive {{ value }} would make
-    // Vue re-patch the text node every frame and wipe the tween. The accessible
-    // name stays current through the reactive :aria-label binding.
+    // Not reactive, because a reactive {{ value }} makes Vue overwrite the text that render() writes.
     const initialText = formatter.value.format(animateOnMount ? 0 : value);
 
-    // Screen readers always read the final, settled value rather than the
-    // intermediate frames streaming past on screen.
     const accessibleValue = computed(() => formatter.value.format(value));
 
-    // Tween from wherever the display currently sits, so a value that changes
-    // mid-tween keeps rolling smoothly instead of jumping.
     watch(() => value, next => tween(current, next));
-
-    // Re-render in place when the locale or format changes.
     watch(formatter, () => render(current));
 
     onMounted(() => {
@@ -104,10 +83,7 @@
 
     onBeforeUnmount(cancel);
 
-    // Evaluate a cubic-bezier(x1, y1, x2, y2) timing function in JS. The control
-    // points describe x(t) and y(t); for a given progress we need y at the t where
-    // x(t) === progress. x is solved with Newton-Raphson and a bisection fallback,
-    // mirroring the standard UnitBezier approach browsers use for CSS easings.
+    // The UnitBezier algorithm that browsers use. It solves x with Newton-Raphson and falls back to bisection.
     function cubicBezier(x1: number, y1: number, x2: number, y2: number): NumberFlowEasingFunction {
         const ax = 3 * x1 - 3 * x2 + 1;
         const bx = 3 * x2 - 6 * x1;
@@ -176,8 +152,6 @@
         };
     }
 
-    // Parse a cubic-bezier(...) string into a solver, or return null when the
-    // string is malformed so the caller can fall back to the default easing.
     function parseCubicBezier(input: string): NumberFlowEasingFunction | null {
         const match = CUBIC_BEZIER_PATTERN.exec(input.trim());
 
@@ -208,9 +182,9 @@
     function tween(from: number, to: number): void {
         cancel();
 
-        // Reduced motion, no distance or no duration: snap straight to the value.
         if (from === to || duration <= 0 || prefersReducedMotion()) {
             render(to);
+
             return;
         }
 

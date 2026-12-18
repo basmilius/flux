@@ -281,13 +281,15 @@
     const highlightedId = computed(() => unref(rawOptions)[unref(highlightedIndex)]?.value);
     const activeDescendant = computed(() => unref(highlightedId) !== undefined ? optionId(unref(highlightedId)) : '');
     const trimmedSearch = computed(() => unref(modelSearch).trim());
+
     const canCreate = computed(() => {
         if (!isCreatable || trimmedSearch.value === '') {
             return false;
         }
 
         const query = trimmedSearch.value.toLowerCase();
-        return !unref(rawOptions).some(o => o.label.toLowerCase() === query);
+
+        return !unref(rawOptions).some(option => option.label.toLowerCase() === query);
     });
 
     const {
@@ -305,7 +307,6 @@
     const teleport = useTeleportTarget(anchorRef, isPopupOpen);
     const isSearchOpen = computed(() => isSearchable && unref(isPopupOpen) && !unref(disabled));
 
-    // While searching, the input is the combobox and takes over the field's id, so the label names it.
     const searchInputAttributes = computed((): InputHTMLAttributes => ({
         class: $style.formSelectSearchInput,
         id,
@@ -320,7 +321,6 @@
     }));
 
     watch(highlightedIndex, highlightedIndex => {
-        // The highlight moves before the popup renders its options, so the refs can still be null.
         unref(optionElementRefs)?.[highlightedIndex]?.$el.scrollIntoView({
             block: 'center'
         });
@@ -340,7 +340,7 @@
                 return;
             }
 
-            const selectedIndex = options.findIndex(o => 'isActive' in o.$props && o.$props.isActive);
+            const selectedIndex = options.findIndex(option => 'isActive' in option.$props && option.$props.isActive);
             const option = options[selectedIndex];
 
             if (!option) {
@@ -362,7 +362,6 @@
         highlightedIndex.value = initialHighlightedIndex();
     });
 
-    // Results that arrive later (an async search) keep the option the user moved to with the arrows.
     watch(() => options, () => {
         const navigatedIndex = unref(navigatedValue) !== undefined
             ? unref(rawOptions).findIndex(option => option.value === unref(navigatedValue))
@@ -377,9 +376,6 @@
         }
     });
 
-    // A searchable select keeps an option highlighted, so Enter picks the first result. Before the
-    // first keystroke that is the current value of a single select. When the query can be created,
-    // nothing is highlighted, so Enter creates it.
     function initialHighlightedIndex(): number {
         if (!unref(isSearchOpen) || unref(canCreate) || unref(rawOptions).length === 0) {
             return INITIAL_HIGHLIGHTED_INDEX;
@@ -435,7 +431,7 @@
     function onKeyDown(evt: KeyboardEvent): void {
         emit('keyDown', evt);
 
-        // Keys that confirm or browse an IME composition belong to the input method.
+        // The input method handles the keys that confirm or browse an IME composition.
         if (evt.isComposing || evt.keyCode === 229) {
             return;
         }
@@ -458,7 +454,7 @@
 
         if (unref(highlightedIndex) === INITIAL_HIGHLIGHTED_INDEX && ['ArrowDown', 'ArrowUp'].includes(evt.key)) {
             const options = unref(optionElementRefs);
-            const selectedIndex = options?.findIndex(o => 'isActive' in o.$props && o.$props.isActive);
+            const selectedIndex = options?.findIndex(option => 'isActive' in option.$props && option.$props.isActive);
 
             highlightedIndex.value = selectedIndex ?? INITIAL_HIGHLIGHTED_INDEX;
         }
@@ -487,7 +483,6 @@
             case 'Enter':
                 const id = unref(highlightedId);
 
-                // The results on screen may not match the query yet.
                 if (isLoading) {
                     break;
                 }
@@ -497,19 +492,20 @@
                 } else if (unref(canCreate)) {
                     create();
                 }
+
                 break;
 
             default:
-                // Typing and moving the caret belong to the search input; the highlight follows the results.
                 if (isSearchable) {
                     return;
                 }
 
                 if (evt.key.length === 1) {
-                    highlightedIndex.value = unref(rawOptions).findIndex(o => o.label.toLowerCase().startsWith(evt.key.toLowerCase()));
+                    highlightedIndex.value = unref(rawOptions).findIndex(option => option.label.toLowerCase().startsWith(evt.key.toLowerCase()));
                 } else {
-                    highlightedIndex.value = -1;
+                    highlightedIndex.value = INITIAL_HIGHLIGHTED_INDEX;
                 }
+
                 return;
         }
 
