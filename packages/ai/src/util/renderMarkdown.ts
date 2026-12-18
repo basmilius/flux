@@ -8,7 +8,7 @@ const WORD = /\s*\S+|\s+/g;
 
 export type MarkdownChild = VNode | string;
 
-export type MarkdownCodeProps = {
+export type FluxAiMarkdownCodeProps = {
     readonly code: string;
     readonly language?: string;
 };
@@ -19,7 +19,7 @@ export type WordFade = {
 };
 
 export type MarkdownContext = WordFade & {
-    renderCode(props: MarkdownCodeProps): VNode;
+    renderCode(props: FluxAiMarkdownCodeProps): VNode;
 };
 
 const MarkdownBlock = defineComponent({

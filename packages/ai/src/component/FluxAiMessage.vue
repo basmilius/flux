@@ -21,7 +21,7 @@
             v-else-if="icon"
             :class="$style.messageMarker"
             :name="icon"
-            rounded
+            is-rounded
             :size="30"
             aria-hidden="true"/>
 

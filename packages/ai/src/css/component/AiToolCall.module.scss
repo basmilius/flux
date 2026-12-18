@@ -4,11 +4,11 @@
     @include mixin.intent('gray');
 }
 
-.isSuccess {
+.aiToolCall.isSuccess {
     @include mixin.intent('success');
 }
 
-.isError {
+.aiToolCall.isError {
     @include mixin.intent('danger');
 }
 

@@ -1,12 +1,12 @@
 import type { Links } from 'marked';
 import { computed, type ComputedRef, type MaybeRefOrGetter, toValue, type VNode } from 'vue';
-import { findBlockBoundary, lexMarkdown, type MarkdownCodeProps, type MarkdownContext, renderMarkdown, repairStreamingTail } from '~flux/ai/util';
+import { findBlockBoundary, type FluxAiMarkdownCodeProps, lexMarkdown, type MarkdownContext, renderMarkdown, repairStreamingTail } from '~flux/ai/util';
 
 export type UseStreamingMarkdownOptions = {
     readonly content: MaybeRefOrGetter<string>;
     readonly fadeClass?: MaybeRefOrGetter<string | null>;
     readonly isStreaming?: MaybeRefOrGetter<boolean>;
-    renderCode(props: MarkdownCodeProps): VNode;
+    renderCode(props: FluxAiMarkdownCodeProps): VNode;
 };
 
 export type UseStreamingMarkdownReturn = {

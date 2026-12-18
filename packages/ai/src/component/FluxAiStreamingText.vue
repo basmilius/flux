@@ -13,7 +13,7 @@
     import { computed, defineComponent, Fragment, h, unref, type VNode } from 'vue';
     import { useStreamingMarkdown } from '~flux/ai/composable';
     import { aiConfig } from '~flux/ai/data';
-    import { type MarkdownCodeProps, renderText } from '~flux/ai/util';
+    import { type FluxAiMarkdownCodeProps, renderText } from '~flux/ai/util';
     import FluxAiCodeBlock from './FluxAiCodeBlock.vue';
     import $style from '~flux/ai/css/component/AiStreamingText.module.scss';
 
@@ -28,7 +28,7 @@
     }>();
 
     const slots = defineSlots<{
-        code(props: MarkdownCodeProps): any;
+        code(props: FluxAiMarkdownCodeProps): any;
     }>();
 
     const CodeBlock = defineComponent((props: {
@@ -68,7 +68,7 @@
         return h(Fragment, unref(nodes));
     });
 
-    function renderCode(props: MarkdownCodeProps): VNode {
+    function renderCode(props: FluxAiMarkdownCodeProps): VNode {
         return h(CodeBlock, props);
     }
 </script>

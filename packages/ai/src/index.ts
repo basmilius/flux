@@ -1,5 +1,5 @@
 export * from './component';
-export type { MarkdownCodeProps } from './util';
+export type { FluxAiMarkdownCodeProps } from './util';
 export * from './composable';
 
 export {

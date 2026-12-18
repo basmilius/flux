@@ -118,6 +118,10 @@
             if (isSticky && isFollowing) {
                 follow();
             }
+
+            // Growing content moves the bottom away without a scroll event, which
+            // is what shows the jump button when the conversation does not follow.
+            measureBottom();
         });
 
         resizeObserver.observe(list);
@@ -172,6 +176,16 @@
         return renderedTurns;
     }
 
+    function measureBottom(): void {
+        const scroller = scrollerRef.value;
+
+        if (!scroller) {
+            return;
+        }
+
+        isAtBottom.value = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight <= BOTTOM_THRESHOLD;
+    }
+
     function onScroll(): void {
         const scroller = scrollerRef.value;
 
@@ -179,16 +193,18 @@
             return;
         }
 
-        const {clientHeight, scrollHeight, scrollTop} = scroller;
-
-        if (scrollTop < lastScrollTop - 1) {
-            isFollowing = false;
-        }
+        const {scrollTop} = scroller;
+        const isScrollingUp = scrollTop < lastScrollTop - 1;
+        const isScrollingDown = scrollTop > lastScrollTop;
 
         lastScrollTop = scrollTop;
-        isAtBottom.value = scrollHeight - scrollTop - clientHeight <= BOTTOM_THRESHOLD;
+        measureBottom();
 
-        if (isAtBottom.value) {
+        // Within the threshold an upward scroll still counts as at the bottom, so
+        // only a downward scroll that reaches it may pick following back up.
+        if (isScrollingUp) {
+            isFollowing = false;
+        } else if (isScrollingDown && isAtBottom.value) {
             isFollowing = true;
         }
     }

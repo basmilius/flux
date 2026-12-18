@@ -2,15 +2,14 @@
     <FluxExpandable
         :class="clsx($style.reasoning, isStreaming && $style.isStreaming)"
         :style="{'--ai-fade-duration': `${aiConfig.streaming.fadeDuration}ms`}"
-        :is-opened="isExpanded"
-        @toggle="isExpanded = $event">
-        <template #header="{contentId, headerId, isOpen, toggle}">
+        v-model:is-expanded="isExpanded">
+        <template #header="{contentId, headerId, toggle}">
             <button
-                :class="clsx($style.reasoningHeader, isOpen && $style.isOpened)"
+                :class="clsx($style.reasoningHeader, isExpanded && $style.isOpened)"
                 :id="headerId"
                 type="button"
                 :aria-controls="contentId"
-                :aria-expanded="isOpen"
+                :aria-expanded="isExpanded"
                 @click="toggle">
                 <FluxSpinner
                     v-if="isStreaming"
@@ -26,7 +25,7 @@
                     aria-live="polite">{{ label }}</span>
 
                 <FluxIcon
-                    :class="clsx($style.reasoningChevron, isOpen && $style.isOpened)"
+                    :class="clsx($style.reasoningChevron, isExpanded && $style.isOpened)"
                     name="angle-down"
                     :size="15"/>
             </button>

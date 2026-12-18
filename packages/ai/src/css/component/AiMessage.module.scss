@@ -101,7 +101,7 @@
     background: var(--primary-solid);
     border-radius: var(--radius-full);
     content: '';
-    animation: messageStreaming 1.2s var(--swift-out) infinite;
+    animation: messageStreaming 1.2s var(--swift-out-curve) infinite;
 }
 
 @media (hover: hover) {

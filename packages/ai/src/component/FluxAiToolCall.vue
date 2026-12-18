@@ -1,18 +1,17 @@
 <template>
     <FluxExpandable
         :class="clsx($style.aiToolCall, STATUS_CLASS[status])"
-        :is-opened="isExpanded"
-        @toggle="isExpanded = $event">
-        <template #header="{contentId, headerId, isOpen, toggle}">
+        v-model:is-expanded="isExpanded">
+        <template #header="{contentId, headerId, toggle}">
             <button
                 :id="headerId"
                 :class="$style.aiToolCallHeader"
                 type="button"
                 :aria-controls="contentId"
-                :aria-expanded="isOpen"
+                :aria-expanded="isExpanded"
                 @click="toggle">
                 <FluxIcon
-                    :class="clsx($style.aiToolCallChevron, isOpen && $style.isOpen)"
+                    :class="clsx($style.aiToolCallChevron, isExpanded && $style.isOpen)"
                     name="angle-right"
                     :size="12"/>
 
