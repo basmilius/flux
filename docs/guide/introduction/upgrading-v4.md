@@ -24,6 +24,17 @@ This major rebuilds the color layer, puts every package behind the same `vue-i18
 | [New keys](#new-translation-keys)                         | Keys were added, none were removed or renamed.                                      | You keep a translation map of your own.                    |
 | [New dependencies](#new-dependencies)                     | `vue-i18n`, `@basmilius/common` and `@basmilius/utils` are peers.                   | Your package manager does not install peers.               |
 
+::: tip Already on 4.0.0-beta.27?
+The step to beta.28 has its own instructions, written for a coding agent. Give it this prompt:
+
+```text
+Upgrade this app from Flux UI 4.0.0-beta.27 to 4.0.0-beta.28.
+Follow https://raw.githubusercontent.com/basmilius/flux/4.0.0-beta.28/docs/public/upgrade/4.0.0-beta.28.md from top to bottom.
+```
+
+The document covers every rename, removal and behavior change in that step, and the checks to run afterwards. It comes with a [codemod](https://raw.githubusercontent.com/basmilius/flux/4.0.0-beta.28/docs/public/upgrade/4.0.0-beta.28.codemod.ts) that applies the renames. Coming from v3 or an earlier beta, use this page instead.
+:::
+
 ## Control sizes and pane spacing
 
 Standard buttons and single-line form fields are now 36px high. Button sizes

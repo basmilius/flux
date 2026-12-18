@@ -29,6 +29,8 @@ export default defineConfig({
     description: 'Component library for Vue 3.',
     ignoreDeadLinks: true,
     cleanUrls: true,
+    // Markdown in public/ is served as is, for agents to fetch; without this it also becomes a page.
+    srcExclude: ['public/**'],
     head: [
         ['link', {rel: 'stylesheet', href: 'https://font.bmcdn.nl/css2?family=inter-variable|jetbrains-mono'}]
     ],
