@@ -1,5 +1,39 @@
 import { expect, test } from 'bun:test';
-import { createRenderer, defineComponent, ref } from 'vue';
+import { createRenderer, defineComponent, effectScope, ref } from 'vue';
+
+test('enables the focus trap that opened last, not the one that mounted last', async () => {
+    const previousDocument = globalThis.document;
+    globalThis.document = {} as unknown as Document;
+
+    const {default: useFocusTrapLock} = await import('../src/composable/useFocusTrapLock');
+    const scope = effectScope();
+
+    try {
+        const isProviderOpen = ref(false);
+        const isPageOpen = ref(false);
+        const {provider, page} = scope.run(() => ({
+            provider: useFocusTrapLock(isProviderOpen),
+            page: useFocusTrapLock(isPageOpen)
+        }))!;
+
+        expect([provider.value, page.value]).toEqual([false, false]);
+
+        isPageOpen.value = true;
+        expect([provider.value, page.value]).toEqual([false, true]);
+
+        isProviderOpen.value = true;
+        expect([provider.value, page.value]).toEqual([true, false]);
+
+        isProviderOpen.value = false;
+        expect([provider.value, page.value]).toEqual([false, true]);
+
+        isPageOpen.value = false;
+        expect([provider.value, page.value]).toEqual([false, false]);
+    } finally {
+        scope.stop();
+        globalThis.document = previousDocument;
+    }
+});
 
 test('removes capturing focus listeners when a component unmounts', async () => {
     const previousDocument = globalThis.document;

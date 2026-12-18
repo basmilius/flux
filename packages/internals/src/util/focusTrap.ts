@@ -11,6 +11,10 @@ class FocusTrapLockStack {
     #traps: FocusTrap[] = [];
 
     add(id: FocusTrap['id'], setEnabled: FocusTrap['setEnabled'], autoFocus: boolean = true): void {
+        if (this.#traps.some(t => t.id === id)) {
+            return;
+        }
+
         const trap: FocusTrap = {id, setEnabled, isEnabled: false};
 
         if (autoFocus) {
@@ -26,7 +30,12 @@ class FocusTrapLockStack {
 
     remove(id: FocusTrap['id']): void {
         const trap = this.#traps.find(t => t.id === id);
-        trap && this.toggle(trap, false);
+
+        if (!trap) {
+            return;
+        }
+
+        this.toggle(trap, false);
 
         const current = this.current;
         const wasCurrent = current?.id === id;

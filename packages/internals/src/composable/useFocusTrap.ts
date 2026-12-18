@@ -1,5 +1,5 @@
 import { unwrapElement } from '@basmilius/common';
-import { ref, type Ref, unref, watch } from 'vue';
+import { computed, ref, type Ref, unref, watch } from 'vue';
 import { getFocusableElements, isActiveElement, isSSR, type TemplateRef, wrapFocus } from '../util';
 import useFocusTrapLock from './useFocusTrapLock';
 import useFocusTrapReturn from './useFocusTrapReturn';
@@ -10,7 +10,11 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
     }
 
     const {disable = ref(false), disableReturn = ref(false), attachTo = null} = options;
-    const enabled = useFocusTrapLock(!unref(disable));
+    const isLocked = useFocusTrapLock(() => !!unwrapElement(containerRef));
+
+    // A disabled trap keeps its place in the stack, so a trap below it stays off while, for
+    // example, a submenu of a context menu holds the keyboard.
+    const enabled = computed(() => isLocked.value && !unref(disable));
 
     useFocusTrapReturn(containerRef, disableReturn);
 
@@ -92,11 +96,10 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
         });
     }, {immediate: true});
 
-    watch(disable, disabled => {
+    watch(disable, () => {
         const container = unwrapElement<HTMLElement>(containerRef);
-        enabled.value = !disabled;
 
-        if (disabled || !container) {
+        if (!enabled.value || !container) {
             return;
         }
 

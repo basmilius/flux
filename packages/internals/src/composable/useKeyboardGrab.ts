@@ -1,11 +1,25 @@
-import { computed, type ComputedRef, ref, type Ref, unref } from 'vue';
+import { computed, type ComputedRef, type MaybeRefOrGetter, ref, type Ref, toValue, unref } from 'vue';
 
 export type KeyboardGrabDirection = 'up' | 'down' | 'left' | 'right';
+
+export type KeyboardGrabMessages = {
+    readonly grabbed: string;
+    readonly movedUp: string;
+    readonly movedDown: string;
+    readonly movedLeft: string;
+    readonly movedRight: string;
+    readonly dropped: string;
+    readonly cancelled: string;
+};
 
 export type UseKeyboardGrabOptions<TPos> = {
     readonly isDraggable: Ref<boolean>;
     readonly itemId: Ref<string | number | null | undefined>;
     readonly grabbedId: Ref<string | number | null>;
+
+    /** Read on every announcement, so a getter follows a locale change. A message left out stays English. */
+    readonly messages?: MaybeRefOrGetter<Partial<KeyboardGrabMessages>>;
+
     onGrab(): TPos;
     onMove(direction: KeyboardGrabDirection): void;
     onCommit(origin: TPos | null): void;
@@ -17,6 +31,16 @@ export type UseKeyboardGrabReturn = {
     readonly isGrabbed: ComputedRef<boolean>;
     handleKeyDown(evt: KeyboardEvent): void;
     release(): void;
+};
+
+const DEFAULT_MESSAGES: KeyboardGrabMessages = {
+    grabbed: 'Grabbed, use arrow keys to move',
+    movedUp: 'Moved up',
+    movedDown: 'Moved down',
+    movedLeft: 'Moved left',
+    movedRight: 'Moved right',
+    dropped: 'Dropped',
+    cancelled: 'Cancelled'
 };
 
 let liveRegion: HTMLElement | null = null;
@@ -60,7 +84,7 @@ export function defaultAnnounce(message: string): void {
  */
 export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TPos>): UseKeyboardGrabReturn {
     const origin = ref<TPos | null>(null);
-    const announce = options.announce ?? defaultAnnounce;
+    const announceMessage = options.announce ?? defaultAnnounce;
 
     const isGrabbed = computed<boolean>(() => {
         const id = unref(options.itemId);
@@ -68,6 +92,10 @@ export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TP
 
         return id != null && grabbed === id;
     });
+
+    function announce(message: keyof KeyboardGrabMessages): void {
+        announceMessage(toValue(options.messages)?.[message] ?? DEFAULT_MESSAGES[message]);
+    }
 
     function release(): void {
         origin.value = null;
@@ -88,7 +116,7 @@ export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TP
             if (evt.key === ' ' || evt.key === 'Enter') {
                 evt.preventDefault();
                 origin.value = options.onGrab() as TPos;
-                announce('Grabbed, use arrow keys to move');
+                announce('grabbed');
             }
 
             return;
@@ -98,25 +126,25 @@ export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TP
             case 'ArrowUp':
                 evt.preventDefault();
                 options.onMove('up');
-                announce('Moved up');
+                announce('movedUp');
                 break;
 
             case 'ArrowDown':
                 evt.preventDefault();
                 options.onMove('down');
-                announce('Moved down');
+                announce('movedDown');
                 break;
 
             case 'ArrowLeft':
                 evt.preventDefault();
                 options.onMove('left');
-                announce('Moved left');
+                announce('movedLeft');
                 break;
 
             case 'ArrowRight':
                 evt.preventDefault();
                 options.onMove('right');
-                announce('Moved right');
+                announce('movedRight');
                 break;
 
             // The grabbed state is owned by the shared `grabbedId` ref (already checked
@@ -130,7 +158,7 @@ export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TP
                 origin.value = null;
 
                 options.onCommit(originValue);
-                announce('Dropped');
+                announce('dropped');
                 break;
             }
 
@@ -140,7 +168,7 @@ export default function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TP
                 origin.value = null;
 
                 options.onCancel(originValue);
-                announce('Cancelled');
+                announce('cancelled');
                 break;
             }
         }
