@@ -8,7 +8,7 @@ slots:
 
 # Table bar
 
-The table bar renders a full-width row inside a table that spans all columns. It is useful for embedding inline toolbars, action bars, or notices directly within a table structure.
+The table bar renders a row that spans all columns of a table. Use it for toolbars, action bars, or notices inside the table.
 
 ::: render
 render=../../code/components/table/bar/preview.vue

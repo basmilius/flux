@@ -112,9 +112,9 @@ slots:
         description: Slot for overriding the label.
 ---
 
-# Secondary Link button
+# Secondary link button
 
-The secondary link button is used for less prominent actions. It offers a subtle visual contrast to the primary link button while maintaining clear visibility and accessibility.
+Use the secondary link button for less prominent actions, next to or instead of a [primary link button](./primary-link).
 
 ::: render
 render=../../code/components/button/secondary-link/preview.vue

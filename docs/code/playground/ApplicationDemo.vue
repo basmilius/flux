@@ -374,15 +374,12 @@
     const search = ref('');
 
     const activeNavigationItem = computed(() => navigation.find(item => item.id === activePage.value) ?? primaryNavigation[0]);
-
 </script>
 
 <style
     lang="scss"
     module>
-    // `--application-height` is what the shell measures against instead of the
-    // viewport, and containment makes this the containing block for its
-    // `position: fixed` rail and backdrop, clipped to the radius.
+    // Containment makes this the containing block for the `position: fixed` rail and backdrop of the shell.
     .demoFrame {
         --application-height: 1080px;
 

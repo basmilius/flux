@@ -19,7 +19,7 @@ slots:
 
 # Tab
 
-A tab represents a single selectable option within a tabs interface. Each tab is labelled to indicate the content it corresponds to, and selecting it updates the view to display the associated content area.
+A tab is a single view within [Tabs](../tabs). Its `icon` and `label` appear in the tab bar, and its content shows while the tab is selected.
 
 ::: render
 render=../../code/components/tabs/tab/preview.vue

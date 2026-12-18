@@ -1,6 +1,6 @@
 # useCalendar
 
-This composable function is used to create month calendars in Flux. It contains the internal workings for determining which dates are visible and how to navigate between them.
+This composable drives a month calendar. It determines which dates are visible and navigates between months.
 
 ## Usage
 

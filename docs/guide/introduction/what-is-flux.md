@@ -1,9 +1,9 @@
 # What is Flux
 
-Flux is a Vue component library designed to simplify the creation of beautiful and functional interfaces for Vue applications. With a collection of pre-built components, Flux enables developers to seamlessly integrate these elements into their projects, significantly reducing the time and effort required to develop a polished user interface.
+Flux is an opinionated component library for Vue 3. It has components for forms, navigation, data tables, dialogs and layout, along with the composables and functions that go with them.
 
-One of the primary benefits of using Flux is its ability to maintain design consistency across the entire application. By leveraging these pre-designed components, developers can ensure a cohesive and intuitive user experience throughout the application's pages. Additionally, Flux is highly customizable, allowing developers to tailor components to meet specific requirements.
+All components share the same [design tokens](./design-tokens), so colors, spacing and text sizes match across an application, in both light and [dark mode](./dark-mode). You can override those tokens to change the look of the whole interface or of a single element.
 
-For developers seeking to enhance the quality and efficiency of their Vue application development, Flux is an exceptional choice. Whether you are an experienced developer or just beginning your journey, Flux provides the tools to create visually appealing and functional interfaces that end users will admire.
+The core components are in `@flux-ui/components`. Separate packages add an application layout (`@flux-ui/application`), charts (`@flux-ui/statistics`), node graphs (`@flux-ui/flow`), visual effects (`@flux-ui/visuals`) and conversational interfaces (`@flux-ui/ai`).
 
-In short, Flux is a practical Vue component library that aids in building top-tier interfaces for Vue applications. Its pre-built, adaptable components ensure a consistent and intuitive user interface, while also streamlining the development process to help teams deliver high-quality applications faster.
+See [Installation](./installation/manual) to add Flux to a project.

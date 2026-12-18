@@ -17,14 +17,14 @@ props:
         optional: true
 
     -   name: size
-        description: The size of the icon.
+        description: The size of the box in pixels. The icon is half that size.
         type: number
         optional: true
 ---
 
 # Boxed icon
 
-This component displays a single customizable Font Awesome icon, rendered as SVG in a box.
+This component displays a single Font Awesome icon in a box.
 
 ::: render
 render=../code/components/boxed-icon/preview.vue

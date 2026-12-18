@@ -1,11 +1,11 @@
 # Installation
 
-To start using Flux Statistics in your Vue application, you'll need to add it to your project. This section provides step-by-step instructions on how to install Flux Statistics, ensuring you can quickly integrate its components into your development workflow.
+There are two ways to add Flux Statistics to your Vue project: a plain installation, or an installation through the Vite preset that gives you access to the source code.
 
 ## Plain installation
 
 ::: tip
-This is the most recommended way to use Flux Statistics. Use this form of installation if you don't need to customize the style of Flux Statistics or if you simply need to use the components without the source code.
+This is the recommended way to use Flux Statistics. Use it if you don't need to customize the style of Flux Statistics and don't need its source code.
 :::
 
 ### Step 1
@@ -34,7 +34,7 @@ npm install @flux-ui/statistics @flux-ui/components
 
 ### Step 2
 
-Once the installation is complete, you need to add the following line to your `main.ts` file:
+Once the installation is complete, add the following lines to your `main.ts` file:
 
 ```ts [main.ts]
 import '@flux-ui/statistics/style.css'

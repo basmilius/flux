@@ -41,7 +41,7 @@ props:
 
 # Dot pattern
 
-A customizable SVG-based dot pattern component that can seamlessly fill any container. Adjust properties like dot size and positioning, ideal for backgrounds and overlays.
+An SVG dot pattern that fills its container, for backgrounds and overlays. The cell size and the radius and position of the dots are configurable.
 
 ::: render
 render=../../code/visuals/dot-pattern/preview.vue

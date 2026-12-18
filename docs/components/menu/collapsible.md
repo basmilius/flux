@@ -63,7 +63,7 @@ requiredIcons:
 
 A menu item that expands to reveal a nested group of sub-items. When Vue Router is available, the collapsible automatically opens if any direct sub-item's `to` or `href` matches the current route.
 
-If a `to` or `href` is set on the collapsible itself, clicking the header navigates and opens the group in a single interaction. Without those props, clicking the header simply toggles the open state.
+If a `to` or `href` is set on the collapsible itself, clicking the header navigates and opens the group in a single interaction. Without those props, clicking the header toggles the open state.
 
 ::: render
 render=../../code/components/menu/collapsible/preview.vue

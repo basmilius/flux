@@ -1,5 +1,4 @@
 <template>
-    <!-- Room under the row for the retry loop and its badge. -->
     <FluxFlow :padding="45">
         <FluxFlowNode
             v-for="node of nodes"
@@ -19,8 +18,8 @@
 <script
     setup
     lang="ts">
-    import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { FluxFlow, FluxFlowConnection, FluxFlowNode, FluxFlowPill, layoutFlow } from '@flux-ui/flow';
+    import type { FluxColor, FluxIconName } from '@flux-ui/types';
 
     const nodes: { id: string; label: string; icon: FluxIconName; color: FluxColor }[] = [
         {id: 'queued', label: 'Queued', icon: 'stopwatch', color: 'gray'},
@@ -33,12 +32,9 @@
         {from: 'queued', to: 'building'},
         {from: 'building', to: 'testing'},
         {from: 'testing', to: 'released'},
-        // A cycle. The layout cuts it open instead of following it, and hands it
-        // back with sides that loop under the row rather than back through it.
         {from: 'released', to: 'building'}
     ];
 
-    // How a connector looks is yours; where it attaches comes from the layout.
     const style: Record<string, { isDashed?: boolean; label?: string }> = {
         'released->building': {isDashed: true, label: 'Retry'}
     };

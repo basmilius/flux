@@ -1,6 +1,6 @@
 # useFocusTrapSubscription
 
-This composable function is used to subscribe to focus locking of a component instance.
+This composable calls a listener whenever the stack of focus traps changes, for as long as the component is mounted. The listener also runs once on mount.
 
 ## Usage
 

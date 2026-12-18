@@ -45,7 +45,7 @@ render=../../code/components/table/tree-cell/preview.vue
 :::
 
 ::: tip Expansion stays in your app
-The tree cell does not decide which rows render. It only draws the marker and updates `v-model:is-expanded` when an expandable marker is clicked. Keep your own expanded/collapsed state, flatten your tree into the rows you want to render, and pass each node its `level` and `is-expanded`. Collapsing a node simply means rendering fewer rows.
+The tree cell does not decide which rows render. It only draws the marker and updates `v-model:is-expanded` when an expandable marker is clicked. Keep your own expanded/collapsed state, flatten your tree into the rows you want to render, and pass each node its `level` and `is-expanded`. Collapsing a node means rendering fewer rows.
 :::
 
 ::: tip Reordering

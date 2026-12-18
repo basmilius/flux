@@ -25,8 +25,7 @@ Alerts render through a parent [`<FluxRoot>`](../root). Without one in your app,
 
 ## Functional API
 
-Alerts can only be shown from code. An [Overlay](../overlay) should be used if you want
-to show an alert from within your template.
+Alerts can only be shown from code. Use an [Overlay](../overlay) to show an alert from within your template.
 
 ::: render
 render=../../code/components/attention/alert/functional.vue

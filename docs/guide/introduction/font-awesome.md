@@ -4,11 +4,11 @@ next: false
 
 # Font Awesome
 
-Flux uses [Font Awesome](https://fontawesome.com) as its icon library, giving you access to a large collection of icons for your UI. Icons must be registered before use.
+Flux uses [Font Awesome](https://fontawesome.com) as its icon library.
 
 ## Register icons
 
-Icons must be registered before use so they are available throughout your application. Import the icons you need from [Font Awesome](https://fontawesome.com) and register them with the `configureIcons` function.
+Register an icon before you use it. Import the icons you need from [Font Awesome](https://fontawesome.com) and register them with the `configureIcons` function.
 
 ::: code-group
 
@@ -60,7 +60,7 @@ Only the keys count. The value is never read, so `true` is enough. Keep the `exp
 
 ## Using the icon font
 
-Instead of registering SVG icons, you can render icons with a Font Awesome webfont. Load the font yourself, bind its `font-family` to the style class Flux emits, then switch Flux to font mode with `configureIcons`. Icons keep being used the same way through the `name` prop.
+Instead of registering SVG icons, you can render icons with a Font Awesome webfont. Load the font yourself, bind its `font-family` to the style class Flux emits, then switch Flux to font mode with `configureIcons`. You still choose an icon with the `name` prop.
 
 In font mode `<FluxIcon name="user"/>` renders the icon name as the element's text and relies on the font's ligatures to turn it into the glyph:
 

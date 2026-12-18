@@ -8,7 +8,7 @@ slots:
 
 # Info stack
 
-The info stack displays multiple info components in a vertical stack. It provides a clear, readable way to present informational messages in sequence without overwhelming the layout.
+The info stack displays multiple [Info](../../info) components in a vertical stack.
 
 ::: render
 render=../../../code/components/layout/flex/info/preview.vue

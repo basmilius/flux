@@ -23,7 +23,7 @@ props:
 
 # Ping
 
-A radar-style status dot that emits expanding, fading rings behind a solid center. Ideal for live, online or realtime indicators on dashboards. The effect is purely decorative, so it is marked `aria-hidden` and pairs well with a text label.
+A radar-style status dot that emits expanding, fading rings behind a solid center. Use it for live, online or realtime indicators on dashboards. The effect is purely decorative, so it is marked `aria-hidden` and pairs well with a text label.
 
 ::: render
 render=../../code/visuals/ping/preview.vue

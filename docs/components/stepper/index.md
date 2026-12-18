@@ -51,7 +51,7 @@ render=../../code/components/stepper/preview.vue
 example=../../code/components/stepper/basic.vue
 :::
 
-::: example Custom steps || Override the `steps` slot to render labelled buttons instead of the default dot indicator.
+::: example Custom steps || Override the `steps` slot to render labeled buttons instead of the default numbered steps.
 example=../../code/components/stepper/custom-steps.vue
 :::
 

@@ -1,6 +1,6 @@
 # useRemembered
 
-This composable function is used remember a simple value in the browser.
+This composable remembers a simple value in the browser.
 
 ## Usage
 

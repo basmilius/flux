@@ -1,6 +1,6 @@
 # useFilterInjection
 
-This composable provides access to the [Filter](../../components/filter/) context. It is used by filter sub-components to interact with the parent filter's state and actions.
+This composable provides access to the [Filter](../../components/filter/) context. Filter components use it to read and change the state of the parent filter. `getValue`, `hasValue`, `setValue` and `reset` take the `name` of a filter as their first argument.
 
 ## Usage
 

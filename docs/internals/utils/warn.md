@@ -1,6 +1,6 @@
 # warn
 
-Logs a console warning prefixed with `[Flux]`. Used internally to notify developers of potential issues or misuse of components.
+Logs a console warning prefixed with `[Flux]`. Flux uses it to report misuse of a component.
 
 ## Usage
 

@@ -19,7 +19,7 @@ slots:
 
 # Info
 
-The info component is used to display short, informative messages that provide additional context or guidance to the user.
+The info component displays a short message that gives the user context or guidance.
 
 ::: render
 render=../code/components/info/preview.vue
@@ -33,7 +33,7 @@ render=../code/components/info/preview.vue
 example=../code/components/info/basic.vue
 :::
 
-::: example Multiple || Multiple info's to display.
+::: example Multiple || Multiple info messages in a stack.
 example=../code/components/info/multiple.vue
 :::
 

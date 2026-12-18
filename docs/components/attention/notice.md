@@ -29,7 +29,7 @@ props:
         optional: true
 
     -   name: is-fluid
-        description: Indicates that the notice is used fluidly.
+        description: Removes the rounded corners and the side borders, so the notice spans its container from edge to edge.
         type: boolean
         optional: true
 
@@ -61,14 +61,14 @@ requiredIcons:
 
 # Notice
 
-A UI element designed to inform or alert users about important statuses, events, or actions. It can include an icon, a message, and an optional title, ensuring that critical information is effectively communicated and stands out within the user interface.
+The notice informs users about a status, an event or the result of an action. It can include an icon, a message and a title.
 
 ::: render
 render=../../code/components/attention/notice/preview.vue
 :::
 
 ::: tip
-For temporary notifications that auto-dismiss or need less prominence, consider using the [Snackbar](./snackbar) component. Snackbars are ideal for brief messages.
+For brief, temporary messages that dismiss themselves, use the [Snackbar](./snackbar) component.
 :::
 
 <FrontmatterDocs/>
@@ -101,7 +101,7 @@ example=../../code/components/attention/notice/colors.vue
 
 ## Severity examples
 
-Colors such as `success`, `error`, `warning`, `info`, and `gray` help convey the severity of the message. For example:
+The color conveys the severity of the message. For example:
 
 - `danger`: Failed to save data. Please try again.
 - `info`: New updates are available.

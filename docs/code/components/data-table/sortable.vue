@@ -102,6 +102,7 @@
     function setSort(column: keyof Person, direction: SortDirection | null): void {
         if (direction === null) {
             sortColumn.value = null;
+
             return;
         }
 

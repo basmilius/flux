@@ -14,8 +14,6 @@
                     <FluxFlowActionCard title="Send the receipt" icon="paper-plane"/>
                 </FluxFlowNode>
 
-                <!-- Carries its own coordinates, so the layout leaves it where it
-                     is and lays the three cards out around it. -->
                 <FluxFlowNode id="note" :x="360" :y="102">
                     <FluxFlowNote title="Retries">
                         A charge that is declined is retried twice before the order is released.

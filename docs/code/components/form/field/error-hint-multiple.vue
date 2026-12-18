@@ -32,12 +32,12 @@
     import { FluxForm, FluxFormField, FluxFormFieldAddition, FluxFormInput, FluxPane, FluxPaneBody } from '@flux-ui/components';
 
     const errors = [
-        "Value must be greater than 10",
-        "Value must be less than 20"
+        'Value must be greater than 10',
+        'Value must be less than 20'
     ];
 
     const hints = [
-        "Your username must be between 10 and 20 characters long.",
-        "You cannot use special characters."
-    ]
+        'Your username must be between 10 and 20 characters long.',
+        'You cannot use special characters.'
+    ];
 </script>

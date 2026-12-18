@@ -33,7 +33,7 @@ slots:
 
 # Overflow bar
 
-The overflow bar is a layout component that shows as many of its child items as possible within the available space. Items that do not fit are hidden and passed to the `overflow` slot, where you can render them in a flyout or dropdown. This is particularly useful in toolbars and filter bars.
+The overflow bar is a layout component that shows as many of its child items as possible within the available space. Items that do not fit are hidden and passed to the `overflow` slot, where you can render them in a flyout or dropdown. It suits toolbars and filter bars.
 
 ::: render
 render=../code/components/overflow-bar/preview.vue

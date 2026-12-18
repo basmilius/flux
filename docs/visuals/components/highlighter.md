@@ -68,7 +68,7 @@ expose:
         description: Draws the annotation.
 
     -   name: hide
-        description: Removes the annotation and emits `hidden`.
+        description: Removes the annotation and emits `hide`.
 
     -   name: replay
         description: Hides the annotation and draws it again from the start.

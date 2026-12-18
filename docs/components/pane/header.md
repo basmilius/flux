@@ -30,7 +30,7 @@ slots:
 
 # Pane header
 
-The pane header provides a structured title area for the pane. It supports optional icons and styled text to clearly communicate the purpose of the pane.
+The pane header is the title area of a pane. It shows a title with an optional icon and subtitle.
 
 ::: render
 render=../../code/components/pane/header/preview.vue
@@ -48,7 +48,7 @@ example=../../code/components/pane/header/basic.vue
 example=../../code/components/pane/header/icon.vue
 :::
 
-::: example Sub title || A pane header with an sub title.
+::: example Sub title || A pane header with a subtitle.
 example=../../code/components/pane/header/subtitle.vue
 :::
 

@@ -90,7 +90,7 @@ render=../../../code/components/form/select/preview.vue
 :::
 
 ::: info Accessibility
-The control is exposed as a `role="combobox"` and tracks the highlighted option through `aria-activedescendant` and `aria-controls` while the popup is open. When `name` is set, the selected values are mirrored into a hidden input so the select participates in native form submission.
+The control is exposed as a `role="combobox"` and tracks the highlighted option through `aria-activedescendant` and `aria-controls` while the popup is open.
 :::
 
 <FrontmatterDocs/>
@@ -101,11 +101,11 @@ The control is exposed as a `role="combobox"` and tracks the highlighted option 
 example=../../../code/components/form/select/basic.vue
 :::
 
-::: example Searchable || A form select in where you can search for the items.
+::: example Searchable || A form select where you can search for the items.
 example=../../../code/components/form/select/searchable.vue
 :::
 
-::: example Multiple || A form select in where you can select multiple options.
+::: example Multiple || A form select where you can select multiple options.
 example=../../../code/components/form/select/multiple.vue
 :::
 

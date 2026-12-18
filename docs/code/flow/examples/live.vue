@@ -44,8 +44,6 @@
     import { FluxStatisticsMeter } from '@flux-ui/statistics';
     import { computed, onBeforeUnmount, ref } from 'vue';
 
-    // A run walks three stages in order: the connector fills towards the build,
-    // the build itself runs, and only then does the release connector fill.
     const STAGES = 3;
     const STAGE_DURATION = 800;
 

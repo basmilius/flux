@@ -74,11 +74,11 @@ example=../../code/flow/components/chain/mixed.vue
 example=../../code/flow/components/chain/horizontal.vue
 :::
 
-::: example Your own connector || A `FluxFlowConnection` written between two links replaces the automatic one, so a labelled or colored connector never doubles up with a plain one. A side branch stays outside the chain and references the link by id.
+::: example Your own connector || A `FluxFlowConnection` written between two links replaces the automatic one, so a labeled or colored connector never doubles up with a plain one. A side branch stays outside the chain and references the link by id.
 example=../../code/flow/components/chain/branch.vue
 :::
 
-::: example Labelled connectors || A connector that carries a label or an icon gets a wider segment, so the badge sits clear of both cards with a stretch of line on either side. Tune it with `label-gap` when your labels run long.
+::: example Labeled connectors || A connector that carries a label or an icon gets a wider segment, so the badge sits clear of both cards with a stretch of line on either side. Tune it with `label-gap` when your labels run long.
 example=../../code/flow/components/chain/labelled.vue
 :::
 

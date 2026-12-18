@@ -3,6 +3,7 @@ import { DateTime } from 'luxon';
 // Fixed seed and start date: the docs prerender, so the data must not depend on "now".
 export function createCheckIns(count: number = 72): DateTime[] {
     let seed = 7;
+
     const random = (): number => {
         seed = (seed * 16807) % 2147483647;
 

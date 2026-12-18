@@ -24,7 +24,7 @@ slots:
 
 # Empty
 
-The empty widget provides a placeholder to display inside a [Chart pane](./chart-pane) or [Base](./grid) when there is no data to visualize. It supports an icon, title, description, and a default slot for action elements.
+The empty widget provides a placeholder to display inside a [Chart pane](./chart-pane) or [Base](./base) when there is no data to visualize. It supports an icon, title, description, and a default slot for action elements.
 
 ::: render
 render=../../code/statistics/components/empty/preview.vue

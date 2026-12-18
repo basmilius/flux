@@ -1,11 +1,11 @@
 # Color palette
 
-The `@flux-ui/internals` package exports a comprehensive color palette based on the Tailwind CSS color system. Each color is available in 11 shades, from `50` (lightest) to `950` (darkest).
+The `@flux-ui/internals` package exports a color palette based on the Tailwind CSS color system. Each color is available in 11 shades, from `50` (lightest) to `950` (darkest).
 
 ::: warning Not the Flux design tokens
-These are plain hex strings, meant to be picked from: a color picker's swatches, a categorical chart palette, a user-chosen label color. They are fixed values, so they do not follow the light or dark theme and they are not held to a contrast target.
+These are plain hex strings to pick from, for example for the swatches of a color picker, a categorical chart palette or a label color the user chooses. They are fixed values, so they do not follow the light or dark theme and they are not held to a contrast target.
 
-Anything you style with belongs on the [design tokens](../../guide/introduction/design-tokens) instead.
+For styling, use the [design tokens](../../guide/introduction/design-tokens) instead.
 :::
 
 ## Usage
@@ -18,7 +18,7 @@ console.log(blue500); // '#3b82f6'
 
 ## Available colors
 
-Each of the following colors exports shades `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900`, and `950`:
+Each color has the shades `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `900` and `950`:
 
 | Color     | Example (500) |
 |-----------|---------------|

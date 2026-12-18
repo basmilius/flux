@@ -87,7 +87,7 @@ requiredIcons:
 
 # Expandable pane
 
-This component is a pane shaped variant of the [Expandable](../expandable). It renders a [Layer pane](../pane/layer-pane) with a clickable [Pane header](../pane/header) as its disclosure button, and reveals a nested [Pane](../pane) holding the content.
+This component is a pane-shaped variant of the [Expandable](../expandable). It renders a [Layer pane](../pane/layer-pane) with a clickable [Pane header](../pane/header) as its disclosure button, and reveals a nested [Pane](../pane) holding the content.
 
 ::: render
 render=../../code/components/expandable-pane/preview.vue
@@ -105,7 +105,7 @@ The header is a real button with `aria-controls` and `aria-expanded` wired to th
 
 ## Examples
 
-::: example Basic || The most basic form of an expandable pane.
+::: example Basic || A basic expandable pane.
 example=../../code/components/expandable-pane/basic.vue
 :::
 

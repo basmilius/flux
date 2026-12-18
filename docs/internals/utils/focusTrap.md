@@ -1,6 +1,6 @@
 # FOCUS_TRAP_LOCKS
 
-A stack-based focus trap manager. Maintains a LIFO (Last In, First Out) stack of focus traps. When a new trap is pushed, the previous one is disabled. When a trap is removed, the previous one is re-enabled.
+The stack of focus traps, last in, first out. Adding a trap disables the previous one. Removing the current trap enables the previous one again.
 
 ## Usage
 

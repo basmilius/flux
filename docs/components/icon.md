@@ -35,9 +35,9 @@ props:
 
 # Icon
 
-This component displays a single customizable Font Awesome icon, rendered as SVG by default. It is commonly used in various Flux components, including [Buttons](./button), and can be easily styled with CSS. It can also render icons with the Font Awesome webfont. See [Font Awesome](../guide/introduction/font-awesome#using-the-icon-font).
+This component displays a single Font Awesome icon, rendered as SVG by default. Other Flux components use it, including [Buttons](./button), and you can style it with CSS. It can also render icons with the Font Awesome webfont. See [Font Awesome](../guide/introduction/font-awesome#using-the-icon-font).
 
-Please refer to [Font Awesome](../guide/introduction/font-awesome) to read more about the usage of icons.
+Read more about the usage of icons on the [Font Awesome](../guide/introduction/font-awesome) page.
 
 There is also a [Boxed icon](./boxed-icon) component available.
 

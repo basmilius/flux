@@ -114,7 +114,7 @@ slots:
 
 # Secondary button
 
-The secondary button is used for less prominent actions that support the main task. It offers a subtle visual contrast to the primary button while maintaining clear visibility and accessibility.
+Use the secondary button for less prominent actions that support the main task, next to or instead of a [primary button](./primary).
 
 ::: render
 render=../../code/components/button/secondary/preview.vue

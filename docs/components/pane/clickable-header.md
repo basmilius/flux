@@ -68,7 +68,7 @@ requiredIcons:
 
 # Clickable pane header
 
-The clickable pane header is a pressable variant of the [Pane header](./header). The entire header acts as a button, link or router link depending on the `type` prop, making it ideal for a [Layer pane](./layer-pane) section that navigates to a detail view. A trailing chevron signals that the header is navigable.
+The clickable pane header is a pressable variant of the [Pane header](./header). The entire header acts as a button, link or router link depending on the `type` prop. It suits a [Layer pane](./layer-pane) section that navigates to a detail view. A trailing chevron signals that the header is navigable.
 
 ::: render
 render=../../code/components/pane/clickable-header/preview.vue

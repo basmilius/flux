@@ -68,7 +68,7 @@ render=../code/components/persona/preview.vue
 <FrontmatterDocs/>
 
 ::: tip
-In compact mode the name and title are hidden, so the persona button exposes the `name` as its `aria-label` to keep it accessible.
+Compact mode hides the name and title, so the persona button exposes the `name` as its `aria-label`.
 :::
 
 ## Examples

@@ -1,6 +1,6 @@
 # useFocusTrapReturn
 
-This composable function returns focus to the element that had it before a focus trap opened. It remembers the active element while the container is mounted, and restores focus to it once the container goes away.
+This composable returns focus to the element that had it before a focus trap opened. It remembers the active element while the container is mounted, and restores focus to it once the container goes away.
 
 ## Usage
 

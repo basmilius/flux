@@ -8,7 +8,7 @@ slots:
 
 # Item stack
 
-The item stack renders a vertical list of [Items](./index) with no gap between them, creating a cohesive grouped list appearance.
+The item stack renders a vertical list of [Items](./index) with no gap between them.
 
 ::: render
 render=../../code/components/item/stack/preview.vue
@@ -18,7 +18,7 @@ render=../../code/components/item/stack/preview.vue
 
 ## Examples
 
-::: example Rich list || A stack of items with media, content and actions forms a cohesive list.
+::: example Rich list || A stack of items with media, content and actions.
 example=../../code/components/item/stack/rich.vue
 :::
 

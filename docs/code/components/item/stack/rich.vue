@@ -31,8 +31,8 @@
 <script
     setup
     lang="ts">
-    import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { FluxAction, FluxBoxedIcon, FluxItem, FluxItemActions, FluxItemContent, FluxItemMedia, FluxItemStack, FluxPane } from '@flux-ui/components';
+    import type { FluxColor, FluxIconName } from '@flux-ui/types';
 
     const files: { name: string; meta: string; icon: FluxIconName; color: FluxColor }[] = [
         {name: 'Report.pdf', meta: '2.4 MB · PDF document', icon: 'file-lines', color: 'danger'},

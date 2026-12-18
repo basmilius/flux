@@ -21,16 +21,16 @@
     import { ref } from 'vue';
 
     const usernames = [
-        "NeoFlux",
-        "FluxRider",
-        "SilentFlux",
-        "FluxNova",
-        "CyberFlux",
-        "DarkFlux",
-        "FluxHaven",
-        "QuantumFlux",
-        "FluxDrift",
-        "ArcaneFlux"
+        'NeoFlux',
+        'FluxRider',
+        'SilentFlux',
+        'FluxNova',
+        'CyberFlux',
+        'DarkFlux',
+        'FluxHaven',
+        'QuantumFlux',
+        'FluxDrift',
+        'ArcaneFlux'
     ];
 
     const username = ref('');

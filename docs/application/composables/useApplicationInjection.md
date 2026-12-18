@@ -61,5 +61,4 @@ type FluxApplicationLayout =
 
 - [Content](../components/content)
 - [Menu](../components/menu/)
-    - [Toggle](../components/menu/toggle)
 - [Top](../components/top)

@@ -20,8 +20,8 @@
 <script
     setup
     lang="ts">
-    import type { FluxIconName } from '@flux-ui/types';
     import { FluxFlow, FluxFlowActionCard, FluxFlowConnection, FluxFlowNode, layoutFlow } from '@flux-ui/flow';
+    import type { FluxIconName } from '@flux-ui/types';
 
     const nodes: { id: string; title: string; icon: FluxIconName }[] = [
         {id: 'intake', title: 'Intake the lead', icon: 'database'},

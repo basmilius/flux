@@ -12,7 +12,7 @@ slots:
         description: The header of the menu, rendered above all panels (e.g. a logo).
 
     -   name: footer
-        description: The footer of the menu, rendered below all panels (e.g. an account menu item).
+        description: The footer of the menu (e.g. an account menu item). It is only shown while the main menu is in view.
 ---
 
 # Application menu

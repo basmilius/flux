@@ -51,7 +51,7 @@
     ]);
 
     function onReschedule({id, toDate}: {id: number | string; toDate: DateTime}): void {
-        const event = events.value.find(e => e.id === id);
+        const event = events.value.find(event => event.id === id);
 
         if (event) {
             event.date = toDate;

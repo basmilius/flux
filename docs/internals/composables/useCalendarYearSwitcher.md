@@ -1,6 +1,6 @@
 # useCalendarYearSwitcher
 
-This composable function is used to create years switchers in Flux. It contains the internal workings for determining which years are visible and how to navigate between them.
+This composable drives a year switcher. It determines which years are visible and navigates between pages of years.
 
 ## Usage
 

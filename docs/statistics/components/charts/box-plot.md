@@ -39,7 +39,7 @@ props:
 
 # Box plot chart
 
-The box plot summarizes the statistical distribution of a dataset using the five-number summary: minimum, lower quartile, median, upper quartile, and maximum. It is the preferred chart type for showing spread, skewness, and outliers across categories.
+The box plot summarizes the statistical distribution of a dataset using the five-number summary: minimum, lower quartile, median, upper quartile, and maximum. Use it to compare spread and skewness across categories.
 
 ::: render
 render=../../../code/statistics/components/charts/box-plot/preview.vue

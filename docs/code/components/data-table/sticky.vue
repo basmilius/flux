@@ -58,6 +58,7 @@
     };
 
     const actors = ['Mila Vega', 'Sven Halloran', 'Priya Nandal', 'Theo Marsh', 'Lena Ortiz'];
+
     const actions = [
         'signed in',
         'updated the invoice #10241',
@@ -68,13 +69,13 @@
     ];
 
     const events: Event[] = Array.from({length: 40}, (_, index) => {
-        const minutes = index * 7;
-        const hours = 9 + Math.floor(minutes / 60);
-        const mins = minutes % 60;
+        const elapsedMinutes = index * 7;
+        const hours = 9 + Math.floor(elapsedMinutes / 60);
+        const minutes = elapsedMinutes % 60;
 
         return {
             id: index + 1,
-            time: `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`,
+            time: `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`,
             actor: actors[index % actors.length],
             event: actions[index % actions.length]
         };

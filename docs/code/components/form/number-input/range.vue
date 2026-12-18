@@ -4,7 +4,7 @@
             <FluxPaneBody>
                 <FluxFormField
                     label="Temperature"
-                    :hint="`Between 16 and 28 °C, in steps of 0.5.`">
+                    hint="Between 16 and 28 °C, in steps of 0.5.">
                     <FluxFormNumberInput
                         v-model="temperature"
                         :min="16"

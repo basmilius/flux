@@ -14,9 +14,9 @@ slots:
 
 # Toolbar
 
-The toolbar component is used for actions within a certain context. For example, when you have a stack of products, toolbars can be used to display actions for each product. A toolbar can have groups, buttons and separators within them.
+The toolbar holds the actions that belong to a certain context, such as the actions of each product in a stack of products. It can contain groups, buttons and separators.
 
-The toolbar renders with `role="toolbar"` and manages a horizontal focus zone: its focusable controls are reachable with the arrow keys as a single tab stop. Provide an `aria-label` to give it a meaningful accessible name.
+The toolbar renders with `role="toolbar"` and manages a horizontal focus zone: its focusable controls are reachable with the arrow keys as a single tab stop. Provide an `aria-label` to give it an accessible name.
 
 ::: render
 render=../../code/components/toolbar/preview.vue

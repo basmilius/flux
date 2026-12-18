@@ -49,6 +49,7 @@
         await new Promise(resolve => setTimeout(resolve, 450));
 
         const search = query.toLowerCase();
+
         return OPTIONS.filter(option => option.label.toLowerCase().includes(search)
             || (search === 'robert' && option.value === 2));
     }

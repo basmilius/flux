@@ -19,9 +19,9 @@ slots:
 
 # Menu
 
-The menu is the base structure for building menus. It stacks its child elements vertically, which suits side navigations and flyout menus, and provides basic accessibility features.
+The menu is the container that every other menu component goes in. It stacks its child elements vertically, which suits side navigations and flyout menus.
 
-Insert custom content freely; the menu handles keyboard navigation for you.
+It renders with `role="menu"` and handles keyboard navigation between the items. Custom content is allowed inside it; place interactive components in a [Menu pane](./pane) or [Menu control](./control).
 
 ::: render
 render=../../code/components/menu/container/preview.vue
@@ -35,6 +35,6 @@ render=../../code/components/menu/container/preview.vue
 example=../../code/components/menu/container/basic.vue
 :::
 
-::: example Pane || Panes have first-class support for menus inside them. Place a menu directly inside a Pane to create a contained menu.
+::: example Pane || Place a menu directly inside a Pane to create a contained menu.
 example=../../code/components/menu/container/pane.vue
 :::

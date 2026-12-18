@@ -26,14 +26,14 @@ slots:
 
 # Avatar group
 
-The Avatar group component stacks multiple avatars into an overlapping row, optionally collapsing the overflow into a "+N" chip. It is useful for showing the members of a team, the participants of a conversation, or the assignees of a task. Avatars placed in the default slot inherit the group's `size`, so they are sized uniformly without extra configuration. Avatars stack from left to right, and the gap between them is cut out rather than painted, so the group blends into any background.
+The Avatar group component stacks multiple avatars into an overlapping row, optionally collapsing the overflow into a "+N" chip. It is useful for showing the members of a team, the participants of a conversation, or the assignees of a task. Avatars placed in the default slot inherit the group's `size`, unless they set their own. Avatars stack from left to right, and the gap between them is cut out rather than painted, so the group blends into any background.
 
 ::: render
 render=../code/components/avatar-group/preview.vue
 :::
 
 ::: tip Accessibility
-The group is exposed with `role="group"`; pass `aria-label` to describe it for assistive technology. When avatars overflow, the "+N" indicator carries a tooltip listing the names of the hidden avatars (taken from their `alt` or `fallback-initials`), so the collapsed members remain discoverable.
+The group is exposed with `role="group"`; pass `aria-label` to describe it for assistive technology. When avatars overflow, the "+N" indicator carries a tooltip listing the names of the hidden avatars (taken from their `alt` or `fallback-initials`).
 :::
 
 <FrontmatterDocs/>
@@ -48,7 +48,7 @@ example=../code/components/avatar-group/basic.vue
 example=../code/components/avatar-group/overflow.vue
 :::
 
-::: example Labelled || A labelled group whose "+N" indicator reveals the names of the hidden members on hover.
+::: example Labelled || A labeled group whose "+N" indicator reveals the names of the hidden members on hover.
 example=../code/components/avatar-group/labelled.vue
 :::
 

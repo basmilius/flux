@@ -31,7 +31,7 @@ requiredIcons:
 
 # Breadcrumb flyout
 
-A breadcrumb flyout is a step that opens a dropdown instead of navigating, letting users switch to a sibling in the middle of a [Breadcrumb](../breadcrumb/) trail — a different client, project or account — without leaving the current view. It renders a chevron to signal the dropdown and, when collapsed into an overflow menu, becomes a nested submenu.
+A breadcrumb flyout is a step that opens a dropdown instead of navigating. Users can switch to a sibling in the middle of a [Breadcrumb](../breadcrumb/) trail, such as a different client, project or account, without leaving the current view. It renders a chevron to signal the dropdown and, when collapsed into an overflow menu, becomes a nested submenu.
 
 Provide the menu entries in the default slot as [Menu item](../menu/item) components; the wrapping [Menu](../menu/) is added for you.
 

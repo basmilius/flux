@@ -1,6 +1,6 @@
 # useCalendarMonthSwitcher
 
-This composable function is used to create month switchers in Flux. It returns the months in the locale of the user.
+This composable drives a month switcher. It returns the twelve months in the year of the current date, labeled in the locale of the user.
 
 ## Usage
 

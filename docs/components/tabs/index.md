@@ -20,7 +20,7 @@ props:
 
 slots:
     -   name: default
-        description: The content of the all the tabs.
+        description: The tabs, each with its own content.
 
     -   name: tabs
         description: The content of the tab bar.
@@ -41,7 +41,7 @@ slots:
 
 # Tabs
 
-The tabs component organizes content into separate views, showing one at a time. Each tab switches to its matching content area, keeping related content grouped without crowding the interface.
+The tabs component divides content into separate views and shows one at a time. Selecting a tab switches to its view.
 
 ::: render
 render=../../code/components/tabs/preview.vue

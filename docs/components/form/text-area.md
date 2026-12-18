@@ -85,7 +85,7 @@ props:
 
 # Text area
 
-A form text area is a text field that may have multiple lines of text. It is used for longer text and can be used within a contact form to ask for a question.
+A text area is a text field for multiple lines of text. Use it for longer input, such as the question in a contact form.
 
 ::: render
 render=../../code/components/form/text-area/preview.vue
@@ -99,7 +99,7 @@ render=../../code/components/form/text-area/preview.vue
 example=../../code/components/form/text-area/basic.vue
 :::
 
-::: example Multiple rows || A text area with multiple rows
+::: example Multiple rows || A text area with multiple rows.
 example=../../code/components/form/text-area/rows.vue
 :::
 

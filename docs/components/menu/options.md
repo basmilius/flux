@@ -35,7 +35,7 @@ slots:
 
 # Menu options
 
-This component provides a container for grouping menu items that behave like options, allowing only one to be selected at a time. Its layout can be adjusted based on the `isHorizontal` prop. When set to horizontal, it applies a specific style; otherwise, it defaults to a vertical layout.
+Menu options groups menu items that behave like options, of which only one can be selected at a time. It stacks them vertically by default and places them next to each other when `is-horizontal` is set.
 
 Selection is tracked by identity rather than position: each item is matched on its vnode `:key` when it has one, falling back to its index for keyless static lists. Give items an explicit `:key` so the selection survives conditional or reordered items.
 
@@ -47,11 +47,11 @@ render=../../code/components/menu/options/preview.vue
 
 ## Examples
 
-::: example Alignment || Horizontal option menus can be used to allow users to select an alignment.
+::: example Alignment || A horizontal option menu that selects an alignment.
 example=../../code/components/menu/options/alignment.vue
 :::
 
-::: example Option || Vertical option menus can be used to allow the user to switch between different view modes.
+::: example Option || A vertical option menu that switches between view modes.
 example=../../code/components/menu/options/option.vue
 :::
 

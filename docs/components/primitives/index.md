@@ -4,6 +4,6 @@ outline: deep
 
 # Primitives
 
-The primitive components are the low-level building blocks that the rest of the library builds on, from the root provider and icons to typography and pressable surfaces.
+The primitive components are the low-level parts that the rest of the library builds on, such as the root provider, icons, typography and pressable elements.
 
 <ComponentGridIndex category="Primitives"/>

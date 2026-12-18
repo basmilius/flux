@@ -38,7 +38,7 @@ slots:
 
 # Description list
 
-The Description list component displays a set of label/value pairs, such as the fields of a record in a detail panel. It renders as a semantic `<dl>` with an optional heading, an optional leading icon per row, and the value aligned to the trailing edge. Values can be plain text, or richer content such as a badge, a copy action, or a link.
+The Description list component displays a set of label/value pairs, such as the fields of a record in a detail panel. It renders as a semantic `<dl>` with an optional heading, an optional leading icon per row, and the value aligned to the trailing edge. A value can be plain text or other content, such as a badge, a copy action or a link.
 
 ::: render
 render=../../code/components/description-list/preview.vue

@@ -1,6 +1,6 @@
 # useFluxStore
 
-Provides access to the centralized Flux store that manages dialogs, snackbars and tooltips. This composable is primarily used internally by Flux components, but can be useful for advanced use cases.
+Provides access to the global Flux store, which holds the open dialogs, snackbars and tooltips. Flux components use it internally.
 
 ## Usage
 
@@ -70,5 +70,5 @@ interface FluxDialogRegistration {
 ```
 
 ::: tip
-For showing dialogs and snackbars, prefer using the dedicated functions [showAlert](../../components/attention/alert), [showConfirm](../../components/attention/confirm), [showPrompt](../../components/attention/prompt) and [showSnackbar](../../components/attention/snackbar) instead of interacting with the store directly.
+To show dialogs and snackbars, use [showAlert](../../components/attention/alert), [showConfirm](../../components/attention/confirm), [showPrompt](../../components/attention/prompt) and [showSnackbar](../../components/attention/snackbar) instead of the store.
 :::

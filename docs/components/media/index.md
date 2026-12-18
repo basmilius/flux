@@ -4,6 +4,6 @@ outline: deep
 
 # Media & people
 
-The media and people components make faces and imagery feel at home, from avatars and personas to galleries and focal-point cropping.
+The media and people components display people and images, with avatars, personas, galleries and focal-point cropping.
 
 <ComponentGridIndex category="Media & people"/>

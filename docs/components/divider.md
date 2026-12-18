@@ -15,7 +15,7 @@ slots:
 
 # Divider
 
-This component serves as a horizontal content divider, offering the flexibility to include custom content or default to displaying a simple line. The content alignment can be adjusted to the start, center, or end based on the configuration.
+This component is a horizontal line that divides content. The default slot places content on the line, and `content-placement` aligns it to the start, center or end.
 
 For a plain vertical separation between inline elements, use [Separator](./separator) instead.
 

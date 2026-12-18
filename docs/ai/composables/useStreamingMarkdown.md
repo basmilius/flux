@@ -76,5 +76,5 @@ export declare function useStreamingMarkdown(
 A model response is untrusted input. Links and images are allowlisted by scheme (`http`, `https`, `mailto` and `tel` for links, `http` and `https` for images), and anything else degrades to plain text. Links get `rel="noopener noreferrer nofollow"`, images get `referrerpolicy="no-referrer"`.
 
 ::: warning
-Images from arbitrary hosts still load, which is a beaconing vector. Add a Content Security Policy if that matters for your application.
+Images from arbitrary hosts still load, so a response can contact a host of its choosing and leak data through the image URL. Add a Content Security Policy if that matters for your application.
 :::

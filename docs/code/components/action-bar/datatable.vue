@@ -73,6 +73,7 @@
     import { computed, ref } from 'vue';
 
     const searchQuery = ref('');
+
     const items = computed(() => Array(5).fill(null).map((_, index) => ({
         id: index,
         name: `Apple Iphone ${10 + index}`,

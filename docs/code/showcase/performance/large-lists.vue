@@ -43,6 +43,7 @@
     function createTree(depth: number, prefix = ''): FluxFormTreeViewSelectOption[] {
         return Array.from({length: 5}, (_, index) => {
             const id = `${prefix}${index + 1}`;
+
             return {
                 id,
                 label: id === '55555' ? 'Target' : `Branch ${id}`,

@@ -8,7 +8,7 @@ slots:
 
 # Pane footer
 
-The pane footer is designed for actions associated with the pane, such as buttons or links. It provides a subtle background and a dividing border to visually separate actions from the main content. This helps users easily identify the controls that finalize or continue a task.
+The pane footer holds the actions of a pane, such as buttons or links. A sunken background and a border separate it from the main content.
 
 ::: render
 render=../../code/components/pane/footer/preview.vue

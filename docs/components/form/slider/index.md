@@ -61,7 +61,7 @@ props:
         default: 1
 
     -   name: formatter
-        description: The formatters of the slider.
+        description: The formatter for the displayed value.
         type: [ "(value: number, decimals?: number): string" ]
         optional: true
         default: "formatNumber"

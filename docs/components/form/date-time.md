@@ -90,7 +90,7 @@ requiredIcons:
 
 # Date time
 
-An input element designed for selecting dates and times, incorporating a dropdown interface with a calendar for ease of use. Provides support for configurable options such as minimum and maximum date ranges.
+An input for selecting a date and time. Users can type the value or pick the date from a calendar in a flyout. Use `min` and `max` to limit the selectable dates.
 
 ::: render
 render=../../code/components/form/date-time/preview.vue

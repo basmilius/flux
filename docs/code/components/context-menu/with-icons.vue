@@ -1,5 +1,5 @@
 <template>
-    <FluxContextMenu @open="onOpen">
+    <FluxContextMenu>
         <FluxPane style="padding: 36px; text-align: center">
             Right-click for actions
         </FluxPane>
@@ -38,8 +38,4 @@
     setup
     lang="ts">
     import { FluxContextMenu, FluxMenu, FluxMenuGroup, FluxMenuItem, FluxPane, FluxSeparator } from '@flux-ui/components';
-
-    function onOpen(): void {
-        // The menu opened at the cursor.
-    }
 </script>

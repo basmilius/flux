@@ -81,7 +81,7 @@ expose:
         description: Zooms and pans so the whole flow fits in the viewport. Takes an optional padding, in pixels, falling back to the `padding` prop.
 
     -   name: centerView
-        description: Centers the viewport on the flow without changing the zoom level.
+        description: Centers the viewport on the flow at the zoom level it is given, clamped between `min-zoom` and `max-zoom`.
 
     -   name: zoomIn
         description: Zooms in by one `zoom-step`, about the middle of the viewport.

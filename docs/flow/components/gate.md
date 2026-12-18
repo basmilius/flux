@@ -14,7 +14,7 @@ props:
 
 # Gate
 
-`FluxFlowGate` is the diamond of a flow: the point where several lines have to agree, or where exactly one of many branches is taken. It says out loud what a [Junction](./junction) leaves implicit, which is why it carries its rule (`and`, `or` or `xor`) in the shape itself.
+`FluxFlowGate` is the diamond of a flow: the point where several lines have to agree, or where exactly one of many branches is taken. It makes explicit what a [Junction](./junction) leaves implicit, which is why it carries its rule (`and`, `or` or `xor`) in the shape itself.
 
 Place it in its own [Node](./node) and wire it up like any other node. Its four points sit on the sides a connector attaches to, so lines land on the diamond rather than next to it.
 

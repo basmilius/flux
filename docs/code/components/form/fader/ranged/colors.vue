@@ -3,22 +3,22 @@
         <FluxPaneBody style="display: flex; flex-direction: column; gap: 9px">
             <FluxFormRangeFader
                 label="Primary"
-                v-model="a"/>
+                v-model="primary"/>
 
             <FluxFormRangeFader
                 color="danger"
                 label="Danger"
-                v-model="b"/>
+                v-model="danger"/>
 
             <FluxFormRangeFader
                 color="success"
                 label="Success"
-                v-model="c"/>
+                v-model="success"/>
 
             <FluxFormRangeFader
                 color="warning"
                 label="Warning"
-                v-model="d"/>
+                v-model="warning"/>
         </FluxPaneBody>
     </FluxPane>
 </template>
@@ -29,8 +29,8 @@
     import { FluxFormRangeFader, FluxPane, FluxPaneBody } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    const a = ref<[number, number]>([25, 75]);
-    const b = ref<[number, number]>([20, 60]);
-    const c = ref<[number, number]>([35, 80]);
-    const d = ref<[number, number]>([10, 55]);
+    const primary = ref<[number, number]>([25, 75]);
+    const danger = ref<[number, number]>([20, 60]);
+    const success = ref<[number, number]>([35, 80]);
+    const warning = ref<[number, number]>([10, 55]);
 </script>

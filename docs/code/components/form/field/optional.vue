@@ -2,7 +2,9 @@
     <FluxPane style="max-width: 390px">
         <FluxForm>
             <FluxPaneBody>
-                <FluxFormField label="Label" is-optional>
+                <FluxFormField
+                    is-optional
+                    label="Label">
                     <FluxFormInput placeholder="Any input here!"/>
                 </FluxFormField>
             </FluxPaneBody>

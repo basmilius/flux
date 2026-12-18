@@ -3,11 +3,11 @@ outline: deep
 
 emits:
     -   name: close
-        description: Triggered when the slide over is closed.
+        description: Triggered when the slide over asks to be closed with the escape key. Only emitted when is-closeable is set.
 
 props:
     -   name: is-closeable
-        description: If the slide-over can be closed with the escape key.
+        description: If the slide over can be closed with the escape key.
         type: boolean
         optional: true
 
@@ -23,7 +23,7 @@ slots:
 
 # Slide over
 
-The slide over is a modal-like surface that slides in from the edge of the view to show additional content without disrupting the current workflow. It is often used to reveal the details or options for an entity.
+The slide over is a modal panel that slides in from the edge of the view to show additional content, such as the details or options of an entity.
 
 ::: render
 render=../code/components/slide-over/preview.vue

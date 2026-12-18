@@ -153,7 +153,7 @@
 
     const languages: FluxStatisticsChartPieSlice[] = languageNames.map((name, index) => ({
         color: CHART_COLORFUL_COLORS[index % CHART_COLORFUL_COLORS.length],
-        name: name,
+        name,
         value: languageValues[index],
         formatted: `${languageValues[index]}`
     }));

@@ -2,7 +2,7 @@
 
 Rolls an element into view like a digit on a drum, and rolls the previous element away from wherever its own roll currently is. The roll is a 3D `rotateX` with a short motion blur. Rolls that follow each other quickly get shorter and blur harder.
 
-A positive direction rolls up, a negative direction rolls down. Both elements need the same parent: the blurred ghosts are layered on top of it. With `prefers-reduced-motion` the roll stays, but without the blur.
+A positive direction rolls up, a negative direction rolls down. Both elements need the same parent, because the blurred ghosts are layered on top of it. With `prefers-reduced-motion` the roll stays, but without the blur.
 
 ## Usage
 

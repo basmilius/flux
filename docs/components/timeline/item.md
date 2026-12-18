@@ -35,7 +35,7 @@ slots:
 
 # Timeline item
 
-The timeline item represents a single event within the timeline. It aligns its content with the timeline's structure to illustrate the order and progression of events.
+The timeline item is a single event within the timeline. It shows a marker, a title, a timestamp and the content of the event.
 
 ::: render
 render=../../code/components/timeline/item/preview.vue

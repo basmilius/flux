@@ -23,6 +23,5 @@
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 
-    // A DateTime model keeps its date, also after the input is cleared.
     const value = ref<DateTime | null>(DateTime.fromISO('2026-12-24T18:00'));
 </script>

@@ -1,6 +1,6 @@
 # `@flux-ui/ai`
 
-Conversational building blocks for Flux UI, such as chat surfaces, streaming responses and rendered markdown.
+Conversational building blocks for Flux UI, such as messages, a prompt input, streaming responses and rendered markdown.
 
 ## Install
 

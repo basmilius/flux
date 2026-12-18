@@ -53,13 +53,13 @@
                 await new Promise(resolve => setTimeout(resolve, 1000));
 
                 return customers
-                    .filter(c => c.name.toLowerCase().includes(query.toLowerCase()) || c.segment.toLowerCase().includes(query.toLowerCase()))
-                    .map(c => ({
-                        id: `c${c.id}`,
-                        label: c.name,
-                        subLabel: c.segment,
+                    .filter(customer => customer.name.toLowerCase().includes(query.toLowerCase()) || customer.segment.toLowerCase().includes(query.toLowerCase()))
+                    .map(customer => ({
+                        id: `c${customer.id}`,
+                        label: customer.name,
+                        subLabel: customer.segment,
                         icon: 'building',
-                        onActivate: () => activate(c.name)
+                        onActivate: () => activate(customer.name)
                     }));
             }
         }

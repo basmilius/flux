@@ -7,7 +7,7 @@ requiredIcons:
 
 # Prompt
 
-This function displays a prompt with the specified properties and waits for the input to be entered before resolving the promise. The promise resolves to the entered text, or to `false` when the prompt is cancelled.
+This function displays a prompt with the specified properties and waits for the input to be entered before resolving the promise. The promise resolves to the entered text, or to `false` when the prompt is canceled.
 
 ::: render
 render=../../code/components/attention/prompt/preview.vue
@@ -21,8 +21,7 @@ Prompts render through a parent [`<FluxRoot>`](../root). Without one in your app
 
 ## Functional API
 
-Prompts can only be shown from code. An [Overlay](../overlay) should be used if you want
-to show a prompt from within your template.
+Prompts can only be shown from code. Use an [Overlay](../overlay) to show a prompt from within your template.
 
 ::: render
 render=../../code/components/attention/prompt/functional.vue

@@ -77,8 +77,6 @@
         gap: 18px;
     }
 
-    // A floor rather than a height: the box never grows while the answer does, and the
-    // tail of a long response is still reachable.
     .streamingBody {
         min-height: 723px;
         padding: 24px;

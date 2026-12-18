@@ -36,7 +36,7 @@ props:
         optional: true
 
     -   name: is-multiple
-        description: If it's allowed to upload multiple files.
+        description: Whether multiple files can be selected at once.
         type: boolean
         optional: true
 
@@ -65,21 +65,21 @@ slots:
 
 # Drop zone
 
-The drop zone lets users drop files onto its contents, typically for file uploads. It can be combined with other components, such as the [Gallery](./gallery), to build richer upload experiences.
+The drop zone lets users drop files onto its contents, typically for file uploads. It can be combined with other components, such as the [Gallery](./gallery).
 
 ::: render
 render=../code/components/drop-zone/preview.vue
 :::
 
 ::: tip Accept handling and rejected files
-The `accept` filter is enforced on both dropped and picked files, not just the native file picker. Files that do not match `accept` are emitted through the `reject` event instead of `select` / `select-multiple`. When `is-multiple` is off and several files are provided, only the first match is selected and the remaining files are reported as rejected too. Listen to `reject` to give the user feedback about what was skipped.
+The `accept` filter is enforced on both dropped and picked files. Files that do not match `accept` are emitted through the `reject` event instead of `select` / `select-multiple`. When `is-multiple` is off and several files are provided, only the first match is selected and the remaining files are reported as rejected too. Listen to `reject` to give the user feedback about what was skipped.
 :::
 
 <FrontmatterDocs/>
 
 ## Examples
 
-::: example Basic || A basic drop zone example.
+::: example Basic || A basic drop zone.
 example=../code/components/drop-zone/basic.vue
 :::
 

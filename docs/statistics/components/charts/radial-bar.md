@@ -41,7 +41,7 @@ example=../../../code/statistics/components/charts/radial-bar/single-value.vue
 example=../../../code/statistics/components/charts/radial-bar/multiple-values.vue
 :::
 
-::: example Custom labels || A radial bar with a custom total label in the center.
+::: example Custom labels || The `name` of the ring is shown in the center, above its value.
 example=../../../code/statistics/components/charts/radial-bar/with-label.vue
 :::
 

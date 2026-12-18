@@ -55,9 +55,9 @@
 <script
     setup
     lang="ts">
-    import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { FluxBadge } from '@flux-ui/components';
     import { FluxFlow, FluxFlowActionCard, FluxFlowConnection, FluxFlowNode, FluxFlowPill } from '@flux-ui/flow';
+    import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { onBeforeUnmount, onMounted, ref } from 'vue';
 
     const STAGES: { readonly id: string; readonly icon: FluxIconName; readonly title: string; readonly subtitle: string; readonly description: string }[] = [
@@ -66,14 +66,8 @@
         {id: 'load', icon: 'server', title: 'Load into warehouse', subtitle: 'BigQuery', description: 'Writes the enriched batch and marks the run as complete.'}
     ];
 
-    // The run walks the pill and the three cards in order: a step runs for one
-    // unit of elapsed time, during which the connector towards the next step
-    // fills, so a step that starts running is already fully connected.
     const STEPS = STAGES.length + 1;
     const STEP_DURATION = 1400;
-
-    // A finished run holds for a beat, then the canvas clears for a beat before
-    // the next one starts, so the reset reads as a reset.
     const HOLD = 1;
     const IDLE = 0.6;
 

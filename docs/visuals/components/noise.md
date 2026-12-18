@@ -35,7 +35,7 @@ The grain is generated from an inline SVG turbulence filter, so there is nothing
 
 ## Examples
 
-::: example Animated || Add lively, cinematic movement with jittering grain.
+::: example Animated || Set `is-animated` to make the grain jitter between frames.
 example=../../code/visuals/noise/animated.vue
 :::
 

@@ -1,6 +1,6 @@
 # getBidirectionalFocusElement
 
-Navigates bidirectionally within a container.
+Returns the focusable element closest to the current one in the given direction. Without one in that direction it falls back to the previous or next element in document order.
 
 ## Usage
 
@@ -11,7 +11,7 @@ const container = document.querySelector('#container');
 const newFocusElement = getBidirectionalFocusElement(container, document.activeElement, 'down');
 ```
 
-Pass a selector as `ignore` to leave a subtree out of the navigation; every element within it is skipped.
+Pass a selector as `ignore` to leave a subtree out of the navigation.
 
 ## Type declarations
 

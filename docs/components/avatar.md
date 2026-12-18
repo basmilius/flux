@@ -7,11 +7,11 @@ emits:
         type: [ MouseEvent ]
 
     -   name: mouseenter
-        description: Triggered when the button is being hovered.
+        description: Triggered when the avatar is being hovered.
         type: [ MouseEvent ]
 
     -   name: mouseleave
-        description: Triggered when the button is not being hovered anymore.
+        description: Triggered when the avatar is not being hovered anymore.
         type: [ MouseEvent ]
 
 props:
@@ -52,7 +52,7 @@ props:
         optional: true
 
     -   name: src
-        description: The url to the image source that is used in the avatar.
+        description: The URL of the image that is used in the avatar.
         type: string
         optional: true
 
@@ -67,7 +67,7 @@ props:
         optional: true
 
     -   name: tabindex
-        description: The tabindex of the button, works exactly the same as html.
+        description: The tabindex of the avatar, works exactly the same as html.
         type: [ 'string', 'number' ]
         optional: true
         
@@ -78,22 +78,22 @@ props:
         optional: true
 
     -   name: href
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the avatar's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: rel
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the avatar's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: target
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the avatar's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: to
-        description: This prop is enabled if the button's type is set to route. This integrates with Vue Router.
+        description: This prop is enabled if the avatar's type is set to route. This integrates with Vue Router.
         type: FluxTo
         optional: true
 
@@ -129,7 +129,7 @@ When a `src` fails to load, the avatar automatically falls back to its initials 
 example=../code/components/avatar/image-with-status.vue
 :::
 
-::: example Status icon || Set a `status-icon` to replace the status dot with an icon, colored by the status, to convey richer presence states.
+::: example Status icon || Set a `status-icon` to replace the status dot with an icon in the status color.
 example=../code/components/avatar/status-with-icon.vue
 :::
 

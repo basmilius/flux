@@ -48,8 +48,7 @@ render=../../code/ai/reasoning/preview.vue
 :::
 
 ::: tip
-Reasoning is usually the least interesting part of a response, so the block
-starts closed. Open it by default only when the reasoning is the answer.
+The block starts closed. Open it by default only when the reasoning is the answer.
 :::
 
 <FrontmatterDocs/>

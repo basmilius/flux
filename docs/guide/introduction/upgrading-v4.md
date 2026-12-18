@@ -4,7 +4,7 @@ outline: deep
 
 # Upgrading to v4
 
-This major rebuilds the color layer, puts every package behind the same `vue-i18n` translations, and turns the application side panel into something you drive with a model. It is also the release that freezes the public API, so many props, models and events were renamed to one consistent scheme. An application that never reached into a custom property mostly has those renames to work through. The rest is worth a read in the order below, which runs from what fails quietly to what fails at the type checker.
+This major rebuilds the color layer, puts every package behind the same `vue-i18n` translations, and gives the application side panel a model. It also freezes the public API, so many props, models and events were renamed to one consistent scheme. An application that never used a Flux custom property mostly has those renames to work through. The sections run from what fails quietly to what fails at the type checker.
 
 | Area                                                      | What changed                                                                        | Concerns you if                                            |
 |-----------------------------------------------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------|
@@ -60,7 +60,7 @@ tables.
 
 ## Colors
 
-The color layer was rebuilt. Components look after themselves, so what changed is the part you were allowed to reach into: the palette custom properties, and how dark mode arrives at its values.
+The color layer was rebuilt. Flux components already use the new tokens. What changed for an application is the palette custom properties, and how dark mode gets its values.
 
 ::: danger This breaks quietly
 A removed custom property is not an error. Reading `--gray-200` now resolves to nothing and paints as though the declaration were never written, so a border disappears instead of turning the wrong color. Nothing warns you, in the browser or at build time. Find them before you upgrade:
@@ -73,9 +73,9 @@ grep -rnE 'var\([[:space:]]*--(gray|primary|danger|info|success|warning)-(25|50|
 grep -rnE '(^|[^-[:alnum:]])--(gray|primary|danger|info|success|warning)-(25|50|100|200|300|400|500|600|700|800|900|950)[[:space:]]*:' src
 ```
 
-Run both. The second one is the easier miss: an application that reshaded Flux by declaring the scale keeps compiling, keeps validating, and silently stops reshading anything.
+Run both. An application that reshaded Flux by declaring the scale still compiles, but its colors no longer have any effect.
 
-A Sass loop over your color names and a template literal in JavaScript both hide the same reference behind interpolation, where neither pattern will find it. Those are worth a pass by hand.
+A Sass loop over your color names and a template literal in JavaScript both hide the same reference behind interpolation, where neither pattern finds it. Check those by hand.
 :::
 
 ### The palette moved behind a prefix
@@ -87,11 +87,11 @@ Every stop is now `--palette-<scale>-<stop>`. The six scales and their twelve st
 /* After  */  --palette-gray-700
 ```
 
-It is also the option to reach for last. The stop you were reading almost certainly has a role above it, and that role is what dark mode is calibrated on.
+Use it only when no role fits. Most stops have a role built on them, and dark mode is calibrated on the roles.
 
 ### From a stop to a role
 
-The table below is the substitution that was applied across the library itself. It reads the way light mode used to, which is where these mappings came from.
+The table below is the substitution that was applied across the library itself. The mappings come from how light mode used the stops.
 
 | Was                                               | Now                                                               | Where                                                                                       |
 |---------------------------------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
@@ -110,17 +110,15 @@ All six intents carry the same nine roles, gray included, so `--danger-solid` an
 
 ### Dark mode no longer mirrors the palette
 
-The old palette flipped: `--gray-950` was near-black in light and near-white in dark, and a component picked one stop for both. That is gone. A stop is now absolute, the same color in either theme, and the semantic and intent layers pick per theme through [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark).
+The old palette flipped: `--gray-950` was near-black in light and near-white in dark, and a component picked one stop for both. A stop is now the same color in either theme, and the semantic and intent layers pick per theme through [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark). That has two consequences.
 
-Two consequences worth knowing before you port anything.
+A token that was mirrored has no single replacement. `--gray-950` as text meant near-black in light and near-white in dark, which is `--foreground-prominent`, not `--palette-gray-950`. Replacing it with the stop instead of the role gives near-black text on a near-black surface.
 
-A token that was mirrored has no single replacement. `--gray-950` as text meant near-black in light and near-white in dark, which is `--foreground-prominent`, not `--palette-gray-950`. Translating the stop rather than the intent gets you near-black text on a near-black surface.
-
-And dark mode now follows `color-scheme` rather than an attribute Flux reads itself, so the `dark` attribute works on any element and nests. A dark section on a light page needs no extra styling, and native UI (scrollbars, `<select>` popups, autofill) follows along. See [Dark mode](./dark-mode).
+Dark mode now follows `color-scheme` rather than an attribute Flux reads itself, so the `dark` attribute works on any element and nests. A dark section on a light page needs no extra styling, and native UI (scrollbars, `<select>` popups, autofill) follows along. See [Dark mode](./dark-mode).
 
 ### Palette overrides belong on `:root`
 
-If you reshade Flux by overriding the scale, the declarations have to sit on the root element. A semantic token is declared on `:root` and substitutes its `var(--palette-*)` right there, so an override further down the tree arrives too late and changes nothing at all.
+If you reshade Flux by overriding the scale, the declarations have to sit on the root element. A semantic token is declared on `:root` and substitutes its `var(--palette-*)` right there, so an override further down the tree arrives too late and changes nothing.
 
 ```scss
 :root {
@@ -130,9 +128,9 @@ If you reshade Flux by overriding the scale, the declarations have to sit on the
 }
 ```
 
-Overriding a *semantic* token on a subtree does still work, because those are read at the point of use. That is the tool for giving one section its own surface.
+Overriding a *semantic* token on a subtree still works, because those are read at the point of use. Use that to give one section its own surface.
 
-One shape the absolute palette cannot express: a `[dark]` block that swaps a warm light scale for a cool dark one. Dark inherits the hue light picked. When a theme really needs two hues, override the semantic tokens with `light-dark()` instead of the scale.
+A `[dark]` block that swaps a warm light scale for a cool dark one no longer works, because dark mode inherits the hue of the light scale. When a theme needs two hues, override the semantic tokens with `light-dark()` instead of the scale.
 
 ### Also removed
 
@@ -142,30 +140,30 @@ One shape the absolute palette cannot express: a `[dark]` block that swaps a war
 | <kbd>--intent-solid-hover</kbd>, <kbd>--intent-solid-active</kbd>, <kbd>--intent-on-solid</kbd> | Only relevant if you build against the Sass mixins. Read <kbd>--&lt;color&gt;-solid-hover</kbd> and friends directly. |
 | <kbd>--chart-primary</kbd>, <kbd>--chart-secondary-1</kbd>, <kbd>--chart-secondary-2</kbd>      | <kbd>--chart-1</kbd> and the seven after it. See below.                                                               |
 
-The focus ring is worth its own line, because it used to be reachable by accident. It read `--primary-600` directly, so an application that reshaded primary moved the ring along with it. It now reads <kbd>--focus-ring</kbd>, with <kbd>--focus-ring-transparent</kbd> for its resting state, both held to a contrast of at least 3 against every elevation level. Recoloring the ring is a matter of overriding those two on `:root`.
+The focus ring used to read `--primary-600` directly, so an application that reshaded primary moved the ring along with it. It now reads <kbd>--focus-ring</kbd>, with <kbd>--focus-ring-transparent</kbd> for its resting state, both held to a contrast of at least 3 against every elevation level. To recolor the ring, override those two on `:root`.
 
 ### Chart colors are their own layer now
 
-`@flux-ui/statistics` used to derive its series colors from the primary and gray scales: `--chart-1` was `--chart-primary` was `--primary-700`, and the two `--chart-secondary-*` tokens were gray stops. A chart therefore inherited whatever the palette did, including the mirroring, and four series was as far as it went.
+`@flux-ui/statistics` used to derive its series colors from the primary and gray scales: `--chart-1` was `--chart-primary` was `--primary-700`, and the two `--chart-secondary-*` tokens were gray stops. A chart therefore inherited whatever the palette did, including the mirroring, and it had colors for four series only.
 
-Charts now have a token layer of their own, solved per theme against the surface a series is actually drawn on:
+Charts now have a token layer of their own, solved per theme against the surface a series is drawn on:
 
-- `--chart-1` through `--chart-8`, ordered by prominence. Spend them in order.
+- `--chart-1` through `--chart-8`, ordered by prominence. Use them in order.
 - `--chart-ramp-1` through `--chart-ramp-4` for a sequential ramp.
 - `--chart-colorful-1` through `--chart-colorful-17` when eight categories are not enough.
 - `--chart-positive`, `--chart-negative`, `--chart-grid`, `--chart-label` and `--chart-on-fill`.
 
 `--chart-1` through `--chart-4` kept their names but not their values: they were a monochrome primary ramp and are now a four-hue categorical set. `--chart-primary` and the two `--chart-secondary-*` tokens are gone, so an override on one of them does nothing.
 
-The two exported constants kept their names and nothing else. `CHART_COLORS` holds eight entries instead of four, and `CHART_COLORFUL_COLORS` holds `var(--chart-colorful-*)` references where it used to hold seventeen fixed hex values, none of which survives unchanged. Expect every chart to look different after upgrading, including one that names its colors explicitly. The reference form resolves anywhere CSS does, which is everywhere a Flux chart draws; it does not resolve if you were passing those values to a canvas fill or an export path of your own.
+The two exported constants kept their names, but not their values. `CHART_COLORS` holds eight entries instead of four, and `CHART_COLORFUL_COLORS` holds `var(--chart-colorful-*)` references where it used to hold seventeen fixed hex values, none of which survives unchanged. Expect every chart to look different after upgrading, including one that names its colors explicitly. The reference form resolves anywhere CSS does, which is everywhere a Flux chart draws; it does not resolve if you were passing those values to a canvas fill or an export path of your own.
 
 See [Chart colors](../../statistics/introduction/colors) for the full layer.
 
 ### Checking your own colors
 
-The contrast contract only covers the tokens Flux ships. If you reshade the palette, the numbers move with it, and a brand color owes you nothing: a mid green or a bright amber at stop 600 does not carry white text.
+The contrast targets only cover the tokens Flux ships. If you reshade the palette, the contrast changes with it. A mid green or a bright amber at stop 600, for example, is too light for white text.
 
-Two checks catch most of it. Measure `--primary-on-solid` against `--primary-solid` (the label on a filled button), and `--primary-text` against `--surface` (colored text on a card). Both should clear 4.5:1 in both themes. If the fill fails, give `--primary-on-solid` a color that survives on it, or point `--primary-solid` and its two states at darker stops of the same scale. Darkening the stops themselves is the worst of the three, since every other role reads them too.
+Two checks catch most of it. Measure `--primary-on-solid` against `--primary-solid` (the label on a filled button), and `--primary-text` against `--surface` (colored text on a card). Both should clear 4.5:1 in both themes. If the fill fails, give `--primary-on-solid` a color that is readable on it, or point `--primary-solid` and its two states at darker stops of the same scale. Avoid darkening the stops themselves, since every other role reads them too.
 
 ## CSS class names and custom properties
 
@@ -173,7 +171,7 @@ Flux compiles its CSS module classes without a hash and without a prefix, so `.p
 
 Like a color token, a stale class name fails quietly. The selector matches nothing and the override stops applying. If you come from an early 3.x release, two names changed: `.toggle` is `.formToggle`, and `.stack` with `.isFill` no longer exists.
 
-Flux component styles now live in the cascade layer `flux-component`, which comes after `flux-reset` and `flux-base`. Any unlayered rule in your app wins over a Flux component style regardless of specificity, so an override no longer has to match or outweigh the Flux selector. The other side of that is a global element rule in your app, such as `h2 { ... }` or `button { ... }`. It now reaches into Flux components, where it used to lose to a class selector. Put such rules in a layer of your own and declare it before the Flux layers, in a stylesheet that loads before Flux:
+Flux component styles now live in the cascade layer `flux-component`, which comes after `flux-reset` and `flux-base`. Any unlayered rule in your app wins over a Flux component style regardless of specificity, so an override no longer has to match or outweigh the Flux selector. The same holds for a global element rule in your app, such as `h2 { ... }` or `button { ... }`. It now affects Flux components, where it used to lose to a class selector. Put such rules in a layer of your own and declare it before the Flux layers, in a stylesheet that loads before Flux:
 
 ```css
 @layer app-base, flux-reset, flux-base, flux-component;
@@ -220,30 +218,28 @@ Every keyframe name now starts with `flux`, so it cannot collide with an animati
 
 ## Every package speaks the same way
 
-`vue-i18n` is now a peer dependency of every Flux package that renders text, and each one asks for its keys under the shared `flux` root: `flux.*` for the components, and `flux.ai.*`, `flux.application.*` and `flux.flow.*` for the siblings. A key you did not translate falls back to the English the package ships with, so the strings you never touch keep reading the way they did.
+`vue-i18n` is now a peer dependency of every Flux package that renders text, and each one asks for its keys under the shared `flux` root: `flux.*` for the components, and `flux.ai.*`, `flux.application.*` and `flux.flow.*` for the siblings. A key you did not translate falls back to the English the package ships with, so strings you never translated stay the same.
 
-Two things to check.
+Create your i18n instance with `legacy: false`, since Flux reads the global scope through `useI18n`. Some components take a label as a prop, such as the six on `FluxFlowControls` and `close-label` on `FluxApplicationSide`. That prop now overrides the translation, so a label you set still wins.
 
-Your i18n instance has to be created with `legacy: false`, since Flux reads the global scope through `useI18n`. And where a component used to take a label as a prop for lack of anything better, such as the six on `FluxFlowControls` and `close-label` on `FluxApplicationSide`, that prop is now an override on top of the translation rather than the only way in. Setting it still wins.
-
-`@flux-ui/statistics` renders no text of its own, but it does put the series names, slice labels and axis names you hand it through the same translations, which is what it did before v4. A name without a message behind it is rendered exactly as it was given.
+`@flux-ui/statistics` renders no text of its own, but it does put the series names, slice labels and axis names you pass through the same translations, as it did before v4. A name without a message behind it is rendered exactly as it was given.
 
 [Translations](./translations) covers the setup and lists every string, with the sibling packages on their own pages.
 
 ## A package hands out less
 
-`@flux-ui/application` and `@flux-ui/flow` used to re-export their whole data folder, which put a few things in your reach that were never meant for it. Both now name what they hand out, so five exports are gone:
+`@flux-ui/application` and `@flux-ui/flow` used to re-export their whole data folder, including a few internal things. Both now list their exports by name, so five names are gone:
 
 | Package                | No longer exported                                                                      |
 |------------------------|-----------------------------------------------------------------------------------------|
 | `@flux-ui/application` | `FluxApplicationInjectionKey`, `english`                                                |
 | `@flux-ui/flow`        | `FluxFlowInjectionKey`, `FluxFlowNodeInjectionKey`, `FluxFlowPlacementInjectionKey`, `english` |
 
-Only these five names fail there, and they fail at the type checker rather than at runtime.
+The type checker reports an import of any of these names.
 
-`FluxFlowEdgeLayerInjectionKey` stays, because it is the one a consumer is meant to provide: give it `'under'` or `'over'` and the edges paint below or above the nodes.
+`FluxFlowEdgeLayerInjectionKey` stays, because an application is meant to provide it. Give it `'under'` or `'over'` and the edges paint below or above the nodes.
 
-If you reached for an injection key to read a controller, there is no replacement: that state is internal, and a component that depended on it was depending on something that could move under it.
+If you used an injection key to read a controller, there is no replacement. That state is internal and can change in any release.
 
 ### The translate composable is internal
 
@@ -253,10 +249,10 @@ the per-package variants: `FluxAiTranslate`, `FluxAiTranslation`,
 `FluxFlowTranslation`. The dictionary is how the components resolve their own
 strings, and exposing it made an implementation detail part of the contract.
 
-What you lose is the fallback: reaching for `flux.cancel` through your own
-`useI18n()` returns the raw key unless you translated it yourself. So put the
+Without it you lose the fallback. Reading `flux.cancel` through your own
+`useI18n()` returns the raw key unless you translated it yourself, so put the
 strings you want in your own translation files. `FluxTranslate` and
-`FluxTranslation` do stay exported, because `defineFilter` hands your factory a
+`FluxTranslation` stay exported, because `defineFilter` hands your factory a
 context carrying one.
 
 ### Two composables changed name
@@ -275,8 +271,8 @@ context carrying one.
 `animationFrameDebounce`, `prefersReducedMotion` or `unrefTemplateElement`.
 Nothing about them is specific to a component library, so they live in
 [`@basmilius/common`](https://github.com/basmilius/packages) and
-`@basmilius/utils`, and Flux imports them from there like anyone else. Change the
-import and you are done, with three things to know:
+`@basmilius/utils`, and Flux imports them from there. Change the import, and check
+these differences:
 
 - `unrefTemplateElement` is called `unwrapElement`. The `TemplateRef` and
   `TemplateElement` types stay in `@flux-ui/internals`.
@@ -293,11 +289,10 @@ import and you are done, with three things to know:
   unaffected; `=== undefined` is not.
 
 `useScrollPosition` also reads the position on mount rather than during setup,
-which is what fixes the hydration mismatch it used to cause. Three consequences:
-it reports `0` for one tick longer, a component that renders a transition from it
-now animates in on an already-scrolled page instead of just being there, and it
-needs a component instance - called from a store or at module scope it warns and
-stays at `0`.
+which fixes the hydration mismatch it used to cause. It therefore reports `0` for
+one tick longer, and a component that renders a transition from it now animates in
+on a page that is already scrolled. It also needs a component instance. Called from
+a store or at module scope it warns and stays at `0`.
 
 `FluxExpandable` and `FluxExpandablePane` call Vue's `useId()` one time more than
 before, which shifts every later `useId()` in your app by one. Only visible if you
@@ -308,7 +303,7 @@ rather than from the instance uid.
 ### The injection types are exported now
 
 If you build your own item inside a `FluxKanban`, a calendar view or a table, the
-context you receive is finally nameable: `FluxTableInjection`,
+context you receive now has an exported type: `FluxTableInjection`,
 `FluxCalendarInjection`, `FluxKanbanInjection`,
 `FluxFormCheckboxGroupInjection`, `FluxFormRadioGroupInjection`,
 `FluxSegmentedControlInjection` and `FluxTabBarInjection`, along with the helper
@@ -328,9 +323,9 @@ types they use.
 </FluxApplication>
 ```
 
-The model defaults to `true`, so a panel that was always on screen stays that way and a wide viewport needs no change at all. What does change is a narrow one: the panel is reachable there now, where it used to be hidden outright.
+The model defaults to `true`, so a panel that was always on screen stays that way and a wide viewport needs no change. On a narrow viewport the panel used to be hidden, and is now reachable.
 
-Drive it with the model rather than with `v-if`. The panel stays mounted and slides away, so it travels over the same duration as the padding the shell gives back, and a hidden panel is `inert` and out of the tab order. See [Side](../../application/components/side).
+Control it with the model rather than with `v-if`. The panel stays mounted and slides away, so it travels over the same duration as the padding the shell gives back, and a hidden panel is `inert` and out of the tab order. See [Side](../../application/components/side).
 
 ## The application menu separates desktop and mobile
 
@@ -344,7 +339,7 @@ The injection renamed `showDesktopMenuToggle` to `isDesktopMenuToggleVisible`, a
 
 ## Kanban move events carry a swimlane
 
-`FluxKanban` learned swimlanes, and the payload grew with them. `move` and `canMove` now carry `FluxKanbanSwimlaneMoveEvent`, which is `FluxKanbanMoveEvent` plus an optional `fromSwimlaneId` and `toSwimlaneId`.
+`FluxKanban` now supports swimlanes. `move` and `canMove` carry `FluxKanbanSwimlaneMoveEvent`, which is `FluxKanbanMoveEvent` plus an optional `fromSwimlaneId` and `toSwimlaneId`.
 
 ```ts
 import type { FluxKanbanSwimlaneMoveEvent } from '@flux-ui/types';
@@ -354,13 +349,13 @@ function onMove(event: FluxKanbanSwimlaneMoveEvent): void { // [!code focus]
 }
 ```
 
-A handler that never annotated the event needs no change, and a board without swimlanes emits exactly what it emitted before, down to the absent keys. Only an explicit `FluxKanbanMoveEvent` annotation, on a handler or on a `canMove` callback, has to be widened.
+A handler that never annotated the event needs no change, and a board without swimlanes emits exactly what it emitted before, without the two new keys. Only an explicit `FluxKanbanMoveEvent` annotation, on a handler or on a `canMove` callback, has to be widened.
 
-One combination is refused rather than guessed: `has-reorderable-columns` is ignored on a board with swimlanes, because a move-column event cannot tell a single lane apart from the whole board. Flux warns when it sees both.
+A board with swimlanes ignores `has-reorderable-columns`, because a move-column event cannot tell a single lane apart from the whole board. Flux warns when it sees both.
 
 ## Components, props and events
 
-The public API freezes at 4.0.0, and this release used the last chance to make names consistent. Most of what follows is a rename. With strict template type checking (`vue-tsc` with `strictTemplates`) every old prop name is an error. Without it, Vue passes an unknown prop through as an HTML attribute, so the component quietly falls back to its default. Search your templates for each old name.
+The public API freezes at 4.0.0, so this release makes the names consistent first. Most of what follows is a rename. With strict template type checking (`vue-tsc` with `strictTemplates`) every old prop name is an error. Without it, Vue passes an unknown prop through as an HTML attribute, so the component quietly falls back to its default. Search your templates for each old name.
 
 ### Removed and renamed components
 
@@ -444,7 +439,7 @@ These props were accepted and never read. They are removed, so a value a templat
 - `FluxFormDateTimeInput` sets the seconds of the value to 0.
 - A `FluxTableRow` with `to` or `href` is followed as a link and does not emit `row-click`.
 - `FluxPressable` with `component-type="none"` renders a plain `<div>` without `role="button"`, without a `tabindex` and without Enter and Space activation. A `<button>` it renders gets `type="button"` unless you pass another type, so it no longer submits a surrounding form by accident.
-- Escape closes the dialogs of `showAlert`, `showConfirm` and `showPrompt`. A confirm or prompt closed that way resolves as cancelled, with `false`.
+- Escape closes the dialogs of `showAlert`, `showConfirm` and `showPrompt`. A confirm or prompt closed that way resolves as canceled, with `false`.
 - `FluxFilter` and `FluxFilterBar` write a new object to their model instead of changing the one you passed. Bind them with `v-model`, or listen to `update:model-value`; code that relied on the object being mutated in place sees no change.
 
 ## Icons
@@ -527,7 +522,7 @@ In `@flux-ui/ai`, the type `MarkdownCodeProps` is `FluxAiMarkdownCodeProps`.
 
 The built-in strings of `@flux-ui/components` grew. All 85 keys of v3 are still there under the same name, so an existing translation map keeps working. Many of the new keys belong to components that are new themselves, among them the repeater, swipe actions and the resizable table header.
 
-A key your map does not carry is not a hole: it falls back to the English the package ships with rather than rendering the raw key. [Translations](./translations) lists the full set, read straight from the source.
+A key that is missing from your map falls back to the English the package ships with. [Translations](./translations) lists the full set, read straight from the source.
 
 ## New dependencies
 
@@ -548,20 +543,20 @@ A key your map does not carry is not a hole: it falls back to the English the pa
 
 `@flux-ui/internals` and `@flux-ui/components` are peer dependencies of the
 packages that build on them, rather than regular dependencies. Both keep
-module-level state - the focus trap holds a lock stack, and the overlay store
-holds the dialogs, snackbars and their shade opacities - and two copies of that
-state is two stacks that cannot see each other. A peer makes your package manager
-resolve one copy, and complain when it cannot, instead of quietly installing two.
+module-level state. The focus trap holds a lock stack, and the overlay store holds
+the dialogs, snackbars and their shade opacities. Two copies of a package would
+mean two stacks that cannot see each other. With a peer, your package manager
+resolves one copy, and complains when it cannot.
 
-In practice `bun` and `npm` install peers for you, so the only thing you notice is
-that a partial upgrade (`bun update @flux-ui/ai` on its own) now reports a
+`bun` and `npm` install peers for you, so the only thing you notice is that a
+partial upgrade (`bun update @flux-ui/ai` on its own) now reports a
 mismatch rather than breaking overlays at runtime. Upgrade the `@flux-ui`
 packages together.
 
 `@basmilius/common` and `@basmilius/utils` are no longer bundled into the
 packages: they are peer dependencies now, resolved from your `node_modules` like
-`vue` is. That is what makes the bundles smaller, and it means their own
-requirements become yours:
+`vue` is. That makes the bundles smaller, and it means their own requirements
+become yours:
 
 - **`luxon`** is required by `@basmilius/utils`. `@flux-ui/components` and
   `@flux-ui/internals` declare it as a peer, which covers the other packages.
@@ -574,18 +569,18 @@ requirements become yours:
   bun add -d pinia vue-router
   ```
 
-  Nothing in Flux uses a store or a router; this is only about the module graph
-  resolving.
+  This is only for the bundler. Flux never uses a store, and an app without routes
+  does not need a router either.
 
 ## What's new
 
-The breaking part above is the smaller half of this release. The rest is additions, and all of them are opt-in.
+These additions are all opt-in.
 
-- **[Flux AI](../../ai/)**, a new package. Streaming markdown that stays valid mid-token, a composer that survives an IME, tool calls, reasoning and citations. It is separate on purpose: streaming markdown pulls in a parser, and a consumer who will never build a chat should not pay for it.
+- **[Flux AI](../../ai/)**, a new package. Streaming markdown that stays valid mid-token, a prompt input that works with an IME, tool calls, reasoning and citations. It is a separate package because streaming markdown needs a parser, which an app without a chat does not have to install.
 - **Around twenty components**, among them [Activity feed](../../components/activity-feed/), [Masonry](../../components/layout/masonry), [Repeater](../../components/form/repeater), [Speed dial](../../components/speed-dial), [Swipe actions](../../components/swipe-actions), and the mobile pair [Sheet](../../components/sheet) and [Back to top](../../components/back-to-top).
 - **Kanban swimlanes**, through [`FluxKanbanSwimlane`](../../components/kanban/swimlane).
 - **Resizable table columns**, through `is-resizable` and the `resize` event on [Table header](../../components/table/header). The handle is a focusable separator, so a column resizes without a mouse too.
 - **A loading state on the statistics panes**, through `is-loading`. The chart keeps its place and the data it already has while it reloads. See [Chart pane](../../statistics/components/chart-pane).
 - **Typed custom icons**, through the `FluxCustomIcons` interface. Augment it with the names of the icons you register yourself and `FluxIconName` accepts them without a cast. See [Custom icons](../introduction/font-awesome#custom-icons).
 - **Three transitions**: [Sheet](../../components/transitions/sheet), [Scale](../../components/transitions/scale) and [Stagger](../../components/transitions/stagger).
-- **Gesture and motion composables**: `usePointerDrag`, `useWheelDrag` and `useSpring`, which are what the sheet and the swipe actions run on. They live in [`@basmilius/common`](https://github.com/basmilius/packages) rather than in `@flux-ui/internals`, because nothing about them is specific to a component library. Behind the translations sits [`createTranslate`](../../internals/composables/createTranslate), which does stay here.
+- **Gesture and motion composables**: `usePointerDrag`, `useWheelDrag` and `useSpring`, which the sheet and the swipe actions use. They live in [`@basmilius/common`](https://github.com/basmilius/packages) rather than in `@flux-ui/internals`, because nothing about them is specific to a component library. [`createTranslate`](../../internals/composables/createTranslate), which the translations are built on, is in `@flux-ui/internals`.

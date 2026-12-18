@@ -3,7 +3,7 @@ outline: deep
 
 props:
     -   name: icon
-        description: The icon of the form field addition
+        description: The icon of the form field addition.
         type: FluxIconName
         optional: true
 
@@ -13,12 +13,12 @@ props:
         optional: true
 
     -   name: message
-        description: The message to display
+        description: The message to display.
         type: string
         optional: true
         
     -   name: mode
-        description: The mode of the form field addition
+        description: The mode of the form field addition.
         type: [ '"hint"', '"error"' ]
         optional: true
         default: hint
@@ -30,7 +30,7 @@ slots:
 
 # Field addition
 
-The field addition is used to display contextual text beneath an input field, providing either a hint or an error message. Hints offer subtle guidance or clarification to help users input information correctly, while errors appear when validation fails, clearly indicating what needs to be fixed.
+The field addition displays a hint or an error message beneath an input field. A hint helps users enter the right information, and an error tells them what to fix when validation fails.
 
 ::: render
 render=../../../code/components/form/field/addition/preview.vue

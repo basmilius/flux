@@ -10,7 +10,7 @@ props:
 
 # Dynamic view
 
-The dynamic view component renders a single `VNode`. Pass it a node — built with `h()`, captured from a slot, or stored in a ref — and it renders that node in place, swapping to a new one whenever the `vnode` prop changes. It is useful when the content to render is decided in your script rather than written directly in the template.
+The dynamic view component renders a single `VNode`. Pass it a node that you built with `h()`, captured from a slot or stored in a ref. It renders that node in place, and swaps to a new one whenever the `vnode` prop changes. It is useful when the content to render is decided in your script rather than written directly in the template.
 
 ::: render
 render=../code/components/dynamic-view/preview.vue

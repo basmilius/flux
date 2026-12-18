@@ -22,7 +22,7 @@ slots:
 
 # Application section
 
-The application section groups related content under an optional `<h2>` header. Use it to break the content of a page into clearly labelled blocks. The header can also display a small piece of meta information through the `info` prop and an action through the `end` slot.
+The application section groups related content under an optional `<h2>` header. Use it to break the content of a page into labeled blocks. The header can also display a small piece of meta information through the `info` prop and an action through the `end` slot.
 
 ::: render
 render=../../code/application/section/preview.vue

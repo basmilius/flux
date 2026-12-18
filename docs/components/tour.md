@@ -50,7 +50,7 @@ props:
 
 slots:
     -   name: default
-        description: The steps of the tour, provided as Tour Item components.
+        description: The steps of the tour, provided as Tour item components.
 
 requiredIcons:
     - angle-left
@@ -60,7 +60,7 @@ requiredIcons:
 
 # Tour
 
-The Tour component guides users through a sequence of steps, highlighting a target element with a spotlight and showing a popover next to it. Steps are declared with [Tour Item](#tour-item) components. It is controlled through `v-model:is-active` and `v-model:step`. While active, the rest of the page is dimmed and not interactive and Escape skips the tour.
+The Tour component guides users through a sequence of steps, highlighting a target element with a spotlight and showing a popover next to it. Declare the steps with [Tour item](#tour-item) components, and control the tour through `v-model:is-active` and `v-model:step`. While the tour is active, the rest of the page is dimmed and not interactive, and `Escape` skips the tour.
 
 ::: render
 render=../code/components/tour/preview.vue
@@ -71,12 +71,12 @@ Each step's `target` is a CSS selector or a function returning an element. Make 
 :::
 
 ::: tip
-While a tour is active the popover acts as a `role="dialog"` and traps focus, so keyboard users stay within the current step. The step body is announced through an `aria-live` region and the title is linked via `aria-labelledby`.
+While a tour is active the popover has `role="dialog"` and traps focus, so keyboard users stay within the current step. The step body is announced through an `aria-live` region and the title is linked via `aria-labelledby`.
 :::
 
 <FrontmatterDocs/>
 
-## Tour Item
+## Tour item
 
 Each step of the tour is a `FluxTourItem`. It targets an element through the `target` prop, optionally shows a `title`, and renders its default slot as the step content.
 
@@ -102,7 +102,7 @@ example=../code/components/tour/positions.vue
 example=../code/components/tour/custom.vue
 :::
 
-::: example Rich onboarding || Combine progress, avatars and actions for a richer tour.
+::: example Rich onboarding || Steps that show a progress bar, avatars and an action.
 example=../code/components/tour/rich.vue
 :::
 

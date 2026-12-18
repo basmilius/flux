@@ -2,7 +2,7 @@
 
 This composable provides access to the [Calendar](../../components/calendar/) context. It carries everything an item needs to place itself on the grid and to be moved: the resolved view, the hour range, how many pixels a minute is worth, the snap interval, and the callbacks for dragging an item or moving it with the keyboard.
 
-Reach for it when you render your own item inside a calendar view and want it to behave like the ones that ship with it.
+Use it when you render your own item inside a calendar view and want it to behave like the ones that ship with it.
 
 ## Usage
 
@@ -14,11 +14,11 @@ const calendar = useCalendarInjection();
 const minute = computed(() => calendar?.pixelsPerMinute.value ?? 0);
 ```
 
-It returns `null` outside a calendar view, so an item that may be rendered on its own reaches for it optionally.
+It returns `null` outside a calendar view, so use optional chaining in an item that may be rendered on its own.
 
 ## Type declarations
 
-The context is wider than the fragment above; `FluxCalendarInjection` is exported, so the full shape is available to a consumer.
+`@flux-ui/components` exports `FluxCalendarInjection`, so you can use the type in your own code.
 
 ```ts
 declare function useCalendarInjection(): FluxCalendarInjection | null;

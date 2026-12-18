@@ -7,7 +7,7 @@ requiredIcons:
 
 # Confirm
 
-This function displays a confirm with the specified properties and waits for the confirm to be closed before resolving the promise. The promise resolves to `true` when the confirm is accepted and to `false` when it is cancelled.
+This function displays a confirm with the specified properties and waits for the confirm to be closed before resolving the promise. The promise resolves to `true` when the confirm is accepted and to `false` when it is canceled.
 
 ::: render
 render=../../code/components/attention/confirm/preview.vue
@@ -21,8 +21,7 @@ Confirms render through a parent [`<FluxRoot>`](../root). Without one in your ap
 
 ## Functional API
 
-Confirms can only be shown from code. An [Overlay](../overlay) should be used if you want
-to show a confirm from within your template.
+Confirms can only be shown from code. Use an [Overlay](../overlay) to show a confirm from within your template.
 
 ::: render
 render=../../code/components/attention/confirm/functional.vue

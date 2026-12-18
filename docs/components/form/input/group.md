@@ -19,12 +19,12 @@ props:
 
 slots:
     -   name: default
-        description: The items within to group.
+        description: The items within the group.
 ---
 
 # Input group
 
-The input group combines an input field with an additional element, such as a button to create a single, cohesive control. This layout is useful for actions or context directly related to the input.
+The input group joins an input field and another element, such as a button, into a single control. Use it for actions or context directly related to the input.
 
 ::: render
 render=../../../code/components/form/input/group/preview.vue
@@ -38,6 +38,6 @@ render=../../../code/components/form/input/group/preview.vue
 example=../../../code/components/form/input/group/basic.vue
 :::
 
-::: example Labelled || An accessible group label via `aria-label`; the group only takes `role="group"` when labelled.
+::: example Labelled || An accessible group label via `aria-label`; the group only takes `role="group"` when labeled.
 example=../../../code/components/form/input/group/labelled.vue
 :::

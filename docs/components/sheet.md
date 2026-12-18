@@ -41,9 +41,9 @@ slots:
 
 # Sheet
 
-The sheet slides in from an edge of the view and is the gesture-native answer to a dialog: it stays within reach of a thumb, it can be dragged away, and it can rest at more than one size. Reach for it on touch surfaces where an [Overlay](./overlay) would land in the middle of the screen, out of reach.
+The sheet is a dialog that slides in from an edge of the view. It stays within reach of a thumb, it can be dragged away, and it can rest at more than one size. Use it on touch screens where an [Overlay](./overlay) would open in the middle of the screen, out of reach.
 
-It defaults to the bottom edge, the one a thumb reaches best. `position` moves it to any of the four, and every position is the same sheet mirrored: the drag, the snap points and the grabber follow the axis it sits on. A right-hand sheet resembles the [Slide over](./slide-over), which is the quieter, undraggable panel for the same corner of the screen.
+It defaults to the bottom edge, the one a thumb reaches best. `position` moves it to any of the four edges, and the drag, the snap points and the grabber follow the axis it sits on. A right-hand sheet resembles the [Slide over](./slide-over), which opens on the same side but cannot be dragged.
 
 ::: render
 render=../code/components/sheet/preview.vue
@@ -54,13 +54,13 @@ This sheet renders through a parent [`<FluxRoot>`](./root). Without one in your 
 :::
 
 ::: tip
-The sheet never closes itself. Dragging it away from its edge past the threshold or flicking it away emits `close`, and so do the escape key and a click beside the sheet once `is-closeable` is set; the `v-if` on its content is what actually removes it, exactly like the [Overlay](./overlay) and the [Slide over](./slide-over).
+The sheet never closes itself. Dragging it away from its edge past the threshold or flicking it away emits `close`, and so do the escape key and a click beside the sheet once `is-closeable` is set. The `v-if` on its content removes it, as with the [Overlay](./overlay) and the [Slide over](./slide-over).
 
-A gesture keeps its momentum all the way out: the sheet rides the same spring off the screen and only emits `close` once it is gone. Anything the event triggers, a route change for instance, therefore starts after the sheet has left rather than halfway through.
+A gesture keeps its momentum all the way out. The sheet rides the same spring off the screen and only emits `close` once it is gone. Anything the event triggers, such as a route change, therefore starts after the sheet has left.
 :::
 
 ::: info Dragging and scrolling
-The sheet moves on a spring, so the speed you let go with carries into where it lands: a flick travels further and settles sooner than a slow drag over the same distance. Opening is the one movement that overshoots: the sheet passes its resting place by a few percent and comes back once, the way a surface that was thrown into place would. Everything else, closing included, stops exactly where it is aimed. The surface never fades; it is opaque from the first frame to the last and only travels. What fades is the shade behind it. The shade behind it follows along, lightening as you pull the sheet below its lowest snap point and darkening again when it springs back.
+The sheet moves on a spring, so the speed you let go with carries into where it lands. A flick travels further and settles sooner than a slow drag over the same distance. Opening is the one movement that overshoots: the sheet passes its resting place by a few percent and comes back once. Everything else, closing included, stops exactly where it is aimed. The sheet itself never fades, only the shade behind it does. The shade lightens as you pull the sheet below its lowest snap point and darkens again when it springs back.
 
 Sheet and content share one gesture. Scrolled content keeps scrolling until it runs out, and from there the same drag continues into the sheet. Dragging towards the edge grows the sheet to a larger snap point first, and only once it is at its largest does the content scroll. Dragging from the grabber always moves the sheet, and a drag that starts on a button, link or form control is left alone.
 
@@ -68,11 +68,11 @@ Past the largest snap point, with nothing left to scroll, the sheet is elastic: 
 :::
 
 ::: info On a desktop
-The sheet is drawn to the pointer as well as to a thumb. Dragging works with a mouse from the same places, at a shorter threshold, and the wheel or trackpad moves between snap points as long as the content has nowhere left to scroll in that direction. A left or right sheet listens to horizontal scrolling, the axis it moves on. Scrolling never dismisses the sheet: at its smallest snap point the wheel does nothing, so a stray flick cannot close it. With `is-closeable` set, a click beside the sheet does.
+Dragging works with a mouse from the same places, at a shorter threshold, and the wheel or trackpad moves between snap points as long as the content has nowhere left to scroll in that direction. A left or right sheet listens to horizontal scrolling, the axis it moves on. Scrolling never dismisses the sheet: at its smallest snap point the wheel does nothing, so a stray flick cannot close it. With `is-closeable` set, a click beside the sheet does.
 :::
 
 ::: info The grabber
-The grabber is a button, not a decorative bar. It sits against the edge the sheet is pulled away from and turns with it. The two arrow keys along its axis move between snap points, activating it steps one snap point down, and doing that at the smallest one closes the sheet. Set `is-draggable` to `false` to leave it out entirely.
+The grabber is a button, not a decorative bar. It sits against the edge the sheet is pulled away from and turns with it. The two arrow keys along its axis move between snap points, activating it steps one snap point down, and doing that at the smallest one closes the sheet. Set `is-draggable` to `false` to leave it out.
 :::
 
 ::: tip

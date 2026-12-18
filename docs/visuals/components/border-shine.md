@@ -39,7 +39,7 @@ slots:
 
 # Border shine
 
-This component adds a shimmering border effect to any element. Customize the colors, duration, offset, radius, and width to create a unique glowing effect that enhances the visual appeal of your interface.
+This component adds a shimmering border effect to any element. Its colors, duration, offset, radius, and width are configurable.
 
 ::: render
 render=../../code/visuals/border-shine/preview.vue

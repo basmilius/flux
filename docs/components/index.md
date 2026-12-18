@@ -4,9 +4,9 @@ outline: deep
 
 # Components
 
-Flux provides a wide range of pre-built components that serve various purposes in web development. These components are designed to be consistent and reusable, helping developers efficiently build and customize user interfaces. From basic elements like buttons and input fields to more complex structures like modals and data tables, Flux's component library covers many common needs in application development.
+Flux has pre-built components for the common parts of an application interface, including buttons, input fields, modals and data tables. They share one design and can be reused and combined.
 
-The components are grouped by what you reach for them to do, from everyday buttons and forms up to complete data displays, with the low-level primitives and utilities gathered near the end. Use the categories below to find your way around.
+The components are grouped by what you use them for. Buttons and forms come first, and the low-level primitives and utilities are near the end.
 
 ## Buttons & actions
 
@@ -22,13 +22,13 @@ Badges, tags and loading states that communicate status at a glance.
 
 ## Forms & input
 
-Everything you need to capture and edit user input, from single fields to complete forms.
+Components that capture and edit user input, from single fields to complete forms.
 
 <ComponentGridIndex category="Forms & input"/>
 
 ## Navigation
 
-Wayfinding and view-switching, so people can move around and change what they see.
+Components for moving between pages and switching views.
 
 <ComponentGridIndex category="Navigation"/>
 
@@ -40,7 +40,7 @@ Tables, lists and other structured ways to present data.
 
 ## Media & people
 
-Avatars, personas and media so faces and imagery feel at home.
+Avatars, personas and components that display images and other media.
 
 <ComponentGridIndex category="Media & people"/>
 

@@ -538,4 +538,4 @@ export type SidebarItem = {
     readonly docFooterText?: string;
     readonly rel?: string;
     readonly target?: string;
-}
+};

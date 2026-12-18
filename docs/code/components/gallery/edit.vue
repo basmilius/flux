@@ -17,15 +17,15 @@
     import { ref } from 'vue';
 
     const items = ref([
-        "/assets/demo/image-1.jpg",
-        "/assets/demo/image-2.jpg",
-        "/assets/demo/image-3.jpg",
-        "/assets/demo/image-4.jpg",
-        "/assets/demo/image-5.jpg"
+        '/assets/demo/image-1.jpg',
+        '/assets/demo/image-2.jpg',
+        '/assets/demo/image-3.jpg',
+        '/assets/demo/image-4.jpg',
+        '/assets/demo/image-5.jpg'
     ]);
 
     function uploaded(files: File[]): void {
-        files.forEach(file => items.value = [...items.value, URL.createObjectURL(file)]);
+        items.value = [...items.value, ...files.map(file => URL.createObjectURL(file))];
     }
 
     function deleted(index: number): void {

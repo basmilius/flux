@@ -131,7 +131,7 @@ example=../../code/components/form/tags-input/tag-color.vue
 example=../../code/components/form/tags-input/validation.vue
 :::
 
-::: example Custom delimiters || Commit tags on a space or comma in addition to Enter.
+::: example Custom delimiters || Commit tags on a space or comma. Custom delimiters replace the defaults, so include `Enter` to keep committing on Enter.
 example=../../code/components/form/tags-input/delimiters.vue
 :::
 

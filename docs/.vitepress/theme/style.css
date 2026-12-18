@@ -1,5 +1,3 @@
-/* The Flux tokens resolve per color-scheme, so this mapping needs no dark
-   variant. */
 :root {
     --vp-font-family-base: inter-variable;
     --vp-font-family-mono: jetbrains-mono;
@@ -45,7 +43,6 @@
     --pv-shadow: rgba(26, 31, 45, .08);
 }
 
-/* No Flux token for the preview shadow, so it needs its own dark value. */
 .dark {
     --pv-shadow: rgba(0, 0, 0, .35);
 }

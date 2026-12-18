@@ -61,8 +61,6 @@
     import { FluxStatisticsTracker, FluxStatisticsTrackerEntry, FluxStatisticsTrackerLabel, FluxStatisticsTrackerStep, FluxStatisticsTrackerSteps } from '@flux-ui/statistics';
     import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
-    // One step completes per interval; the entry itself flips to delivered once
-    // the last one is done, which also adds the closing row to the rail.
     const STEPS = ['Shipping label generated', 'Packing in progress', 'Handed to carrier', 'Out for delivery'];
     const STEP_DURATION = 900;
 

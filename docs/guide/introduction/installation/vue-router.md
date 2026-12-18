@@ -1,8 +1,8 @@
 # Vue Router
 
-Flux is built to work hand-in-hand with [Vue Router](https://router.vuejs.org). All components that accept a `to` prop (such as `FluxLink`, `FluxPressable`, `FluxPrimaryLinkButton`, `FluxSecondaryLinkButton`, `FluxMenuItem` and `FluxMenuCollapsible`) forward it directly to a `<RouterLink>`. The same applies to the menu and navigation components inside `@flux-ui/application`.
+Flux links to routes through [Vue Router](https://router.vuejs.org). All components that accept a `to` prop (such as `FluxLink`, `FluxPressable`, `FluxPrimaryLinkButton`, `FluxSecondaryLinkButton`, `FluxMenuItem` and `FluxMenuCollapsible`) forward it directly to a `<RouterLink>`. The same applies to the menu and navigation components inside `@flux-ui/application`.
 
-This guide walks you through installing Vue Router and integrating it with Flux. It assumes Flux is installed as described in [Installation](./manual), including the [requirements](./manual#requirements) and the i18n instance. Flux declares `vue-router` `^5.6.0` as its peer range.
+This page covers how to install Vue Router and use it with Flux. It assumes Flux is installed as described in [Installation](./manual), including the [requirements](./manual#requirements) and the i18n instance. Flux declares `vue-router` `^5.6.0` as its peer range.
 
 ## Step 1
 
@@ -111,7 +111,7 @@ Add a `<RouterView/>` to your root component, wrapped in a single `<FluxRoot>`. 
 
 ## Linking to routes
 
-Every Flux component that accepts a `to` prop hands it off to Vue Router's `<RouterLink>`, so you can pass either a path string or a route location object.
+Every Flux component that accepts a `to` prop passes it to Vue Router's `<RouterLink>`. It takes a route location object, with a `name` or a `path`.
 
 ```vue [Navigation.vue]
 <template>
@@ -143,7 +143,7 @@ Every Flux component that accepts a `to` prop hands it off to Vue Router's `<Rou
 
 ## Animating route transitions
 
-Flux ships with a [Route transition](../../../components/transitions/route) that animates entering and leaving views. Wrap your `<RouterView/>` in a `<FluxRouteTransition>` to enable it:
+Flux has a [Route transition](../../../components/transitions/route) that animates entering and leaving views. Wrap your `<RouterView/>` in a `<FluxRouteTransition>` to enable it:
 
 ```vue [App.vue]
 <template>
@@ -180,4 +180,4 @@ const routes: RouteRecordRaw[] = [
 ];
 ```
 
-The matched menu components are then rendered through `<FluxApplicationMenuContextStack>`, so each level of a nested route tree can contribute its own menu.
+`<FluxApplicationMenuContextStack>` renders the matched menu components, so each level of a nested route tree can contribute its own menu.

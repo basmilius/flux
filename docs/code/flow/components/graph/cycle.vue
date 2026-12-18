@@ -17,8 +17,6 @@
                 <FluxFlowConnection from="fetch" to="validate"/>
                 <FluxFlowConnection from="validate" to="store" label="Yes"/>
 
-                <!-- Runs back against the flow, so it takes the off axis and
-                     loops around the diagram instead of cutting across it. -->
                 <FluxFlowConnection
                     from="validate"
                     to="fetch"

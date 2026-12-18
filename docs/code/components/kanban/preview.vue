@@ -53,8 +53,14 @@
     }
 
     function priorityColor(priority: string): FluxColor {
-        if (priority === 'high') return 'danger';
-        if (priority === 'medium') return 'warning';
+        if (priority === 'high') {
+            return 'danger';
+        }
+
+        if (priority === 'medium') {
+            return 'warning';
+        }
+
         return 'gray';
     }
 </script>

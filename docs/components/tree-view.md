@@ -36,7 +36,7 @@ requiredIcons:
 
 # Tree view
 
-A standalone tree view component that renders a hierarchical list of nodes with expand/collapse support. Nodes emit `select` and `dblclick` events so the parent can react to user interaction. The tree is rendered inline (not in a popup) and includes connecting lines. Every node ends its guide line with a marker of the same size: nodes with children render it as the expand toggle holding the chevron, leaf nodes as a plain circle. Markers can be colored per node or per depth level.
+The tree view renders a hierarchical list of nodes that can be expanded and collapsed. Nodes emit `select` and `dblclick` events so the parent can react to user interaction. The tree is rendered inline (not in a popup) and includes connecting lines. Every node ends its guide line with a marker of the same size: nodes with children render it as the expand toggle holding the chevron, leaf nodes as a plain circle. Markers can be colored per node or per depth level.
 
 ::: render
 render=../code/components/tree-view/preview.vue
@@ -70,7 +70,7 @@ Each entry in the `options` array (and nested `children` arrays) is a `FluxTreeV
 
 ## Accessibility
 
-The tree is a single composite widget: the `role="tree"` container is the only tab stop and exposes the highlighted node through `aria-activedescendant`, while each node carries `role="treeitem"` with `aria-level`, `aria-selected` and (when it has children) `aria-expanded`. Parent → child grouping is conveyed with `aria-owns` rather than nested `role="group"` wrappers, so the flat DOM stays valid for assistive tech. Set a descriptive `aria-label` to name the tree.
+The tree is a single composite widget: the `role="tree"` container is the only tab stop and exposes the highlighted node through `aria-activedescendant`, while each node carries `role="treeitem"` with `aria-level`, `aria-selected` and (when it has children) `aria-expanded`. `aria-owns` conveys which children belong to a parent, instead of nested `role="group"` wrappers, so the flat DOM stays valid for assistive tech. Set a descriptive `aria-label` to name the tree.
 
 The highlight is tracked by node identity: when the visible set changes (for example a node above the highlight collapses), the highlight stays on the same node instead of jumping to whatever now occupies that position.
 

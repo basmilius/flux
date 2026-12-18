@@ -64,7 +64,7 @@ The tool name, the arguments and the result are model output, and Flux treats th
 :::
 
 ::: warning
-`status` is the only thing that says whether a call worked. It is not derived from `result`, because an empty result is a perfectly good success and a filled one is a perfectly good failure. Set it yourself.
+`status` is the only thing that says whether a call worked. It is not derived from `result`, because a call with an empty result can have succeeded and a call with a filled one can have failed. Set it yourself.
 :::
 
 <FrontmatterDocs/>

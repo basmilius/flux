@@ -69,7 +69,7 @@ slots:
 
 # Table row
 
-The table row groups multiple cells together to form a single row of data. It organizes related information into a horizontal sequence, making it easy to scan and compare values across columns.
+The table row groups cells into a single row of data. A row can be clickable, linked, selected, tinted or draggable.
 
 ::: render
 render=../../code/components/table/row/preview.vue

@@ -71,7 +71,7 @@ slots:
 
 # Table
 
-The table presents data in rows and columns, giving users a structured way to scan and compare information. It is the low-level building block behind the [Data table](../data-table) and can be composed by hand for full control over headers, cells, groups and rows. For a table whose cells are form fields, use the [Editable table](../editable-table).
+The table presents data in rows and columns. The [Data table](../data-table) is built on it, and you can compose it by hand for full control over headers, cells, groups and rows. For a table whose cells are form fields, use the [Editable table](../editable-table).
 
 ::: render
 render=../../code/components/table/preview.vue
@@ -93,7 +93,7 @@ example=../../code/components/table/basic.vue
 example=../../code/components/table/pane.vue
 :::
 
-::: example Caption || A table with an caption.
+::: example Caption || A table with a caption.
 example=../../code/components/table/caption.vue
 :::
 

@@ -18,7 +18,7 @@ slots:
 
 # Adaptive slot
 
-The adaptive slot shows its default content whenever it fits within the space the component is allocated by its parent layout. When the default content is wider than the available space, the fallback content is rendered instead. This is useful for toolbars where buttons should collapse to icon-only variants, or even disappear, as horizontal space shrinks.
+The adaptive slot shows its default content whenever it fits within the space the component is allocated by its parent layout. When the default content is wider than the available space, it renders the fallback content instead. This is useful for toolbars where buttons should collapse to icon-only variants, or even disappear, as horizontal space shrinks.
 
 Wrap multiple adaptive slots inside a [`FluxAdaptiveGroup`](./adaptive-group) to control the order in which they collapse.
 

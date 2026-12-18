@@ -44,7 +44,7 @@ slots:
 
 # Text
 
-The Text component renders inline or block text styled with the Flux type scale. It keeps typography consistent across your app, so you don't have to reach for custom CSS to set a size, weight, color, or tabular figures.
+The Text component renders inline or block text styled with the Flux type scale. Its props set the size, weight, color and tabular figures without custom CSS.
 
 ::: render
 render=../code/components/text/preview.vue

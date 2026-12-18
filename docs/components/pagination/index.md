@@ -3,7 +3,7 @@ outline: deep
 
 emits:
     -   name: navigate
-        description: Triggered when a page change occurred.
+        description: Triggered when the page changes.
         type: [ number ]
 
     -   name: update:page
@@ -41,14 +41,14 @@ requiredIcons:
 
 # Pagination
 
-A component that displays the pages for paginated content. The component automatically decides which pages to show or not.
+The pagination shows the pages of paginated content. It decides which page numbers to show and which to hide.
 
 ::: render
 render=../../code/components/pagination/preview.vue
 :::
 
 ::: info Ellipsis behavior
-Hidden pages are collapsed into a non-interactive ellipsis (`…`), which is hidden from assistive technologies via `aria-hidden`. A gap is only collapsed when at least two pages are hidden; a single hidden page is rendered directly, since an ellipsis would take up the same space as the page it replaces. In compact mode the current page button is labelled for screen readers so its purpose stays clear.
+Hidden pages are collapsed into a non-interactive ellipsis (`…`), which is hidden from assistive technologies via `aria-hidden`. A gap is only collapsed when at least two pages are hidden; a single hidden page is rendered directly, since an ellipsis would take up the same space as the page it replaces. In compact mode the current page button is labeled for screen readers.
 :::
 
 <FrontmatterDocs/>

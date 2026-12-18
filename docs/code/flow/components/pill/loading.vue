@@ -13,8 +13,8 @@
 <script
     setup
     lang="ts">
-    import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { FluxFlowPill } from '@flux-ui/flow';
+    import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { onBeforeUnmount, onMounted, ref } from 'vue';
 
     const STAGES: { readonly icon: FluxIconName; readonly label: string }[] = [

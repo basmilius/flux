@@ -47,7 +47,7 @@ slots:
 
 # Pressable
 
-A polymorphic base component that renders as different element types based on the `component-type` prop. It can render as a Vue Router link, anchor tag, button, or div. This component is primarily used internally by other Flux components like [Button](./button/) to provide flexible navigation and interaction behavior.
+A polymorphic base component that renders as different element types based on the `component-type` prop. It can render as a Vue Router link, anchor tag, button, or div. Other Flux components, such as [Button](./button/), use it internally.
 
 ::: render
 render=../code/components/pressable/preview.vue

@@ -9,8 +9,7 @@
                     icon="files"
                     :title="uploadedFile ? uploadedFile.name : 'Upload invoice'"
                     message="Drop the invoice here or click to upload."
-                    @click="showPicker">
-                </FluxPlaceholder>
+                    @click="showPicker"/>
             </FluxDropZone>
         </FluxPaneBody>
     </FluxPane>
@@ -22,9 +21,9 @@
     import { FluxDropZone, FluxPane, FluxPaneBody, FluxPlaceholder } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    const uploadedFile = ref<File|null>(null);
+    const uploadedFile = ref<File | null>(null);
 
-    function onUploaded(file: File) {
+    function onUploaded(file: File): void {
         uploadedFile.value = file;
     }
 </script>

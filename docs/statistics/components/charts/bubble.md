@@ -39,7 +39,7 @@ props:
 
 # Bubble chart
 
-The bubble chart extends a scatter chart with a third numeric dimension encoded in the radius of each marker. It is ideal for visualizing three-variable relationships such as price, volume, and market cap.
+The bubble chart extends a scatter chart with a third numeric dimension encoded in the radius of each marker. Use it for relationships between three variables, such as price, volume, and market cap.
 
 ::: render
 render=../../../code/statistics/components/charts/bubble/preview.vue

@@ -35,9 +35,9 @@ slots:
         description: The actions revealed by swiping towards the start of the row.
 ---
 
-# Swipe Actions
+# Swipe actions
 
-Swipe actions turn a list row into a gesture surface: dragging it sideways slides actions in from its edges, like archiving or deleting a message. The row itself keeps its normal content, so any item, link or card can be wrapped in it. Each side carries up to three actions, and they stay centered no matter how tall the row is.
+Swipe actions put actions behind the edges of a list row. Dragging the row sideways slides them in, for example to archive or delete a message. The row itself keeps its normal content, so any item, link or card can be wrapped in it. Each side carries up to three actions, and they stay centered no matter how tall the row is.
 
 The `start` and `end` slots follow the writing direction, so in a right-to-left layout `start` is revealed by swiping to the left. Vertical page scrolling keeps working while a horizontal swipe is captured.
 
@@ -50,15 +50,15 @@ A swipe is not reachable without a pointer, so the actions are ordinary buttons 
 :::
 
 ::: tip
-Mark one action per side with `is-primary` and that side can be swiped through: the primary action widens as the row keeps travelling, its neighbours fold away, and releasing fires it directly. That is the full-swipe gesture people know from mail apps, and it is the reason a destructive action is usually the primary one at the outer edge. A side without a primary action only opens.
+Mark one action per side with `is-primary` and that side can be swiped through. The primary action widens as the row keeps traveling, its neighbors fold away, and releasing fires it directly. This is the full-swipe gesture of mail apps, where the primary action at the outer edge is usually the destructive one. A side without a primary action only opens.
 :::
 
 ::: tip
-A trackpad drives the same gesture: swiping two fingers sideways over the row moves it along, and the browser keeps its own back and forward swipe out of it. Only a swipe that leans sideways is taken, so scrolling the page over a row keeps working. Two fingers carry no press to hold back with, so a swipe out of a closed row stops at its actions; swiping an already open row through is what fires its primary action. A trackpad never says that the fingers left it, so the row lands as soon as the swipe and its momentum stop.
+A trackpad drives the same gesture: swiping two fingers sideways over the row moves it along, and the browser keeps its own back and forward swipe out of it. Only a swipe that leans sideways is taken, so scrolling the page over a row keeps working. A trackpad swipe out of a closed row stops at its actions. Swiping an already open row through fires its primary action. A trackpad does not report when the fingers leave it, so the row lands as soon as the swipe and its momentum stop.
 :::
 
 ::: tip
-The row is elastic at its bounds. Dragging past the actions, past a side that cannot be swiped through, or towards a side that has none, keeps moving the row against a resistance that builds quickly, then springs it back on release. Releasing hands the speed of the pointer to the spring, so a flick carries through instead of stopping dead.
+The row is elastic at its bounds. Dragging past the actions, past a side that cannot be swiped through, or towards a side that has none, keeps moving the row against a resistance that builds quickly, then springs it back on release. Releasing hands the speed of the pointer to the spring, so a flick carries through.
 :::
 
 <FrontmatterDocs/>

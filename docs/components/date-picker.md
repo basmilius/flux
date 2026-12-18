@@ -33,7 +33,7 @@ requiredIcons:
 
 # Date picker
 
-The date picker enables seamless date selection with navigable views for months and years, a detailed date grid, smooth visual transitions, boundary validation, and a focus on accessibility for an intuitive user experience.
+The date picker lets users select a date, or a range of days, a week or a month with `range-mode`. It shows a grid of days, with separate views to jump to a month or a year. Set `min` and `max` to limit the dates that can be selected.
 
 ::: render
 render=../code/components/date-picker/preview.vue

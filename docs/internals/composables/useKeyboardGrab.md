@@ -1,8 +1,8 @@
 # useKeyboardGrab
 
-A generic keyboard-grab state machine, so anything that can be dragged with a pointer can be moved with a keyboard too. It maps <kbd>Space</kbd> and <kbd>Enter</kbd> onto grabbing and dropping, <kbd>Escape</kbd> onto cancelling and the arrow keys onto moving, and announces every one of those to assistive technology.
+A generic keyboard-grab state machine, so anything that can be dragged with a pointer can be moved with a keyboard too. It maps <kbd>Space</kbd> and <kbd>Enter</kbd> onto grabbing and dropping, <kbd>Escape</kbd> onto canceling and the arrow keys onto moving, and announces every one of those to assistive technology.
 
-The movement itself is not part of the composable: `onMove` is called with a direction and the host decides what that means in its own topology.
+The movement itself is not part of the composable. It calls `onMove` with a direction, and the host decides what that means in its own layout.
 
 ## Usage
 
@@ -24,16 +24,16 @@ const {isGrabbed, handleKeyDown, release} = useKeyboardGrab({
 Bind `handleKeyDown` to the item's `keydown` and use `isGrabbed` to style the item while it is being moved.
 
 ::: tip
-`grabbedId` is shared state: the id of the item that is currently grabbed, owned by the surrounding list. `itemId` is the item's own id, which is what makes `isGrabbed` true for exactly one item at a time.
+`grabbedId` is shared state. It holds the id of the item that is currently grabbed, and the surrounding list owns it. `itemId` is the item's own id, so `isGrabbed` is true for at most one item at a time.
 :::
 
 ::: info
-The value `onGrab` returns is handed back to `onCommit` and `onCancel` as `origin`, which is what makes a cancel restore the original position. It is best effort: a host that remounts mid-grab loses it, and both callbacks then receive `null`.
+The value `onGrab` returns comes back to `onCommit` and `onCancel` as `origin`, so a cancel can restore the original position. A host that remounts mid-grab loses that value, and both callbacks then receive `null`.
 :::
 
 ## Announcements
 
-Messages are announced through `defaultKeyboardGrabAnnounce`, which writes into a single polite live region appended to the document. Pass an `announce` of your own to route them elsewhere, for example through your application's own live region.
+The composable announces messages through `defaultKeyboardGrabAnnounce`, which writes into a single polite live region appended to the document. Pass an `announce` of your own to route them elsewhere, for example through your application's own live region.
 
 The messages themselves are English by default. Pass `messages` to translate them; a message you leave out keeps its default. A getter is read at the moment of the announcement, so it follows a change of locale.
 

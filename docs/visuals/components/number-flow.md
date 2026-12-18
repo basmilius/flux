@@ -37,7 +37,7 @@ props:
 
 # Number flow
 
-Number flow renders a single `<span>` that tweens smoothly between numbers, ideal for KPI tiles, counters and live metrics. On mount it counts up from zero, and whenever `value` changes it rolls from the number currently on screen to the new one. Every frame is rendered through `Intl.NumberFormat`, so thousands separators, currency, percentages and decimals all animate cleanly, and tabular figures keep the value from shifting horizontally as digits change.
+Number flow renders a single `<span>` that tweens between numbers, for KPI tiles, counters and live metrics. On mount it counts up from zero, and whenever `value` changes it rolls from the number currently on screen to the new one. Every frame is rendered through `Intl.NumberFormat`, so thousands separators, currency, percentages and decimals keep their format while they animate, and tabular figures keep the value from shifting horizontally as digits change.
 
 ::: render
 render=../../code/visuals/number-flow/preview.vue

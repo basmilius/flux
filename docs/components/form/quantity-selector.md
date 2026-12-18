@@ -48,7 +48,7 @@ requiredIcons:
 
 # Quantity selector
 
-A quantity selector can be used when users need to select an amount of something. For example, Within a shop, a user is able to select how many of a certain product they want to buy.
+The quantity selector lets users select an amount of something, such as how many of a product they want to buy in a shop.
 
 ::: render
 render=../../code/components/form/quantity-selector/preview.vue

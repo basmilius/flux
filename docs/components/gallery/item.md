@@ -13,7 +13,7 @@ props:
         optional: true
 
     -   name: is-deletable
-        description: If the gallery is allowed to be deleted.
+        description: If the gallery item can be deleted.
         type: boolean
         optional: true
 
@@ -30,9 +30,9 @@ requiredIcons:
     - xmark
 ---
 
-# Gallery Item
+# Gallery item
 
-The gallery item represents a single image within the gallery. It displays the image in a consistent size and aspect ratio, ensuring a clean and uniform appearance across the grid. Gallery items are designed to showcase visual content clearly and maintain a cohesive layout within the gallery.
+The gallery item is a single image within the gallery. Every item has the same size and aspect ratio, so the grid stays even.
 
 ::: render
 render=../../code/components/gallery/item/preview.vue

@@ -94,7 +94,7 @@ requiredIcons:
 
 # Date
 
-An input element designed for selecting dates, incorporating a dropdown interface with a calendar for ease of use. Provides support for configurable options such as minimum and maximum date ranges.
+An input for selecting a date. Users can type the date or pick it from a calendar in a flyout. Use `min` and `max` to limit the selectable dates.
 
 ::: render
 render=../../code/components/form/date/preview.vue
@@ -108,7 +108,7 @@ render=../../code/components/form/date/preview.vue
 example=../../code/components/form/date/basic.vue
 :::
 
-::: example Limited || A date input with a minimal and maximum value.
+::: example Limited || A date input with a minimum and maximum value.
 example=../../code/components/form/date/limited.vue
 :::
 

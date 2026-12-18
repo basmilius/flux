@@ -106,7 +106,6 @@
         }
     }
 
-    // The status page centers itself in whatever it gets, so the box owns the height.
     .box {
         display: flex;
         min-height: 480px;

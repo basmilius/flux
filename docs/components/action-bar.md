@@ -64,11 +64,11 @@ render=../code/components/action-bar/preview.vue
 
 ## Examples
 
-::: example Basic || A simple and basic action bar.
+::: example Basic || A basic action bar.
 example=../code/components/action-bar/basic.vue
 :::
 
-::: example Datatable || Using an action bar with a datatable.
+::: example Datatable || An action bar above a data table.
 example=../code/components/action-bar/datatable.vue
 :::
 

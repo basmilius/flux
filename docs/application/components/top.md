@@ -20,7 +20,7 @@ slots:
         description: Content rendered at the end of the top bar.
 
     -   name: tabs
-        description: A `FluxTabBar` rendered below the top bar, typically a list of `FluxTabBarItem` components linking to the views of the current page.
+        description: The items of the `FluxTabBar` rendered below the top bar, typically a list of `FluxTabBarItem` components linking to the views of the current page.
 ---
 
 # Application top

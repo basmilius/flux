@@ -9,7 +9,7 @@ props:
 
 # Menu title
 
-This component is used to display a title within a menu. The title is highlighted, enhancing the visual structure of the menu by clearly indicating different sections or overall context. This simple yet effective component ensures that users can easily identify the purpose or category of the menu items that follow.
+The menu title names a menu as a whole. Use a [Menu sub header](./sub-header) to label a section within it.
 
 ::: render
 render=../../code/components/menu/title/preview.vue

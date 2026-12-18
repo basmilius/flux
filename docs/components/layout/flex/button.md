@@ -26,7 +26,7 @@ slots:
 
 # Button stack
 
-The button stack arranges buttons along a chosen axis. Whether stacked vertically or aligned horizontally, it ensures clear spacing and visual balance between related actions.
+The button stack arranges related buttons horizontally or vertically, with the same gap between each of them.
 
 ::: render
 render=../../../code/components/layout/flex/button/preview.vue

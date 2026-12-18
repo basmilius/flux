@@ -17,18 +17,18 @@
     setup
     lang="ts">
     import { amber500, orange500, red500 } from '@flux-ui/internals';
-    import { FluxStatisticsChartPane, FluxStatisticsHeatmapChart } from '@flux-ui/statistics';
+    import { type EChartsOption, FluxStatisticsChartPane, FluxStatisticsHeatmapChart } from '@flux-ui/statistics';
     import type { FluxStatisticsChartHeatmapPoint, FluxStatisticsChartHeatmapSeries } from '@flux-ui/types';
-    import type { EChartsOption } from 'echarts/core';
 
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const hours = Array.from({ length: 24 }, (_, i) => `${i.toString().padStart(2, '0')}:00`);
 
     const data: FluxStatisticsChartHeatmapPoint[] = days.flatMap(day =>
         hours.map(hour => {
-            const h = parseInt(hour, 10);
+            const hourOfDay = parseInt(hour, 10);
             const isWeekday = !['Sat', 'Sun'].includes(day);
-            const peak = isWeekday && h >= 9 && h <= 17 ? Math.round(Math.random() * 24) : Math.round(Math.random() * 6);
+            const peak = isWeekday && hourOfDay >= 9 && hourOfDay <= 17 ? Math.round(Math.random() * 24) : Math.round(Math.random() * 6);
+
             return { x: hour, y: day, value: peak };
         })
     );

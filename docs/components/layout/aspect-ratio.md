@@ -19,7 +19,7 @@ slots:
 
 # Aspect ratio
 
-A layout component that ensures content maintains a consistent aspect ratio, providing a reliable way to preserve proportional dimensions across different layouts. It is particularly useful for scenarios like embedding media or designing responsive elements, where maintaining a specific shape is essential for visual harmony and adaptability.
+A layout component that keeps its content at a fixed aspect ratio, whatever its width. Use it for embedded media and for responsive elements that have to keep their shape.
 
 ::: render
 render=../../code/components/layout/aspect-ratio/preview.vue

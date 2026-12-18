@@ -7,11 +7,11 @@ emits:
         type: [ MouseEvent ]
 
     -   name: mouseenter
-        description: Triggered when the menu item is being hovered.
+        description: Triggered when the menu item is hovered.
         type: [ MouseEvent ]
 
     -   name: mouseleave
-        description: Triggered when the menu item is not being hovered anymore.
+        description: Triggered when the menu item is no longer hovered.
         type: [ MouseEvent ]
 
 props:
@@ -62,7 +62,7 @@ props:
         optional: true
 
     -   name: image-src
-        description: An image that shows instead of the before icon.
+        description: An image that is shown instead of the leading icon.
         type: string
         optional: true
 
@@ -149,9 +149,9 @@ requiredIcons:
 
 # Menu item
 
-This component is designed to be a flexible menu item that fits into a navigation or action menu. It leverages the properties of buttons and can display icons, images, and commands to suit various needs.
+The menu item is a single action or link in a [Menu](./). It accepts most of the props of a button, and can show an icon, an image and a command such as a keyboard shortcut.
 
-You can customize it with different states like active, selected, or highlighted, and it's capable of handling click events. Its versatility makes it easy to integrate into any menu structure, enhancing the user experience with well-defined actions and options.
+It has active, destructive, highlighted, selected and loading states.
 
 ::: render
 render=../../code/components/menu/item/preview.vue
@@ -177,11 +177,11 @@ example=../../code/components/menu/item/persistent.vue
 example=../../code/components/menu/item/keybind.vue
 :::
 
-::: example Navigate || A menu item can also just contain an icon at the end.
+::: example Navigate || An icon at the end shows that the item leads to another view.
 example=../../code/components/menu/item/navigate.vue
 :::
 
-::: example Spinner || Loading states can also be applied to menu items to indicate that something is loading.
+::: example Spinner || A spinner can replace the leading icon or the command while something is loading.
 example=../../code/components/menu/item/spinner.vue
 :::
 

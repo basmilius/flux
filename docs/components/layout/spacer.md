@@ -4,7 +4,7 @@ outline: deep
 
 # Spacer
 
-A component that fills remaining space in its parent container, helpful in creating evenly divided button rows in responsive layouts. Spacers are invisible elements and are made visible for demo purposes.
+A component that fills the remaining space in its parent flex container, for example to push buttons to the end of a row. Spacers are invisible. The examples on this page make them visible.
 
 ::: render
 render=../../code/components/layout/spacer/preview.vue

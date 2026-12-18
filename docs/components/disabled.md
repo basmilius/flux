@@ -15,7 +15,7 @@ slots:
 
 # Disabled
 
-The disabled component provides a shared disabled state to all child components within it. Instead of applying visual or interactive changes itself, it exposes the disabled value through Vue's injection system. Any nested Flux component can read this state and adjust its own appearance and behavior accordingly. This allows entire sections of the UI to be disabled at once without needing to set the disabled prop individually on each component.
+The disabled component provides a shared disabled state to all components within it, so you can disable a whole section without setting the `disabled` prop on each component. It does not change anything visually itself. It provides the value through Vue's injection system, and nested Flux components read it to adjust their own appearance and behavior.
 
 ::: render
 render=../code/components/disabled/preview.vue

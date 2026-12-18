@@ -104,7 +104,7 @@ When the popup opens with an active search query, `fetch-search` is called with 
 example=../../../code/components/form/select/async/basic.vue
 :::
 
-::: example Multiple || An asynchronous form select in where you can select multiple options.
+::: example Multiple || An asynchronous form select where you can select multiple options.
 example=../../../code/components/form/select/async/multiple.vue
 :::
 

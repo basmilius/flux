@@ -35,7 +35,7 @@ props:
 
 # Flickering grid
 
-Displays a dynamic grid of flickering squares, creating an eye-catching effect. Customize the grid's color, size, opacity, and spacing for added visual interest.
+Displays a grid of flickering squares. The color, size, opacity, and spacing of the squares are configurable.
 
 ::: render
 render=../../code/visuals/flickering-grid/preview.vue

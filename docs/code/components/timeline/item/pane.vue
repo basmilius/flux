@@ -14,5 +14,5 @@
 <script
     setup
     lang="ts">
-    import { FluxPane, FluxPaneBody, FluxTimeline, FluxTimelineItem } from '@flux-ui/components';
+    import { FluxPane, FluxPaneBody, FluxTimelineItem } from '@flux-ui/components';
 </script>

@@ -34,7 +34,7 @@ props:
 
 # Grid pattern
 
-A stylish SVG grid pattern component that fills any container and can be customized in terms of grid size, positioning, and stroke style. Supports highlighting specific squares.
+An SVG grid pattern that fills its container. The cell size and the dashes of the stroke are configurable, and you can highlight specific squares.
 
 ::: render
 render=../../code/visuals/grid-pattern/preview.vue

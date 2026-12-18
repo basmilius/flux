@@ -3,15 +3,15 @@ outline: deep
 
 emits:
     -   name: click
-        description: Triggered when the button is clicked.
+        description: Triggered when the link is clicked.
         type: [ MouseEvent ]
 
     -   name: mouseenter
-        description: Triggered when the button is being hovered.
+        description: Triggered when the pointer enters the link.
         type: [ MouseEvent ]
 
     -   name: mouseleave
-        description: Triggered when the button is not being hovered anymore.
+        description: Triggered when the pointer leaves the link.
         type: [ MouseEvent ]
 
 props:
@@ -47,22 +47,22 @@ props:
         optional: true
 
     -   name: href
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the link's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: rel
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the link's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: target
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the link's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: to
-        description: This prop is enabled if the button's type is set to route. This integrates with Vue Router.
+        description: This prop is enabled if the link's type is set to route. This integrates with Vue Router.
         type: FluxTo
         optional: true
 

@@ -8,7 +8,7 @@ slots:
 
 # Pane body
 
-The pane body is the main content area of a pane. It provides comfortable padding and space for displaying text, forms, controls, or any other user interface elements.
+The pane body is the main content area of a pane. It adds padding around text, forms, controls or any other content.
 
 ::: render
 render=../../code/components/pane/body/preview.vue

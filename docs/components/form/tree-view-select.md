@@ -85,14 +85,14 @@ requiredIcons:
 
 # Tree view select
 
-This is a form select element that displays options in a hierarchical tree structure. It supports expanding and collapsing branches, single and multiple selection, an optional search input for filtering, and cascading selection where picking a parent covers its whole subtree. Each selectable option carries a checkbox (multiple) or radio (single) showing whether it is selected. The tree is rendered with connecting lines to visualize the hierarchy. Every option ends its guide line with a marker of the same size: options with children render it as the expand toggle holding the chevron, leaf options as a plain circle. Markers can be colored per option or per depth level, using either a `FluxColor` name or any CSS/HEX color string.
+The tree view select is a form select that displays options in a hierarchical tree structure. It supports expanding and collapsing branches, single and multiple selection, an optional search input for filtering, and cascading selection where picking a parent covers its whole subtree. Each selectable option carries a checkbox (multiple) or radio (single) showing whether it is selected. The tree is rendered with connecting lines to visualize the hierarchy. Every option ends its guide line with a marker of the same size: options with children render it as the expand toggle holding the chevron, leaf options as a plain circle. Markers can be colored per option or per depth level, using either a `FluxColor` name or any CSS/HEX color string.
 
 ::: render
 render=../../code/components/form/tree-view-select/preview.vue
 :::
 
 ::: info Accessibility
-The trigger is exposed as a `role="combobox"` (`aria-haspopup="tree"`) and the option list as a `role="listbox"`. The highlighted node is tracked through `aria-activedescendant`, selectable nodes carry `role="option"` with `aria-selected`, and non-selectable group headers are marked `role="presentation"`. The option row itself stays the control: its checkbox or radio is a read-only indicator marked `aria-hidden`, so assistive tech announces the selection once, through `aria-selected`. When wrapped in a required [Form field](./field/) the trigger also receives `aria-required`.
+The trigger is exposed as a `role="combobox"` (`aria-haspopup="listbox"`) and the option list as a `role="listbox"`. The highlighted node is tracked through `aria-activedescendant`, selectable nodes carry `role="option"` with `aria-selected`, and non-selectable group headers are marked `role="presentation"`. The option row itself stays the control: its checkbox or radio is a read-only indicator marked `aria-hidden`, so assistive technology announces the selection once, through `aria-selected`.
 :::
 
 <FrontmatterDocs/>
@@ -123,7 +123,7 @@ Each entry in the `options` array (and nested `children` arrays) is a `FluxFormT
 | <kbd>Backspace</kbd>                | *(multiple mode)* Removes the last selected tag when the search field is empty.            |
 | <kbd>Escape</kbd>                   | Close the popup and return focus to the trigger.                                           |
 | <kbd>Tab</kbd>                      | Close the popup.                                                                           |
-| Any letter                          | Jump to the first visible node whose label starts with that letter.                        |
+| Any letter                          | Jump to the next node starting with that letter, or search with it when `is-searchable`.   |
 
 ## Examples
 

@@ -12,7 +12,7 @@ const group = useFormCheckboxGroupInjection();
 const isChecked = computed(() => group?.has(value) ?? false);
 ```
 
-It returns `null` outside a `FluxFormCheckboxGroup`, so a checkbox that also works standalone reaches for it optionally.
+It returns `null` outside a `FluxFormCheckboxGroup`, so use optional chaining in a checkbox that also works on its own.
 
 ## Type declarations
 

@@ -21,7 +21,7 @@ slots:
 
 # Container
 
-The primary container which dynamically changes widths based on the viewport.
+A centered container whose maximum width follows the viewport breakpoints.
 
 ::: render
 render=../../code/components/layout/container/preview.vue

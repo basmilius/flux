@@ -4,9 +4,9 @@
 
 # Dark mode
 
-Flux includes full support for both light and dark mode, with a color system that adapts to each. Toggle dark mode by setting the `dark` attribute on the document element, as shown below.
+Flux has a light and a dark mode, and every color token has a value for each. Toggle dark mode by setting the `dark` attribute on the document element, as shown below.
 
-Both panes below are on this same page, and neither of them cares what the page around them is doing.
+The preview shows the same components in both themes, whatever the theme of the page around them.
 
 <ThemePreview>
     <FluxPane>
@@ -55,7 +55,7 @@ Both panes below are on this same page, and neither of them cares what the page 
     </FluxPane>
 </ThemePreview>
 
-The attribute sets `color-scheme`, which every color token resolves against. That has two useful consequences.
+The attribute sets `color-scheme`, which every color token resolves against. That has two consequences.
 
 The attribute works on any element, not just the document, and it nests. A `dark` section on a light page flips every Flux component inside it:
 
@@ -65,11 +65,11 @@ The attribute works on any element, not just the document, and it nests. A `dark
 </div>
 ```
 
-And because `color-scheme` is what the browser itself reads, native UI follows without any extra styling: scrollbars, `<select>` popups, the date picker, autofill backgrounds and form controls.
+The browser reads `color-scheme` too, so native UI follows without extra styling: scrollbars, `<select>` popups, the date picker, autofill backgrounds and form controls.
 
 ## Following the operating system
 
-If you want the theme to track the OS rather than a toggle, set `color-scheme` yourself and skip the JavaScript below entirely:
+If you want the theme to track the OS rather than a toggle, set `color-scheme` yourself and skip the JavaScript below:
 
 ```css
 :root {

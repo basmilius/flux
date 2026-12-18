@@ -4,7 +4,7 @@
             <FluxPaneBody>
                 <FluxFormField
                     label="Quantity"
-                    :hint="`Snaps to the nearest multiple of 5 on blur.`">
+                    hint="Snaps to the nearest multiple of 5 on blur.">
                     <FluxFormNumberInput
                         v-model="quantity"
                         :min="0"

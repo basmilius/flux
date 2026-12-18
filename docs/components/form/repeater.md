@@ -90,7 +90,7 @@ requiredIcons:
 
 # Repeater
 
-The repeater renders a repeating group of form fields: another address, another line item, another phone number. It owns adding, removing and reordering the rows, while the fields inside a row stay yours through the default slot. Validation is not part of it; that stays with [Field](./field/) per field.
+The repeater renders a repeating group of form fields, such as addresses, line items or phone numbers. It owns adding, removing and reordering the rows, while the fields inside a row stay yours through the default slot. Validation is not part of it; that stays with [Field](./field/) per field.
 
 ::: render
 render=../../code/components/form/repeater/preview.vue

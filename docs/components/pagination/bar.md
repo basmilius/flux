@@ -7,7 +7,7 @@ emits:
         type: [ number ]
 
     -   name: navigate
-        description: Triggered when a page change occurred.
+        description: Triggered when the page changes.
         type: [ number ]
 
 props:

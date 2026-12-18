@@ -39,7 +39,7 @@ props:
 
 # Candlestick chart
 
-The candlestick chart renders OHLC (open, high, low, close) data points using a green-on-success / red-on-danger color scheme. It is purpose-built for financial price data, but works equally well for any range-over-time series.
+The candlestick chart renders OHLC (open, high, low, close) data points, with the success color for a rise and the danger color for a fall. It suits financial price data and any other series of ranges over time.
 
 ::: render
 render=../../../code/statistics/components/charts/candlestick/preview.vue

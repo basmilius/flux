@@ -14,7 +14,7 @@ slots:
 
 # Menu group
 
-This component provides a container for grouping menu items, adjusting its orientation based on the `isHorizontal` prop. When set to horizontal, it applies a specific style; otherwise, it defaults to a vertical layout.
+The menu group is a container for related menu items. It stacks them vertically by default and places them next to each other when `is-horizontal` is set.
 
 ::: render
 render=../../code/components/menu/group/preview.vue
@@ -32,10 +32,10 @@ example=../../code/components/menu/group/vertical.vue
 example=../../code/components/menu/group/horizontal.vue
 :::
 
-::: example Separated || Groups can also be separated using a separator.
+::: example Separated || Groups divided by a separator.
 example=../../code/components/menu/group/separated.vue
 :::
 
-::: example Both || Menu's can also have both horizontal and vertical groups in them.
+::: example Both || A menu can contain both horizontal and vertical groups.
 example=../../code/components/menu/group/both.vue
 :::

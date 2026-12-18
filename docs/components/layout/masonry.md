@@ -3,7 +3,7 @@ outline: deep
 
 props:
     -   name: columns
-        description: The number of columns. Pass a single number for every size, or an object with a number per breakpoint. Breakpoints are measured against the width of the masonry itself, not the viewport. A breakpoint that is left out inherits the one below it, and an object without xs starts at a single column.
+        description: The number of columns. A single number applies from the sm breakpoint up, with one column below it. Pass an object to set a number per breakpoint. Breakpoints are measured against the width of the masonry itself, not the viewport. A breakpoint that is left out inherits the one below it, and an object without xs starts at a single column.
         type: [ 'number', '{ xs?: number; sm?: number; md?: number; lg?: number; xl?: number }' ]
         default: 3
         optional: true

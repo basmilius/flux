@@ -54,7 +54,7 @@ requiredIcons:
 
 # Menu checkbox
 
-A [Menu item](./item) that switches one option of a set on or off. It renders as a `menuitemcheckbox` and shows a checkmark in the leading gutter while it is checked, which stays reserved when it is not so the labels line up.
+A [Menu item](./item) that switches one option of a set on or off. It renders as a `menuitemcheckbox` and shows a checkmark in the leading gutter while it is checked. The gutter stays reserved when it is not, so the labels line up.
 
 Use it when several options can be on at the same time: visible table columns, active filters, layers in an editor. For a set where exactly one option can be picked, use [Menu options](./options) with `mode="select"` instead, which renders each item as a `menuitemradio`.
 

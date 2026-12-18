@@ -1,6 +1,5 @@
 <template>
     <FluxFlow :padding="30">
-        <!-- Room between the trigger and the group frame that follows it. -->
         <FluxFlowChain :gap="90">
             <FluxFlowNode id="signup">
                 <FluxFlowTriggerCard title="Account created" subtitle="Sign-up form"/>

@@ -54,9 +54,9 @@ requiredIcons:
     - magnifying-glass
 ---
 
-# Command Palette
+# Command palette
 
-A searchable command palette that provides quick access to navigation, actions, and entity search through a unified interface. It can optionally be opened with a global `⌘K` (Mac) or `Ctrl+K` (Windows/Linux) keyboard shortcut by setting the `has-keyboard-shortcut` prop.
+The command palette is a dialog in which users search pages, actions and entities, and activate the result. Set the `has-keyboard-shortcut` prop to open it with a global `⌘K` (Mac) or `Ctrl+K` (Windows/Linux) keyboard shortcut.
 
 Items are organized through sources, where each source represents a group of related items. Sources can optionally appear as horizontal tabs for scoped filtering. Items within a source can have sub-actions, which are shown after selecting the item.
 
@@ -70,7 +70,7 @@ render=../code/components/command-palette/preview.vue
 
 ## Sources
 
-Sources are the core building blocks of the command palette. Each source has a `key`, `label`, and a list of `items`. Set `tab: true` to show the source as a tab in the tab bar. Use an empty `label` to hide the group header for a source.
+Each source has a `key`, `label`, and a list of `items`. Set `tab: true` to show the source as a tab in the tab bar. Use an empty `label` to hide the group header for a source.
 
 ```ts
 type FluxCommandSource = {
@@ -105,7 +105,7 @@ type FluxCommandSourceItem = {
 
 ## Sub-actions
 
-When an item has `subActions`, selecting it will show a sub-action menu instead of immediately activating the item. This is useful for entities that have multiple possible actions, such as "View", "Edit", or "Delete".
+When an item has `subActions`, selecting it shows a sub-action menu instead of activating the item. This is useful for entities that have multiple possible actions, such as "View", "Edit", or "Delete".
 
 ```ts
 type FluxCommandSubAction = {
@@ -129,7 +129,7 @@ example=../code/components/command-palette/with-sources.vue
 example=../code/components/command-palette/async.vue
 :::
 
-::: example Complex || A full-featured command palette with navigation, entity search, standalone actions with sub-menus (Theme, Language, Export), recent items, and keyboard shortcut badges.
+::: example Complex || A command palette with navigation, entity search, standalone actions with sub-menus (Theme, Language, Export), recent items, and keyboard shortcut badges.
 example=../code/components/command-palette/complex.vue
 :::
 

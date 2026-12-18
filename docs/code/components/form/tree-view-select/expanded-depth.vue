@@ -20,7 +20,6 @@
     import { FluxFormField, FluxFormTreeViewSelect, FluxPane, FluxPaneBody } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    // The root is a grouping level, so it is opened by default and only the boards can be picked.
     const options = [
         {
             id: 1,

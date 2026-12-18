@@ -74,14 +74,12 @@
 
                 <FluxFlowConnection from="transform" to="hub"/>
 
-                <!-- Long branches that cut across the central router card. -->
                 <FluxFlowConnection from="fetch" to="notify" color="danger"/>
                 <FluxFlowConnection from="validate" to="enrich" color="danger"/>
 
                 <FluxFlowConnection from="hub" to="enrich"/>
                 <FluxFlowConnection from="hub" to="notify"/>
 
-                <!-- Three connectors between the same pair: they stack until split. -->
                 <FluxFlowConnection from="hub" to="store" label="write"/>
                 <FluxFlowConnection from="hub" to="store" label="cache" color="warning"/>
                 <FluxFlowConnection from="store" to="hub" label="read" color="info"/>

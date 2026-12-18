@@ -25,7 +25,7 @@ props:
         optional: true
 
     -   name: avatar-src
-        description: The url to the image source that is used in the avatar.
+        description: The URL of the image that is used in the avatar.
         type: string
         optional: true
 
@@ -59,7 +59,7 @@ requiredIcons:
 
 # Comment
 
-This component represents a user comment with support for customizable details such as the author's name, avatar, and optional time information. It includes a structured layout with an avatar, header, and message body, allowing additional content to be provided via a slot. Styles can adjust its appearance, such as flipping or differentiating received comments.
+This component shows a message from a user, with an avatar and a relative timestamp. The default slot holds the message. Set `is-received` for a message from someone else, which changes its appearance and shows the name of the author.
 
 ::: render
 render=../code/components/comment/preview.vue

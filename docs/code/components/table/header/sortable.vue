@@ -4,10 +4,10 @@
             <template #header>
                 <FluxTableRow>
                     <FluxTableHeader
-                        :sort="sort"
                         v-for="header in 3"
                         :key="header"
                         :is-sortable="header === 2"
+                        :sort="sort"
                         @sort="updateSorting">
                         Header {{ header }}
                     </FluxTableHeader>
@@ -31,9 +31,9 @@
     import { FluxPane, FluxTable, FluxTableCell, FluxTableHeader, FluxTableRow } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    const sort = ref<'ascending' | 'descending'>("ascending");
+    const sort = ref<'ascending' | 'descending'>('ascending');
 
     function updateSorting(sorting: 'ascending' | 'descending' | null): void {
-        sort.value = sorting ?? "ascending";
+        sort.value = sorting ?? 'ascending';
     }
 </script>

@@ -3,9 +3,9 @@
         <FluxTable>
             <FluxTableRow>
                 <FluxTableCell
-                    content-direction="column"
                     v-for="cell in 6"
-                    :key="cell">
+                    :key="cell"
+                    content-direction="column">
                     <div>Top</div>
                     <div>Bottom</div>
                 </FluxTableCell>

@@ -8,7 +8,7 @@ props:
         optional: true
 
     -   name: avatar-fallback-initials
-        description: The initials shown when there is no avatar image.
+        description: The initials shown when there is no avatar image. Takes precedence over `icon`.
         type: string
         optional: true
 
@@ -34,7 +34,7 @@ props:
         optional: true
 
     -   name: icon
-        description: The icon shown in the marker, used for events without an actor.
+        description: The icon shown in the marker. Only used when the entry has no avatar image or initials.
         type: FluxIconName
         optional: true
 
@@ -70,7 +70,7 @@ This component renders a list item and is meant to be used within an [Activity f
 :::
 
 ::: tip
-The avatar is hidden from assistive technology on purpose: the actor is already written out in the entry itself, so announcing it twice would only slow a screen reader down.
+The avatar is hidden from assistive technology, because the entry already names the actor in text.
 :::
 
 <FrontmatterDocs/>

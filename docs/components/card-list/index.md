@@ -68,7 +68,7 @@ example=../../code/components/card-list/basic.vue
 example=../../code/components/card-list/single.vue
 :::
 
-::: example Loading detail || An item emits `intent` after a short hover, so its detail can be loaded before it opens. Until it is in, the card shows a spinner.
+::: example Loading detail || An item emits `intent` after a short hover, so its detail can be loaded before it opens. The card shows a spinner until the detail has loaded.
 example=../../code/components/card-list/loading.vue
 :::
 

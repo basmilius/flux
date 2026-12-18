@@ -92,7 +92,7 @@ example=../../code/components/form/pin-input/basic.vue
 example=../../code/components/form/pin-input/toggle.vue
 :::
 
-::: example Custom || A pin input with a different amount of numbers.
+::: example Custom || A pin input with a different number of digits.
 example=../../code/components/form/pin-input/longer.vue
 :::
 

@@ -51,7 +51,7 @@ render=../../code/components/color-picker/preview.vue
 example=../../code/components/color-picker/basic.vue
 :::
 
-::: example Flyout || A basic color picker that is shown directly.
+::: example Flyout || A color picker that opens in a flyout.
 example=../../code/components/color-picker/flyout.vue
 :::
 

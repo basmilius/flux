@@ -18,7 +18,7 @@ props:
         optional: true
 
     -   name: is-custom-allowed
-        description: If a custom color is allowed, the color picker is enabled and allows the user to select a custom color.
+        description: Adds a color picker that lets the user select a custom color.
         type: boolean
         optional: true
 
@@ -44,11 +44,11 @@ render=../../code/components/color-select/preview.vue
 
 ## Examples
 
-::: example Simple || With this example, the user can select a color from a set of predefined colors.
+::: example Simple || A color select with a set of predefined colors.
 example=../../code/components/color-select/simple.vue
 :::
 
-::: example Custom || In this example, the user can select a color from a predefined set of colors, or select a custom color.
+::: example Custom || A color select that also lets the user pick a custom color.
 example=../../code/components/color-select/custom.vue
 :::
 

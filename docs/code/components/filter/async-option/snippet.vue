@@ -27,7 +27,7 @@
     async function fetchOptions(values: string[]): Promise<FluxFilterOptionRow[]> {
         await new Promise(resolve => setTimeout(resolve, 300));
 
-        return dataset.filter(o => values.includes(o.value));
+        return dataset.filter(option => values.includes(option.value));
     }
 
     async function fetchRelevant(): Promise<FluxFilterOptionRow[]> {
@@ -39,6 +39,6 @@
     async function fetchSearch(searchQuery: string): Promise<FluxFilterOptionRow[]> {
         await new Promise(resolve => setTimeout(resolve, 300));
 
-        return dataset.filter(o => o.label.toLowerCase().includes(searchQuery.toLowerCase()));
+        return dataset.filter(option => option.label.toLowerCase().includes(searchQuery.toLowerCase()));
     }
 </script>

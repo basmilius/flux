@@ -94,7 +94,7 @@ props:
         default: 'false'
 
     -   name: is-sticky
-        description: If the table header, including the filter bar, sticks to the top while scrolling.
+        description: Whether the table header, including the filter bar, sticks to the top while scrolling.
         type: boolean
         optional: true
         default: false
@@ -129,7 +129,7 @@ props:
         default: "[]"
 
     -   name: page
-        description: The currently active page, starting from 1. Used for slot bindings and the pagination bar display only; it does not slice the items array. Works with v-model.
+        description: The currently active page, starting from 1. Used for slot bindings and the pagination bar only; it does not select a page from `items`. Works with v-model.
         type: number
         optional: true
         default: 1
@@ -141,7 +141,7 @@ props:
         default: pages
 
     -   name: per-page
-        description: The number of rows to show per page. Defaults to the number of items. Works with v-model.
+        description: The number of rows to show per page. With `pages` pagination, items beyond this number are not shown. Defaults to the number of items. Works with v-model.
         type: number
         optional: true
 
@@ -295,11 +295,11 @@ render=../code/components/data-table/preview.vue
 <FrontmatterDocs/>
 
 ::: info Server-side pagination
-The data table does **not** paginate `items` internally. The `items` prop should contain only the rows for the currently active page, fetched from your server or API. The `page` and `per-page` props are used to drive the pagination bar and are exposed through slot bindings so you can display them, but the component never slices or filters the `items` array itself.
+The data table does **not** paginate `items` internally. The `items` prop should contain only the rows for the currently active page, fetched from your server or API. The `page` and `per-page` props drive the pagination bar and are exposed through slot bindings so you can display them. The component never looks up the rows of `page` itself: it shows the first `per-page` entries of `items`, whatever the page.
 :::
 
 ::: tip Fast group toggling
-By default a collapsed group unmounts its rows, so re-expanding a group of rich rows (per-row flyouts, links, indicators) re-mounts all of them. Set `collapse-mode="hide"` to keep the rows mounted and hide them instead, making every toggle instant. Hidden rows are excluded from keyboard navigation and assistive technology, so there is no visible or behavioral change beyond the speed.
+By default a collapsed group unmounts its rows, so re-expanding a group of rich rows (per-row flyouts, links, indicators) re-mounts all of them. Set `collapse-mode="hide"` to keep the rows mounted and hide them instead, so a toggle does not mount anything. Hidden rows are excluded from keyboard navigation and assistive technology.
 :::
 
 ::: tip Infinite loading

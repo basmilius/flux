@@ -44,7 +44,7 @@ props:
 
 # Mixed chart
 
-The mixed chart combines multiple chart types in the same plot. Each series declares its own `type` (`line`, `bar`, or `area`), making it ideal for pairing a primary metric with a derived series such as volume against price, or actual against target.
+The mixed chart combines multiple chart types in the same plot. Each series declares its own `type` (`line`, `bar`, or `area`), so you can pair a primary metric with a related series, such as volume against price, or actual against target.
 
 ::: render
 render=../../../code/statistics/components/charts/mixed/preview.vue

@@ -96,7 +96,7 @@ example=../../code/visuals/border-beam/button.vue
 example=../../code/visuals/border-beam/pane.vue
 :::
 
-::: example Line || The line variant renders a traveling glow along the bottom edge, ideal for inputs and search bars.
+::: example Line || The line variant renders a traveling glow along the bottom edge, for inputs and search bars.
 example=../../code/visuals/border-beam/line.vue
 :::
 

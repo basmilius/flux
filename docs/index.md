@@ -10,7 +10,7 @@ hero:
     tagline: "Created for Vue 3"
     actions:
         -   theme: brand
-            text: Get Started
+            text: Get started
             link: /guide/introduction/installation/manual
 
         -   theme: alt
@@ -23,13 +23,13 @@ hero:
 
 features:
     -   title: Essential components
-        details: Flux offers a large set of components, ranging from buttons to data tables, making it a complete solution for most applications.
+        details: Buttons, forms, menus, dialogs, data tables, calendars and more, with separate packages for charts, application layouts and node graphs.
         icon: 🚀
         link: './components'
         linkText: View all
 
-    -   title: Beautiful
-        details: Flux's opinionated design strives to achieve the perfect balance between beauty and functionality.
+    -   title: Opinionated design
+        details: One set of design tokens for color, spacing and text, with a light and a dark theme.
         icon: ⭐️
         link: './guide/introduction/installation/manual'
         linkText: Get started

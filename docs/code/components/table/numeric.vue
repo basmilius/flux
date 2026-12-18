@@ -91,6 +91,7 @@
     function setSort(column: SortColumn, direction: SortDirection | null): void {
         if (direction === null) {
             sortColumn.value = null;
+
             return;
         }
 

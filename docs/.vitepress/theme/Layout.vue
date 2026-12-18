@@ -21,9 +21,9 @@
         }
 
         if (isDark) {
-            document.documentElement.setAttribute("dark", "dark");
+            document.documentElement.setAttribute('dark', 'dark');
         } else {
-            document.documentElement.removeAttribute("dark");
+            document.documentElement.removeAttribute('dark');
         }
     }, {immediate: true});
 </script>

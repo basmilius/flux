@@ -1,6 +1,6 @@
 # Installation
 
-To start using Flux in your Vue application, you'll need to add it to your project. This section provides step-by-step instructions on how to install Flux, ensuring you can quickly integrate its components into your development workflow.
+This page covers how to add Flux to a Vue application.
 
 ## Requirements
 
@@ -23,7 +23,7 @@ Flux requires Vue `^3.6.0-rc.20`, the range every package declares as its peer. 
 bun add -d pinia vue-router
 ```
 
-Flux never uses a store, and an app without routes does not need a router either; this is only about the module graph resolving.
+This is only for the bundler. Flux never uses a store, and an app without routes does not need a router either.
 
 The icons come from [Font Awesome](../font-awesome). These docs and their examples import from the Font Awesome Pro packages (`@fortawesome/pro-regular-svg-icons` and friends), which need a Pro license and a token for the Font Awesome npm registry.
 
@@ -37,11 +37,11 @@ The color layer uses `light-dark()` and relative color syntax (`oklch(from ...)`
 | Firefox         | 128             | Relative color syntax   |
 | Safari          | 18              | Relative color syntax   |
 
-Safari 16.4 to 17 shipped an older draft of relative color syntax in which calculations on channel values do not work correctly, so treat 18 as the floor there.
+Safari 16.4 to 17 shipped an older draft of relative color syntax in which calculations on channel values do not work correctly, so 18 is the minimum there.
 
 ## Plain installation
 ::: tip
-This is the most recommended way to use Flux. Use this form of installation if you don't need to customize the style of Flux or if you simply need to use the components without the source code.
+This is the recommended way to use Flux. It uses the compiled components and stylesheet, without the source code.
 :::
 
 ### Step 1
@@ -90,14 +90,14 @@ createApp(App)
 ```
 
 ### Step 3
-Once the installation is completed, you need to add the following to your `main.ts` file.
+Import the stylesheet in your `main.ts` file:
 
 ```ts [main.ts]
 import '@flux-ui/components/style.css'
 ```
 
 ### Step 4
-For setting up icons, please refer to [Font Awesome](../font-awesome).
+Set up the icons as described in [Font Awesome](../font-awesome).
 
 ### Step 5
 Wrap your application in `<FluxRoot>` once, at the top level, and import the components you want to use:
@@ -124,11 +124,10 @@ Wrap your application in `<FluxRoot>` once, at the top level, and import the com
 `<FluxRoot>` is the mounting point for [tooltips](../../../components/tooltip), [overlays](../../../components/overlay), [slide-overs](../../../components/slide-over), [snackbars](../../../components/attention/snackbar) and the programmatic [`showAlert`](../../../components/attention/alert), [`showConfirm`](../../../components/attention/confirm) and [`showPrompt`](../../../components/attention/prompt). Add it once around your app; without it these features silently render nothing.
 :::
 
-
 ## Vite-preset installation
 
 ::: tip
-Only use this form of installation if you need more control of Flux and need the Flux source code injected into your own project.
+Only use this form of installation if you need the Flux source code compiled into your own project.
 :::
 
 ### Step 1
@@ -157,10 +156,10 @@ npm install @flux-ui/components sass-embedded @basmilius/vite-preset
 
 ### Step 2
 
-Once the installation is completed, you need to configure your Vite config file to use Flux.
+Add the plugins to your Vite config:
 
 ::: tip
-For more information on the vite-preset package, please refer to [@basmilius/vite-preset](https://github.com/basmilius/packages/tree/main/packages/vite-preset)
+For more information on the vite-preset package, see [@basmilius/vite-preset](https://github.com/basmilius/packages/tree/main/packages/vite-preset).
 :::
 
 ```ts [vite.config.ts]
@@ -183,7 +182,7 @@ Create an i18n instance with `legacy: false`, as shown in step 2 of the plain in
 
 ### Step 4
 
-For setting up icons, please refer to [Font Awesome](../font-awesome).
+Set up the icons as described in [Font Awesome](../font-awesome).
 
 ### Step 5
 

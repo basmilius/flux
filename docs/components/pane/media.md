@@ -30,7 +30,7 @@ props:
 
 # Pane media
 
-The pane media is used to display an image element within a pane. It ensures the media is sized and positioned appropriately, maintaining a clean visual hierarchy. Pane media is helpful for panes that include supporting images, thumbnails, or promotional graphics.
+The pane media shows an image within a pane, such as a photo, a thumbnail or a promotional graphic. The image fills the width of the pane, or sits a little in from its edge with `is-inset`.
 
 ::: render
 render=../../code/components/pane/media/preview.vue

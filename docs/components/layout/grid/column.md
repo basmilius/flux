@@ -45,7 +45,7 @@ slots:
 
 # Grid column
 
-The grid column is used to arrange content within a grid layout. It defines how elements are positioned across the available columns, helping maintain clear alignment and consistent spacing. Using grid columns ensures that content stays organized and visually balanced across different screen sizes.
+The grid column places content within a grid layout. Its breakpoint props set how many of the available columns it spans on each screen size.
 
 ::: render
 render=../../../code/components/layout/grid/column/preview.vue

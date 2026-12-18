@@ -1,6 +1,6 @@
 # createDrumRollReel
 
-Creates a cell that rolls between strings with [drumRoll](./drumRoll). The cell is appended to the parent and returns a setter. The setter returns whether the text changed, which makes it easy to stagger only the cells that actually roll.
+Creates a cell that rolls between strings with [drumRoll](./drumRoll). It appends the cell to the parent and returns a setter. The setter returns whether the text changed, so you can stagger only the cells that roll.
 
 The glyphs sit absolutely positioned inside the cell, so the class has to give the cell a height and position its direct `span` children absolutely. The cell width follows the glyph; a CSS transition on `width` animates it.
 

@@ -21,7 +21,7 @@ slots:
 
 # Legend
 
-The statistics legend groups [Legend items](./item) together, providing a visual key that maps colors or icons to the data series displayed in a chart.
+The statistics legend groups [Legend items](./item) into a visual key that maps colors or icons to the data series displayed in a chart.
 
 ::: render
 render=../../../code/statistics/components/legend/preview.vue
@@ -55,7 +55,7 @@ example=../../../code/statistics/components/legend/with-icons.vue
 example=../../../code/statistics/components/legend/mixed.vue
 :::
 
-::: example Compact || The `compact` variant renders a condensed color dot and label, ideal for use outside of a chart.
+::: example Compact || The `compact` variant renders a condensed color dot and label, for use outside of a chart.
 example=../../../code/statistics/components/legend/compact.vue
 :::
 

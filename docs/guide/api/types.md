@@ -1,6 +1,6 @@
 # Types
 
-All public TypeScript types are exported from `@flux-ui/types`. This page lists the types you'll most commonly run into when consuming the components (the ones that show up in component props, slot bindings and store helpers).
+All public TypeScript types are exported from `@flux-ui/types`. This page lists the ones that show up in component props, slot bindings and store functions.
 
 ```ts
 import type { FluxColor, FluxIconName, FluxSize } from '@flux-ui/types';
@@ -30,7 +30,7 @@ The cross-axis alignment of a [Flex](../../components/layout/flex/) container.
 type FluxColor = 'gray' | 'primary' | 'danger' | 'info' | 'success' | 'warning';
 ```
 
-The six semantic colors that drive everything from [Badge](../../components/badge) and [Notice](../../components/attention/notice) to [Avatar](../../components/avatar) status dots.
+The six semantic colors, used by components such as [Badge](../../components/badge), [Notice](../../components/attention/notice) and the status dot of [Avatar](../../components/avatar).
 
 ### `FluxCustomIcons`
 
@@ -183,7 +183,7 @@ type FluxFormSelectOption = {
 type FluxFormSelectEntry = FluxFormSelectGroup | FluxFormSelectOption;
 ```
 
-The shape of items inside [Form select](../../components/form/select). `color` takes a [`FluxColor`](#fluxcolor) name or any CSS color; the option then shows as a tag in that color, in the list and once selected, for options with their own color such as labels. Use [`isFluxFormSelectGroup`](./helpers) and [`isFluxFormSelectOption`](./helpers) to narrow at runtime.
+The shape of items inside [Form select](../../components/form/select). `color` takes a [`FluxColor`](#fluxcolor) name or any CSS color. The option then shows as a tag in that color, in the list and once selected. Use [`isFluxFormSelectGroup`](./helpers) and [`isFluxFormSelectOption`](./helpers) to narrow at runtime.
 
 ### `FluxFormSelectValue`
 
@@ -251,7 +251,7 @@ type FluxFilterDefinition<TValue = FluxFilterValue> = {
 };
 ```
 
-The runtime metadata returned by a filter component's `__filterDefinitionFactory`. Built via [`defineFilter`](./helpers) inside `defineOptions`. `FluxFilterBase` calls the factory on each slot VNode to build the menu, badge labels and lifecycle hooks.
+The runtime metadata returned by a filter component's `__filterDefinitionFactory`. Create the factory with [`defineFilter`](./helpers). Flux calls it for each filter in the slot to build the menu, badge labels and lifecycle hooks.
 
 ### `FluxFilterOptionRow`
 

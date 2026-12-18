@@ -44,7 +44,7 @@ props:
 
 # Text scramble
 
-Text scramble renders a single `<span>` that "decodes" its text: whenever `text` changes each character cycles through random glyphs before settling on its final one, rippling across the string from left to right. It is ideal for dashboard widgets that refresh, status reveals and headline transitions.
+Text scramble renders a single `<span>` that "decodes" its text: whenever `text` changes each character cycles through random glyphs before settling on its final one, rippling across the string from left to right. Use it for dashboard widgets that refresh, status reveals and headline transitions.
 
 ::: render
 render=../../code/visuals/text-scramble/preview.vue

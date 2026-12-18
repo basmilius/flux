@@ -63,7 +63,7 @@ example=../../code/ai/citation/basic.vue
 example=../../code/ai/citation/excerpt.vue
 :::
 
-::: example In prose || Three markers in a paragraph, next to a paragraph without any. Both keep the same 24px line rhythm, because the marker fits inside the line box rather than growing it.
+::: example In prose || Three markers in a paragraph, next to a paragraph without any. Both keep the same line rhythm, because the marker fits inside the line box rather than growing it.
 example=../../code/ai/citation/prose.vue
 :::
 

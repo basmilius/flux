@@ -7,11 +7,11 @@ emits:
         type: [ MouseEvent ]
 
     -   name: mouseenter
-        description: Triggered when the tag is being hovered.
+        description: Triggered when the tag is hovered.
         type: [ MouseEvent ]
 
     -   name: mouseleave
-        description: Triggered when the tag is not being hovered anymore.
+        description: Triggered when the tag is no longer hovered.
         type: [ MouseEvent ]
 
     -   name: delete

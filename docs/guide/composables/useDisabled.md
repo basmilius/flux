@@ -1,6 +1,6 @@
 # useDisabled
 
-This composable merges a component's local disabled state with any inherited disabled state from a parent [Disabled](../../components/disabled) component. Returns `true` if either the component itself or any parent in the tree is disabled.
+This composable merges a component's local disabled state with any inherited disabled state from a parent [Disabled](../../components/disabled) component. It returns a computed ref that is `true` when the component itself or the closest `FluxDisabled` above it is disabled.
 
 ## Usage
 

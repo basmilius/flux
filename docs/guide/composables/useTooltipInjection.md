@@ -1,6 +1,6 @@
 # useTooltipInjection
 
-This composable provides access to the [Tooltip](../../components/tooltip) provider context. It exposes a `calculate` method that triggers tooltip position recalculation.
+This composable provides access to the [Tooltip](../../components/tooltip) provider context. It has a `calculate` method that recalculates the position of the tooltip.
 
 ## Usage
 

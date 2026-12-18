@@ -1,8 +1,8 @@
 # useCalendarTimeGrid
 
-This composable drives the day, two-day and week views of a calendar. It keeps the anchor date of the view, hands back the dates it spans and a label for the range, and steps forward and backward by exactly one view.
+This composable drives the day, two-day and week views of a calendar. It keeps the anchor date of the view, returns the dates the view spans and a label for the range, and steps forward and backward by exactly one view.
 
-The anchor is normalized to the start of the week for a seven-day view and to the start of the day otherwise, so a view never begins halfway a week. Changing the day count re-anchors the current view instead of resetting it.
+The anchor is the start of the week for a seven-day view and the start of the day otherwise, so a week view never begins halfway through a week. Changing the day count re-anchors the current view instead of resetting it.
 
 ## Usage
 
@@ -24,7 +24,7 @@ const {
 
 `isTransitioningToPast` tells you which way the view just moved, so a transition can run in the direction the user navigated.
 
-The range label follows the user's locale and drops what the two ends have in common: within one month only the last date carries the month, and within one year neither carries the year.
+The range label follows the user's locale and drops what the two ends have in common. Within one month only the last date carries the month, and within one year neither carries the year. A one-day view shows the full date.
 
 ## Type declarations
 

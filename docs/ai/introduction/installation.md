@@ -1,6 +1,6 @@
 # Installation
 
-To start using Flux AI in your Vue application, you'll need to add it to your project alongside `@flux-ui/components`, which provides the primitives (icons, buttons, panes, form controls) that the conversational components build on.
+Add Flux AI to your Vue project alongside `@flux-ui/components`, which provides the shared components (icons, buttons, panes, form controls) that the conversational components build on.
 
 ## Step 1
 
@@ -37,7 +37,7 @@ import '@flux-ui/components/style.css'
 
 ## Step 3
 
-Make sure the icons used by the components are registered with Font Awesome, then import what you need:
+Register the [Font Awesome](../../guide/introduction/font-awesome) icons the components use with `configureIcons`, then import what you need:
 
 ```vue [Chat.vue]
 <template>

@@ -14,6 +14,7 @@
     import type { FluxStatisticsChartCandlestickPoint, FluxStatisticsChartCandlestickSeries } from '@flux-ui/types';
 
     let base = 100;
+
     const data: FluxStatisticsChartCandlestickPoint[] = Array.from({ length: 12 }, (_, i) => {
         const open = base + Math.round(Math.random() * 4);
         const close = open + 4 + Math.round(Math.random() * 8);

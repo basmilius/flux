@@ -152,8 +152,6 @@
         readonly when: string;
     };
 
-    // The playground answers from a fixed script, so the page reads the same on every
-    // visit no matter what is typed.
     const ANSWERS = [
         [
             'Last Tuesday is the better baseline, and it makes the 21st look like the outlier it is.',
@@ -229,8 +227,6 @@
             return;
         }
 
-        // The component takes the whole response so far, so this grows the string
-        // rather than handing it a delta.
         turn.content = turn.answer.slice(0, turn.content.length + 3);
         turn.isStreaming = turn.content.length < turn.answer.length;
     });
@@ -308,8 +304,6 @@
         border-radius: var(--radius-double);
     }
 
-    // A turn holds a reasoning block, a tool call and the answer itself, and the
-    // message leaves the spacing between them to its content.
     .answer {
         display: flex;
         flex-flow: column;

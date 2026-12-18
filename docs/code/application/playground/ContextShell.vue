@@ -238,9 +238,8 @@
         routes
     });
 
-    // `app.use(router)` would hand these three injections to the whole docs site and register
-    // RouterLink and RouterView globally. This shell only needs them on its own subtree, so it
-    // provides exactly what vue-router's install provides, and nothing else.
+    // `app.use(router)` would hand these three injections to the whole docs site, so this
+    // shell provides what vue-router's install provides on its own subtree.
     const reactiveRoute = {} as Record<string, unknown>;
 
     for (const key in START_LOCATION) {

@@ -114,7 +114,7 @@ slots:
 
 # Destructive button
 
-The destructive button is reserved for actions that remove data or undo progress, such as deleting or resetting. It uses a distinct warning color, typically red, to communicate risk and encourage users to confirm their intent before proceeding.
+Use the destructive button for actions that remove data or undo progress, such as deleting or resetting. It uses the danger color, which is red by default.
 
 ::: render
 render=../../code/components/button/destructive/preview.vue

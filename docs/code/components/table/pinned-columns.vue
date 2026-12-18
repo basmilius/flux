@@ -73,7 +73,9 @@
     </FluxPane>
 </template>
 
-<script setup lang="ts">
+<script
+    setup
+    lang="ts">
     import { FluxPane, FluxTable, FluxTableCell, FluxTableHeader, FluxTableRow } from '@flux-ui/components';
 
     const projects = [

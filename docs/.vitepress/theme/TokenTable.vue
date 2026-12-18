@@ -190,7 +190,6 @@
         border-radius: var(--radius-half);
     }
 
-    /* The swatch sits on a surface, so a translucent token shows what it does. */
     .tokenTableSwatch {
         flex-shrink: 0;
         height: 24px;

@@ -3,7 +3,7 @@ outline: deep
 
 emits:
     -   name: close
-        description: Emitted when the overlay is closed.
+        description: Triggered when the overlay asks to be closed with the escape key. Only emitted when is-closeable is set.
         type: [ ]
 
 props:
@@ -21,12 +21,12 @@ props:
 
 slots:
     -   name: default
-        description: The contents of the overlay. For the best result, use a with a v-if to control its visibility.
+        description: The content of the overlay. Use a v-if on it to control its visibility.
 ---
 
 # Overlay
 
-Overlays can be used to reveal larger contents or options that are hidden behind a button or a similar component. The content is animated on top of the document and the rest of the interface is blocked.
+An overlay shows content or options that are too large to keep on the page, usually behind a button. The content animates in on top of the document and blocks the rest of the interface.
 
 ::: render
 render=../code/components/overlay/preview.vue

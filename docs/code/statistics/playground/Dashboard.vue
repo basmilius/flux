@@ -218,8 +218,6 @@
     const ORDERS_CYCLE = [86, 112, 98, 134, 121, 158, 143, 126, 167, 149, 182, 164, 137, 176, 155, 191, 173, 148, 186, 168, 205, 189, 159, 198];
     const CUSTOMERS_CYCLE = [12, 18, 15, 24, 19, 28, 23, 17, 31, 22, 35, 27, 20, 33, 25, 38, 29, 21, 34, 26, 41, 32, 24, 37];
 
-    // The previous period reads the same cycle from a different offset, damped a little, so growth
-    // is the common case without any of the numbers being random.
     const PREVIOUS_OFFSET = 11;
     const PREVIOUS_FACTOR = 0.9;
 

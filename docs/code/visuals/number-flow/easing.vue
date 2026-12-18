@@ -31,9 +31,6 @@
     import { FluxVisualNumberFlow } from '@flux-ui/visuals';
     import { ref } from 'vue';
 
-    // Each row tweens to the same value with a different easing so the curves are
-    // easy to compare: the default swift-out, a linear ramp, a cubic-bezier() that
-    // overshoots before settling and a custom ease-out-cubic function.
     const rows = [
         {label: 'Swift-out (default)', easing: undefined},
         {label: 'Linear', easing: 'linear'},

@@ -58,7 +58,7 @@ requiredIcons:
 
 # Checkbox
 
-A clean and functional input element that supports labels and multiple states, designed to enhance usability and accessibility in forms and interfaces.
+The checkbox lets users turn a single option on or off. It supports a label, a sub-label and an indeterminate state.
 
 ::: render
 render=../../../code/components/form/checkbox/preview.vue

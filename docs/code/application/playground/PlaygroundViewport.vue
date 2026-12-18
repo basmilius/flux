@@ -83,8 +83,6 @@
 
     const maxWidth = computed(() => Math.max(MIN_WIDTH, stageWidth.value));
     const resolvedWidth = computed(() => Math.min(Math.max(width.value ?? maxWidth.value, MIN_WIDTH), maxWidth.value));
-
-    // Before the stage is measured the frame has no honest pixel width to take, so it fills the row.
     const frameWidth = computed(() => stageWidth.value === 0 ? '100%' : `${resolvedWidth.value}px`);
     const src = computed(() => withBase(path));
 
@@ -98,8 +96,6 @@
         onStart() {
             dragStartWidth = resolvedWidth.value;
         },
-        // The frame is centered, so it grows on both sides at once: the handle only
-        // keeps up with the pointer when the width takes twice the travelled distance.
         onMove({dx}) {
             setWidth(dragStartWidth + dx * 2);
         }
@@ -162,9 +158,6 @@
         text-align: end;
     }
 
-    // The gutter holds the handle and keeps it out of the width the frame may take.
-    // It sits on both sides so the frame is optically centered despite the handle
-    // only hanging off the trailing edge.
     .stage {
         display: flex;
         padding-inline: 18px;
@@ -176,7 +169,6 @@
         }
     }
 
-    // The stroke is a shadow rather than a border, so the readout above is the width the iframe really gets.
     .viewportFrame {
         position: relative;
         max-width: 100%;

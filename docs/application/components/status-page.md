@@ -58,7 +58,7 @@ The four variants (`error`, `maintenance`, `not-found` and `offline`) each carry
 :::
 
 ::: tip
-The page grows to fill its parent and centers itself in it, without ever setting a height of its own. Inside an [Application content](./content) area that means it fills the viewport. It also works standalone, outside `FluxApplication`: it injects nothing from the shell, needs no router and measures nothing, which is exactly what you want on the page a user reaches when something failed. Give it a parent that is a vertical flex container with a height if you want the same vertical centering there.
+The page grows to fill its parent and centers itself in it, without ever setting a height of its own. Inside an [Application content](./content) area that means it fills the viewport. It also works standalone, outside `FluxApplication`: it injects nothing from the shell, needs no router and measures nothing. Give it a parent that is a vertical flex container with a height if you want the same vertical centering there.
 :::
 
 The heading is an `<h1>`, because a status page replaces the content of the page and has no other heading. The `code` sits above it as decoration and is hidden from screen readers, so the accessible name of the page stays the title.

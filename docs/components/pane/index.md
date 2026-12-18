@@ -28,7 +28,7 @@ slots:
 
 # Pane
 
-A pane component is a container used to display content in a visually distinct section of a user interface. It serves as a way to separate and organize information. A pane is built with other Pane elements that each have their own purpose.
+A pane is a container that sets its content apart from the rest of the interface. Build one from the other pane components, such as a [header](./header), [body](./body) and [footer](./footer).
 
 ::: render
 render=../../code/components/pane/preview.vue

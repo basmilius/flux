@@ -1,8 +1,8 @@
 # Design tokens
 
-Flux exposes its visual language as CSS custom properties. Use them to theme your application, build new components that fit in seamlessly, or override individual values for a single element.
+Flux exposes its visual language as CSS custom properties. Use them to theme your application, to build components that match Flux, or to override a value for a single element.
 
-The color tokens come in three layers, and which one you reach for matters:
+The color tokens come in three layers:
 
 | Layer        | Example                                                                    | Use it                                                                       |
 |--------------|----------------------------------------------------------------------------|------------------------------------------------------------------------------|
@@ -10,11 +10,11 @@ The color tokens come in three layers, and which one you reach for matters:
 | **Intent**   | <kbd>--danger-solid</kbd>, <kbd>--primary-text</kbd>                       | When something carries a meaning: primary, danger, info, success or warning. |
 | **Palette**  | <kbd>--palette-gray-600</kbd>                                              | To reshade the whole interface, or to build a token of your own out of.      |
 
-The palette is deliberately the longest to type. A component that reaches straight into it has to answer for both themes by itself, and that is exactly the work the semantic layer already did. See [Colors](./colors) for the palette itself, and [Upgrading to v4](./upgrading-v4) if you are coming from a version that exposed the scales as `--gray-*`.
+A component that uses the palette directly has to handle both themes itself, which the semantic layer already does. See [Colors](./colors) for the palette itself, and [Upgrading to v4](./upgrading-v4) if you are coming from a version that exposed the scales as `--gray-*`.
 
 ## How a token knows the theme
 
-Every token is declared once, on `:root`, and picks its value through [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark). The theme is nothing more than `color-scheme`, which Flux sets from the `dark` and `light` attributes:
+Every token is declared once, on `:root`, and picks its value through [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark). The theme is the value of `color-scheme`, which Flux sets from the `dark` and `light` attributes:
 
 ```scss
 :root, [light] { color-scheme: light; }
@@ -31,9 +31,9 @@ Three things follow from that.
 </div>
 ```
 
-Native UI follows along without extra work, because `color-scheme` is what the browser reads too: scrollbars, `<select>` popups, the date picker, autofill backgrounds and form controls.
+The browser reads `color-scheme` too, so native UI follows without extra styling: scrollbars, `<select>` popups, the date picker, autofill backgrounds and form controls.
 
-And an application that wants to follow the operating system can skip the JavaScript entirely:
+An application that wants to follow the operating system needs no JavaScript:
 
 ```css
 :root { color-scheme: light dark; }
@@ -59,13 +59,13 @@ Every intent carries the same nine roles, gray included. A component that takes 
 | <kbd>border</kbd>                               | The edge around a soft area.                                                                              |
 | <kbd>text</kbd>                                 | Text in this intent, on a plain or a soft background.                                                     |
 
-`text` is one rung, not two. There was a second, stronger one for a title over its body, placed where `--foreground-prominent` sits on the gray ramp. On the neutral scale that reads as more emphasis; on a colored one it walks out of the color, because chroma peaks in the middle of a scale and falls away at both ends. In dark it cost four fifths of the hue, so a danger notice and an info notice were told apart by their icon and nothing else. A title is set off by weight and by being colored at all, which is what it was before.
+There is one `text` role, without a stronger variant for titles. On the gray scale a darker or lighter shade reads as more emphasis, but on a colored scale it loses its color, because chroma peaks in the middle of a scale and falls away at both ends. Set a title apart from its body with font weight instead.
 
-`muted` exists next to `solid` because a dot and a button are not the same request. All six intents put `muted` the same perceptual distance from `--surface`, which `solid` cannot do: a gray `solid` is the strongest ink on the page, so a gray dot drawn with it outweighs a red one.
+`muted` exists next to `solid` for small markings such as a dot. All six intents put `muted` at the same perceptual distance from `--surface`. `solid` does not, since a gray `solid` is the darkest color on a light page, so a gray dot drawn with it outweighs a red one.
 
 `on-solid` is not the same choice for every intent. At the shade the fill uses in light mode, green and orange are too light to carry white text, so they take dark text instead. Because of that, `solid-hover` moves *away* from the foreground rather than always darkening: under white text it gets darker, under dark text it gets lighter.
 
-Each of these pairs is held to a contrast target rather than picked by eye: `on-solid` on `solid` at least 4.5, `text` at least 4.5 on `surface`, `soft` and `soft-hover`, and `focus-ring` at least 3 on every elevation level.
+Each of these pairs is held to a contrast target: `on-solid` on `solid` at least 4.5, `text` at least 4.5 on `surface`, `soft` and `soft-hover`, and `focus-ring` at least 3 on every elevation level.
 
 In your own code, read the roles straight off the intent you need. They are ordinary custom properties, so plain CSS is enough:
 
@@ -97,7 +97,7 @@ Flux itself never writes an intent out per color. A component with a `color` pro
 
 There are five levels: `--surface-canvas`, `--background`, `--surface-sunken`, `--surface` and `--surface-raised`.
 
-The two themes signal height differently, which is why this is a token and not a shadow. In light every raised level stays white and the shadow does the work. In dark a shadow on a near-black surface separates nothing, so there the lightness of the layer carries the height, the light edge (`--surface-stroke-out`, white at a low alpha) backs it up, and the shadow is only tertiary.
+The two themes show height differently. In light every raised level stays white and the shadow shows the height. In dark a shadow on a near-black surface is barely visible, so the lightness of the layer shows the height, together with a translucent edge (`--surface-stroke-out`).
 
 That difference is also why the order is not the same in both themes. `--surface-canvas` is the ground a board, a canvas or a well is drawn on, and it stays below everything in both. `--surface-sunken` is not a level of its own but a strip that has to read against the card it sits in: a table head, a pane footer, a tab bar. In light it does that by going darker than the card, in dark by going lighter, because a strip that moves further towards black stops holding its borders and its text.
 
@@ -109,7 +109,7 @@ That difference is also why the order is not the same in both themes. `--surface
 | <kbd>--surface</kbd>        | The card.                   | The card.           |
 | <kbd>--surface-raised</kbd> | The card, lifted by shadow. | Above the card.     |
 
-A level is more than a background. Set the hairline along with it, and publish what you painted as `--surface-current` so anything inside can read the surface it is actually sitting on rather than naming one:
+A level is more than a background. Set the border along with it, and store the background in `--surface-current`, so anything inside can read the surface it sits on:
 
 ```css
 .my-flyout {
@@ -122,9 +122,9 @@ A level is more than a background. Set the hairline along with it, and publish w
 }
 ```
 
-`background-clip` belongs to that border: `--surface-stroke-out` is translucent, so without it the background paints underneath the hairline and shows through it. Longhand rather than the `background` shorthand for the same reason, since the shorthand resets the clip.
+`background-clip` belongs to that border. `--surface-stroke-out` is translucent, so without the clip the background paints underneath the border and shows through it. Use `background-color` rather than the `background` shorthand, since the shorthand resets the clip.
 
-A drop shadow is yours to add on top; the block above deliberately carries none.
+The block above has no drop shadow. Add one yourself when the level needs it.
 
 ::: info Inside the library
 Contributors have `mixin.elevation($level, $radius)` for exactly this block. It knows three levels: `'sunken'`, `'surface'` (the default) and `'raised'`. `--surface-canvas` and `--background` are grounds a page, a board or a canvas is drawn on rather than levels a component lifts itself to, so those are set by hand. The same alias caveat as above applies, so this is not available to consumers.
@@ -140,7 +140,7 @@ Contributors have `mixin.elevation($level, $radius)` for exactly this block. It 
 
 ## The tokens
 
-Both themes are shown side by side. The value under each swatch is what the browser actually computed, read back from the live page.
+Both themes are shown side by side. The value under each swatch is what the browser computed, read back from the live page.
 
 <TokenTable/>
 
@@ -162,12 +162,12 @@ Both themes are shown side by side. The value under each swatch is what the brow
 
 ### Text scale
 
-Every size is paired with a line-height, and the two are always set together. The pairing is what keeps line boxes on the 3px grid: a font-size on its own would derive its line box from a ratio and land on fractional pixels.
+Every size is paired with a line-height, and the two are always set together. An element with only a font-size keeps the line-height it inherits, which is 22px from `body`.
 
 | Token                                                           | Value         | Usage                                                                          |
 |-----------------------------------------------------------------|---------------|--------------------------------------------------------------------------------|
-| <kbd>--font-size-2xsmall</kbd> <kbd>--line-height-2xsmall</kbd> | `12px` `18px` | Fine print: pagination, meta rows, calendar entries.                           |
-| <kbd>--font-size-xsmall</kbd> <kbd>--line-height-xsmall</kbd>   | `13px` `18px` | Compact labels, such as `FluxBadge` and `FluxText` at `small`.                 |
+| <kbd>--font-size-2xsmall</kbd> <kbd>--line-height-2xsmall</kbd> | `12px` `18px` | Fine print: pagination, meta rows, `FluxBadge`.                                |
+| <kbd>--font-size-xsmall</kbd> <kbd>--line-height-xsmall</kbd>   | `13px` `18px` | Compact labels, such as `FluxText` at `small`.                                 |
 | <kbd>--font-size-small</kbd> <kbd>--line-height-small</kbd>     | `14px` `21px` | Interface text: tables, menus, tooltips, snackbars.                            |
 | <kbd>--font-size-default</kbd> <kbd>--line-height-default</kbd> | `15px` `22px` | Body text. Inherited from `body`, so this is what you get when nothing is set. |
 | <kbd>--font-size-large</kbd> <kbd>--line-height-large</kbd>     | `16px` `24px` | Prominent single lines: pane captions, section headers.                        |
@@ -177,12 +177,12 @@ Every size is paired with a line-height, and the two are always set together. Th
 Headings sit outside this scale and carry their own pair: `h1` is 27/42, `h2` is 21/33. The remaining levels line up with the scale, so `h3` is `xlarge`, `h4` is `large`, `h5` is `default` and `h6` is `small`.
 
 ::: tip Changing the base size
-`--font-size-default` also sets the root font-size, so it is the basis for every `rem` in your own code. Override it on `:root` to rescale the interface, and override `--line-height-default` along with it to keep the rhythm on the grid.
+`--font-size-default` also sets the root font-size, so it is the basis for every `rem` in your own code. Override it on `:root` to rescale the interface, and override `--line-height-default` along with it to keep the two in proportion.
 :::
 
 ## Motion
 
-The motion tokens drive every Flux transition. Use them when you build custom animations so timings stay consistent with the rest of the system.
+Flux transitions use these tokens. Use them in your own animations to match their timing.
 
 | Token                           | Value                            |
 |---------------------------------|----------------------------------|
@@ -227,7 +227,7 @@ All tokens are regular CSS custom properties, so you can override them: semantic
 
 ### Reshading the whole interface
 
-The semantic and intent layers are built out of `var(--palette-*)` references, so replacing a scale cascades into everything above it. This is the cheapest way to give Flux a different character.
+The semantic and intent layers are built out of `var(--palette-*)` references, so replacing a scale changes every token built on it.
 
 ```scss
 :root {
@@ -237,7 +237,7 @@ The semantic and intent layers are built out of `var(--palette-*)` references, s
 }
 ```
 
-That reaches **both themes**. Light mode maps its surfaces and text straight onto the stops. Dark mode needs about ten neutral steps between `L .15` and `L .42` where the scale has four, so those are not stops; they take their lightness from a ramp solved against a contrast target, and their hue and chroma off `--palette-gray-500`. Recolor the scale and dark follows. Move a stop's lightness and dark keeps its own, which is deliberate: that ramp is what carries the contrast guarantees.
+That reaches both themes. Light mode maps its surfaces and text straight onto the stops. Dark mode needs about ten neutral steps between `L .15` and `L .42`, where the scale has four, so it does not use the stops. Those steps take their lightness from a ramp solved against a contrast target, and their hue and chroma from `--palette-gray-500`. When you recolor the scale, dark mode follows. When you change the lightness of a stop, dark mode keeps its own, because the contrast targets depend on that ramp.
 
 The same holds for the five colored intents, where `soft`, `soft-hover` and `border` are anchored to stop 500 of their own scale in dark.
 
@@ -262,7 +262,9 @@ To change a single role rather than a whole scale, override the token itself. `-
 }
 ```
 
-Overriding a semantic token on a subtree is how a section gets its own surface without touching anything global.
+Overriding a semantic token on a subtree gives a section its own surface without a global change.
+
+The two stroke tokens cover different lines. An elevation level draws its border with `--surface-stroke-out`, so a pane keeps its ordinary border until you override that one. `--surface-stroke` is the opaque line inside it: separators, table rules, input borders. Override one of them, or both as above.
 
 ### A custom color for one component
 
@@ -276,5 +278,3 @@ A component with a `color` prop styles itself against six local roles: <kbd>--in
     --intent-text: light-dark(#5b21b6, #c4a8fb);
 }
 ```
-
-Note which line does the edge. An elevation level draws its border with `--surface-stroke-out`, the translucent hairline that comes with the level, so a pane keeps its ordinary edge until that one is overridden. `--surface-stroke` is the opaque line *inside* it: separators, table rules, input borders. Change whichever you mean, or both, as above.

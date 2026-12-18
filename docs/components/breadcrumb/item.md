@@ -50,7 +50,7 @@ requiredIcons:
 
 A breadcrumb item is a single step in a [Breadcrumb](../breadcrumb/) trail. Provide a `to` to render it as a router link, an `href` to render it as an external anchor, or neither to mark it as the current page, in which case it becomes plain text with `aria-current="page"`.
 
-Beyond a `label` and `icon`, an item can render richer content through its `leading` and `trailing` slots — an [avatar](../avatar) for a person, a [badge](../badge) for a status, a [tag](../tag) for a label — or fully custom markup through the default slot. When the item is collapsed into an overflow menu, its `label`, `icon` and `leading` slot are shown as a menu entry.
+Beyond a `label` and `icon`, an item can render content through its `leading` and `trailing` slots, such as an [avatar](../avatar) for a person, a [badge](../badge) for a status or a [tag](../tag) for a label. The default slot takes custom markup in place of the label. When the item is collapsed into an overflow menu, its `label`, `icon` and `leading` slot are shown as a menu entry.
 
 ::: render
 render=../../code/components/breadcrumb/item/preview.vue
@@ -64,7 +64,7 @@ This component is best used within a [Breadcrumb](../breadcrumb/).
 
 ## Examples
 
-::: example Current page || Using `is-current` to mark a linked last item as the current page.
+::: example Current page || Set `is-current` to mark a linked last item as the current page.
 example=../../code/components/breadcrumb/item/current.vue
 :::
 
@@ -72,7 +72,7 @@ example=../../code/components/breadcrumb/item/current.vue
 example=../../code/components/breadcrumb/item/icons.vue
 :::
 
-::: example With an avatar || Use the `leading` slot to render an [avatar](../avatar) for a person or organisation.
+::: example With an avatar || Use the `leading` slot to render an [avatar](../avatar) for a person or organization.
 example=../../code/components/breadcrumb/item/avatar.vue
 :::
 

@@ -33,8 +33,6 @@
     import { FluxStatisticsTrackerCard, FluxStatisticsTrackerCardSegment } from '@flux-ui/statistics';
     import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
-    // Every step takes the same amount of time, so elapsed doubles as the index
-    // of the running step and as the progress within it.
     const STEPS = ['Ordered', 'Packed', 'Shipped', 'Out for delivery', 'Delivered'];
     const STEP_DURATION = 900;
 

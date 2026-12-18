@@ -36,7 +36,7 @@ requiredIcons:
 
 # Gallery
 
-The Gallery component is used to display multiple media entities in a grid. It also allows the user to upload new media to it and control them further.
+The gallery displays multiple images in a grid. With `is-editable`, the user can also upload new images and delete existing ones.
 
 ::: render
 render=../../code/components/gallery/preview.vue
@@ -50,7 +50,7 @@ render=../../code/components/gallery/preview.vue
 example=../../code/components/gallery/basic.vue
 :::
 
-::: example Pending || A gallery with pending items
+::: example Pending || A gallery with pending items.
 example=../../code/components/gallery/pending.vue
 :::
 

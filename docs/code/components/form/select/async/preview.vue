@@ -24,15 +24,16 @@
     const selectedValue = ref(null);
 
     async function fetchOptions(values: string[]): Promise<FluxFormSelectEntry[]> {
-        return dataset.filter(o => values.includes(o.value));
+        return dataset.filter(option => values.includes(option.value));
     }
 
     async function fetchRelevant(): Promise<FluxFormSelectEntry[]> {
         await new Promise(resolve => setTimeout(resolve, 1000));
+
         return dataset.toSorted();
     }
 
     async function fetchSearch(searchQuery: string): Promise<FluxFormSelectEntry[]> {
-        return dataset.filter(o => o.label.toLowerCase().includes(searchQuery.toLowerCase()));
+        return dataset.filter(option => option.label.toLowerCase().includes(searchQuery.toLowerCase()));
     }
 </script>

@@ -8,7 +8,7 @@ slots:
 
 # Timeline
 
-The timeline component serves as the main container for organizing and displaying a sequence of events or steps. It should always be used as the parent component of FluxTimelineItem, ensuring each item is properly aligned and visually connected within the timeline.
+The timeline displays a sequence of events or steps. It is the parent of every [Timeline item](./item), and draws the line that connects their markers.
 
 ::: render
 render=../../code/components/timeline/preview.vue

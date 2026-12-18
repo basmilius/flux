@@ -43,8 +43,6 @@
     import { FluxVisualSlotText, FluxVisualTextScramble, FluxVisualTextShimmer } from '@flux-ui/visuals';
     import { ref, useTemplateRef } from 'vue';
 
-    // Different lengths on purpose: the shorter string makes slot text drop cells,
-    // which is where the line is most likely to reflow while it rolls.
     const STRINGS = ['Deploying to production', 'Deployed to staging'];
 
     const scrambleRef = useTemplateRef<InstanceType<typeof FluxVisualTextScramble>>('scramble');

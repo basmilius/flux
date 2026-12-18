@@ -1,7 +1,3 @@
-/**
- * Headings
- * -------------------------------------------------------------------------- */
-
 .vp-doc h1:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)),
 .vp-doc h2:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)),
 .vp-doc h3:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)),
@@ -87,10 +83,6 @@
     top: 24px;
 }
 
-/**
- * Paragraph and inline elements
- * -------------------------------------------------------------------------- */
-
 .vp-doc p:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)),
 .vp-doc summary:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)) {
     margin: 16px 0;
@@ -132,10 +124,6 @@
     font-weight: 600;
 }
 
-/**
- * Lists
- * -------------------------------------------------------------------------- */
-
 .vp-doc ul:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)),
 .vp-doc ol:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)) {
     padding-left: 1.25rem;
@@ -159,22 +147,11 @@
     margin: 8px 0 0;
 }
 
-/**
- * Decorational elements
- * -------------------------------------------------------------------------- */
-
 .vp-doc hr:not(:only-child):not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)) {
     margin: 16px 0;
     border: none;
     border-top: 1px solid var(--vp-c-divider);
 }
-
-/**
- * Tables
- *
- * A markdown table is painted as a Flux table, so a page can use the pipe syntax
- * and still match the tables that are built out of FluxTable itself.
- * -------------------------------------------------------------------------- */
 
 .vp-doc table:not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)) {
     display: table;
@@ -183,8 +160,7 @@
     background: var(--surface);
     border: 1px solid var(--surface-stroke);
     border-radius: var(--radius);
-    /* Separated with no spacing, so the rounded corners survive; every rule below
-       paints a single side, which is what collapsing would have been for. */
+    /* `collapse` ignores the border radius. */
     border-collapse: separate;
     border-spacing: 0;
 }
@@ -218,10 +194,6 @@
     border-top: 1px solid var(--surface-stroke-muted);
 }
 
-/**
- * Custom Block
- * -------------------------------------------------------------------------- */
-
 .vp-doc .custom-block {
     margin: 16px 0;
 }
@@ -249,10 +221,6 @@
     margin: 0;
     border-radius: 8px 8px 0 0;
 }
-
-/**
- * Code
- * -------------------------------------------------------------------------- */
 
 .vp-doc :not(pre, h1, h2, h3, h4, h5, h6):not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)) > code {
     font-size: var(--vp-code-font-size);
@@ -536,10 +504,6 @@
     opacity: 0;
 }
 
-/**
- * Component: Team
- * -------------------------------------------------------------------------- */
-
 .vp-doc .VPTeamMembers {
     margin-top: 24px;
 }
@@ -558,10 +522,6 @@
     margin: 0 !important;
     max-width: calc((100% - 24px) / 2) !important;
 }
-
-/**
- * External links
- * -------------------------------------------------------------------------- */
 
 /* prettier-ignore */
 :is(.vp-external-link-icon, .vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:where([data-prose] *, [data-flux] *, .vite-render *, .vp-code-group *)):not(:is(.no-icon, svg a, :has(img, svg)))::after {

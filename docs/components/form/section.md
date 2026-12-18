@@ -26,7 +26,7 @@ render=../../code/components/form/section/preview.vue
 :::
 
 ::: info Accessibility
-The section is exposed as a labelled group (`role="group"` + `aria-labelledby`) so assistive technology announces the title as the name of the contained fields. Use `heading-level` to keep the rendered heading (`<h1>`–`<h6>`) consistent with the surrounding document outline.
+The section is exposed as a labeled group (`role="group"` + `aria-labelledby`) so assistive technology announces the title as the name of the contained fields. Use `heading-level` to keep the rendered heading (`<h1>` to `<h6>`) consistent with the surrounding document outline.
 :::
 
 ::: tip
@@ -37,7 +37,7 @@ This component is best used within a [Form](../form).
 
 ## Examples
 
-::: example Heading level || Render the section title as a real heading (h1–h6) instead of the default h3.
+::: example Heading level || Render the section title as a real heading (h1 to h6) instead of the default h3.
 example=../../code/components/form/section/heading-level.vue
 :::
 

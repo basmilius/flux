@@ -1,13 +1,13 @@
 # Nuxt
 
-Flux works out of the box with [Nuxt](https://nuxt.com). The components are SSR-safe and gate any browser-only logic behind a runtime check, so you can render Flux on the server and hydrate it on the client without extra configuration.
+Flux works with [Nuxt](https://nuxt.com). The components run browser-only logic behind a runtime check, so you can render Flux on the server and hydrate it on the client.
 
-This guide walks you through installing Flux in a Nuxt project. Check the [requirements](./manual#requirements) first: the Vue version, the peer dependencies, the `pinia` and `vue-router` dev dependencies and the browser baseline apply to Nuxt too.
+This page covers how to install Flux in a Nuxt project. Check the [requirements](./manual#requirements) first: the Vue version, the peer dependencies, the `pinia` and `vue-router` dev dependencies and the browser baseline apply to Nuxt too.
 
 ## Plain installation
 
 ::: tip
-This is the most recommended way to use Flux. Use this form of installation if you don't need to customize the style of Flux or if you simply need to use the components without the source code.
+This is the recommended way to use Flux. It uses the compiled components and stylesheet, without the source code.
 :::
 
 ### Step 1
@@ -82,7 +82,7 @@ export default defineNuxtPlugin(() => {
 });
 ```
 
-For more information about icon usage, please refer to [Font Awesome](../font-awesome).
+For more information about icons, see [Font Awesome](../font-awesome).
 
 ### Step 5
 
@@ -107,7 +107,7 @@ Use the components in your pages and layouts as you would in any Vue application
 ## Vite-preset installation
 
 ::: tip
-Only use this form of installation if you need more control of Flux and need the Flux source code injected into your own project.
+Only use this form of installation if you need the Flux source code compiled into your own project.
 :::
 
 ### Step 1
@@ -139,7 +139,7 @@ npm install @flux-ui/components sass-embedded @basmilius/vite-preset
 Configure the Vite plugins through Nuxt's `vite` option:
 
 ::: tip
-For more information on the vite-preset package, please refer to [@basmilius/vite-preset](https://github.com/basmilius/packages/tree/main/packages/vite-preset).
+For more information on the vite-preset package, see [@basmilius/vite-preset](https://github.com/basmilius/packages/tree/main/packages/vite-preset).
 :::
 
 ```ts [nuxt.config.ts]

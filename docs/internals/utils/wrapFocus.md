@@ -1,6 +1,6 @@
 # wrapFocus
 
-Wraps focus within a container element, enabling circular focus navigation. When focus leaves the container, it wraps to the first or last focusable child based on the direction of navigation.
+Moves focus back into a container element. When the target element comes after the container, focus goes to the first focusable child, otherwise to the last one.
 
 ## Usage
 

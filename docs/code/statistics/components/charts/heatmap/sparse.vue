@@ -24,6 +24,7 @@
     const data: FluxStatisticsChartHeatmapPoint[] = cohorts.flatMap((cohort, rowIdx) =>
         months.map((month, colIdx) => {
             const decay = Math.max(0, 100 - colIdx * 14 - rowIdx * 5 + Math.round(Math.random() * 8));
+
             return { x: month, y: cohort, value: decay };
         })
     );

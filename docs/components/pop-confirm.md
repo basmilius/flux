@@ -90,7 +90,7 @@ render=../code/components/pop-confirm/preview.vue
 :::
 
 ::: tip Which one do I use?
-Reach for a pop confirm when the action lives in the interface and the answer is obvious at a glance, and for [Confirm](./attention/confirm) when the decision deserves the user's full attention or has to be asked from code.
+Use a pop confirm when a control in the interface triggers the action and the question is short. Use [Confirm](./attention/confirm) when the decision needs the user's full attention or has to be asked from code.
 :::
 
 ::: tip

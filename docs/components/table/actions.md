@@ -8,7 +8,7 @@ slots:
 
 # Table actions
 
-The table actions component provides a place to display actions related to a specific table row, such as editing, viewing, or deleting an item. It keeps row-level controls organized and easy to find without cluttering the data.
+The table actions component holds the actions of a table row, such as viewing, editing, or deleting an item.
 
 ::: render
 render=../../code/components/table/actions/preview.vue
@@ -18,6 +18,6 @@ render=../../code/components/table/actions/preview.vue
 
 ## Examples
 
-::: example Basic || A basic table actions.
+::: example Basic || A row with two actions.
 example=../../code/components/table/actions/basic.vue
 :::

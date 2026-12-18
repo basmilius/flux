@@ -8,7 +8,7 @@ slots:
 
 # Action stack
 
-The action stack component is a horizontal container for action buttons with built-in keyboard navigation. It uses a focus zone to enable arrow key navigation between child elements, making it accessible for keyboard users.
+The action stack is a horizontal container for action buttons. It uses a focus zone, so the arrow keys move focus between its child elements.
 
 ::: render
 render=../../../code/components/layout/flex/action/preview.vue

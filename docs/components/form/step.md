@@ -28,7 +28,7 @@ render=../../code/components/form/step/preview.vue
 :::
 
 ::: info Accessibility
-Every step is exposed as a labelled group (`role="group"` + `aria-labelledby`) so assistive technology announces the title as the name of its content. The number badge is decorative (`aria-hidden`).
+Every step is exposed as a labeled group (`role="group"` + `aria-labelledby`) so assistive technology announces the title as the name of its content. The number badge is decorative (`aria-hidden`).
 :::
 
 ::: tip

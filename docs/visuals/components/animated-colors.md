@@ -45,6 +45,6 @@ render=../../code/visuals/animated-colors/preview.vue
 example=../../code/visuals/animated-colors/free.vue
 :::
 
-::: example Pane || The animated colors visual can be used to make pane's more alive.
+::: example Pane || Use the animated colors as the header of a pane.
 example=../../code/visuals/animated-colors/pane.vue
 :::

@@ -61,7 +61,7 @@ render=../../../code/components/form/radio/group/preview.vue
 :::
 
 ::: tip
-Reach for a radio group when every option should stay visible at a glance. When the list is long or space is tight, prefer a [Select](../select/) instead. When wrapped in a `required` [Form field](../field/), the group (`role="radiogroup"`) automatically receives `aria-required`, and setting `error` exposes `aria-invalid`.
+Reach for a radio group when every option should stay visible at a glance. When the list is long or space is tight, prefer a [Select](../select/) instead. Setting `error` exposes `aria-invalid` on the group (`role="radiogroup"`).
 :::
 
 <FrontmatterDocs/>

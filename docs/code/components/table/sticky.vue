@@ -6,9 +6,9 @@
             <template #header>
                 <FluxTableRow>
                     <FluxTableHeader
-                        is-shrinking
                         v-for="header in 3"
-                        :key="header">
+                        :key="header"
+                        is-shrinking>
                         Header {{ header }}
                     </FluxTableHeader>
                 </FluxTableRow>

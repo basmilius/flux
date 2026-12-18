@@ -59,7 +59,7 @@ slots:
 
 # Flyout
 
-A flyout provides a hidden interactable pane that can be toggled open or closed by an opener element. Flyouts can be positioned vertically or horizontally and support configurable dimensions for enhanced flexibility.
+A flyout is a hidden, interactive pane that an opener element opens and closes. It opens vertically or horizontally from its opener, and you can set its width.
 
 ::: render
 render=../code/components/flyout/preview.vue
@@ -73,7 +73,7 @@ The flyout pane is exposed as a `role="dialog"` and traps focus while open. Prov
 
 ## Examples
 
-::: example Menu || Flyouts are great for rendering hidden menus.
+::: example Menu || A flyout that opens a menu.
 example=../code/components/flyout/menu.vue
 :::
 

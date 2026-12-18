@@ -118,7 +118,7 @@ The toggle component above is implemented like this:
 example=../../code/components/filter/full.vue
 :::
 
-::: example Flyout || A filter that pops up when you press on a button.
+::: example Flyout || A filter in a flyout that a button opens.
 example=../../code/components/filter/flyout.vue
 :::
 

@@ -3,7 +3,7 @@ outline: deep
 
 emits:
     -   name: click
-        description: Triggered when the avatar is clicked.
+        description: Triggered when the badge is clicked.
         type: [ MouseEvent ]
 
     -   name: delete
@@ -11,11 +11,11 @@ emits:
         type: [ ]
 
     -   name: mouseenter
-        description: Triggered when the button is being hovered.
+        description: Triggered when the badge is being hovered.
         type: [ MouseEvent ]
 
     -   name: mouseleave
-        description: Triggered when the button is not being hovered anymore.
+        description: Triggered when the badge is not being hovered anymore.
         type: [ MouseEvent ]
 
 props:
@@ -72,22 +72,22 @@ props:
         optional: true
 
     -   name: href
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the badge's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: rel
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the badge's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: target
-        description: This prop is enabled if the button's type is set to link. It's the same as the <a> HTML element.
+        description: This prop is enabled if the badge's type is set to link. It's the same as the <a> HTML element.
         type: string
         optional: true
 
     -   name: to
-        description: This prop is enabled if the button's type is set to route. This integrates with Vue Router.
+        description: This prop is enabled if the badge's type is set to route. This integrates with Vue Router.
         type: FluxTo
         optional: true
 
@@ -111,7 +111,7 @@ Flux also has [Tags](./tag), which look similar to badges.
 
 ## Examples
 
-::: example Basic || A simple badge can deliver additional insights about an entity.
+::: example Basic || A badge with only a label.
 example=../code/components/badge/basic.vue
 :::
 
@@ -127,11 +127,11 @@ example=../code/components/badge/colored.vue
 example=../code/components/badge/dot.vue
 :::
 
-::: example Icon || Including icons in badges can improve their clarity, for instance, indicating an app's release status.
+::: example Icon || An icon can clarify the label, for instance for the release status of an app.
 example=../code/components/badge/icon.vue
 :::
 
-::: example Loading || A loading state badge can signify that a table row is processing, for instance, retrieving data.
+::: example Loading || The loading state can show that a table row is processing, for instance while it retrieves data.
 example=../code/components/badge/loading.vue
 :::
 
@@ -139,7 +139,7 @@ example=../code/components/badge/loading.vue
 example=../code/components/badge/size.vue
 :::
 
-::: example Statuses || Combining colors and icons makes states scannable at a glance, for instance, the payment status of an order.
+::: example Statuses || Combine colors and icons to tell states apart, for instance the payment status of an order.
 example=../code/components/badge/status.vue
 :::
 

@@ -1,8 +1,8 @@
 # createTranslate
 
-This function builds the composable a package translates its own strings with. It is handed the English dictionary that ships with the package and returns a `useTranslate` style composable, so every Flux package resolves its strings the same way without repeating the lookup.
+This function builds the composable a package translates its own strings with. It takes the English dictionary that ships with the package and returns a composable like `useTranslate`, so every Flux package resolves its strings the same way without repeating the lookup.
 
-A key is looked up in the app's [vue-i18n](../../guide/introduction/translations) messages first and falls back to the dictionary when the app did not translate it. That fallback is what keeps a component from ever rendering a raw key path, which is also why a package ships its English strings in source instead of a locale file.
+The composable looks a key up in the app's [vue-i18n](../../guide/introduction/translations) messages first and falls back to the dictionary when the app did not translate it. That fallback keeps a component from rendering a raw key path, which is why a package ships its English strings in source instead of a locale file.
 
 ## Usage
 
@@ -24,7 +24,7 @@ translate('flux.example.cancel');
 translate('flux.example.nSelected', {n: 3});
 ```
 
-The dictionary types the keys, so an editor autocompletes them while any other string is still accepted. That is what lets `@flux-ui/statistics` call `createTranslate()` without a dictionary and put the series, slice and axis names it is given through the same lookup: a name that is not a known key comes back unchanged.
+The dictionary types the keys, so an editor autocompletes them while any other string is still accepted. That lets `@flux-ui/statistics` call `createTranslate()` without a dictionary and put the series, slice and axis names it is given through the same lookup. A name that is not a known key comes back unchanged.
 
 ::: warning Composition API mode required
 The returned composable reads `useI18n({useScope: 'global'})`, so the app's i18n instance has to be created with `legacy: false`. Call it in a component's setup, the same as any other composable.

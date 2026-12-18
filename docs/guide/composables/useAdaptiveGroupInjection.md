@@ -12,7 +12,7 @@ const group = useAdaptiveGroupInjection();
 group?.register(uid, child);
 ```
 
-It returns `null` outside a `FluxAdaptiveGroup`, so a component that may be used on its own reaches for it optionally.
+It returns `null` outside a `FluxAdaptiveGroup`, so use optional chaining in a component that may be used on its own.
 
 ## Type declarations
 

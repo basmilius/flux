@@ -5,7 +5,7 @@
                 <FluxTableHeader
                     is-sortable
                     :sort="field === 'name' ? direction ?? undefined : undefined"
-                    @sort="dir => onSort('name', dir)">
+                    @sort="sortDirection => onSort('name', sortDirection)">
                     Name
                 </FluxTableHeader>
 
@@ -14,7 +14,7 @@
                     :sort="field === 'start' || field === 'filled' ? direction ?? undefined : undefined"
                     :sort-field="field ?? undefined"
                     :sort-options="periodOptions"
-                    @sort="(dir, option) => onSort(option ?? 'start', dir)">
+                    @sort="(sortDirection, option) => onSort(option ?? 'start', sortDirection)">
                     Period and progress
                 </FluxTableHeader>
             </template>

@@ -2699,8 +2699,7 @@ const article = FluxProse;</code></pre>
         {id: 10, service: 'cdn-purge', environment: 'production', status: 'Live', deployed: '11 Mar, 18:47', owner: 'Milan Rooij', duration: '0m 44s', cost: 12}
     ];
 
-    // Long enough that the sheet's body scrolls at both of its snap points, which is what
-    // makes the handoff between scrolling and dragging visible.
+    // Long enough for the body of the sheet to scroll at both of its snap points.
     const sheetActivity = Array.from({length: 24}, (_, index) => {
         const deployment = deployments[index % deployments.length];
 
@@ -2978,8 +2977,6 @@ const article = FluxProse;</code></pre>
         margin-inline: 30px;
     }
 
-    // Fixed column counts rather than `auto-fill`, so a card is the same width in
-    // every section of the page.
     .cardGrid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));

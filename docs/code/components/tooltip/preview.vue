@@ -15,7 +15,6 @@
                     icon-leading="copy"
                     label="Hover me"/>
             </FluxTooltip>
-
         </FluxButtonStack>
     </Preview>
 </template>

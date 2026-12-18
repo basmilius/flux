@@ -3,7 +3,7 @@ outline: deep
 
 props:
     -   name: columns
-        description: The amount of columns the grid has.
+        description: The number of columns the grid has.
         type: number
         optional: true
         default: 12

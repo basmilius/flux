@@ -26,7 +26,6 @@
         readonly parent?: string;
     }>();
 
-    // A family keeps the order of the sidebar, a category is sorted by title.
     const components = computed(() => parent
         ? collectFamily(parent)
         : collect(navigation, !category).toSorted((a, b) => a.text.localeCompare(b.text)));
@@ -41,7 +40,6 @@
         return collect(family.items, true, family, family);
     }
 
-    // Cards whose direct parent is the scope get their own title, deeper ones "Parent / Title".
     function collect(items: SidebarItem[], matched: boolean, parentItem?: SidebarItem, scope?: SidebarItem): Card[] {
         const cards: Card[] = [];
 
@@ -57,8 +55,8 @@
 
                 cards.push(...collect(item.items, isMatch, item, isScope ? item : scope));
             } else if (item.link && parentItem && (!category || matched)) {
-                const prefixed = !!parentItem && parentItem !== scope;
-                const text = prefixed ? `${parentItem!.text} / ${item.text}` : item.text ?? '';
+                const isPrefixed = parentItem !== scope;
+                const text = isPrefixed ? `${parentItem.text} / ${item.text}` : item.text ?? '';
 
                 cards.push({text, link: item.link});
             }

@@ -8,7 +8,7 @@ slots:
 
 # Toolbar group
 
-The toolbar group component organizes multiple action elements within a toolbar, grouping them together into a clear and cohesive section. It helps maintain visual structure and makes related controls easier to recognize and use.
+The toolbar group keeps related actions within a toolbar together.
 
 The group renders with `role="group"`. Provide an `aria-label` to give the grouped controls an accessible name.
 
@@ -17,14 +17,14 @@ render=../../code/components/toolbar/group/preview.vue
 :::
 
 ::: tip
-The toolbar group component basically serves as a horizontal [Flex](../layout/flex/).
+The toolbar group is a horizontal [Flex](../layout/flex/) with a gap of 3 pixels.
 :::
 
 <FrontmatterDocs/>
 
 ## Examples
 
-::: example Basic || A basic toolbar.
+::: example Basic || A basic toolbar group.
 example=../../code/components/toolbar/group/basic.vue
 :::
 

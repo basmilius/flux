@@ -1,6 +1,6 @@
 # flattenVNodeTree
 
-Flattens a VNode tree to remove non-dom elements.
+Flattens a VNode tree by replacing every fragment with its children. All other VNodes stay in the result.
 
 ## Usage
 

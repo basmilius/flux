@@ -24,7 +24,7 @@ props:
 
 # Remove
 
-The remove button is the small round badge that deletes the thing it sits on. [Gallery item](./gallery/item) uses it to remove an image; reach for it whenever a thumbnail, tile or card needs the same affordance.
+The remove button is the small round badge that deletes the thing it sits on. [Gallery item](./gallery/item) uses it to remove an image. Use it when a thumbnail, tile or card needs the same control.
 
 ::: render
 render=../code/components/remove/preview.vue
@@ -50,7 +50,7 @@ example=../code/components/remove/basic.vue
 example=../code/components/remove/hidden.vue
 :::
 
-::: example Custom icon || Any icon fits, for when `xmark` reads as the wrong action.
+::: example Custom icon || Set `icon` when `xmark` suggests the wrong action.
 example=../code/components/remove/icon.vue
 :::
 

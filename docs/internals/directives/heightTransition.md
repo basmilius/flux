@@ -1,3 +1,3 @@
 # `v-height-transition`
 
-This directive is used to add height transitions to an element.
+This directive sets the height of an element in pixels whenever its content changes, so a CSS transition on `height` can animate it.

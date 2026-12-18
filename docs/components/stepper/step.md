@@ -8,7 +8,7 @@ slots:
 
 # Stepper step
 
-The stepper step represents an individual step within the stepper. It contains the content, actions, and guidance needed for that part of the process. Each FluxStepperStep helps users focus on one task at a time, making multi-step workflows feel clear and manageable.
+The stepper step holds the content of a single step within the [Stepper](./index).
 
 <FrontmatterDocs/>
 

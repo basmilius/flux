@@ -76,9 +76,9 @@ render=../../code/flow/components/card/preview.vue
 
 `FluxFlowTriggerCard`, `FluxFlowConditionCard` and `FluxFlowActionCard` are thin wrappers around `FluxFlowCard` that preset the three common automation node types. Each default is overridable with the `label`, `icon` and `color` props. The default type follows the app's language through the `flux.flow.*` [translations](../introduction/translations).
 
-- **`FluxFlowTriggerCard`** — type "Trigger", icon `bolt`, color `info`.
-- **`FluxFlowConditionCard`** — type "Condition", icon `code-branch`, color `warning`.
-- **`FluxFlowActionCard`** — type "Action", icon `play`, color `primary`.
+- `FluxFlowTriggerCard` has the type "Trigger", the icon `bolt` and the color `info`.
+- `FluxFlowConditionCard` has the type "Condition", the icon `code-branch` and the color `warning`.
+- `FluxFlowActionCard` has the type "Action", the icon `play` and the color `primary`.
 
 ::: example Variants || The three node variants. Override `label`, `icon` and `color` to fit your own node types.
 example=../../code/flow/components/card/variants.vue

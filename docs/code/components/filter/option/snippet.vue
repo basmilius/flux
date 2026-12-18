@@ -6,12 +6,12 @@
                 label="Option"
                 name="option"
                 :options="[
-                        {label: 'Option A', value: 'a'},
-                        {label: 'Option B', value: 'b'},
-                        {label: 'Option C', value: 'c'},
-                        {label: 'Option D', value: 'd'},
-                        {label: 'Option E', value: 'e'}
-                    ]"/>
+                    {label: 'Option A', value: 'a'},
+                    {label: 'Option B', value: 'b'},
+                    {label: 'Option C', value: 'c'},
+                    {label: 'Option D', value: 'd'},
+                    {label: 'Option E', value: 'e'}
+                ]"/>
         </FluxFilter>
     </FluxPane>
 </template>

@@ -102,15 +102,15 @@ example=../code/components/action/basic.vue
 example=../code/components/action/active.vue
 :::
 
-::: example Destructive || A destructive action can be used for destructive actions such as deleting something.
+::: example Destructive || Use a destructive action for something that removes data, such as deleting a row.
 example=../code/components/action/destructive.vue
 :::
 
-::: example Loading || A loading state action can signify that something is loading, for instance, retrieving data after pressing on the action.
+::: example Loading || Use the loading state while the action runs, for instance while it retrieves data.
 example=../code/components/action/loading.vue
 :::
 
-::: example Group || Having several actions can be grouped together.
+::: example Group || Group several actions in an action stack.
 example=../code/components/action/grouped.vue
 :::
 

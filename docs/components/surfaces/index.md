@@ -4,6 +4,6 @@ outline: deep
 
 # Overlays & surfaces
 
-The overlay and surface components layer content above the page, from panes and flyouts to overlays, slide-overs and windows.
+The overlay and surface components hold content on or above the page, such as panes, flyouts, overlays, slide-overs and windows.
 
 <ComponentGridIndex category="Overlays & surfaces"/>

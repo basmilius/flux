@@ -44,7 +44,7 @@ render=../code/components/back-to-top/preview.vue
 :::
 
 ::: tip
-The button scrolls smoothly, unless the reader asked for reduced motion. It also resets focus afterwards, so the next tab press starts at the beginning of the content again. Give a scroll container a `tabindex="-1"` to get that for the container as well.
+The button scrolls smoothly, unless the reader asked for reduced motion. It also moves focus to the page or the scroll container, so the next tab press starts at the beginning of the content again.
 :::
 
 ::: warning
@@ -55,11 +55,11 @@ The button is positioned against the viewport. Give an ancestor of the button a 
 
 ## Examples
 
-::: example Basic || Without a target the button watches the page itself, which is all a long article needs.
+::: example Basic || Without a target the button watches the page itself.
 example=../code/components/back-to-top/basic.vue
 :::
 
-::: example Offset || Raise the offset when the button should only show up after a serious amount of scrolling.
+::: example Offset || Raise the offset to show the button after a longer scroll distance.
 example=../code/components/back-to-top/offset.vue
 :::
 

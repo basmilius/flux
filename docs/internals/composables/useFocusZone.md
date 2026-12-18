@@ -1,6 +1,6 @@
 # useFocusZone
 
-This composable function is used to create a focus zone within an element.
+This composable creates a focus zone within an element. The arrow keys move focus between its focusable elements, and the zone as a whole is a single tab stop.
 
 ## Usage
 
@@ -16,7 +16,7 @@ useFocusZone(element, {
 });
 ```
 
-Pass a selector as `ignore` to leave a subtree out of the zone, so an interactive component inside it keeps its own keyboard behavior. `FluxMenu` uses it with `[data-flux-menu-pane]`, which is what lets a color picker, a slider or a search field inside a menu pane handle its own arrow keys.
+Pass a selector as `ignore` to leave a subtree out of the zone, so an interactive component inside it keeps its own keyboard behavior. `FluxMenu` uses it with `[data-flux-menu-pane]`, which lets a color picker, a slider or a search field inside a menu pane handle its own arrow keys.
 
 ## Type declarations
 

@@ -45,7 +45,7 @@ props:
         default: 1
 
     -   name: formatter
-        description: A formatter that is used to format the slider values into something more human readable.
+        description: A function that formats the slider values for display.
         type: "(value: number) => string"
         optional: true
         default: formatNumber

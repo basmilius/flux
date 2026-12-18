@@ -173,7 +173,6 @@
         readonly value: string;
     };
 
-    // Gamma encoded sRGB, plus alpha.
     type Rgba = readonly [number, number, number, number];
 
     const STOPS = [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
@@ -226,8 +225,7 @@
             ]
         },
 
-        // Tailwind's scales start at 50, so stop 25 is invented. On the neutral it is what
-        // `--surface` resolves to, so it takes pure white rather than Tailwind's own 50.
+        // Tailwind's scales start at 50. Stop 25 is what `--surface` resolves to, so it takes pure white.
         {
             id: 'slate',
             label: 'Slate',
@@ -275,8 +273,7 @@
         }
     ];
 
-    // Stop 25 is invented here too. Nothing in the token layer reads it on a colored
-    // scale, so these take the value Flux gives its own primary-25.
+    // Tailwind has no stop 25, so its scales take the value of Flux's own primary-25.
     const PRIMARY_SCALES: readonly PaletteScale[] = [
         {
             id: 'flux',
@@ -522,15 +519,12 @@
 
     const active = computed(() => ROWS.map(row => activeScale(row).label).join(' / '));
 
-    // Post flush, so the ramp is repainted with the new stops before the readout
-    // measures the tokens built on top of them.
     watch(selected, () => {
         apply();
         read();
     }, {flush: 'post'});
 
-    // Post flush again: the probes only exist while the panel is open, so they have
-    // to be in the document before they are measured.
+    // Post flush, because the measured elements only exist while the panel is open.
     watch(isOpen, isOpen => {
         if (isOpen) {
             read();
@@ -540,7 +534,6 @@
     onMounted(() => {
         apply();
 
-        // The docs site flips theme with a `dark` attribute on the root element.
         observer = new MutationObserver(read);
         observer.observe(document.documentElement, {attributeFilter: ['class', 'dark']});
     });
@@ -549,7 +542,6 @@
         observer?.disconnect();
         observer = null;
 
-        // The override sits on the root element and would outlive this page.
         reset();
     });
 
@@ -563,8 +555,7 @@
         }
     }
 
-    // The override has to sit on the root element itself: the semantic tokens substitute
-    // their `var(--palette-*)` on `:root`, so a scale set on a wrapper arrives too late.
+    // The semantic tokens substitute their `var(--palette-*)` on `:root`, so a scale set on a wrapper arrives too late.
     function applyScale(scale: string, values: readonly string[] | null): void {
         STOPS.forEach((stop, index) => {
             const property = `--palette-${scale}-${stop}`;
@@ -598,10 +589,7 @@
         return 0.2126 * decode(red) + 0.7152 * decode(green) + 0.0722 * decode(blue);
     }
 
-    /**
-     * Composites on the gamma encoded channels, because that is where a browser does it:
-     * `rgb(0 0 0 / .5)` over white renders #808080, not the #bcbcbc of a linear blend.
-     */
+    // Composites on the gamma encoded channels, as a browser does: `rgb(0 0 0 / .5)` over white renders #808080.
     function over(foreground: Rgba, background: Rgba): Rgba {
         const alpha = foreground[3];
 
@@ -613,12 +601,8 @@
         ];
     }
 
-    /**
-     * A computed color comes back in the space it was written in, and these are `oklch()`,
-     * so painting it into a pixel and reading the bytes is what gets a number out of it.
-     * That also carries the per-channel clipping a browser applies outside sRGB, which is
-     * what the contrast gate does too.
-     */
+    // A computed color comes back in the space it was written in, here `oklch()`. A painted pixel gives sRGB
+    // bytes, clipped per channel like the contrast gate does.
     function paintedColor(value: string): Rgba {
         context ??= document.createElement('canvas').getContext('2d', {willReadFrequently: true})!;
 

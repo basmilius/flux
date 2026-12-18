@@ -30,15 +30,15 @@ props:
 
 slots:
     -   name: default
-        description: The visual content of the item. Render any content (icons, labels, badges, copy) you like.
+        description: The content of the item, such as icons, labels and badges.
 ---
 
 # Calendar item
 
 This component is used within the [Calendar](../calendar) component to render a single calendar entry. The
-`default` slot is yours to fill. Render any content (icons, labels, badges, copy) you like. When the parent
-calendar has `is-draggable` enabled, items with an `id` can be dragged between day-cells (in month view) or between
-day-cells and time-slots (in time-grid views).
+`default` slot takes any content, such as icons, labels and badges. When the parent calendar has `is-draggable`
+enabled, items can be dragged between day-cells (in month view) or between day-cells and time-slots (in
+time-grid views).
 
 To add a tooltip, wrap your slot content in a [Tooltip](../tooltip) component.
 

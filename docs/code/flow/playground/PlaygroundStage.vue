@@ -31,8 +31,6 @@
         readonly tall?: boolean;
     }>();
 
-    // On by default (the real behavior); toggle off to see the lines drawn over
-    // the cards. Each stage drives only the flow in its own slot.
     const under = ref(true);
 
     provide(FluxFlowEdgeLayerInjectionKey, computed(() => under.value ? 'under' : 'over'));

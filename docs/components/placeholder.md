@@ -40,7 +40,7 @@ slots:
 
 # Placeholder
 
-A placeholder is used for situations where the user should provide content, but it hasn't already. This component will display the steps the user has to take.
+A placeholder fills a spot where there is no content yet. It shows an icon, a title and a message that tells the user what is missing or what to do next.
 
 ::: render
 render=../code/components/placeholder/preview.vue

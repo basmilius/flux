@@ -14,7 +14,7 @@ slots:
 
 # Expandable group
 
-This component groups multiple [Expandables](../expandable) together, allowing for collective control of their open and close states. It provides mechanisms to register, unregister, and close all expandable items within the group. The first item in an uncontrolled group opens by default.
+This component groups multiple [Expandables](../expandable) and keeps at most one of them open. Opening an expandable closes the others. The first item in an uncontrolled group opens by default.
 
 ::: render
 render=../../code/components/expandable/group/preview.vue
@@ -24,10 +24,10 @@ render=../../code/components/expandable/group/preview.vue
 
 ## Examples
 
-::: example Default || An expandable group makes sure that only one expandable is open at ant moment. It closes other expandables when one is opened.
+::: example Default || Opening one expandable closes the others.
 example=../../code/components/expandable/group/default.vue
 :::
 
-::: example Pane || Grouped expandables are especially nice within a Pane.
+::: example Pane || Grouped expandables within a pane.
 example=../../code/components/expandable/group/pane.vue
 :::

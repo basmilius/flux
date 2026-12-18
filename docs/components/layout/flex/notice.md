@@ -8,7 +8,7 @@ slots:
 
 # Notice stack
 
-The notice stack organizes notices in a vertical flow. This helps group related alerts or system messages while maintaining structure and readability.
+The notice stack arranges notices vertically. Use it to group related alerts or system messages.
 
 ::: render
 render=../../../code/components/layout/flex/notice/preview.vue

@@ -47,7 +47,7 @@ render=../../code/components/form/toggle/preview.vue
 :::
 
 ::: info Accessibility
-The toggle is exposed as a native `role="switch"` checkbox. State and validation attributes (`aria-checked`, `aria-disabled`, `aria-readonly`, `aria-invalid`) sit on that control, and when wrapped in a required [Form field](./field/) it also receives `aria-required`.
+The toggle is exposed as a native `role="switch"` checkbox. State and validation attributes (`aria-checked`, `aria-disabled`, `aria-readonly`, `aria-invalid`) sit on that control.
 :::
 
 <FrontmatterDocs/>

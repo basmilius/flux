@@ -8,9 +8,9 @@ slots:
 
 # Legend scope
 
-The legend scope is a renderless wrapper that provides a shared chart legend context to its children. It lets you pair any chart or statistics component with a `FluxStatisticsLegend` outside of a `FluxStatisticsChartPane`, while still benefiting from bidirectional hover synchronization between the data visualization and its legend.
+The legend scope is a renderless wrapper that provides a shared chart legend context to its children. It lets you pair a chart or a [Percentage bar](./percentage-bar) with a `FluxStatisticsLegend` outside of a `FluxStatisticsChartPane`, and keeps the hover synchronization between the two in both directions.
 
-`FluxStatisticsChartPane` uses this wrapper internally, so any direct usage of the scope mirrors the same behavior.
+`FluxStatisticsChartPane` uses this wrapper internally, so using the scope directly gives the same behavior.
 
 ::: render
 render=../../code/statistics/components/legend-scope/preview.vue

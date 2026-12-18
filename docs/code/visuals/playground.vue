@@ -415,8 +415,6 @@
         }
     }
 
-    // The pulse-outside beam paints its halo outside the element, so this row
-    // needs more room between the cells than the rest of the page.
     .beams {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -455,8 +453,6 @@
         }
     }
 
-    // Isolated so the blend mode of the noise tile bites into the tile surface
-    // rather than into whatever the page paints behind it.
     .tile {
         position: relative;
         display: flex;

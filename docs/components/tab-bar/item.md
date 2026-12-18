@@ -61,7 +61,7 @@ props:
         optional: true
 
     -   name: to
-        description: This prop is enabled if the button's type is set to route. This integrates with Vue Router.
+        description: This prop is enabled if the tab type is set to route. This integrates with Vue Router.
         type: FluxTo
         optional: true
 
@@ -75,7 +75,7 @@ slots:
 
 # Tab bar item
 
-The tab bar item represents an individual tab within the tab bar. Each item corresponds to a specific content view or section. When selected, it updates the displayed content accordingly, helping users understand where they are and switch between sections effortlessly.
+The tab bar item is a single tab within the tab bar. It emits `click` when it is selected; your application sets `is-active` and shows the matching content.
 
 ::: render
 render=../../code/components/tab-bar/item/preview.vue

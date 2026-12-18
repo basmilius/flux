@@ -7,8 +7,8 @@
             :page="page"
             :per-page="perPage"
             :total="dataSet.length"
-            @limit="limit => perPage = limit"
-            @navigate="p => page = p">
+            @limit="perPage = $event"
+            @navigate="page = $event">
             <template #header>
                 <FluxTableHeader>Name</FluxTableHeader>
             </template>
@@ -36,5 +36,5 @@
             name: `Item ${index + 1}`
         })));
 
-    const visibleItems = computed(() => unref(dataSet).slice((unref(page) - 1) * unref(perPage), unref(page) * unref(perPage)) ?? []);
+    const visibleItems = computed(() => unref(dataSet).slice((unref(page) - 1) * unref(perPage), unref(page) * unref(perPage)));
 </script>

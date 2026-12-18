@@ -27,7 +27,7 @@ render=../code/components/spinner/preview.vue
 :::
 
 ::: tip Accessibility
-Without a `label` the spinner is purely decorative and hidden from assistive technology (`aria-hidden`). Provide a `label` to expose it as a live status (`role="status"`) so screen readers announce what is loading.
+Without a `label` the spinner is decorative and hidden from assistive technology (`aria-hidden`). Provide a `label` to expose it as a live status (`role="status"`) so screen readers announce what is loading.
 :::
 
 <FrontmatterDocs/>

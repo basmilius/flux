@@ -1,6 +1,6 @@
 # Installation
 
-To start using Flux Visuals in your Vue application, you'll need to add it to your project. This section provides step-by-step instructions on how to install Flux Visuals, ensuring you can quickly integrate its components into your development workflow.
+There are two ways to add Flux Visuals to your Vue project: a plain installation, or an installation through the Vite preset that gives you access to the source code.
 
 ::: tip
 Flux Visuals relies on the Flux [design tokens](../../guide/introduction/design-tokens) for its colors and radii: semantic tokens such as `--surface` and `--foreground`, intent tokens such as `--primary-solid`, and `--radius`. Always install and load `@flux-ui/components` alongside it, otherwise the effects render without a theme.
@@ -9,7 +9,7 @@ Flux Visuals relies on the Flux [design tokens](../../guide/introduction/design-
 ## Plain installation
 
 ::: tip
-This is the most recommended way to use Flux Visuals. Use this form of installation if you don't need to customize the style of Flux Visuals or if you simply need to use the components without the source code.
+This is the recommended way to use Flux Visuals. Use it if you don't need to customize the style of Flux Visuals and don't need its source code.
 :::
 
 ### Step 1
@@ -38,7 +38,7 @@ npm install @flux-ui/visuals @flux-ui/components
 
 ### Step 2
 
-Once the installation is complete, you need to add the following line to your `main.ts` file:
+Once the installation is complete, add the following lines to your `main.ts` file:
 
 ```ts [main.ts]
 import '@flux-ui/visuals/style.css'

@@ -1,6 +1,6 @@
 # getFocusableElement
 
-Navigates to a next or previous focusable element within the container.
+Returns the next or previous focusable element within the container. It does not move focus.
 
 ## Usage
 
@@ -11,7 +11,7 @@ const container = document.querySelector('#container');
 const focusableElement = getFocusableElement(container, 1);
 ```
 
-Pass a selector as `ignore` to leave a subtree out of the navigation; every element within it is skipped.
+Pass a selector as `ignore` to leave a subtree out of the navigation.
 
 ## Type declarations
 

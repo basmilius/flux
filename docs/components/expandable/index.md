@@ -72,18 +72,18 @@ requiredIcons:
 
 # Expandable
 
-This component provides a toggleable container for additional content. It consists of a header with a label and a body that holds the expandable content. When the header button is clicked, the body opens or closes to reveal or hide the content.
+This component shows a header with a label, and a body with additional content. Clicking the header opens or closes the body.
 
 ::: render
 render=../../code/components/expandable/preview.vue
 :::
 
 ::: tip
-Multiple expandables can be grouped together using [Expandable Groups](./group).
+Use an [Expandable group](./group) to group multiple expandables.
 :::
 
 ::: tip
-Need the expandable to look like a pane instead of a row within one? Use an [Expandable Pane](./pane).
+Need the expandable to look like a pane instead of a row within one? Use an [Expandable pane](./pane).
 :::
 
 ::: tip
@@ -94,15 +94,15 @@ The default header renders an accessible disclosure button with `aria-controls` 
 
 ## Examples
 
-::: example Basic || The most basic form of an expandable.
+::: example Basic || A basic expandable.
 example=../../code/components/expandable/basic.vue
 :::
 
-::: example Pane || Expandables work great with panes.
+::: example Pane || An expandable within a pane.
 example=../../code/components/expandable/pane.vue
 :::
 
-::: example Custom || The header of an expandable can be overwritten with a slot called header. That slot is provided with an isExpanded boolean and three functions to control the expandable.
+::: example Custom || Use the `header` slot to replace the header. The slot receives an `isExpanded` boolean and the `open`, `close` and `toggle` functions.
 example=../../code/components/expandable/custom.vue
 :::
 

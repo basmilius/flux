@@ -9,7 +9,7 @@ props:
 
 # Spacing
 
-The spacing component adds a div within its parent flex container with a predefined size. It works in both column and row flex containers. The sizes are predefined. Spacings are invisible elements and are made visible for demo purposes.
+The spacing component adds a div with a predefined size to its parent flex container. It works in both column and row flex containers. Spacings are invisible. The examples on this page make them visible.
 
 ::: render
 render=../../code/components/layout/spacing/preview.vue

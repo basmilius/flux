@@ -960,8 +960,6 @@
         template: 'none' as string | number | null
     });
 
-    // A badge only takes one of the six intents, so a color that comes from the data
-    // has to be mixed into the intent contract a `colored` badge styles against.
     function customBadgeColor(color: string): Record<string, string> {
         return {
             '--intent-soft': `color-mix(in oklab, ${color} 18%, var(--surface))`,

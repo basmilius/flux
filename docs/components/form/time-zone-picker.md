@@ -60,7 +60,7 @@ requiredIcons:
 
 # Time zone picker
 
-The time zone picker lets users choose a time zone from a comprehensive list, so date and time information stays accurate for their location.
+The time zone picker lets users choose a time zone from a searchable list.
 
 ::: render
 render=../../code/components/form/time-zone-picker/preview.vue

@@ -1,6 +1,6 @@
 # useFocusTrap
 
-This composable function is used to trap focus within a container.
+This composable traps focus within a container.
 
 ## Usage
 
@@ -36,4 +36,9 @@ Only the trap that opened last is active. A trap opens when its container appear
 
 ## Used by
 
-- [Flyout](../../components/flyout)
+- [Command palette](../../components/command-palette)
+- [Context menu](../../components/context-menu)
+- [Overlay](../../components/overlay)
+- [Sheet](../../components/sheet)
+- [Slide-over](../../components/slide-over)
+- [Tour](../../components/tour)

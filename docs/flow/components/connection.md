@@ -187,14 +187,14 @@ example=../../code/flow/components/connection/marker-shapes.vue
 
 A connector routes itself, which is what you want until it runs straight over the card between its two ends. Give it `waypoints` and it runs through the points you name instead. They are plain flow coordinates, the same space as the `x` / `y` of a node, so a route is written where you can read it off the canvas.
 
-Every shape honours them: `straight` becomes a polyline, `smoothstep` rounds each corner the way it rounds its own, `step` turns those same corners sharply, and `bezier` becomes a single smooth curve through the points. The label rides the middle of the whole route, and both endpoints still leave and reach their node along the side they use.
+Every shape honors them: `straight` becomes a polyline, `smoothstep` rounds each corner the way it rounds its own, `step` turns those same corners sharply, and `bezier` becomes a single smooth curve through the points. The label rides the middle of the whole route, and both endpoints still leave and reach their node along the side they use.
 
 ::: example Three shapes, one detour || The same two waypoints in all three shapes. The endpoints are unaffected: waypoints only shape the run between them, and the label rides the middle of that run.
 example=../../code/flow/components/connection/waypoints.vue
 :::
 
 ::: tip
-The canvas sizes itself to the nodes it holds, not to the connectors. Keep waypoints inside that area, or give the [Flow](./flow) enough `padding` to cover the detour.
+The canvas counts waypoints when it sizes itself, so a detour past the nodes still fits. It does not count the label or a curve that swings past its waypoints; give the [Flow](./flow) enough `padding` to cover those.
 :::
 
 ## Used components

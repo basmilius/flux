@@ -114,7 +114,7 @@ slots:
 
 # Primary button
 
-The primary button represents the main action on a page or within a component. It should be used sparingly to draw attention to the most important task a user can perform.
+The primary button represents the main action on a page or within a component. It draws attention to the most important task a user can perform.
 
 ::: render
 render=../../code/components/button/primary/preview.vue

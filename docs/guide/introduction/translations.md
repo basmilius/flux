@@ -9,14 +9,13 @@ import { english } from '../../../packages/components/src/data/i18n';
 # Translations
 
 Flux reads the strings it renders through [vue-i18n](https://vue-i18n.intlify.dev/){target="_blank"},
-a peer dependency of every package that says anything at all. Each string sits behind
-a key under the `flux` root: translate that key in your own messages and the components
-follow, leave it out and the English below is used.
+a peer dependency of every package that renders text. Each string has a key under the
+`flux` root. Translate that key in your own messages and the components use your
+translation. Leave it out and they use the English text below.
 
 ## Getting set up
 
-Flux reaches for the global scope of your i18n instance, so create it in Composition
-API mode.
+Flux uses the global scope of your i18n instance, so create it in Composition API mode.
 
 ```ts
 import { createApp } from 'vue';
@@ -40,9 +39,8 @@ createApp(App)
 The sibling packages carry their own keys under the same `flux` root:
 [AI](../../ai/introduction/translations), [Application](../../application/introduction/translations)
 and [Flow](../../flow/introduction/translations). `@flux-ui/statistics` renders no
-text of its own, but it does put the series, slice and axis names you hand it through
-the same translations, which lets you pass keys where you would otherwise pass
-finished text.
+text of its own, but it does put the series, slice and axis names you pass through the
+same translations, so you can pass a key instead of finished text.
 :::
 
 ## Strings
@@ -67,10 +65,10 @@ set that ships with the version this page documents.
 
 ## Pre-translated strings
 
-Here are the official translations for the strings used by Flux. If you have
-additional translations, feel free to contribute by creating a pull request on
-GitHub. :) They live in `docs/.vitepress/data/translations/components.ts`; the
-blocks below are generated from it by `bun scripts/generate-translations.ts`.
+These are the official translations of the strings in Flux. To add a language, open a
+pull request on GitHub. The translations live in
+`docs/.vitepress/data/translations/components.ts`, and
+`bun scripts/generate-translations.ts` generates the blocks below from that file.
 
 <!-- translations:start -->
 

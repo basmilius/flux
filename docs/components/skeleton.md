@@ -27,7 +27,7 @@ props:
 
 # Skeleton
 
-A skeleton is an animated placeholder that stands in for content while it is loading. It conveys the rough shape of the upcoming content and reduces the perceived loading time. Compose multiple skeletons to mirror the layout that will replace them. The shimmer animation is automatically replaced by a subtle pulse when the user prefers reduced motion.
+A skeleton is an animated placeholder that stands in for content while it is loading and shows its rough shape. Compose multiple skeletons to mirror the layout that will replace them. A pulse replaces the shimmer animation when the user prefers reduced motion.
 
 ::: render
 render=../code/components/skeleton/preview.vue

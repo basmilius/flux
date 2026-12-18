@@ -46,10 +46,10 @@ from the component and is filled in for you.
 
 ## Pre-translated strings
 
-Here are the official translations for the strings used by Flux AI. If you have
-additional translations, feel free to contribute by creating a pull request on
-GitHub. :) They live in `docs/.vitepress/data/translations/ai.ts`; the blocks below
-are generated from it by `bun scripts/generate-translations.ts`.
+Here are the official translations for the strings used by Flux AI. You can
+contribute additional translations through a pull request on GitHub. They live in
+`docs/.vitepress/data/translations/ai.ts`; the blocks below are generated from it
+by `bun scripts/generate-translations.ts`.
 
 <!-- translations:start -->
 

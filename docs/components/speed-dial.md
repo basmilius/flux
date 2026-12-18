@@ -86,11 +86,11 @@ The trigger is a real button with `aria-expanded` and `aria-haspopup`, and the a
 :::
 
 ::: tip
-Keep it to a handful of actions: the fan is quick to read up to five or six, and a longer list belongs in a [menu](./menu/). The trigger swaps its icon while the dial is open, from `plus` to `xmark` by default.
+Keep the dial to five or six actions at most. A longer list belongs in a [menu](./menu/). The trigger swaps its icon while the dial is open, from `plus` to `xmark` by default.
 :::
 
 ::: warning
-The dial is positioned against the viewport. Give an ancestor of the dial a `transform`, `filter` or `contain: paint` when it should sit in the corner of a container instead. Its offsets can be overruled by passing a class of your own, which is what a dial fanning `down` needs, since that one belongs at the top of its container.
+The dial is positioned against the viewport. Give an ancestor of the dial a `transform`, `filter` or `contain: paint` when it should sit in the corner of a container instead. Pass a class of your own to override its offsets. A dial that fans `down` needs that, because it belongs at the top of its container.
 :::
 
 <FrontmatterDocs/>

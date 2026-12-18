@@ -7,7 +7,6 @@
     <FluxOverlay size="small">
         <FluxPane v-if="isOpen">
             <FluxForm>
-
                 <FluxPaneBody>
                     <h2>You've been signed out.</h2>
                 </FluxPaneBody>
@@ -35,6 +34,7 @@
                         <FluxPrimaryButton
                             icon-trailing="user-key"
                             label="Sign in"/>
+
                         <FluxSecondaryButton
                             label="Cancel"
                             @click="isOpen = false"/>

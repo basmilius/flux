@@ -3,12 +3,12 @@ outline: deep
 
 slots:
     -   name: default
-        description: The content of the grouped pane.
+        description: The content of the pane group.
 ---
 
 # Pane group
 
-The pane group is used to visually connect multiple panes in a vertical stack. Instead of adding spacing, it applies a subtle 1px border between each pane to create clear separation while maintaining a seamless, continuous layout.
+The pane group divides a pane into stacked sections, each with its own header and body. A 1px border separates adjacent groups, without extra spacing between them.
 
 ::: render
 render=../../code/components/pane/group/preview.vue
@@ -18,6 +18,6 @@ render=../../code/components/pane/group/preview.vue
 
 ## Examples 
 
-::: example Basic || A basic grouped pane.
+::: example Basic || A pane with three groups.
 example=../../code/components/pane/group/basic.vue
 :::

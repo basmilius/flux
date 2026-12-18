@@ -16,7 +16,6 @@
     import { FluxFormSelect, FluxPane, FluxPaneBody } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    // A color can be a FluxColor name or any CSS color.
     const options = [
         { label: 'Bug', value: 'bug', color: 'danger' },
         { label: 'Feature', value: 'feature', color: 'primary' },

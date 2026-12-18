@@ -602,7 +602,6 @@
         width: 261px;
     }
 
-    // The panel is a fixed column of its own, so its body is the part that scrolls.
     .sideBody {
         overflow-y: auto;
     }

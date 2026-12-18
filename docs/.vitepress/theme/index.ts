@@ -50,9 +50,7 @@ configureIcons({icons});
 const theme: Theme = {
     Layout,
     enhanceApp: ({app}) => {
-        // No messages: the packages fall back to the English they ship with, which is
-        // what a reader of these docs is meant to see. Every string on the page then
-        // comes from the same place the translations pages list.
+        // Without messages the packages fall back to the English the translations pages list.
         app.use(createI18n({
             fallbackLocale: 'en',
             legacy: false,

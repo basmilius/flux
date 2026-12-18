@@ -63,6 +63,7 @@
     import { ref } from 'vue';
 
     type RequestKind = 'request' | 'incident' | 'visit';
+
     type WorkRequest = {
         readonly id: number;
         readonly reference: string;

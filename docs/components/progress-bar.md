@@ -38,14 +38,14 @@ props:
 
 # Progress bar
 
-The progress bar is a visual indicator of a task's status and completion, useful for operations that take a noticeable amount of time.
+The progress bar shows the status and completion of a task. Use it for operations that take a noticeable amount of time.
 
 ::: render
 render=../code/components/progress-bar/preview.vue
 :::
 
 ::: tip Accessibility
-The reported `aria-valuenow` is always clamped to the `min`/`max` range, so out-of-bounds values never confuse assistive technology. When `is-indeterminate` is set, `aria-valuenow` is omitted entirely so screen readers announce an in-progress state of unknown duration.
+The reported `aria-valuenow` is always clamped to the `min`/`max` range. When `is-indeterminate` is set, `aria-valuenow` is omitted so screen readers announce an in-progress state of unknown duration.
 :::
 
 <FrontmatterDocs/>

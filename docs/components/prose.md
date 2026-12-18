@@ -24,11 +24,11 @@ slots:
 
 # Prose
 
-The Prose component turns plain HTML into rich, readable prose. Everything you drop inside it, headings, paragraphs, lists, blockquotes, code, tables and images, is styled with a consistent type scale and vertical rhythm, so you can write an article without reaching for custom CSS.
+The Prose component styles plain HTML as document content. Headings, paragraphs, lists, blockquotes, code, tables and images inside it share one type scale and vertical rhythm, so an article needs no custom CSS.
 
 By default Prose renders a `div`. Set `tag` to render a different wrapper such as an `article`, or use `as-child` to merge the styling onto the single child element without any wrapper at all.
 
-For long-form reading, add the `is-contained` prop to cap the content at a comfortable measure and center it. The width is driven by the `--flux-prose-container` custom property (default `90ch`), so you can set it to `72ch`, `78ch`, `84ch` or any value you like.
+For long-form reading, add the `is-contained` prop to cap the width of the content and center it. The `--flux-prose-container` custom property sets that width and defaults to `90ch`.
 
 In container mode the content is laid out on a break-out grid, so individual elements can reach past the measure. Mark an element with `data-prose-wide` to break out to a wider track, or `data-prose-full` for a full-bleed element that spans the whole container. The gutter and the extra width of the wide track are set through the `--flux-prose-gutter` (default `24px`) and `--flux-prose-wide` (default `12ch`) custom properties.
 
@@ -41,7 +41,7 @@ render=../code/components/prose/preview.vue
 :::
 
 ::: tip
-Outside of Prose, Flux keeps only light element defaults (heading sizes, link and monospace styling). The rich prose styling (vertical rhythm, decorated blockquotes, list markers and table borders) applies only within `FluxProse`.
+Outside of Prose, Flux keeps only light element defaults (heading sizes, link and monospace styling). The prose styling (vertical rhythm, decorated blockquotes, list markers and table borders) applies only within `FluxProse`.
 :::
 
 <FrontmatterDocs/>
@@ -52,7 +52,7 @@ Outside of Prose, Flux keeps only light element defaults (heading sizes, link an
 example=../code/components/prose/headings.vue
 :::
 
-::: example Paragraphs || Body copy flows with a comfortable line height and automatic spacing between blocks.
+::: example Paragraphs || Body copy gets its own line height and automatic spacing between blocks.
 example=../code/components/prose/paragraph.vue
 :::
 

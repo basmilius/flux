@@ -39,7 +39,7 @@ props:
 
 # Scatter chart
 
-The scatter chart plots discrete data points on a two-dimensional grid. It is the preferred chart type for visualizing correlations between two numeric variables.
+The scatter chart plots discrete data points on a two-dimensional grid. Use it to show the correlation between two numeric variables.
 
 ::: render
 render=../../../code/statistics/components/charts/scatter/preview.vue

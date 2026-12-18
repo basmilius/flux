@@ -3,12 +3,12 @@ outline: deep
 
 emits:
     -   name: activate
-        description: Triggered when step is clicked
+        description: Triggered when a step is clicked.
         type: [ number ]
 
 props:
     -   name: amount
-        description: The amount of steps.
+        description: The number of steps.
         type: number
 
     -   name: current
@@ -20,7 +20,8 @@ requiredIcons:
 ---
 
 # Stepper steps
-The stepper steps component displays the list of steps available in the stepper, showing users where they are in the overall process. It acts as a navigation layer, allowing users to understand their current position and progress while also offering a clear overview of what comes next.
+
+The stepper steps component is the numbered row of steps that the [Stepper](./index) shows above its content. It marks the current step and the completed ones, and clicking a step emits `activate`.
 
 ::: render
 render=../../code/components/stepper/steps/preview.vue
@@ -30,15 +31,15 @@ render=../../code/components/stepper/steps/preview.vue
 
 ## Examples
 
-::: example Basic || A basic stepper steps.
+::: example Basic || A row of four steps.
 example=../../code/components/stepper/steps/basic.vue
 :::
 
-::: example Progress states || The `current` prop drives the active step; completed steps show a check.
+::: example Progress states || The `current` prop sets the active step. Completed steps show a check.
 example=../../code/components/stepper/steps/progress.vue
 :::
 
-::: example Two steps || A minimal stepper with only two steps.
+::: example Two steps || A row with only two steps.
 example=../../code/components/stepper/steps/two-steps.vue
 :::
 

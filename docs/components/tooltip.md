@@ -23,7 +23,7 @@ slots:
 
 # Tooltip
 
-The tooltip component can be used to display additional information when the user hovers an element. It tries to position the tooltip within the viewport. When the content needs to be complex, a slot can be used.
+The tooltip displays additional information when the user hovers an element or reaches it with the keyboard. It tries to stay within the viewport. Use the `content` slot when the content is more than plain text.
 
 ::: render
 render=../code/components/tooltip/preview.vue

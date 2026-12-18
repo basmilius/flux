@@ -7,7 +7,7 @@ emits:
         type: [ DateTime, DateTime, DateTime ]
 
     -   name: reschedule
-        description: Triggered when an item is dropped on a different day or time-slot. Only fires when `is-draggable` is enabled.
+        description: Triggered when an item is dropped on a day or time-slot, and on every arrow key press that moves a grabbed item. Only fires when `is-draggable` is enabled.
         type:
             - '{ id: string | number; fromDate: DateTime; toDate: DateTime }'
 
@@ -37,7 +37,7 @@ emits:
             - '{ id: string | number }'
 
     -   name: keyboardCancel
-        description: Triggered when a keyboard-grab is cancelled (Escape, view switch, etc.).
+        description: Triggered when a keyboard-grab is canceled by Escape or a view switch. The calendar does not undo earlier moves.
         type:
             - '{ id: string | number }'
 
@@ -54,7 +54,7 @@ props:
         optional: true
 
     -   name: is-draggable
-        description: When true, items with an `id` can be dragged between day-cells (and time-slots in time-grid views).
+        description: When true, items can be dragged between day-cells (and time-slots in time-grid views).
         type: boolean
         default: 'false'
         optional: true
@@ -106,9 +106,8 @@ render=../../code/components/calendar/preview.vue
 
 ## Auto-responsive views
 
-When you don't pass a `view` prop, the calendar picks the most appropriate view based on the viewport.
-On large screens it shows `month`, on medium screens it falls back to `week`, then `two-days` and finally
-`day` on small viewports.
+When you don't pass a `view` prop, the calendar picks a view based on the viewport width. It shows `month`
+from the `xl` breakpoint, `week` from `lg`, `two-days` from `md` and `day` on smaller viewports.
 
 ::: render
 render=../../code/components/calendar/auto-responsive.vue
@@ -137,7 +136,7 @@ render=../../code/components/calendar/week-view.vue
 
 ## Day view
 
-The single-day variant of the time-grid. Combine `duration` with `is-all-day` for a richer day-planning view.
+The single-day variant of the time-grid. Items with `is-all-day` show in the all-day section above the grid.
 
 ::: render
 render=../../code/components/calendar/day-view.vue
@@ -184,8 +183,9 @@ render=../../code/components/calendar/resize.vue
 
 When `is-draggable` is enabled, items become focusable. Press <kbd>Tab</kbd> to focus an item, then
 <kbd>Space</kbd> or <kbd>Enter</kbd> to grab. Use the <kbd>arrow keys</kbd> to move it (per day in
-month, per snap-step or per day in time-grid). <kbd>Enter</kbd> drops; <kbd>Escape</kbd>
-cancels.
+month, per 30 minutes or per day in time-grid). Every move emits `reschedule`. <kbd>Space</kbd> or
+<kbd>Enter</kbd> drops the item. <kbd>Escape</kbd> releases it without undoing the moves, so restore
+the original date in `keyboardCancel` if you need that.
 
 ::: render
 render=../../code/components/calendar/keyboard.vue
@@ -199,8 +199,7 @@ render=../../code/components/calendar/keyboard.vue
 
 ## Plain items
 
-An item without custom styling, just text in the slot. Useful for lightweight calendars where the day's
-events are simply listed.
+An item with only text in the slot, for calendars that list the events of a day.
 
 ::: render
 render=../../code/components/calendar/plain.vue
@@ -214,7 +213,7 @@ render=../../code/components/calendar/plain.vue
 
 ## Item with tooltip
 
-Wrap your item content in a [Tooltip](../tooltip) component to surface extra detail on hover.
+Wrap your item content in a [Tooltip](../tooltip) component to show extra detail on hover.
 
 ::: render
 render=../../code/components/calendar/tooltip.vue

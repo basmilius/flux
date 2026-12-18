@@ -22,11 +22,11 @@ render=../../code/components/activity-feed/preview.vue
 :::
 
 ::: tip
-Reach for the [Timeline](../timeline/) when you are telling a story: a shipping status, an onboarding flow, a roadmap. Reach for the activity feed when you are logging events: an actor, a short sentence and a timestamp, repeated many times.
+Use the [Timeline](../timeline/) for a sequence of steps, such as a shipping status, an onboarding flow or a roadmap. Use the activity feed to log events that each have an actor, a short sentence and a timestamp.
 :::
 
 ::: warning
-The feed never formats a date. Both `when` and `date-time` are rendered as given, so the surrounding application decides whether an entry reads as `10:04`, `2 hours ago` or `13 March 2026`. Luxon is already a peer dependency of Flux, which makes `DateTime#toRelative()` and `DateTime#toISO()` a natural pair for these two props.
+The feed never formats a date. Both `when` and `date-time` are rendered as given, so the surrounding application decides whether an entry reads as `10:04`, `2 hours ago` or `13 March 2026`. Luxon is already a peer dependency of Flux, so `DateTime#toRelative()` and `DateTime#toISO()` can supply these two props.
 :::
 
 <FrontmatterDocs/>

@@ -112,9 +112,9 @@ slots:
         description: Slot for overriding the label.
 ---
 
-# Primary Link button
+# Primary link button
 
-The primary link button represents call to action on a page or within a component. It should be used sparingly to draw attention to the most important task a user can perform.
+The primary link button represents a call to action on a page or within a component. Use it sparingly, for the most important task a user can perform.
 
 ::: render
 render=../../code/components/button/primary-link/preview.vue

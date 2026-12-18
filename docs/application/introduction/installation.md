@@ -1,6 +1,6 @@
 # Installation
 
-To start using Flux Application in your Vue application, you'll need to add it to your project. This section provides step-by-step instructions on how to install Flux Application, ensuring you can quickly integrate its components into your development workflow.
+There are two ways to add Flux Application to your Vue project: a plain installation, or an installation through the Vite preset that gives you access to the source code.
 
 ::: tip
 Flux Application relies on [Vue Router](../../guide/introduction/installation/vue-router) for its named-view based context menus. Make sure Vue Router is installed and configured in your project before using the components.
@@ -9,7 +9,7 @@ Flux Application relies on [Vue Router](../../guide/introduction/installation/vu
 ## Plain installation
 
 ::: tip
-This is the most recommended way to use Flux Application. Use this form of installation if you don't need to customize the style of Flux Application or if you simply need to use the components without the source code.
+This is the recommended way to use Flux Application. Use it if you don't need to customize the style of Flux Application and don't need its source code.
 :::
 
 ### Step 1
@@ -38,7 +38,7 @@ npm install @flux-ui/application @flux-ui/components
 
 ### Step 2
 
-Once the installation is complete, you need to add the following line to your `main.ts` file:
+Once the installation is complete, add the following lines to your `main.ts` file:
 
 ```ts [main.ts]
 import '@flux-ui/application/style.css'
@@ -108,7 +108,7 @@ npm install @flux-ui/application @flux-ui/components sass-embedded @basmilius/vi
 Once the installation is complete, you need to configure your `vite.config.ts` file to use Flux Application.
 
 ::: tip
-For more information on the vite-preset package, please refer to [@basmilius/vite-preset](https://github.com/basmilius/packages/tree/main/packages/vite-preset).
+See [@basmilius/vite-preset](https://github.com/basmilius/packages/tree/main/packages/vite-preset) for more information on the preset.
 :::
 
 ```ts [vite.config.ts]

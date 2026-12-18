@@ -40,7 +40,7 @@
         getComputedStyle(preview);
 
         const {height} = preview.getBoundingClientRect();
-        let rows = Math.ceil(height / 42) + 1;
+        const rows = Math.ceil(height / 42) + 1;
 
         minHeight.value = Math.max(6, rows) * 42;
 
@@ -60,8 +60,7 @@
         font-size: 15px;
         line-height: 1.6;
 
-        /* The ground is a mix of two tokens, so no stroke token lands on it in both
-           themes. Translucent ink flips direction by itself. */
+        /* No stroke token is visible on this mixed background in both themes. */
         > :global(svg) {
             stroke: color-mix(in oklab, var(--foreground) 10%, transparent);
         }

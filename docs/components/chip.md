@@ -38,7 +38,7 @@ requiredIcons:
 
 # Chip
 
-This component displays brief information with optional interactivity. It supports icons before and after the label and can function as either a static element or a selectable button with a selected state.
+The chip shows a short label, with optional icons before and after it. It is a static element by default. Set `is-selectable` to turn it into a button with a selected state.
 
 ::: render
 render=../code/components/chip/preview.vue
@@ -48,11 +48,11 @@ render=../code/components/chip/preview.vue
 
 ## Examples
 
-::: example List || Chips can be placed within stacks to create a list.
+::: example List || Place chips next to each other to create a list.
 example=../code/components/chip/list.vue
 :::
 
-::: example Selectable || A chip that is selectable can be used in filters for example.
+::: example Selectable || Use a selectable chip in a filter, for example.
 example=../code/components/chip/selectable.vue
 :::
 

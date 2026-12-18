@@ -52,4 +52,7 @@ type UseApplicationMenu = {
 
 ## Used by
 
-- [Application menu](../components/menu)
+- [Application menu](../components/menu/)
+    - [Context stack](../components/menu/context-stack)
+    - [Context switcher](../components/menu/context-switcher)
+    - [Toggle](../components/menu/toggle)

@@ -10,12 +10,12 @@ props:
 
 slots:
     -   name: default
-        description: The `FluxAdaptiveSlot` items to orchestrate.
+        description: The `FluxAdaptiveSlot` items to coordinate.
 ---
 
 # Adaptive group
 
-A group that coordinates multiple [`FluxAdaptiveSlot`](./adaptive-slot) items so they collapse in a predictable, priority-based order instead of the one with the widest default content collapsing first. The group observes its own width and the desired widths of each child, and decides which items remain in their default slot and which switch to their fallback.
+A group that coordinates multiple [`FluxAdaptiveSlot`](./adaptive-slot) items so they collapse in order of priority. Without a group, the item with the widest default content typically collapses first. The group observes its own width and the desired widths of each child, and decides which items remain in their default slot and which switch to their fallback.
 
 Items collapse in ascending order of their `priority` prop. The lowest-priority item that is still default is the first to switch to its fallback when space runs out; the highest-priority item keeps its default slot the longest.
 

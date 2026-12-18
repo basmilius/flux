@@ -1,6 +1,6 @@
 # Installation
 
-To start using Flux Flow in your Vue application, you'll need to add it to your project alongside `@flux-ui/components`, which provides the shared primitives (icons, tags, badges) that the flow cards build on.
+Add Flux Flow to your Vue project alongside `@flux-ui/components`, which provides the shared components (icons, tags, badges) that the flow cards build on.
 
 ## Step 1
 
@@ -37,7 +37,7 @@ import '@flux-ui/components/style.css'
 
 ## Step 3
 
-Make sure the icons used by your flow cards are registered with Font Awesome, then import the components you want to use:
+Register the [Font Awesome](../../guide/introduction/font-awesome) icons your flow cards use with `configureIcons`, then import the components you want to use:
 
 ```vue [Flow.vue]
 <template>

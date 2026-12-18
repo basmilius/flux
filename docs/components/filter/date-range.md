@@ -38,6 +38,8 @@ props:
     -   name: range-mode
         description: Which range mode should be used.
         type: [ 'range', 'week', 'month' ]
+        optional: true
+        default: range
 ---
 
 # Filter date range

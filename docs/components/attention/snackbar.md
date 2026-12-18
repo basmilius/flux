@@ -12,7 +12,7 @@ emits:
 
 props:
     -   name: actions
-        description: The actions that are shown in the snackbar. As key-value pairs.
+        description: The actions that are shown in the snackbar, as key-value pairs.
         type: Record<string, string>
         optional: true
 
@@ -112,7 +112,7 @@ By default snackbars render through a parent [`<FluxRoot>`](../root). Without on
 
 ## Functional API
 
-Snackbars can be part of your template and controlled with `v-if`, but they also have an api that you can use within scripts.
+Snackbars can be part of your template and controlled with `v-if`, but they also have an API that you can use within scripts.
 
 ::: render
 render=../../code/components/attention/snackbar/functional.vue
@@ -164,7 +164,7 @@ export type FluxSnackbarOptions = {
 
 By default a snackbar dismisses itself after `duration` milliseconds (6000 by default). A `duration` of `0` or `Infinity` keeps it open until it is closed. Hovering the snackbar pauses this timer and moving the pointer away resumes it, so the message stays readable while the user is interacting with it.
 
-Pass a `signal` to close a snackbar from outside, for example when the context it belongs to goes away. Aborting it closes the snackbar the same way its close button does; a signal that is already aborted shows nothing.
+Pass a `signal` to close a snackbar from outside, for example when the context it belongs to goes away. Aborting it closes the snackbar without calling `onClose`. A signal that is already aborted shows nothing.
 
 ```ts
 const controller = new AbortController();
@@ -201,11 +201,11 @@ Snackbars are announced to assistive technology through a live region. A `danger
 
 ## Examples
 
-::: example Global || Snackbars render globally by-default.
+::: example Global || Snackbars render globally by default.
 example=../../code/components/attention/snackbar/global.vue
 :::
 
-::: example Actions || Actions can be added to the snackbar to request for input.
+::: example Actions || Add actions to the snackbar to ask the user for input.
 example=../../code/components/attention/snackbar/actions.vue
 :::
 

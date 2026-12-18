@@ -35,9 +35,9 @@ defineFilter<Props>(p => ({
 }));
 ```
 
-The factory is invoked by `FluxFilterBase` on each filter VNode's props, so it must be a self-contained pure function: no references to local `<script setup>` variables. The `defineFilterMacro()` Vite plugin (from `@flux-ui/components/vite`) compiles the call into the appropriate `defineOptions({ __filterDefinitionFactory: ... })`.
+Flux calls the factory with the props of each filter VNode, so it must be a pure function without references to local `<script setup>` variables. The `defineFilterMacro()` Vite plugin compiles the call into `defineOptions({ __filterDefinitionFactory: ... })`.
 
-Because it may not reach into the component, the factory cannot call `useTranslate()` either. That is what its second argument is for: a context carrying the same `translate` the components render their own strings with, so a value label follows the visitor's language. `FluxFilterOptions` uses it to summarize a multiple selection.
+For the same reason the factory cannot call a composable. Its second argument is a context with the same `translate` the components render their own strings with, so a value label follows the visitor's language. `FluxFilterOptions` uses it to summarize a multiple selection.
 
 ```ts
 defineFilter<Props>((p, {translate}) => ({

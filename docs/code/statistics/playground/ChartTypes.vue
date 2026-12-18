@@ -203,7 +203,6 @@
     const hours = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
     const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-    // A punchcard is a product of two shapes: how busy the day is and how busy the hour is.
     const weekdayLoad = [0.92, 1, 0.96, 1, 0.78, 0.34, 0.18];
     const hourLoad = [42, 78, 61, 88, 95, 64, 33, 15];
 

@@ -446,9 +446,8 @@ Every chart component exposes an optional `advancedOptions: EChartsOption` prop.
 </template>
 
 <script setup lang="ts">
-    import type { EChartsOption } from 'echarts/core';
+    import { type EChartsOption, FluxStatisticsBarChart } from '@flux-ui/statistics';
     import type { FluxStatisticsChartBarSeries } from '@flux-ui/types';
-    import { FluxStatisticsBarChart } from '@flux-ui/statistics';
 
     const series: FluxStatisticsChartBarSeries[] = [{
         name: 'Orders',
