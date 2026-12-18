@@ -59,7 +59,7 @@
             @blur="focusVisibleLower = false"
             @focus="onFocus('lower', $event)"
             @keydown="onKeyDown('lower', $event)"
-            @pointerdown="!disabled && !isReadonly && (isDraggingLower = true)"/>
+            @pointerdown="$event.button === 0 && !disabled && !isReadonly && (isDraggingLower = true)"/>
 
         <button
             :class="$style.formFaderThumb"
@@ -78,7 +78,7 @@
             @blur="focusVisibleUpper = false"
             @focus="onFocus('upper', $event)"
             @keydown="onKeyDown('upper', $event)"
-            @pointerdown="!disabled && !isReadonly && (isDraggingUpper = true)"/>
+            @pointerdown="$event.button === 0 && !disabled && !isReadonly && (isDraggingUpper = true)"/>
 
         <div :class="$style.formFaderOverlay">
             <FluxIcon

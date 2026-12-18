@@ -6,7 +6,7 @@
         <div :class="$style.statisticsComparison">
             <div :class="$style.statisticsComparisonItem">
                 <div :class="$style.statisticsComparisonItemLabel">
-                    {{ currentLabel ?? 'Current' }}
+                    {{ currentLabel ?? translate('Current') }}
                 </div>
 
                 <div :class="$style.statisticsComparisonItemValue">
@@ -18,7 +18,7 @@
 
             <div :class="$style.statisticsComparisonItem">
                 <div :class="$style.statisticsComparisonItemLabel">
-                    {{ previousLabel ?? 'Previous' }}
+                    {{ previousLabel ?? translate('Previous') }}
                 </div>
 
                 <div :class="$style.statisticsComparisonItemValueMuted">
@@ -49,6 +49,7 @@
     setup>
     import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { computed } from 'vue';
+    import { useTranslate } from '~flux/statistics/composable/private';
     import Base from './FluxStatisticsBase.vue';
     import Change from './FluxStatisticsChange.vue';
     import $style from '~flux/statistics/css/Comparison.module.scss';
@@ -69,6 +70,8 @@
         readonly previousLabel?: string;
         readonly title: string;
     }>();
+
+    const translate = useTranslate();
 
     const formattedCurrent = computed(() => format ? format(current) : current);
     const formattedPrevious = computed(() => format ? format(previous) : previous);

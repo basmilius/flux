@@ -330,7 +330,6 @@ export async function showSnackbar({duration, signal, ...spec}: FluxSnackbarOpti
 
             isResolved = true;
             signal?.removeEventListener('abort', finish);
-            snackbarTimers.delete(id);
             removeSnackbar(id);
             resolve();
         };

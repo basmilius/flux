@@ -263,7 +263,8 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
         foregroundElement,
         overlayElement,
         registerNode: record => void nodes.set(record.id, record),
-        unregisterNode: id => void nodes.delete(id),
+        // Two nodes can trade ids in one update, so a node only removes its own record.
+        unregisterNode: record => void (nodes.get(record.id) === record && nodes.delete(record.id)),
         getNode: id => nodes.get(id),
         registerEdge: record => void edges.set(record.id, record),
         unregisterEdge: id => void edges.delete(id),

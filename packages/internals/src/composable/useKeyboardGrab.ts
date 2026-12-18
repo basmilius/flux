@@ -40,7 +40,7 @@ const DEFAULT_MESSAGES: KeyboardGrabMessages = {
     movedLeft: 'Moved left',
     movedRight: 'Moved right',
     dropped: 'Dropped',
-    cancelled: 'Cancelled'
+    cancelled: 'Canceled'
 };
 
 let liveRegion: HTMLElement | null = null;

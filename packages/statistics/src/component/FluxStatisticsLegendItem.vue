@@ -26,7 +26,7 @@
         </span>
 
         <span
-            v-if="value"
+            v-if="value !== undefined && value !== ''"
             :class="$style.statisticsLegendItemValue">
             {{ value }}
         </span>

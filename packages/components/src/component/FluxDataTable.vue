@@ -769,10 +769,10 @@
     }
 
     if (import.meta.env.DEV && selectionMode && !uniqueKey) {
-        warn('[FluxDataTable] `uniqueKey` is required when `selectionMode` is set, otherwise rows cannot be tracked across renders.');
+        warn('FluxDataTable', '`uniqueKey` is required when `selectionMode` is set, otherwise rows cannot be tracked across renders.');
     }
 
     if (import.meta.env.DEV && unref(hasExpandable) && !uniqueKey) {
-        warn('[FluxDataTable] `uniqueKey` is required when the `expandable` slot is used, otherwise rows cannot be tracked across renders.');
+        warn('FluxDataTable', '`uniqueKey` is required when the `expandable` slot is used, otherwise rows cannot be tracked across renders.');
     }
 </script>

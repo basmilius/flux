@@ -11,7 +11,8 @@
     import { useHighlighterGroup } from '~flux/visuals/composable/private';
     import $style from '~flux/visuals/css/component/Highlighter.module.scss';
 
-    const props = defineProps<FluxVisualHighlighterGroupProps>();
+    // An explicit undefined, because Vue turns an absent boolean prop into false.
+    const props = withDefaults(defineProps<FluxVisualHighlighterGroupProps>(), {isMultiline: undefined});
 
     defineSlots<{
         default(): any;

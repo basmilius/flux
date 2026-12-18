@@ -38,7 +38,7 @@ class FocusTrap {
 
     onKeyDown(evt: KeyboardEvent): void {
         const currentElement = this.#root.querySelector('[tabindex="0"]');
-        const currentIndex = this.#elements.findIndex(elm => elm === currentElement) ?? 0;
+        const currentIndex = this.#elements.findIndex(elm => elm === currentElement);
 
         switch (evt.key) {
             case 'ArrowUp':

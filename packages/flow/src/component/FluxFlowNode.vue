@@ -12,7 +12,7 @@
     setup>
     import { computed, inject, onBeforeUnmount, onMounted, provide, shallowRef, toRef, useTemplateRef, watch } from 'vue';
     import { useFlowContext } from '~flux/flow/composable/private';
-    import { FluxFlowNodeInjectionKey, FluxFlowPlacementInjectionKey, type FluxFlowPlacementLink, type FluxFlowPortRecord, type FluxFlowPortRegistration, type FluxFlowPosition, type FluxFlowSize } from '~flux/flow/data';
+    import { FluxFlowNodeInjectionKey, type FluxFlowNodeRecord, FluxFlowPlacementInjectionKey, type FluxFlowPlacementLink, type FluxFlowPortRecord, type FluxFlowPortRegistration, type FluxFlowPosition, type FluxFlowSize } from '~flux/flow/data';
     import $style from '~flux/flow/css/component/FlowNode.module.scss';
 
     const props = defineProps<{
@@ -58,13 +58,16 @@
         }
     });
 
-    watch(() => props.id, (next, previous) => {
-        controller.unregisterNode(previous);
-        controller.registerNode({id: next, position, size, element: el, anchor, ports});
+    let record = createRecord();
+
+    watch(() => props.id, () => {
+        controller.unregisterNode(record);
+        record = createRecord();
+        controller.registerNode(record);
     });
 
     onMounted(() => {
-        controller.registerNode({id: props.id, position, size, element: el, anchor, ports});
+        controller.registerNode(record);
         measure();
         observer = new ResizeObserver(measure);
 
@@ -76,12 +79,16 @@
     onBeforeUnmount(() => {
         observer?.disconnect();
         observer = null;
-        controller.unregisterNode(props.id);
+        controller.unregisterNode(record);
 
         if (link) {
             placement?.unregisterLink(link);
         }
     });
+
+    function createRecord(): FluxFlowNodeRecord {
+        return {id: props.id, position, size, element: el, anchor, ports};
+    }
 
     function measure(): void {
         const node = el.value;

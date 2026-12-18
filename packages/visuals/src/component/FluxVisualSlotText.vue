@@ -200,13 +200,14 @@
         }
 
         const slots = Array.from(container.querySelectorAll<HTMLElement>(`.${$style.charSlot}`));
-        const fromText = slots.map(slot => slot.dataset.char ?? '').join('');
+        const fromChars = slots.map(slot => slot.dataset.char ?? '');
+        const toChars = Array.from(toText);
 
-        if (!interrupt && fromText === toText) {
+        if (!interrupt && fromChars.join('') === toText) {
             return;
         }
 
-        const maxLen = Math.max(fromText.length, toText.length);
+        const maxLen = Math.max(fromChars.length, toChars.length);
         const sample = slots.find(slot => (slot.dataset.char ?? '') !== '') ?? slots[0];
         const containerStyle = getComputedStyle(container);
 
@@ -245,8 +246,8 @@
         let maxEnd = 0;
 
         for (let i = 0; i < maxLen; i++) {
-            const fromChar = fromText[i] || '';
-            const toChar = toText[i] || '';
+            const fromChar = fromChars[i] || '';
+            const toChar = toChars[i] || '';
 
             if (fromChar === toChar && (skipUnchanged || fromChar === '')) {
                 continue;
@@ -273,7 +274,7 @@
 
             const isTail = toChar === '';
             const rollDuration = Math.round(duration * (isTail ? .75 : 1) * (1 + bounce * .45 * wobble(i, 1)));
-            const staggerIndex = isTail ? toText.length * .5 + (i - toText.length) * .25 : i;
+            const staggerIndex = isTail ? toChars.length * .5 + (i - toChars.length) * .25 : i;
             const exitDelay = Math.round(staggerIndex * stagger * (1 + bounce * .25 * wobble(i, 2)));
             const tilt = (bounce * 5 * wobble(i, 3)).toFixed(2);
 

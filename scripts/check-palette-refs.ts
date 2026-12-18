@@ -104,7 +104,7 @@ if (over.length === 0) {
 const byFile = new Map<string, Hit[]>();
 
 for (const hit of hits) {
-    if (!over.some(([bucket]) => hit.file.startsWith(bucket))) {
+    if (!over.some(([bucket]) => bucketOf(hit.file) === bucket)) {
         continue;
     }
 

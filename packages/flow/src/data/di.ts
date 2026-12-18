@@ -180,7 +180,7 @@ export type FluxFlowContext = {
     readonly overlayElement: Readonly<Ref<HTMLElement | null>>;
 
     registerNode(record: FluxFlowNodeRecord): void;
-    unregisterNode(id: string): void;
+    unregisterNode(record: FluxFlowNodeRecord): void;
     getNode(id: string): FluxFlowNodeRecord | undefined;
     registerEdge(record: FluxFlowEdgeRecord): void;
     unregisterEdge(id: number): void;

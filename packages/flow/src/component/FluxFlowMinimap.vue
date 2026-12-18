@@ -36,9 +36,9 @@
 <script
     lang="ts"
     setup>
-    import { computed } from 'vue';
+    import { computed, shallowRef, watch } from 'vue';
     import { useFlowContext } from '~flux/flow/composable/private';
-    import type { FluxFlowPanelPosition, FluxFlowPosition } from '~flux/flow/data';
+    import type { FluxFlowPanelPosition, FluxFlowPosition, FluxFlowSize } from '~flux/flow/data';
     import FluxFlowPanel from './FluxFlowPanel.vue';
     import $style from '~flux/flow/css/component/FlowMinimap.module.scss';
 
@@ -63,6 +63,8 @@
         readonly position?: FluxFlowPanelPosition;
         readonly width?: number;
     }>();
+
+    const clipSize = shallowRef<FluxFlowSize>({width: 0, height: 0});
 
     const controller = useFlowContext();
 
@@ -110,9 +112,9 @@
 
     const frame = computed(() => {
         const value = view.value;
-        const rect = controller.clipElement.value?.getBoundingClientRect();
+        const clip = clipSize.value;
 
-        if (!value || !rect) {
+        if (!value || clip.width === 0) {
             return null;
         }
 
@@ -121,10 +123,23 @@
         return {
             x: (-x / zoom) * value.scale + value.x,
             y: (-y / zoom) * value.scale + value.y,
-            width: (rect.width / zoom) * value.scale,
-            height: (rect.height / zoom) * value.scale
+            width: (clip.width / zoom) * value.scale,
+            height: (clip.height / zoom) * value.scale
         };
     });
+
+    watch(controller.clipElement, (element, _, onCleanup) => {
+        if (!element) {
+            return;
+        }
+
+        const observer = new ResizeObserver(([entry]) => {
+            clipSize.value = {width: entry.contentRect.width, height: entry.contentRect.height};
+        });
+
+        observer.observe(element);
+        onCleanup(() => observer.disconnect());
+    }, {immediate: true});
 
     function onPointerDown(event: PointerEvent): void {
         (event.currentTarget as Element).setPointerCapture(event.pointerId);

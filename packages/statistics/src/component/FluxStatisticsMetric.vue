@@ -7,7 +7,7 @@
         </div>
 
         <div
-            v-if="value"
+            v-if="value !== undefined && value !== ''"
             :class="$style.statisticsMetricValue">
             {{ value }}
         </div>

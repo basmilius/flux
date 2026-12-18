@@ -88,32 +88,4 @@
     .statisticsChartTooltipSeriesValue.isActive {
         color: var(--foreground-prominent);
     }
-
-    .statisticsChartTooltipSection {
-        padding: var(--pane-padding);
-        transition: opacity .15s ease-out;
-
-        & + & {
-            border-top: 1px solid var(--surface-stroke);
-        }
-    }
-
-    .statisticsChartTooltipSection.isDimmed {
-        opacity: .55;
-    }
-
-    .statisticsChartTooltipSectionTitle {
-        @include mixin.text(small, $line-height: 1);
-
-        color: var(--foreground-prominent);
-        font-weight: 700;
-        margin-bottom: 9px;
-    }
-
-    .statisticsChartTooltipSectionBody {
-        display: grid;
-        align-items: center;
-        gap: 6px 15px;
-        grid-template-columns: repeat(3, auto);
-    }
 }

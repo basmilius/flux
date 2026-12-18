@@ -108,8 +108,6 @@ flux:
   focalPoint: "Focal point"
   focalPointValue: "{x}% horizontal, {y}% vertical"
   galleryPlaceholderButton: "Pick image"
-  galleryPlaceholderMessage: "Drop an image here or click the button to upload..."
-  galleryPlaceholderTitle: "Gallery"
   goToPage: "Go to page {page}"
   grabbedAnnounce: "Item grabbed. Use arrow keys to move, Enter to drop, Escape to cancel."
   hours: "Hours"
@@ -119,7 +117,7 @@ flux:
   kanbanBoard: "Kanban board"
   kanbanColumn: "Kanban column"
   kanbanDraggableColumn: "Draggable column"
-  kanbanDropCancelled: "Drop cancelled."
+  kanbanDropCancelled: "Drop canceled."
   kanbanDropNotAllowed: "Drop not allowed."
   kanbanItem: "Kanban item"
   kanbanItemDropped: "Item dropped in {label}."
@@ -160,7 +158,7 @@ flux:
   releasedAnnounce: "Item released."
   repeaterAdd: "Add"
   repeaterAddRow: "Add {label}"
-  repeaterMoveCancelled: "Move cancelled."
+  repeaterMoveCancelled: "Move canceled."
   repeaterRemoveMessage: "This row still contains information. Removing it discards what you entered."
   repeaterRemoveRow: "Remove {label}"
   repeaterRemoveTitle: "Remove {label}?"
@@ -247,8 +245,6 @@ flux:
     "focalPoint": "Focal point",
     "focalPointValue": "{x}% horizontal, {y}% vertical",
     "galleryPlaceholderButton": "Pick image",
-    "galleryPlaceholderMessage": "Drop an image here or click the button to upload...",
-    "galleryPlaceholderTitle": "Gallery",
     "goToPage": "Go to page {page}",
     "grabbedAnnounce": "Item grabbed. Use arrow keys to move, Enter to drop, Escape to cancel.",
     "hours": "Hours",
@@ -258,7 +254,7 @@ flux:
     "kanbanBoard": "Kanban board",
     "kanbanColumn": "Kanban column",
     "kanbanDraggableColumn": "Draggable column",
-    "kanbanDropCancelled": "Drop cancelled.",
+    "kanbanDropCancelled": "Drop canceled.",
     "kanbanDropNotAllowed": "Drop not allowed.",
     "kanbanItem": "Kanban item",
     "kanbanItemDropped": "Item dropped in {label}.",
@@ -299,7 +295,7 @@ flux:
     "releasedAnnounce": "Item released.",
     "repeaterAdd": "Add",
     "repeaterAddRow": "Add {label}",
-    "repeaterMoveCancelled": "Move cancelled.",
+    "repeaterMoveCancelled": "Move canceled.",
     "repeaterRemoveMessage": "This row still contains information. Removing it discards what you entered.",
     "repeaterRemoveRow": "Remove {label}",
     "repeaterRemoveTitle": "Remove {label}?",
@@ -393,8 +389,6 @@ flux:
   focalPoint: "Focuspunt"
   focalPointValue: "{x}% horizontaal, {y}% verticaal"
   galleryPlaceholderButton: "Selecteer afbeeldingen"
-  galleryPlaceholderMessage: "Laat hier afbeeldingen vallen om ze te uploaden of klik op de knop om te selecteren."
-  galleryPlaceholderTitle: "Afbeeldingen"
   goToPage: "Ga naar pagina {page}"
   grabbedAnnounce: "Item vastgepakt. Gebruik de pijltjestoetsen om te verplaatsen, Enter om los te laten, Escape om te annuleren."
   hours: "Uren"
@@ -532,8 +526,6 @@ flux:
     "focalPoint": "Focuspunt",
     "focalPointValue": "{x}% horizontaal, {y}% verticaal",
     "galleryPlaceholderButton": "Selecteer afbeeldingen",
-    "galleryPlaceholderMessage": "Laat hier afbeeldingen vallen om ze te uploaden of klik op de knop om te selecteren.",
-    "galleryPlaceholderTitle": "Afbeeldingen",
     "goToPage": "Ga naar pagina {page}",
     "grabbedAnnounce": "Item vastgepakt. Gebruik de pijltjestoetsen om te verplaatsen, Enter om los te laten, Escape om te annuleren.",
     "hours": "Uren",
@@ -678,8 +670,6 @@ flux:
   focalPoint: "Point focal"
   focalPointValue: "{x} % horizontal, {y} % vertical"
   galleryPlaceholderButton: "Choisir une image"
-  galleryPlaceholderMessage: "Déposez une image ici ou cliquez sur le bouton pour télécharger..."
-  galleryPlaceholderTitle: "Galerie"
   goToPage: "Aller à la page {page}"
   grabbedAnnounce: "Élément saisi. Utilisez les touches fléchées pour déplacer, Entrée pour déposer, Échap pour annuler."
   hours: "Heures"
@@ -817,8 +807,6 @@ flux:
     "focalPoint": "Point focal",
     "focalPointValue": "{x} % horizontal, {y} % vertical",
     "galleryPlaceholderButton": "Choisir une image",
-    "galleryPlaceholderMessage": "Déposez une image ici ou cliquez sur le bouton pour télécharger...",
-    "galleryPlaceholderTitle": "Galerie",
     "goToPage": "Aller à la page {page}",
     "grabbedAnnounce": "Élément saisi. Utilisez les touches fléchées pour déplacer, Entrée pour déposer, Échap pour annuler.",
     "hours": "Heures",
@@ -963,8 +951,6 @@ flux:
   focalPoint: "Fokuspunkt"
   focalPointValue: "{x} % horizontal, {y} % vertikal"
   galleryPlaceholderButton: "Bild auswählen"
-  galleryPlaceholderMessage: "Bild hierher ziehen oder auf die Schaltfläche klicken, um es hochzuladen..."
-  galleryPlaceholderTitle: "Galerie"
   goToPage: "Zu Seite {page}"
   grabbedAnnounce: "Element aufgenommen. Mit den Pfeiltasten verschieben, Enter zum Ablegen, Escape zum Abbrechen."
   hours: "Stunden"
@@ -1102,8 +1088,6 @@ flux:
     "focalPoint": "Fokuspunkt",
     "focalPointValue": "{x} % horizontal, {y} % vertikal",
     "galleryPlaceholderButton": "Bild auswählen",
-    "galleryPlaceholderMessage": "Bild hierher ziehen oder auf die Schaltfläche klicken, um es hochzuladen...",
-    "galleryPlaceholderTitle": "Galerie",
     "goToPage": "Zu Seite {page}",
     "grabbedAnnounce": "Element aufgenommen. Mit den Pfeiltasten verschieben, Enter zum Ablegen, Escape zum Abbrechen.",
     "hours": "Stunden",
@@ -1248,8 +1232,6 @@ flux:
   focalPoint: "Fokuspunkt"
   focalPointValue: "{x} % horisontellt, {y} % vertikalt"
   galleryPlaceholderButton: "Välj bild"
-  galleryPlaceholderMessage: "Släpp en bild här eller klicka på knappen för att ladda upp..."
-  galleryPlaceholderTitle: "Galleri"
   goToPage: "Gå till sida {page}"
   grabbedAnnounce: "Objektet är taget. Använd piltangenterna för att flytta, Enter för att släppa, Escape för att avbryta."
   hours: "Timmar"
@@ -1387,8 +1369,6 @@ flux:
     "focalPoint": "Fokuspunkt",
     "focalPointValue": "{x} % horisontellt, {y} % vertikalt",
     "galleryPlaceholderButton": "Välj bild",
-    "galleryPlaceholderMessage": "Släpp en bild här eller klicka på knappen för att ladda upp...",
-    "galleryPlaceholderTitle": "Galleri",
     "goToPage": "Gå till sida {page}",
     "grabbedAnnounce": "Objektet är taget. Använd piltangenterna för att flytta, Enter för att släppa, Escape för att avbryta.",
     "hours": "Timmar",

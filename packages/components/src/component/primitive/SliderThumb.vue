@@ -16,7 +16,7 @@
         :tabindex="disabled ? -1 : 0"
         type="button"
         @keydown="onKeyDown"
-        @pointerdown="$emit('grab', $event)"/>
+        @pointerdown="onPointerDown"/>
 </template>
 
 <script
@@ -54,6 +54,12 @@
     const style = computed<CSSProperties>(() => direction === 'vertical'
         ? {bottom: `${position * 100}%`}
         : {left: `${position * 100}%`});
+
+    function onPointerDown(evt: PointerEvent): void {
+        if (evt.button === 0) {
+            emit('grab', evt);
+        }
+    }
 
     function onKeyDown(evt: KeyboardEvent): void {
         if (unref(disabled)) {

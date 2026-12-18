@@ -194,8 +194,8 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
         return !!leftPane?.isResizable && !!rightPane?.isResizable;
     }
 
-    function applyDelta(handleIndex: number, delta: number): void {
-        const next = [...sizes.value];
+    function applyDelta(handleIndex: number, delta: number, startSizes: readonly number[] = sizes.value): void {
+        const next = [...startSizes];
         const leftIndex = handleIndex;
         const rightIndex = handleIndex + 1;
         const leftPane = options.panes.value[leftIndex];
@@ -268,19 +268,8 @@ export function useSplitView(options: UseSplitViewOptions): UseSplitViewReturn {
 
         const onMove = (moveEvt: PointerEvent): void => {
             const currentCoord = isHorizontal ? moveEvt.clientX : moveEvt.clientY;
-            const delta = currentCoord - startCoord;
 
-            sizes.value = clampSizes(startSizes.map((size, i) => {
-                if (i === handleIndex) {
-                    return size + delta;
-                }
-
-                if (i === handleIndex + 1) {
-                    return size - delta;
-                }
-
-                return size;
-            }));
+            applyDelta(handleIndex, currentCoord - startCoord, startSizes);
         };
 
         const onUp = (): void => {

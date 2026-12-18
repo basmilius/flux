@@ -4,10 +4,6 @@
         accept="image/*"
         :disabled="!isEditable"
         is-multiple
-        placeholder-icon="image"
-        :placeholder-button="translate('flux.galleryPlaceholderButton')"
-        :placeholder-message="translate('flux.galleryPlaceholderMessage')"
-        :placeholder-title="translate('flux.galleryPlaceholderTitle')"
         @select-multiple="onFilesSelected">
         <template #default="{showPicker}">
             <TransitionGroup

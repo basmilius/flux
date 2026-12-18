@@ -69,6 +69,7 @@
         autoComplete = 'one-time-code',
         autoFocus = false,
         disabled: componentDisabled,
+        isReadonly,
         maxLength = 6
     } = defineProps<Pick<FluxFormInputBaseProps, 'autoFocus' | 'disabled' | 'error' | 'isReadonly' | 'name'> & {
         readonly ariaLabel?: string;
@@ -186,7 +187,7 @@
     }
 
     function onPaste(evt: ClipboardEvent): void {
-        if (!evt.clipboardData) {
+        if (!evt.clipboardData || isReadonly) {
             return;
         }
 

@@ -170,12 +170,33 @@
             return;
         }
 
-        if (validate && !validate(value)) {
+        addTags([value]);
+    }
+
+    // Writes the model once, because it only holds the new value after the parent has rendered.
+    function addTags(values: readonly string[]): void {
+        const tags = [...modelValue.value];
+        const added: string[] = [];
+
+        for (const value of values) {
+            if (max !== undefined && tags.length >= max) {
+                break;
+            }
+
+            if ((!isDuplicatesAllowed && tags.includes(value)) || (validate && !validate(value))) {
+                continue;
+            }
+
+            tags.push(value);
+            added.push(value);
+        }
+
+        if (added.length === 0) {
             return;
         }
 
-        modelValue.value = [...modelValue.value, value];
-        emit('add', value);
+        modelValue.value = tags;
+        added.forEach(value => emit('add', value));
 
         query.value = '';
         highlightedIndex.value = -1;
@@ -252,7 +273,7 @@
     }
 
     function onPaste(evt: ClipboardEvent): void {
-        if (!evt.clipboardData) {
+        if (!evt.clipboardData || isReadonly) {
             return;
         }
 
@@ -272,6 +293,6 @@
         }
 
         evt.preventDefault();
-        parts.forEach(addTag);
+        addTags(parts);
     }
 </script>

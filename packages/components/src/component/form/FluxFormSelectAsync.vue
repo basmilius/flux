@@ -124,8 +124,9 @@
         }
 
         const generation = ++visibleGeneration;
-        const options = searchQuery.length > 0
-            ? await unref(fetchSearch)(searchQuery)
+        const search = searchQuery.trim();
+        const options = search.length > 0
+            ? await unref(fetchSearch)(search)
             : await unref(fetchRelevant)();
 
         if (generation === visibleGeneration) {

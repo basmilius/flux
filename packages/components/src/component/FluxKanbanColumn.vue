@@ -173,7 +173,9 @@
             return true;
         }
 
-        const hasContent = flattenVNodeTree(defaultSlot).some(vnode => vnode.type !== Comment && vnode.type !== Text);
+        const hasContent = flattenVNodeTree(defaultSlot).some(vnode => vnode.type === Text
+            ? String(vnode.children ?? '').trim() !== ''
+            : vnode.type !== Comment);
 
         return !hasContent;
     });

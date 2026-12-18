@@ -30,7 +30,8 @@
         animationDuration,
         iterations,
         padding,
-        isMultiline,
+        // An explicit undefined, because Vue turns an absent boolean prop into false.
+        isMultiline = undefined,
         whenInView = false
     } = defineProps<{
         readonly variant?: FluxVisualHighlighterVariant;

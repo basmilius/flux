@@ -37,17 +37,17 @@ function resolveCandlestickLabels(
     return undefined;
 }
 
-export function candlestickLegendItemBuilder(series: FluxStatisticsChartCandlestickSeries, _color: string, index: number): readonly ChartLegendItem[] {
+export function candlestickLegendItemBuilder(series: FluxStatisticsChartCandlestickSeries, _color: string, index: number, t: Translator): readonly ChartLegendItem[] {
     return [
         {
             color: resolveChartColor(series.positiveColor) ?? 'var(--chart-positive)',
             icon: series.icon,
-            label: 'Up',
+            label: t('Up'),
             seriesIndex: index
         },
         {
             color: resolveChartColor(series.negativeColor) ?? 'var(--chart-negative)',
-            label: 'Down',
+            label: t('Down'),
             seriesIndex: index
         }
     ];

@@ -94,6 +94,7 @@
     let isPointerInside = false;
     let openerElement: HTMLElement | null = null;
     let describedElement: HTMLElement | null = null;
+    let previousDescription: string | null = null;
 
     // Capture, so the card sees Escape before a dialog it sits in and closes on its own.
     useEventListener(dismissTarget, 'keydown', (evt: KeyboardEvent) => {
@@ -113,9 +114,15 @@
     watch(disabled, value => value && close());
 
     watch(isOpen, value => {
-        describedElement?.removeAttribute('aria-describedby');
+        if (previousDescription) {
+            describedElement?.setAttribute('aria-describedby', previousDescription);
+        } else {
+            describedElement?.removeAttribute('aria-describedby');
+        }
+
         describedElement = value ? resolveOpener() : null;
-        describedElement?.setAttribute('aria-describedby', cardId);
+        previousDescription = describedElement?.getAttribute('aria-describedby') ?? null;
+        describedElement?.setAttribute('aria-describedby', previousDescription ? `${previousDescription} ${cardId}` : cardId);
     });
 
     onUnmounted(clearTimers);

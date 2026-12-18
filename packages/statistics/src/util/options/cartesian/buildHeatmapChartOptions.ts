@@ -32,13 +32,15 @@ export function buildHeatmapChartOptions(input: HeatmapChartOptionsInput): EChar
     const translatedXLabels = xLabels.map(label => t(String(label)));
     const translatedYLabels = yLabels.map(label => t(String(label)));
 
+    const highest = series.flatMap(entry => entry.data).reduce((max, point) => Math.max(max, point.value), 100);
+
     const base: EChartsOption = {
         grid: buildCartesianGrid(xAxisLabels, yAxisLabels, 12),
         color: ['var(--chart-ramp-3)'],
         visualMap: {
             show: false,
             min: 0,
-            max: 100,
+            max: highest,
             inRange: {color: ['var(--chart-ramp-1)', 'var(--chart-ramp-2)', 'var(--chart-ramp-3)', 'var(--chart-ramp-4)']}
         },
         xAxis: {
