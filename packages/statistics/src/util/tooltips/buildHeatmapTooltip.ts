@@ -1,6 +1,6 @@
 import type { EChartsOption } from '~flux/statistics/composable';
 import { renderTooltip } from './render';
-import type { SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface HeatmapTooltipPoint {
     readonly x: string | number;
@@ -40,7 +40,7 @@ export function buildHeatmapTooltip(input: HeatmapTooltipInput): EChartsOption {
         const yLabel = t(String(point.y));
         const title = [seriesName, `${xLabel} · ${yLabel}`].filter(Boolean).join(' — ');
 
-        const items: SharedTooltipItem[] = [
+        const items: FluxStatisticsChartTooltipItem[] = [
             {name: '', value: point.formatted ?? point.value, color: 'var(--chart-ramp-4)'}
         ];
 

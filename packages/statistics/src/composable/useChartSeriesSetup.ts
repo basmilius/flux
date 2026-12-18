@@ -1,9 +1,9 @@
 import type { FluxIconName, FluxStatisticsChartColor } from '@flux-ui/types';
-import { computed, type ComputedRef, inject, useTemplateRef, watchEffect } from 'vue';
+import { computed, type ComputedRef, inject, useTemplateRef } from 'vue';
 import { useTranslate } from '~flux/statistics/composable/private';
 import { CHART_DEFAULT_COLORS, resolveChartColor, type Translator } from '~flux/statistics/util';
 import useChartHoverSync, { type ChartHoverSyncMode } from './useChartHoverSync';
-import { type ChartLegendContext, type ChartLegendItem, FluxStatisticsChartLegendInjectionKey } from './useChartLegend';
+import { type ChartLegendContext, type ChartLegendItem, FluxStatisticsChartLegendInjectionKey, useChartLegendItems } from './useChartLegend';
 import type { EChartsInstance } from './useECharts';
 
 export interface ChartSeriesShape {
@@ -14,7 +14,7 @@ export interface ChartSeriesShape {
 
 export type ChartLegendItemBuilder<S> = (
     series: S,
-    color: string,
+    color: FluxStatisticsChartColor,
     index: number,
     t: Translator
 ) => ChartLegendItem | readonly ChartLegendItem[];
@@ -26,14 +26,14 @@ export interface UseChartSeriesSetupOptions<S extends ChartSeriesShape> {
 
 export interface UseChartSeriesSetupReturn {
     readonly t: Translator;
-    readonly palette: ComputedRef<readonly string[]>;
+    readonly palette: ComputedRef<readonly FluxStatisticsChartColor[]>;
     readonly legendContext: ChartLegendContext | null;
     readonly chartInstance: ComputedRef<EChartsInstance | null>;
 }
 
 const defaultLegendItem = <S extends ChartSeriesShape>(
     s: S,
-    color: string,
+    color: FluxStatisticsChartColor,
     _index: number,
     t: Translator
 ): ChartLegendItem => ({
@@ -54,7 +54,7 @@ export default function useChartSeriesSetup<S extends ChartSeriesShape>(
 
     useChartHoverSync(chartInstance, legendContext, {mode});
 
-    const palette = computed<readonly string[]>(() =>
+    const palette = computed<readonly FluxStatisticsChartColor[]>(() =>
         seriesGetter().map((s, i) => resolveChartColor(s.color) ?? CHART_DEFAULT_COLORS[i % CHART_DEFAULT_COLORS.length])
     );
 
@@ -65,11 +65,7 @@ export default function useChartSeriesSetup<S extends ChartSeriesShape>(
         })
     );
 
-    watchEffect(() => {
-        if (legendContext) {
-            legendContext.items.value = legendItems.value;
-        }
-    });
+    useChartLegendItems(legendContext, () => legendItems.value);
 
     return {t, palette, legendContext, chartInstance};
 }

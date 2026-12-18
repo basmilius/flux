@@ -2,19 +2,19 @@ import type { FluxStatisticsChartPieSlice } from '@flux-ui/types';
 import { merge } from 'lodash-es';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { toPolarAreaSeries } from '../../series';
-import type { ChartTooltipValueFormatter, SharedTooltipItem, TooltipStyleClasses, Translator } from '../../tooltips';
+import type { FluxStatisticsChartTooltipItem, FluxStatisticsChartTooltipValueFormatter, TooltipStyleClasses, Translator } from '../../tooltips';
 import { buildSharedItemTooltip } from '../../tooltips';
 import { buildCircularBaseOptions } from '../buildCircularBaseOptions';
 
 export interface PolarAreaChartOptionsInput {
     readonly slices: readonly FluxStatisticsChartPieSlice[];
     readonly palette: readonly string[];
-    readonly tooltipItems: readonly SharedTooltipItem[];
+    readonly tooltipItems: readonly FluxStatisticsChartTooltipItem[];
     readonly title?: string;
     readonly t: Translator;
     readonly styles: TooltipStyleClasses;
     readonly tooltip?: boolean;
-    readonly tooltipValueFormatter?: ChartTooltipValueFormatter;
+    readonly tooltipValueFormatter?: FluxStatisticsChartTooltipValueFormatter;
     readonly advancedOptions?: EChartsOption;
 }
 

@@ -17,7 +17,7 @@ export type TooltipStyleClasses = Readonly<Record<string, string>>;
 
 export type Translator = (key: string) => string;
 
-export interface SharedTooltipItem {
+export interface FluxStatisticsChartTooltipItem {
     readonly name: string;
     readonly value: number | string;
     readonly color: string;
@@ -26,4 +26,4 @@ export interface SharedTooltipItem {
     readonly dataIndex?: number;
 }
 
-export type ChartTooltipValueFormatter = (value: number | string, item: SharedTooltipItem) => string;
+export type FluxStatisticsChartTooltipValueFormatter = (value: number | string, item: FluxStatisticsChartTooltipItem) => string;

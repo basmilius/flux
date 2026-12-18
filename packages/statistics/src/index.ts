@@ -3,9 +3,11 @@ import { CHART_DEFAULT_COLORS } from './util';
 import './css/index.scss';
 
 export * from './component';
-export * from './composable';
 
-export type { ChartTooltipValueFormatter, SharedTooltipItem, Translator } from './util';
+export type { EChartsInstance, EChartsOption, FluxStatisticsLegendVariant, UseEChartsReturn } from './composable';
+export { useECharts } from './composable';
+
+export type { FluxStatisticsChartTooltipItem, FluxStatisticsChartTooltipValueFormatter } from './util';
 
 export const CHART_COLORS: readonly FluxStatisticsChartColor[] = CHART_DEFAULT_COLORS;
 

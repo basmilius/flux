@@ -1,7 +1,7 @@
 import type { FluxIconName } from '@flux-ui/types';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { renderTooltip } from './render';
-import type { SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface GaugeTooltipInput {
     readonly t: Translator;
@@ -32,7 +32,7 @@ export function buildGaugeTooltip(input: GaugeTooltipInput): EChartsOption {
         const color = palette[seriesIndex % palette.length];
         const title = s.name ? t(String(s.name)) : '';
 
-        const items: SharedTooltipItem[] = [
+        const items: FluxStatisticsChartTooltipItem[] = [
             {name: '', value: s.value, color, icon: s.icon}
         ];
 

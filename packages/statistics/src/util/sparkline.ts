@@ -2,18 +2,11 @@ import type { EChartsOption } from '~flux/statistics/composable';
 
 export type SparklineVariant = 'line' | 'bar' | 'area';
 
-export interface SparklineSeriesItem {
-    readonly name?: string;
-    readonly data: (number | string | null)[];
-}
-
 export function buildSparklineOptions(
     variant: SparklineVariant,
     color: string,
-    series: readonly SparklineSeriesItem[]
+    data: readonly number[]
 ): EChartsOption {
-    const data = series[0]?.data ?? [];
-
     const base: EChartsOption = {
         animation: false,
         grid: {

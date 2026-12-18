@@ -1,13 +1,13 @@
 import type { EChartsOption } from '~flux/statistics/composable';
 import { renderTooltip } from './render';
-import type { ChartTooltipValueFormatter, SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, FluxStatisticsChartTooltipValueFormatter, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface SharedItemTooltipInput {
     readonly t: Translator;
     readonly styles: TooltipStyleClasses;
-    readonly getItems: () => readonly SharedTooltipItem[];
+    readonly getItems: () => readonly FluxStatisticsChartTooltipItem[];
     readonly getTitle?: () => string | undefined;
-    readonly valueFormatter?: ChartTooltipValueFormatter;
+    readonly valueFormatter?: FluxStatisticsChartTooltipValueFormatter;
 }
 
 export function buildSharedItemTooltip(input: SharedItemTooltipInput): EChartsOption {

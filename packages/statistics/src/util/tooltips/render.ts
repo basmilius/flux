@@ -1,15 +1,15 @@
 import { escapeAttr, escapeHtml, formatNumber } from '@basmilius/utils';
 
 import { renderIconSvg } from '../icons';
-import type { ChartTooltipValueFormatter, SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, FluxStatisticsChartTooltipValueFormatter, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export function renderTooltip(
     t: Translator,
     styles: TooltipStyleClasses,
     title: string,
-    items: readonly SharedTooltipItem[],
+    items: readonly FluxStatisticsChartTooltipItem[],
     activeIndex: number = -1,
-    valueFormatter?: ChartTooltipValueFormatter
+    valueFormatter?: FluxStatisticsChartTooltipValueFormatter
 ): string {
     if (items.length === 0) {
         return '';

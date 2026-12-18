@@ -47,7 +47,7 @@
     color: var(--foreground-secondary);
     cursor: help;
     scale: .75;
-    transition: color .2s var(--swift-out);
+    transition: color .2s var(--swift-out-curve);
 
     @include mixin.hover {
         color: var(--foreground-prominent);

@@ -14,4 +14,4 @@ export type { SharedItemTooltipInput } from './buildSharedItemTooltip';
 export { buildSharedItemTooltip } from './buildSharedItemTooltip';
 export type { TreemapTooltipInput, TreemapTooltipNode } from './buildTreemapTooltip';
 export { buildTreemapTooltip } from './buildTreemapTooltip';
-export type { ChartTooltipValueFormatter, SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+export type { FluxStatisticsChartTooltipItem, FluxStatisticsChartTooltipValueFormatter, TooltipParam, TooltipStyleClasses, Translator } from './types';

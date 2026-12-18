@@ -1,13 +1,13 @@
 import type { FluxIconName } from '@flux-ui/types';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { extractValue, renderTooltip } from './render';
-import type { ChartTooltipValueFormatter, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipValueFormatter, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface CartesianTooltipInput {
     readonly t: Translator;
     readonly styles: TooltipStyleClasses;
     readonly getSeriesIcons: () => readonly (FluxIconName | undefined)[];
-    readonly valueFormatter?: ChartTooltipValueFormatter;
+    readonly valueFormatter?: FluxStatisticsChartTooltipValueFormatter;
 }
 
 export function buildCartesianTooltip(input: CartesianTooltipInput): EChartsOption {

@@ -1,5 +1,7 @@
 @use '~flux/components/css/mixin';
 
+$-breakpoints: xl, lg, md, sm, xs;
+
 .statisticsGrid {
     --columns: 1;
     --gap: 15px;
@@ -15,7 +17,6 @@
     grid-template-columns: repeat(var(--columns), 1fr);
 }
 
-$-breakpoints: xl, lg, md, sm, xs;
 //$-breakpoints: xs, sm, md, lg, xl;
 
 @each $-breakpoint in $-breakpoints {

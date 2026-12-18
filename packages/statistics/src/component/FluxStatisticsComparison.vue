@@ -28,7 +28,7 @@
         </div>
 
         <div
-            v-if="showDelta"
+            v-if="isDeltaVisible"
             :class="$style.statisticsComparisonBottom">
             <Change
                 :color="deltaColor"
@@ -56,17 +56,17 @@
     const {
         current,
         format,
-        previous,
-        showDelta = true
+        isDeltaVisible = true,
+        previous
     } = defineProps<{
         readonly current: number;
         readonly currentLabel?: string;
         readonly footer?: string;
         readonly format?: (value: number) => string;
         readonly icon?: FluxIconName;
+        readonly isDeltaVisible?: boolean;
         readonly previous: number;
         readonly previousLabel?: string;
-        readonly showDelta?: boolean;
         readonly title: string;
     }>();
 

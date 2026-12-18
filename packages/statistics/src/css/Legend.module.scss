@@ -37,7 +37,7 @@
     border: 0;
     border-radius: var(--radius-half);
     cursor: default;
-    transition: background 120ms var(--swift-out);
+    transition: background 120ms var(--swift-out-curve);
     z-index: 0;
 
     @include mixin.focus-ring();

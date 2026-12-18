@@ -37,7 +37,7 @@
     lang="ts"
     setup>
     import { FluxIcon } from '@flux-ui/components';
-    import type { FluxColor, FluxIconName } from '@flux-ui/types';
+    import type { FluxIconName, FluxStatisticsChartColor } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, inject } from 'vue';
     import { FluxStatisticsLegendVariantInjectionKey } from '~flux/statistics/composable';
@@ -47,7 +47,7 @@
     const {
         color
     } = defineProps<{
-        readonly color?: FluxColor | `#${string}`;
+        readonly color?: FluxStatisticsChartColor;
         readonly icon?: FluxIconName;
         readonly isHovered?: boolean;
         readonly label: string;

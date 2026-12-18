@@ -12,7 +12,7 @@
     import { use } from 'echarts/core';
     import { computed } from 'vue';
     import { type EChartsOption, useChartSeriesSetup } from '~flux/statistics/composable';
-    import { buildMixedChartOptions, type ChartTooltipValueFormatter } from '~flux/statistics/util';
+    import { buildMixedChartOptions, type FluxStatisticsChartTooltipValueFormatter } from '~flux/statistics/util';
     import { Chart } from './primitive';
     import $style from '~flux/statistics/css/Chart.module.scss';
 
@@ -31,7 +31,7 @@
         readonly series: readonly FluxStatisticsChartMixedSeries[];
         readonly splitLines?: boolean;
         readonly tooltip?: boolean;
-        readonly tooltipValueFormatter?: ChartTooltipValueFormatter;
+        readonly tooltipValueFormatter?: FluxStatisticsChartTooltipValueFormatter;
         readonly xAxisLabels?: boolean;
         readonly yAxisLabels?: boolean;
     }>();

@@ -11,7 +11,7 @@ export const CHART_DEFAULT_COLORS = [
     'var(--chart-8)'
 ] as const;
 
-export function resolveChartColor(color?: FluxStatisticsChartColor): string | undefined {
+export function resolveChartColor(color?: FluxStatisticsChartColor): FluxStatisticsChartColor | undefined {
     if (!color) {
         return undefined;
     }

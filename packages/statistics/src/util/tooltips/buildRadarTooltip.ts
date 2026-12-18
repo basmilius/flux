@@ -1,7 +1,7 @@
 import type { FluxStatisticsChartRadarIndicator, FluxStatisticsChartRadarSeries } from '@flux-ui/types';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { renderTooltip } from './render';
-import type { SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface RadarTooltipInput {
     readonly t: Translator;
@@ -34,7 +34,7 @@ export function buildRadarTooltip(input: RadarTooltipInput): EChartsOption {
         const color = palette[ringIndex % palette.length];
         const title = ring.name ? t(String(ring.name)) : '';
 
-        const items: SharedTooltipItem[] = indicators.map((indicator, idx) => ({
+        const items: FluxStatisticsChartTooltipItem[] = indicators.map((indicator, idx) => ({
             name: indicator.name,
             value: ring.values[idx] ?? '',
             color

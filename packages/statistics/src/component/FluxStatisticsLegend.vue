@@ -8,7 +8,7 @@
             v-else
             v-for="(item, index) in autoItems"
             :key="`${index}-${item.label}`"
-            :color="item.color as `#${string}` | undefined"
+            :color="item.color"
             :icon="item.icon"
             :is-hovered="legendContext?.hoveredIndex.value === index"
             :label="item.label"

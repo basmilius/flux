@@ -1,7 +1,7 @@
 import type { FluxIconName } from '@flux-ui/types';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { renderTooltip } from './render';
-import type { SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface BoxPlotTooltipPoint {
     readonly label?: string;
@@ -45,7 +45,7 @@ export function buildBoxPlotTooltip(input: BoxPlotTooltipInput): EChartsOption {
         const pointLabel = point.label ? t(String(point.label)) : '';
         const title = [seriesName, pointLabel].filter(Boolean).join(' — ');
 
-        const items: SharedTooltipItem[] = [
+        const items: FluxStatisticsChartTooltipItem[] = [
             {name: 'Min', value: point.min, color},
             {name: 'Q1', value: point.q1, color},
             {name: 'Median', value: point.median, color},

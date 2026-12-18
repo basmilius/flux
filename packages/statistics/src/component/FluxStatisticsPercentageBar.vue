@@ -14,7 +14,7 @@
                             :name="item.icon"
                             :size="16"/>
 
-                        <span>{{ item.displayValue ?? formatPercentage(item.share) }} {{ item.label }}</span>
+                        <span>{{ item.formatted ?? formatPercentage(item.share) }} {{ item.label }}</span>
                     </div>
                 </template>
 
@@ -38,8 +38,8 @@
     import { FluxIcon, FluxTooltip } from '@flux-ui/components';
     import type { FluxStatisticsChartColor, FluxStatisticsPercentageBarItemObject } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, inject, watchEffect } from 'vue';
-    import { type ChartLegendItem, FluxStatisticsChartLegendInjectionKey } from '~flux/statistics/composable';
+    import { computed, inject } from 'vue';
+    import { type ChartLegendItem, FluxStatisticsChartLegendInjectionKey, useChartLegendItems } from '~flux/statistics/composable';
     import { resolveChartColor } from '~flux/statistics/util';
     import $style from '~flux/statistics/css/PercentageBar.module.scss';
 
@@ -65,23 +65,19 @@
             color: resolveColor(item.color),
             icon: item.icon,
             label: item.label,
-            value: item.displayValue
+            value: item.formatted
         }))
     );
 
     const ariaLabel = computed(() =>
-        normalizedItems.value.map(item => `${item.displayValue ?? formatPercentage(item.share)} ${item.label}`).join(', ')
+        normalizedItems.value.map(item => `${item.formatted ?? formatPercentage(item.share)} ${item.label}`).join(', ')
     );
 
     const hoveredIndex = computed<number | null>(() => legendContext?.hoveredIndex.value ?? null);
 
-    watchEffect(() => {
-        if (legendContext) {
-            legendContext.items.value = legendItems.value;
-        }
-    });
+    useChartLegendItems(legendContext, () => legendItems.value);
 
-    function resolveColor(color?: FluxStatisticsChartColor): string | undefined {
+    function resolveColor(color?: FluxStatisticsChartColor): FluxStatisticsChartColor | undefined {
         return resolveChartColor(color);
     }
 

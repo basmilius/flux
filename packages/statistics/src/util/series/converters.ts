@@ -77,7 +77,7 @@ function buildPieData(slices: readonly FluxStatisticsChartPieSlice[], palette: r
         const color = resolveChartColor(slice.color) ?? palette[idx % palette.length];
 
         return {
-            name: slice.label,
+            name: slice.name,
             value: slice.value,
             itemStyle: {color}
         };

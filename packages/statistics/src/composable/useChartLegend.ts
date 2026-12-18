@@ -1,8 +1,8 @@
-import type { FluxIconName } from '@flux-ui/types';
-import { type InjectionKey, ref, type Ref, shallowRef } from 'vue';
+import type { FluxIconName, FluxStatisticsChartColor } from '@flux-ui/types';
+import { type InjectionKey, onScopeDispose, ref, type Ref, shallowRef, watchEffect } from 'vue';
 
 export interface ChartLegendItem {
-    readonly color?: string;
+    readonly color?: FluxStatisticsChartColor;
     readonly icon?: FluxIconName;
     readonly label: string;
     readonly seriesIndex?: number;
@@ -21,4 +21,27 @@ export function createChartLegendContext(): ChartLegendContext {
         items: shallowRef<readonly ChartLegendItem[]>([]),
         hoveredIndex: ref<number | null>(null)
     };
+}
+
+export function useChartLegendItems(legendContext: ChartLegendContext | null, itemsGetter: () => readonly ChartLegendItem[]): void {
+    if (!legendContext) {
+        return;
+    }
+
+    let published: readonly ChartLegendItem[] | null = null;
+
+    watchEffect(() => {
+        published = itemsGetter();
+        legendContext.items.value = published;
+    });
+
+    // Another chart may have taken over the legend in the meantime, its items must stay.
+    onScopeDispose(() => {
+        if (legendContext.items.value !== published) {
+            return;
+        }
+
+        legendContext.items.value = [];
+        legendContext.hoveredIndex.value = null;
+    });
 }

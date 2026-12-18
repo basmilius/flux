@@ -2,7 +2,7 @@ import type { FluxStatisticsChartBubbleSeries } from '@flux-ui/types';
 import { merge } from 'lodash-es';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { toBubbleSeries } from '../../series';
-import type { ChartTooltipValueFormatter, TooltipStyleClasses, Translator } from '../../tooltips';
+import type { FluxStatisticsChartTooltipValueFormatter, TooltipStyleClasses, Translator } from '../../tooltips';
 import { buildCartesianTooltip } from '../../tooltips';
 import { buildCartesianBaseOptions } from '../buildCartesianBaseOptions';
 
@@ -12,7 +12,7 @@ export interface BubbleChartOptionsInput {
     readonly t: Translator;
     readonly styles: TooltipStyleClasses;
     readonly tooltip?: boolean;
-    readonly tooltipValueFormatter?: ChartTooltipValueFormatter;
+    readonly tooltipValueFormatter?: FluxStatisticsChartTooltipValueFormatter;
     readonly xAxisLabels?: boolean;
     readonly yAxisLabels?: boolean;
     readonly splitLines?: boolean;

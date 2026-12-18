@@ -19,9 +19,9 @@
             </span>
 
             <span
-                v-if="subTitle"
+                v-if="subtitle"
                 :class="$style.statisticsMeterHeaderSubTitle">
-                {{ subTitle }}
+                {{ subtitle }}
             </span>
 
             <span :class="$style.statisticsMeterHeaderValue">
@@ -80,7 +80,7 @@
         readonly icon?: FluxIconName;
         readonly isSmall?: boolean;
         readonly footer?: string;
-        readonly subTitle?: string;
+        readonly subtitle?: string;
         readonly tip?: string;
         readonly title?: string;
         readonly value: number;

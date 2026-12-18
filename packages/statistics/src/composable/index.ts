@@ -1,7 +1,7 @@
 export type { UseChartBaseSetupReturn } from './useChartBaseSetup';
 export { default as useChartBaseSetup } from './useChartBaseSetup';
 export type { ChartLegendContext, ChartLegendItem } from './useChartLegend';
-export { createChartLegendContext, FluxStatisticsChartLegendInjectionKey } from './useChartLegend';
+export { createChartLegendContext, FluxStatisticsChartLegendInjectionKey, useChartLegendItems } from './useChartLegend';
 export type { ChartHoverSyncMode, UseChartHoverSyncOptions } from './useChartHoverSync';
 export { default as useChartHoverSync } from './useChartHoverSync';
 export type { ChartLegendItemBuilder, ChartSeriesShape, UseChartSeriesSetupOptions, UseChartSeriesSetupReturn } from './useChartSeriesSetup';

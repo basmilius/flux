@@ -2,7 +2,7 @@ import type { FluxIconName, FluxStatisticsChartColor } from '@flux-ui/types';
 import type { EChartsOption } from '~flux/statistics/composable';
 import { resolveChartColor } from '../series';
 import { renderTooltip } from './render';
-import type { SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface CandlestickTooltipPoint {
     readonly label?: string;
@@ -45,7 +45,7 @@ export function buildCandlestickTooltip(input: CandlestickTooltipInput): ECharts
         const pointLabel = point.label ? t(String(point.label)) : '';
         const title = [seriesName, pointLabel].filter(Boolean).join(' — ');
 
-        const items: SharedTooltipItem[] = [
+        const items: FluxStatisticsChartTooltipItem[] = [
             {name: 'Open', value: point.open, color},
             {name: 'Close', value: point.close, color},
             {name: 'Lowest', value: point.low, color},

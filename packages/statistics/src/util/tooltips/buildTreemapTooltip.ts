@@ -1,6 +1,6 @@
 import type { EChartsOption } from '~flux/statistics/composable';
 import { renderTooltip } from './render';
-import type { SharedTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
+import type { FluxStatisticsChartTooltipItem, TooltipParam, TooltipStyleClasses, Translator } from './types';
 
 export interface TreemapTooltipNode {
     readonly name: string;
@@ -34,7 +34,7 @@ export function buildTreemapTooltip(input: TreemapTooltipInput): EChartsOption {
         const color = data.itemStyle?.color ?? param.color ?? 'var(--chart-1)';
         const title = data.name ? t(String(data.name)) : '';
 
-        const items: SharedTooltipItem[] = [
+        const items: FluxStatisticsChartTooltipItem[] = [
             {name: '', value: data.value ?? '', color}
         ];
 

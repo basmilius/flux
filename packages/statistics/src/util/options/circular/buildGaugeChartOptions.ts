@@ -1,4 +1,4 @@
-import type { FluxStatisticsChartGaugeSeries } from '@flux-ui/types';
+import type { FluxStatisticsChartColor, FluxStatisticsChartGaugeSeries } from '@flux-ui/types';
 import { merge } from 'lodash-es';
 import type { ChartLegendItem, EChartsOption } from '~flux/statistics/composable';
 import { toGaugeSeries } from '../../series';
@@ -17,7 +17,7 @@ export interface GaugeChartOptionsInput {
 
 export function gaugeLegendItemBuilder(
     s: FluxStatisticsChartGaugeSeries,
-    color: string,
+    color: FluxStatisticsChartColor,
     _index: number,
     t: Translator
 ): ChartLegendItem {
