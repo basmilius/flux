@@ -1,13 +1,8 @@
 <template>
     <FluxWindowTransition :is-back="isBack">
-        <template
-            v-for="(_, slot) of slots"
-            :key="slot">
-            <slot
-                v-if="slot === view"
-                v-bind="{back, navigate}"
-                :name="slot"/>
-        </template>
+        <slot
+            v-bind="{back, navigate}"
+            :name="view"/>
     </FluxWindowTransition>
 </template>
 
@@ -17,7 +12,7 @@
     import { ref, type VNode } from 'vue';
     import { FluxWindowTransition } from '~flux/components/transition';
 
-    const slots = defineSlots<{
+    defineSlots<{
         default(props: {
             back(to?: string): void;
             navigate(to: string): void;

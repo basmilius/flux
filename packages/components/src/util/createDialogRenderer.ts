@@ -33,19 +33,18 @@ export default function (attrs: object, props: Props, emit: Emit, slots: Slots, 
     const labelledBy = ref<string>();
     const label = ref<string>();
     const isMounted = ref(false);
+    const isRegistered = ref(false);
 
     provide(FluxDialogInjectionKey, {labelledBy, label});
 
-    useFocusTrap(dialogRef);
+    // The registration decides which dialog is on top, so the trap joins the stack together with it.
+    useFocusTrap(dialogRef, {isOpen: isRegistered});
 
     onMounted(() => {
         isMounted.value = true;
     });
 
-    onUnmounted(() => {
-        registration?.unregister();
-        registration = null;
-    });
+    onUnmounted(() => unregister());
 
     watch(dialogRef, (dialog, _, onCleanup) => {
         if (!dialog) {
@@ -71,6 +70,21 @@ export default function (attrs: object, props: Props, emit: Emit, slots: Slots, 
         emit('close');
     }
 
+    function register(): FluxDialogRegistration {
+        if (!registration) {
+            registration = registerDialog();
+            isRegistered.value = true;
+        }
+
+        return registration;
+    }
+
+    function unregister(): void {
+        registration?.unregister();
+        registration = null;
+        isRegistered.value = false;
+    }
+
     function render(): VNode | null {
         // The teleport target is rendered by FluxOverlayProvider further down the tree, so on
         // the server it is not hydrated yet when a dialog resolves it. Teleport then parks its
@@ -85,7 +99,7 @@ export default function (attrs: object, props: Props, emit: Emit, slots: Slots, 
         let content: VNode | undefined;
 
         if (isVisible) {
-            registration ??= registerDialog();
+            const registration = register();
 
             content = h('div', {
                 key: props.viewKey ?? dialogId,
@@ -101,8 +115,7 @@ export default function (attrs: object, props: Props, emit: Emit, slots: Slots, 
                 tabindex: 0
             }, children);
         } else {
-            registration?.unregister();
-            registration = null;
+            unregister();
         }
 
         return h(Teleport, {defer: true, disabled: !content, to: TARGET_SELECTOR}, [

@@ -1,5 +1,8 @@
 <template>
-    <!-- FluxFlowConnection registers itself and is drawn in the shared edge layer of the surrounding FluxFlow. -->
+    <!-- FluxFlowConnection registers itself and is drawn in the shared edge layer of the surrounding FluxFlow.
+         An empty template renders nothing on the server and a placeholder in the browser, which breaks
+         hydration. A v-if that never matches renders the placeholder on both sides. -->
+    <span v-if="false"/>
 </template>
 
 <script

@@ -1,5 +1,5 @@
 import { unwrapElement } from '@basmilius/common';
-import { computed, ref, type Ref, unref, watch } from 'vue';
+import { computed, type MaybeRefOrGetter, ref, type Ref, toValue, unref, watch } from 'vue';
 import { getFocusableElements, isActiveElement, isSSR, type TemplateRef, wrapFocus } from '../util';
 import useFocusTrapLock from './useFocusTrapLock';
 import useFocusTrapReturn from './useFocusTrapReturn';
@@ -10,7 +10,7 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
     }
 
     const {disable = ref(false), disableReturn = ref(false), attachTo = null} = options;
-    const isLocked = useFocusTrapLock(() => !!unwrapElement(containerRef));
+    const isLocked = useFocusTrapLock(() => options.isOpen === undefined ? !!unwrapElement(containerRef) : toValue(options.isOpen));
 
     // A disabled trap keeps its place in the stack, so a trap below it stays off while, for
     // example, a submenu of a context menu holds the keyboard.
@@ -48,10 +48,14 @@ export default function (containerRef: TemplateRef<HTMLElement>, options: UseFoc
                 return;
             }
 
-            if (!evt.relatedTarget || evt.relatedTarget === document.body) {
-                evt.preventDefault();
-                container.focus();
+            // Focus that moves to another element is judged by onFocusIn. Judging it here by the element
+            // that loses focus would pull it back while it returns from a dialog that just closed.
+            if (evt.relatedTarget && evt.relatedTarget !== document.body) {
+                return;
             }
+
+            evt.preventDefault();
+            container.focus();
 
             const newFocusElement = (evt.target as HTMLElement | null) || document.body;
 
@@ -117,4 +121,10 @@ type UseFocusTrapOptions = {
     attachTo?: HTMLElement | Document;
     disable?: Ref<boolean>;
     disableReturn?: Ref<boolean>;
+
+    /**
+     * Decides when the trap joins and leaves the stack. Without it the trap follows its container, whose
+     * order is undefined between traps that open in the same tick.
+     */
+    isOpen?: MaybeRefOrGetter<boolean>;
 };
