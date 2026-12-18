@@ -30,15 +30,15 @@
     "types": "./src/index.ts",
     "typings": "./src/index.ts",
     "dependencies": {
-        "@types/luxon": "^3.7.2"
+        "@types/luxon": "^3.7.6"
     },
     "peerDependencies": {
         "@fortawesome/fontawesome-common-types": "^7.3.1",
-        "vue": "^3.6.0-rc.2"
+        "vue": "^3.6.0-rc.20"
     },
     "devDependencies": {
         "@fortawesome/fontawesome-common-types": "^7.3.1",
         "luxon": "^3.7.2",
-        "vue": "^3.6.0-rc.2"
+        "vue": "^3.6.0-rc.20"
     }
 }

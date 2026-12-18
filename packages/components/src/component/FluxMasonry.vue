@@ -54,7 +54,7 @@
 
     type Breakpoint = keyof typeof BREAKPOINTS;
 
-    const masonryRef = useTemplateRef('masonry');
+    const masonryRef = useTemplateRef<HTMLElement>('masonry');
 
     const isPacked = ref(false);
     const spans = ref<number[]>([]);

@@ -6,6 +6,7 @@ import examplePlugin from 'vitepress-plugin-example';
 import renderPlugin from 'vitepress-plugin-render';
 import llmstxt from 'vitepress-plugin-llms';
 import componentNavigation from './component-navigation';
+import splitStaticVNodes from './splitStaticVNodes';
 
 // composeLibrary writes a missing path alias into docs/tsconfig.json using an absolute
 // path by default, which is machine bound. Keep it relative to the docs directory.
@@ -58,6 +59,7 @@ export default defineConfig({
             cssTarget: 'chrome120'
         },
         plugins: [
+            splitStaticVNodes(),
             groupIconVitePlugin() as any,
             defineFilterMacro(),
             preset({

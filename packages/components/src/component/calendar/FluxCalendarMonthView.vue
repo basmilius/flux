@@ -14,7 +14,7 @@
 
             <template
                 v-for="date of dates"
-                :key="date.toSQLDate()">
+                :key="date.toSQLDate() ?? undefined">
                 <div
                     :class="clsx(
                         $style.calendarEntry,

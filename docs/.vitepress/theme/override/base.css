@@ -22,7 +22,7 @@
 
 html {
     line-height: 1.4;
-    font-size: 15px;
+    font-size: 16px;
     -webkit-text-size-adjust: 100%;
 }
 
@@ -37,7 +37,7 @@ body {
     min-height: 100vh;
     line-height: 24px;
     font-family: var(--vp-font-family-base), sans-serif;
-    font-size: 1rem;
+    font-size: 15px;
     font-weight: 400;
     color: var(--vp-c-text-1);
     background-color: var(--vp-c-bg);

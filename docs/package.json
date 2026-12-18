@@ -8,8 +8,8 @@
         "preview": "vitepress preview"
     },
     "dependencies": {
-        "@basmilius/common": "^3.59.0",
-        "@faker-js/faker": "^10.5.0",
+        "@basmilius/common": "^3.63.1",
+        "@faker-js/faker": "^10.6.0",
         "@flux-ui/ai": "workspace:*",
         "@flux-ui/application": "workspace:*",
         "@flux-ui/components": "workspace:*",
@@ -21,19 +21,20 @@
         "@fortawesome/pro-regular-svg-icons": "^7.3.1",
         "echarts": "^6.1.0",
         "luxon": "^3.7.2",
-        "vitepress": "^2.0.0-alpha.18",
-        "vitepress-plugin-example": "^1.6.0",
-        "vitepress-plugin-group-icons": "^1.7.6",
-        "vitepress-plugin-llms": "^1.13.4",
-        "vitepress-plugin-render": "^1.6.0",
-        "vue": "^3.6.0-rc.2",
-        "vue-i18n": "^11.4.8",
-        "vue-router": "^5.2.0"
+        "vitepress": "^2.0.0-alpha.21",
+        "vitepress-plugin-example": "^1.6.1",
+        "vitepress-plugin-group-icons": "^1.8.2",
+        "vitepress-plugin-llms": "^1.15.0",
+        "vitepress-plugin-render": "^1.6.1",
+        "vue": "^3.6.0-rc.20",
+        "vue-i18n": "^11.5.2",
+        "vue-router": "^5.7.6"
     },
     "devDependencies": {
-        "@basmilius/vite-preset": "^3.58.0",
+        "@basmilius/vite-preset": "^3.63.1",
         "@flux-ui/types": "workspace:*",
-        "@types/luxon": "^3.7.2",
-        "vite": "^8.2.0"
+        "@types/luxon": "^3.7.6",
+        "pinia": "^4.1.1",
+        "vite": "^8.4.4"
     }
 }

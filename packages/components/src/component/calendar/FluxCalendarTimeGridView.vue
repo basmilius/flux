@@ -11,7 +11,7 @@
                     <div :class="$style.timeGridHeaderDays">
                         <template
                             v-for="d of viewDates"
-                            :key="d.toISODate()">
+                            :key="d.toISODate() ?? undefined">
                             <div :class="clsx($style.timeGridHeaderDay, isToday(d) && $style.isToday)">
                                 {{ formatDayHeader(d) }}
                             </div>
@@ -26,7 +26,7 @@
                     <div :class="$style.timeGridAllDayDays">
                         <template
                             v-for="d of viewDates"
-                            :key="d.toISODate()">
+                            :key="d.toISODate() ?? undefined">
                             <div
                                 :class="clsx(
                                     $style.timeGridAllDayCell,
@@ -60,7 +60,7 @@
                     <div :class="$style.timeGridDays">
                         <template
                             v-for="d of viewDates"
-                            :key="d.toISODate()">
+                            :key="d.toISODate() ?? undefined">
                             <div
                                 :class="clsx(
                                     $style.timeGridDay,

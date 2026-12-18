@@ -4,7 +4,7 @@ To start using Flux in your Vue application, you'll need to add it to your proje
 
 ## Requirements
 
-Flux requires Vue `^3.6.0-rc.2`, the range every package declares as its peer. Each package expects these peer dependencies. Bun and npm install missing peers for you; with another package manager, add them yourself.
+Flux requires Vue `^3.6.0-rc.20`, the range every package declares as its peer. Each package expects these peer dependencies. Bun and npm install missing peers for you; with another package manager, add them yourself.
 
 | Package                 | Peer dependencies                                                                                                                                                               |
 |-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

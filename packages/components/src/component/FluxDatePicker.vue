@@ -61,7 +61,7 @@
 
                         <template
                             v-for="date of dates"
-                            :key="date.toISODate()">
+                            :key="date.toISODate() ?? undefined">
                             <button
                                 :ref="element => onDateRef(element, date)"
                                 :class="clsx(
