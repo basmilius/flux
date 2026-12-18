@@ -20,11 +20,11 @@
     import type { FluxStatisticsChartPieSlice } from '@flux-ui/types';
 
     const slices: FluxStatisticsChartPieSlice[] = [
-        { label: 'Electronics', value: 32, color: 'primary' },
-        { label: 'Clothing', value: 24, color: '#10b981' },
-        { label: 'Books', value: 16, color: '#3b82f6' },
-        { label: 'Home & Garden', value: 12, color: '#f59e0b' },
-        { label: 'Sports', value: 10, color: '#8b5cf6' },
-        { label: 'Other', value: 6, color: '#ec4899' }
+        { name: 'Electronics', value: 32, color: 'primary' },
+        { name: 'Clothing', value: 24, color: '#10b981' },
+        { name: 'Books', value: 16, color: '#3b82f6' },
+        { name: 'Home & Garden', value: 12, color: '#f59e0b' },
+        { name: 'Sports', value: 10, color: '#8b5cf6' },
+        { name: 'Other', value: 6, color: '#ec4899' }
     ];
 </script>

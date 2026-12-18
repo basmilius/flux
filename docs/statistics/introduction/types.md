@@ -118,7 +118,7 @@ Used by the [Pie](../components/charts/pie), [Donut](../components/charts/donut)
 
 ```ts
 interface FluxStatisticsChartPieSlice {
-    readonly label: string;
+    readonly name: string;
     readonly value: number;
     readonly formatted?: string;
     readonly color?: FluxStatisticsChartColor;
@@ -130,9 +130,9 @@ interface FluxStatisticsChartPieSlice {
 import type { FluxStatisticsChartPieSlice } from '@flux-ui/types';
 
 const slices: FluxStatisticsChartPieSlice[] = [
-    { label: 'Active', value: 68, color: 'success', icon: 'circle-check' },
-    { label: 'Trialing', value: 22, color: 'info', icon: 'hourglass-clock' },
-    { label: 'Churned', value: 10, color: 'danger', icon: 'circle-xmark' }
+    { name: 'Active', value: 68, color: 'success', icon: 'circle-check' },
+    { name: 'Trialing', value: 22, color: 'info', icon: 'hourglass-clock' },
+    { name: 'Churned', value: 10, color: 'danger', icon: 'circle-xmark' }
 ];
 ```
 
@@ -416,7 +416,7 @@ Used by the [Radial bar chart](../components/charts/radial-bar). Each entry prod
 
 ```ts
 interface FluxStatisticsChartGaugeSeries {
-    readonly name: string;
+    readonly name?: string;
     readonly value: number;
     readonly radius?: number;
     readonly color?: FluxStatisticsChartColor;

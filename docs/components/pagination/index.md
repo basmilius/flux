@@ -6,8 +6,12 @@ emits:
         description: Triggered when a page change occurred.
         type: [ number ]
 
+    -   name: update:page
+        description: Triggered along with `navigate`, so the current page can be bound with `v-model:page`.
+        type: [ number ]
+
 props:
-    -   name: arrows
+    -   name: has-arrows
         description: If the navigation arrows should be enabled.
         type: boolean
         optional: true

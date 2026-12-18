@@ -2,7 +2,7 @@
     <FluxFlow
         axis="horizontal"
         background="dots"
-        interactive
+        is-interactive
         :padding="32">
         <FluxFlowNode id="src-web" :x="0" :y="0">
             <FluxFlowTriggerCard title="Web storefront"/>

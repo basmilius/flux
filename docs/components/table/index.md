@@ -25,7 +25,7 @@ props:
         default: false
 
     -   name: is-filled
-        description: Renders a filler row that stretches to the bottom of the table, so the column dividers reach the bottom on full-height tables.
+        description: Renders a filler row that stretches to the bottom of the table, so the column dividers reach the bottom on full-height tables. While the `empty` slot renders, the empty row takes that height instead.
         type: boolean
         optional: true
         default: false

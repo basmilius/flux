@@ -4,7 +4,7 @@
             title="New order received"
             subtitle="Shopify webhook"
             :color="enabled ? 'info' : 'gray'"
-            :active="enabled">
+            :is-active="enabled">
             <FluxDescriptionList>
                 <FluxDescriptionItem label="Enabled">
                     <FluxToggle v-model="enabled"/>

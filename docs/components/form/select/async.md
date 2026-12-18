@@ -61,11 +61,6 @@ props:
         type: boolean
         optional: true
 
-    -   name: name
-        description: The name attribute passed to a hidden form control.
-        type: string
-        optional: true
-
     -   name: placeholder
         description: The placeholder text to display when no value is selected.
         type: string

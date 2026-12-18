@@ -26,7 +26,7 @@ example=../code/showcase/performance/command-palette.vue
 
 Open the multiselect, search for an option and change the selection. In the tree select, search for `target`; its four ancestors should remain visible. Clear the search and expand or collapse a branch to check that normal navigation still works.
 
-The layout button measures the calculation for a wide layer of 20,000 nodes. It does not mount those nodes. For the rendered result, check the [vertical and horizontal flow examples](../flow/composables/useFlowLayout).
+The layout button measures the calculation for a wide layer of 20,000 nodes. It does not mount those nodes. For the rendered result, check the [vertical and horizontal flow examples](../flow/utilities/layoutFlow).
 
 ::: example Large datasets || Large option lists, a nested tree and a wide flow layout.
 example=../code/showcase/performance/large-lists.vue

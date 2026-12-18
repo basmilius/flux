@@ -1,6 +1,11 @@
 ---
 outline: deep
 
+emits:
+    -   name: update:is-visible
+        description: Triggered when the panel is shown or hidden, for example when the scrim closes it.
+        type: [ boolean ]
+
 props:
     -   name: close-label
         description: The accessible name of the scrim that closes the panel on narrow viewports. Left unset it is translated through `flux.application.closePanel`.

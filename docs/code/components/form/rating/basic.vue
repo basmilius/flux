@@ -1,7 +1,7 @@
 <template>
     <FluxFormRating
         v-model="rating"
-        clearable/>
+        is-clearable/>
 </template>
 
 <script

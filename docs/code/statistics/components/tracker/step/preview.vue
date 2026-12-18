@@ -7,7 +7,7 @@
                 title="Fulfillment">
                 <template #end>
                     <FluxBadge
-                        colored
+                        is-colored
                         color="primary"
                         label="In Progress"/>
                 </template>

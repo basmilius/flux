@@ -57,7 +57,7 @@ props:
 
 `FluxFlowControls` is the button bar of an interactive canvas: zoom out, the current zoom level, zoom in, and take the flow fullscreen. Write it anywhere inside a [Flow](./flow) and it pins itself to a corner of the viewport, so it stays put while the flow pans and zooms behind it.
 
-It renders nothing on a flow without `interactive`, since there is nothing there to zoom.
+It renders nothing on a flow without `is-interactive`, since there is nothing there to zoom.
 
 The zoom level sits between the two zoom buttons and is a button of its own: it opens a flyout holding 200%, 150%, 100%, 75%, 50% and fit view. A level zooms about the middle of the viewport, so what is being looked at stays where it is, and a level the flow cannot reach is left out of the list: a canvas capped with `max-zoom` never offers one.
 

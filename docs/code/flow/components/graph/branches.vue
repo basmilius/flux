@@ -1,6 +1,6 @@
 <template>
     <div style="height: 450px">
-        <FluxFlow :padding="21" interactive axis="vertical" background="dots">
+        <FluxFlow :padding="21" is-interactive axis="vertical" background="dots">
             <FluxFlowGraph>
                 <FluxFlowNode id="push">
                     <FluxFlowTriggerCard title="Push to main" subtitle="Every commit"/>

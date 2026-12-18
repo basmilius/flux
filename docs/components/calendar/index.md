@@ -7,12 +7,12 @@ emits:
         type: [ DateTime, DateTime, DateTime ]
 
     -   name: reschedule
-        description: Triggered when an item is dropped on a different day or time-slot. Only fires when `draggable` is enabled.
+        description: Triggered when an item is dropped on a different day or time-slot. Only fires when `is-draggable` is enabled.
         type:
             - '{ id: string | number; fromDate: DateTime; toDate: DateTime }'
 
     -   name: resize
-        description: Triggered when an item is resized in a time-grid view via top/bottom drag-handles. Only fires when `draggable` is enabled.
+        description: Triggered when an item is resized in a time-grid view via top/bottom drag-handles. Only fires when `is-draggable` is enabled.
         type:
             - '{ id: string | number; fromDate: DateTime; toDate: DateTime; fromDuration: number; toDuration: number }'
 
@@ -53,7 +53,7 @@ props:
         type: boolean
         optional: true
 
-    -   name: draggable
+    -   name: is-draggable
         description: When true, items with an `id` can be dragged between day-cells (and time-slots in time-grid views).
         type: boolean
         default: 'false'
@@ -137,7 +137,7 @@ render=../../code/components/calendar/week-view.vue
 
 ## Day view
 
-The single-day variant of the time-grid. Combine `duration` with `all-day` for a richer day-planning view.
+The single-day variant of the time-grid. Combine `duration` with `is-all-day` for a richer day-planning view.
 
 ::: render
 render=../../code/components/calendar/day-view.vue
@@ -151,7 +151,7 @@ render=../../code/components/calendar/day-view.vue
 
 ## Draggable items
 
-Set `draggable` on the calendar to let users move items between day-cells (and time-slots in time-grid views).
+Set `is-draggable` on the calendar to let users move items between day-cells (and time-slots in time-grid views).
 The calendar is fully controlled. Listen for the `reschedule` event and update your own state. While dragging,
 hovering the previous/next month buttons advances the view so items can be moved across months.
 
@@ -167,7 +167,7 @@ render=../../code/components/calendar/draggable.vue
 
 ## Resize
 
-In time-grid views, items expose top and bottom drag-handles when the calendar is `draggable`. Listen
+In time-grid views, items expose top and bottom drag-handles when the calendar is `is-draggable`. Listen
 for the `resize` event to update your `duration` (and optionally `date` for top-handle resizes).
 
 ::: render
@@ -182,7 +182,7 @@ render=../../code/components/calendar/resize.vue
 
 ## Keyboard navigation
 
-When `draggable` is enabled, items become focusable. Press <kbd>Tab</kbd> to focus an item, then
+When `is-draggable` is enabled, items become focusable. Press <kbd>Tab</kbd> to focus an item, then
 <kbd>Space</kbd> or <kbd>Enter</kbd> to grab. Use the <kbd>arrow keys</kbd> to move it (per day in
 month, per snap-step or per day in time-grid). <kbd>Enter</kbd> drops; <kbd>Escape</kbd>
 cancels.

@@ -3,7 +3,7 @@
         <FluxFlex direction="vertical">
             <FluxText
                 size="display"
-                tabular
+                is-tabular
                 :weight="600">12,480</FluxText>
 
             <FluxText :weight="500">Conversion funnel</FluxText>

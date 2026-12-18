@@ -14,6 +14,7 @@ props:
     -   name: model-value
         description: Whether the toggle is switched on.
         type: boolean
+        optional: true
         default: false
 
     -   name: disabled

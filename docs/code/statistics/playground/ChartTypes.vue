@@ -322,26 +322,26 @@
     }];
 
     const sources: FluxStatisticsChartPieSlice[] = [
-        {label: 'Organic', value: 4820, formatted: '4,820'},
-        {label: 'Direct', value: 3140, formatted: '3,140'},
-        {label: 'Referral', value: 1860, formatted: '1,860'},
-        {label: 'Social', value: 1240, formatted: '1,240'},
-        {label: 'Paid', value: 720, formatted: '720'}
+        {name: 'Organic', value: 4820, formatted: '4,820'},
+        {name: 'Direct', value: 3140, formatted: '3,140'},
+        {name: 'Referral', value: 1860, formatted: '1,860'},
+        {name: 'Social', value: 1240, formatted: '1,240'},
+        {name: 'Paid', value: 720, formatted: '720'}
     ];
 
     const devices: FluxStatisticsChartPieSlice[] = [
-        {label: 'Mobile', value: 58},
-        {label: 'Desktop', value: 31},
-        {label: 'Tablet', value: 8},
-        {label: 'Other', value: 3}
+        {name: 'Mobile', value: 58},
+        {name: 'Desktop', value: 31},
+        {name: 'Tablet', value: 8},
+        {name: 'Other', value: 3}
     ];
 
     const segments: FluxStatisticsChartPieSlice[] = [
-        {label: 'Retail', value: 44},
-        {label: 'Wholesale', value: 55},
-        {label: 'Marketplace', value: 13},
-        {label: 'Subscriptions', value: 33},
-        {label: 'Services', value: 22}
+        {name: 'Retail', value: 44},
+        {name: 'Wholesale', value: 55},
+        {name: 'Marketplace', value: 13},
+        {name: 'Subscriptions', value: 33},
+        {name: 'Services', value: 22}
     ];
 
     const radarSeries: FluxStatisticsChartRadarSeries[] = [

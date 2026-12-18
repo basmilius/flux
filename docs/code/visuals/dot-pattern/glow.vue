@@ -2,7 +2,7 @@
     <FluxPane variant="well">
         <FluxAspectRatio :aspect-ratio="21 / 9">
             <FluxVisualDotPattern
-                glow
+                has-glow
                 :width="18"
                 :height="18"/>
         </FluxAspectRatio>

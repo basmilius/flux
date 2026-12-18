@@ -1,7 +1,7 @@
 <template>
     <FluxInlineEdit
         v-model="value"
-        multiline
+        is-multiline
         placeholder="Add a description..."/>
 </template>
 

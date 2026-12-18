@@ -2,9 +2,9 @@
 outline: deep
 
 props:
-    -   name: series
-        description: The data series for the sparkline.
-        type: SparklineSeriesItem[]
+    -   name: data
+        description: The values the sparkline draws, in order.
+        type: number[]
 
     -   name: variant
         description: The visual style of the sparkline.
@@ -13,11 +13,11 @@ props:
         optional: true
 
     -   name: color
-        description: A single color used for the sparkline. Accepts a FluxColor or a custom hex color.
-        type: [ 'FluxColor', '`#${string}`' ]
+        description: A single color used for the sparkline. Accepts a FluxColor, a custom hex color or a CSS variable.
+        type: FluxStatisticsChartColor
         optional: true
 
-    -   name: options
+    -   name: advanced-options
         description: Additional ECharts options to merge with the defaults.
         type: EChartsOption
         optional: true

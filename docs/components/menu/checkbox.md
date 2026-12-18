@@ -14,6 +14,7 @@ props:
     -   name: model-value
         description: Whether the checkbox is checked.
         type: boolean
+        optional: true
         default: false
 
     -   name: disabled

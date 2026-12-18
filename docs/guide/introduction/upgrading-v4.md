@@ -4,16 +4,25 @@ outline: deep
 
 # Upgrading to v4
 
-This major rebuilds the color layer, puts every package behind the same `vue-i18n` translations, and turns the application side panel into something you drive with a model. An application that renders Flux components and never reached into a custom property has little to do. The rest is worth a read in the order below, which runs from what fails quietly to what fails at the type checker.
+This major rebuilds the color layer, puts every package behind the same `vue-i18n` translations, and turns the application side panel into something you drive with a model. It is also the release that freezes the public API, so many props, models and events were renamed to one consistent scheme. An application that never reached into a custom property mostly has those renames to work through. The rest is worth a read in the order below, which runs from what fails quietly to what fails at the type checker.
 
 | Area                                                      | What changed                                                                        | Concerns you if                                            |
 |-----------------------------------------------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------|
+| [Control sizes](#control-sizes-and-pane-spacing)          | Buttons and fields are 36px high, panes use 15px spacing.                           | Your layout depends on the height of a control.            |
 | [Colors](#colors)                                         | The palette moved behind `--palette-*` and both themes resolve via `light-dark()`.  | You read or declared one of the color custom properties.   |
 | [Translations](#every-package-speaks-the-same-way)        | `vue-i18n` is a peer dependency of every package that renders text.                 | You render any Flux component.                             |
 | [Application side](#the-side-panel-carries-its-own-state) | `FluxApplicationSide` takes `v-model:is-visible` and covers the content below `lg`. | You render a side panel.                                   |
 | [Kanban](#kanban-move-events-carry-a-swimlane)            | `move` and `canMove` carry the swimlane an item came from.                          | You annotate the move event with its type.                 |
 | [Package exports](#a-package-hands-out-less)              | The injection keys and English dictionaries of `application` and `flow` are internal. | You import one of them by name.                            |
-| [New keys](#eighteen-new-translation-keys)                | 18 keys were added, none were removed or renamed.                                   | You keep a translation map of your own.                    |
+| [Moved composables](#generic-composables-come-from-basmilius-common-now) | Generic composables left `@flux-ui/internals` for `@basmilius/common`.  | You import `useEventListener` and friends from internals.  |
+| [Renames](#components-props-and-events)                   | Boolean props start with `is` or `has`, and models, events and slots were renamed.  | You render almost any Flux component.                      |
+| [Icons](#icons)                                           | `fluxRegisterIcons` is gone and the icon types carry the `Flux` prefix.             | You register icons.                                        |
+| [Functions and types](#functions-and-types)               | `showSnackbar` always returns a promise; several types were removed.               | You call the store functions or import the types.          |
+| [Statistics](#statistics)                                 | Sparkline, meter and chart data props and types were renamed.                       | You use `@flux-ui/statistics`.                             |
+| [Application menu](#the-application-menu-separates-desktop-and-mobile) | `isMenuCollapsed` is desktop only, the mobile menu has `isMenuOpen`.   | You drive the application menu yourself.                   |
+| [CSS](#css-class-names-and-custom-properties)             | Class names are part of the contract; some tokens and keyframes were renamed.       | You style Flux through its classes or custom properties.   |
+| [New keys](#new-translation-keys)                         | Keys were added, none were removed or renamed.                                      | You keep a translation map of your own.                    |
+| [New dependencies](#new-dependencies)                     | `vue-i18n`, `@basmilius/common` and `@basmilius/utils` are peers.                   | Your package manager does not install peers.               |
 
 ## Control sizes and pane spacing
 
@@ -31,7 +40,7 @@ Pane headers, bodies, footers and inset media use 15px spacing. Tables and tab b
 inside panes share that horizontal inset. Action panes use twice the pane padding
 (30px by default). These dimensions can be overridden with
 `--control-height-small`, `--control-height-medium`, `--control-height-large`,
-`--control-height-xl` and `--pane-padding`.
+`--control-height-xlarge` and `--pane-padding`.
 
 Form fields use 9px horizontal text padding, table cells use 9px vertical padding,
 and buttons have a 9px gap. The default icon size is 18px. Application top bars
@@ -147,6 +156,57 @@ The contrast contract only covers the tokens Flux ships. If you reshade the pale
 
 Two checks catch most of it. Measure `--primary-on-solid` against `--primary-solid` (the label on a filled button), and `--primary-text` against `--surface` (colored text on a card). Both should clear 4.5:1 in both themes. If the fill fails, give `--primary-on-solid` a color that survives on it, or point `--primary-solid` and its two states at darker stops of the same scale. Darkening the stops themselves is the worst of the three, since every other role reads them too.
 
+## CSS class names and custom properties
+
+Flux compiles its CSS module classes without a hash and without a prefix, so `.paneFooter` in the source is `.pane-footer` in the published stylesheet. Apps style Flux through those names, from plain CSS or with `:local(.paneFooter)` in a CSS module that compiles the same way. From 4.0.0 on, those class names are part of the contract: renaming or removing one is a breaking change and waits for a major.
+
+Like a color token, a stale class name fails quietly. The selector matches nothing and the override stops applying. If you come from an early 3.x release, two names changed: `.toggle` is `.formToggle`, and `.stack` with `.isFill` no longer exists.
+
+Flux component styles now live in the cascade layer `flux-component`, which comes after `flux-reset` and `flux-base`. Any unlayered rule in your app wins over a Flux component style regardless of specificity, so an override no longer has to match or outweigh the Flux selector. The other side of that is a global element rule in your app, such as `h2 { ... }` or `button { ... }`. It now reaches into Flux components, where it used to lose to a class selector. Put such rules in a layer of your own and declare it before the Flux layers, in a stylesheet that loads before Flux:
+
+```css
+@layer app-base, flux-reset, flux-base, flux-component;
+
+@layer app-base {
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+```
+
+An `!important` in your app also no longer beats the few `!important` declarations inside Flux, because important declarations reverse the layer order.
+
+Three classes are now scoped to their component. `.isCollapsible` only applies together with `.breadcrumbList`, `.isPacked` only together with `.masonry`, and the `.isActive` of the visuals glow layer only together with `.glowLayer`. They used to be bare selectors, which styled any element in the app that happened to carry the same class.
+
+The snackbar container has `pointer-events: none`, and each snackbar inside it turns pointer events back on. The empty area around the snackbars no longer blocks clicks on the page below.
+
+### Custom properties
+
+| Was                              | Now                                                    |
+|----------------------------------|--------------------------------------------------------|
+| <kbd>--control-height-xl</kbd>   | <kbd>--control-height-xlarge</kbd>                     |
+| <kbd>--swift-out</kbd>           | <kbd>--swift-out-curve</kbd>                           |
+| <kbd>--font-serif</kbd>          | Removed. Nothing in Flux read it.                      |
+
+Three new properties are read with a fallback, so they do nothing until you set them: <kbd>--overlay-width</kbd> overrides the width of an overlay, <kbd>--overlay-max-height</kbd> its maximum height, and <kbd>--snackbar-offset</kbd> the distance of the snackbars from the bottom on small screens.
+
+### Keyframes
+
+Every keyframe name now starts with `flux`, so it cannot collide with an animation of your own. A plain `open` or `spinner` used to clash with any app that declared the same name. If you reused one by name, rename the reference. The names below are the ones in the published stylesheet, which compiles keyframes to kebab case like the classes:
+
+| Was                                                     | Now                                                               |
+|---------------------------------------------------------|-------------------------------------------------------------------|
+| `open`, `close`                                         | `flux-flyout-open`, `flux-flyout-close`                           |
+| `spinner`                                               | `flux-spinner`                                                    |
+| `command-palette-in`, `command-palette-out`             | `flux-command-palette-in`, `flux-command-palette-out`             |
+| `command-palette-backdrop-in`, `command-palette-backdrop-out` | `flux-command-palette-backdrop-in`, `flux-command-palette-backdrop-out` |
+| `comment-typing`                                        | `flux-comment-typing`                                             |
+| `drop-zone-border-animation`                            | `flux-drop-zone-border`                                           |
+| `focal-point-preview`                                   | `flux-focal-point-preview`                                        |
+| `progress-bar-indeterminate`, `progress-bar-value`      | `flux-progress-bar-indeterminate`, `flux-progress-bar-value`      |
+| `progress-ring-spin`, `progress-ring-pulse`             | `flux-progress-ring-spin`, `flux-progress-ring-pulse`             |
+| `skeleton-shimmer`, `skeleton-pulse`                    | `flux-skeleton-shimmer`, `flux-skeleton-pulse`                    |
+
 ## Every package speaks the same way
 
 `vue-i18n` is now a peer dependency of every Flux package that renders text, and each one asks for its keys under the shared `flux` root: `flux.*` for the components, and `flux.ai.*`, `flux.application.*` and `flux.flow.*` for the siblings. A key you did not translate falls back to the English the package ships with, so the strings you never touch keep reading the way they did.
@@ -261,6 +321,16 @@ The model defaults to `true`, so a panel that was always on screen stays that wa
 
 Drive it with the model rather than with `v-if`. The panel stays mounted and slides away, so it travels over the same duration as the padding the shell gives back, and a hidden panel is `inert` and out of the tab order. See [Side](../../application/components/side).
 
+## The application menu separates desktop and mobile
+
+`isMenuCollapsed` used to mean two things: the collapsed rail on a wide viewport and the closed offcanvas menu on a narrow one. It now only means the desktop rail. The mobile offcanvas has its own `isMenuOpen` on the application injection. `useApplicationMenu` adds `isMenuExpanded`, which reads and writes whichever of the two applies at the current viewport, and its `open`, `close` and `toggle` go through it.
+
+If you style the mobile menu, the hook changed with it. A closed offcanvas menu used to carry `[data-collapsed]`. Now an open one carries `[data-open]`, and `[data-collapsed]` only describes the desktop rail. The `data-application-menu-open` attribute on `<html>` follows the offcanvas too, so it is only set while the mobile menu is open; it used to be set whenever the menu was not collapsed, on a wide viewport as well.
+
+The injection renamed `showDesktopMenuToggle` to `isDesktopMenuToggleVisible`, after the prop on `FluxApplication`.
+
+`FluxApplicationContent` has a new `is-bounded` prop that bounds the content to the viewport height, so its children scroll inside it instead of the page. See [Content](../../application/components/content).
+
 ## Kanban move events carry a swimlane
 
 `FluxKanban` learned swimlanes, and the payload grew with them. `move` and `canMove` now carry `FluxKanbanSwimlaneMoveEvent`, which is `FluxKanbanMoveEvent` plus an optional `fromSwimlaneId` and `toSwimlaneId`.
@@ -275,20 +345,195 @@ function onMove(event: FluxKanbanSwimlaneMoveEvent): void { // [!code focus]
 
 A handler that never annotated the event needs no change, and a board without swimlanes emits exactly what it emitted before, down to the absent keys. Only an explicit `FluxKanbanMoveEvent` annotation, on a handler or on a `canMove` callback, has to be widened.
 
-One combination is refused rather than guessed: `reorderable-columns` is ignored on a board with swimlanes, because a move-column event cannot tell a single lane apart from the whole board. Flux warns when it sees both.
+One combination is refused rather than guessed: `has-reorderable-columns` is ignored on a board with swimlanes, because a move-column event cannot tell a single lane apart from the whole board. Flux warns when it sees both.
 
-## Eighteen new translation keys
+## Components, props and events
 
-The built-in strings of `@flux-ui/components` grew from 85 to 103. Nothing was removed and nothing was renamed, so an existing translation map keeps working; the eighteen new keys belong to components that are new themselves, among them the repeater, swipe actions and the resizable table header.
+The public API freezes at 4.0.0, and this release used the last chance to make names consistent. Most of what follows is a rename. With strict template type checking (`vue-tsc` with `strictTemplates`) every old prop name is an error. Without it, Vue passes an unknown prop through as an HTML attribute, so the component quietly falls back to its default. Search your templates for each old name.
+
+### Removed and renamed components
+
+| Was                   | Now                                                                                        |
+|-----------------------|--------------------------------------------------------------------------------------------|
+| `FluxFormTime`        | [`FluxFormTimeInput`](../../components/form/time-input)                                    |
+| `FluxPublishButton`   | Removed, without a replacement.                                                            |
+
+### Boolean props start with `is` or `has`
+
+A boolean prop now reads as a question. The exceptions are native attribute names such as `disabled`, and the verb phrases `save-on-blur`, `pause-on-hover`, `as-child` and `no-wrap`.
+
+| Component                                     | Was                          | Now                               |
+|-----------------------------------------------|------------------------------|-----------------------------------|
+| `FluxBadge`                                   | `colored`, `dot`             | `is-colored`, `has-dot`           |
+| `FluxTag`                                     | `dot`                        | `has-dot`                         |
+| `FluxBoxedIcon`                               | `rounded`                    | `is-rounded`                      |
+| `FluxText`                                    | `tabular`, `truncate`        | `is-tabular`, `is-truncated`      |
+| `FluxProse`                                   | `container`                  | `is-contained`                    |
+| `FluxSplitButton`                             | `flyout-is-auto-width`       | `is-flyout-auto-width`            |
+| `FluxPagination`                              | `arrows`                     | `has-arrows`                      |
+| `FluxKanban`                                  | `reorderable-columns`        | `has-reorderable-columns`         |
+| `FluxCalendar`                                | `draggable`                  | `is-draggable`                    |
+| `FluxCalendarItem`                            | `all-day`                    | `is-all-day`                      |
+| `FluxFormRating`                              | `clearable`, `allow-half`    | `is-clearable`, `is-half-allowed` |
+| `FluxFormTagsInput`                           | `allow-duplicates`           | `is-duplicates-allowed`           |
+| `FluxInlineEdit`                              | `multiline`                  | `is-multiline`                    |
+| `FluxFormRepeater`                            | `can-add`, `can-remove`      | `is-addable`, `is-removable`      |
+| `FluxSegmentedControl`, `FluxMenuControl`     | `is-fill`                    | `is-filled`                       |
+| `FluxApplication`                             | `show-desktop-menu-toggle`   | `is-desktop-menu-toggle-visible`  |
+| `FluxStatisticsComparison`                    | `show-delta`                 | `is-delta-visible`                |
+
+### Models
+
+Something that expands and collapses takes `v-model:is-expanded`, and something that opens and closes takes `v-model:is-open`.
+
+| Component                                     | Was                                                    | Now                                                         |
+|-----------------------------------------------|--------------------------------------------------------|-------------------------------------------------------------|
+| `FluxExpandable`, `FluxExpandablePane`        | prop `is-opened`, event `toggle`                       | `v-model:is-expanded`                                       |
+| `FluxExpandable`, `FluxExpandablePane`        | slot prop and exposed `isOpen`                         | `isExpanded`                                                |
+| `FluxMenuCollapsible`                         | `v-model:is-opened`, event `toggle`, exposed `isOpen`  | `v-model:is-expanded`, exposed `isExpanded`                 |
+| `FluxTableTreeCell`                           | event `toggle`                                         | `v-model:is-expanded`                                       |
+| `FluxCardListGroup`, `FluxCardListItem`       | `v-model:expanded`                                     | `v-model:is-expanded`                                       |
+| `FluxKanbanSwimlane`                          | `v-model:is-collapsed`                                 | `v-model:is-expanded`, so the value is inverted             |
+| `FluxTour`                                    | `v-model:active`                                       | `v-model:is-active`                                         |
+| `FluxSwipeActions`                            | `v-model:open`                                         | `v-model:open-side`                                         |
+| `FluxFader`                                   | event `update`                                         | `v-model:current`                                           |
+| `FluxFilterBar`                               | `v-model:search`                                       | `v-model:search-query`                                      |
+
+### Other props, events and slots
+
+| Component                    | Was                                           | Now                                                                    |
+|------------------------------|-----------------------------------------------|------------------------------------------------------------------------|
+| `FluxFocalPointEditor`       | model `[number, number]`                      | model `{x, y}`, typed `FluxFocalPointObject`                           |
+| `FluxPaneMedia`              | `image-focal-point` as `[number, number]`, `image-url` | `image-focal-point` as `FluxFocalPointObject`, `image-src`    |
+| `FluxGalleryItem`            | `url`                                         | `src`                                                                  |
+| `FluxOverflowBar`            | `alignment`                                   | `align`                                                                |
+| `FluxTreeView`               | event `click`                                 | event `select`                                                         |
+| `FluxMenuFlyout`             | slot `trigger`                                | slot `opener`                                                          |
+| `FluxDropZone`               | `select-multiple` with a `FileList`           | `select-multiple` with a `File[]`                                      |
+| `FluxFormRating`             | event `change`                                | Removed. Listen to `update:model-value`.                               |
+| `FluxMenu`, `FluxContextMenu`| `debug-cone`                                  | Removed.                                                               |
+
+### Props that did nothing
+
+These props were accepted and never read. They are removed, so a value a template still passes falls through as an HTML attribute:
+
+- `name` on `FluxFormSelect`, `FluxFormSelectAsync`, `FluxFormCombobox`, `FluxFormTimeZonePicker`, `FluxFormTreeViewSelect`, `FluxFormSlider`, `FluxFormRangeSlider`, `FluxFormFader` and `FluxFormRangeFader`.
+- `is-loading` and `error` on `FluxFormSlider`, `FluxFormRangeSlider`, `FluxFormFader` and `FluxFormRangeFader`.
+- `is-loading` on `FluxFormPinInput`.
+- `auto-focus` on `FluxFormTreeViewSelect`.
+- `name`, `auto-focus` and `is-loading` on `FluxFormDateRangeInput`.
+
+### Behavior that changed
+
+- `FluxStepperSteps` counts `current` from 0, like the `activate` event already did. Subtract one from the value you pass.
+- `FluxDatePicker` types its model as `DateTime | [DateTime, DateTime] | null`. A range now ends at `endOf('day')` in every `range-mode`; in `range` mode it used to end at `startOf('day')` of the last day.
+- `FluxFormInput` types its model as `DateTime | string | number | null`.
+- `FluxFormCheckbox` types its model as `boolean | null`, where `null` is the indeterminate state. A handler typed `(value: boolean) => void` no longer type checks.
+- With strict types, a model without a default emits its value with `| undefined`, so a handler for `update:model-value` has to accept it.
+- `FluxFormDateTimeInput` sets the seconds of the value to 0.
+- A `FluxTableRow` with `to` or `href` is followed as a link and does not emit `row-click`.
+- `FluxPressable` with `component-type="none"` renders a plain `<div>` without `role="button"`, without a `tabindex` and without Enter and Space activation. A `<button>` it renders gets `type="button"` unless you pass another type, so it no longer submits a surrounding form by accident.
+- Escape closes the dialogs of `showAlert`, `showConfirm` and `showPrompt`. A confirm or prompt closed that way resolves as cancelled, with `false`.
+- `FluxFilter` and `FluxFilterBar` write a new object to their model instead of changing the one you passed. Bind them with `v-model`, or listen to `update:model-value`; code that relied on the object being mutated in place sees no change.
+
+## Icons
+
+`fluxRegisterIcons` is gone. Register icons through `configureIcons`, which also sets the render mode and the icon styles:
+
+```ts
+import { configureIcons } from '@flux-ui/components';
+
+configureIcons({icons}); // [!code focus]
+```
+
+The icon types carry the `Flux` prefix now:
+
+| Was                     | Now                          |
+|-------------------------|------------------------------|
+| `Icon`                  | `FluxIconDefinition`         |
+| `Icons`                 | `FluxIconDefinitions`        |
+| `IconConfig`            | `FluxIconConfig`             |
+| `IconRegistry`          | `FluxIconRegistry`           |
+| `IconRenderMode`        | `FluxIconRenderMode`         |
+| `ConfigureIconsOptions` | `FluxConfigureIconsOptions`  |
+
+`iconRegistry` and `iconConfig` are no longer exported. To read a registered icon, call the new `getIcon(name)`.
+
+## Functions and types
+
+- `showSnackbarSync` is gone. `showSnackbar(options: FluxSnackbarOptions)` always returns a `Promise<void>` that resolves when the snackbar closes. A `duration` of `0` or `Infinity` keeps the snackbar open until it is closed.
+- `getExposedRef` is gone from `@flux-ui/internals`.
+- `useFocusTrapLock` in `@flux-ui/internals` takes `isActive` instead of `autoFocus`, and the default flipped from `false` to `true`. The lock joins the stack when `isActive` turns true, so the stack follows the order in which traps open.
+- These types are removed: `FluxFilterBase`, `FluxFilterItem`, the five `FluxFilter*Entry` types, `FluxMaybePromise` and `FluxStatisticsChartTreemapSeries`.
+
+## Statistics
+
+| Was                                                   | Now                                         |
+|-------------------------------------------------------|---------------------------------------------|
+| `FluxStatisticsSparkline` prop `options`              | `advanced-options`                          |
+| `FluxStatisticsSparkline` prop `series`               | `data`, a `readonly number[]`               |
+| `FluxStatisticsMeter` prop `sub-title`                | `subtitle`                                  |
+| `FluxStatisticsPercentageBarItemObject.displayValue`  | `formatted`                                 |
+| `FluxStatisticsChartPieSlice.label`                   | `name`                                      |
+| `ChartTooltipValueFormatter`                          | `FluxStatisticsChartTooltipValueFormatter`  |
+| `SharedTooltipItem`                                   | `FluxStatisticsChartTooltipItem`            |
+
+The package no longer exports its chart plumbing: `useChartBaseSetup`, `useChartHoverSync`, `useChartSeriesSetup`, `useChartSlicesSetup`, `useTracker`, `createChartLegendContext`, the four statistics injection keys, and the types `ElementRef`, `Translator`, `ChartLegendItem`, `ChartLegendContext`, `ChartLegendItemBuilder`, `ChartHoverSyncMode`, `ChartSeriesShape`, `TrackerContext`, `TrackerGroupContext`, `UseChartBaseSetupReturn`, `UseChartHoverSyncOptions`, `UseChartSeriesSetupOptions`, `UseChartSeriesSetupReturn` and `UseChartSlicesSetupReturn`.
+
+## Flow, visuals and AI
+
+The three packages follow the same naming rules as the components.
+
+| Component                                                  | Was                                   | Now                                       |
+|------------------------------------------------------------|---------------------------------------|-------------------------------------------|
+| `FluxFlow`                                                 | `interactive`                         | `is-interactive`                          |
+| `FluxFlowCard` and the action, condition and trigger cards | `active`                              | `is-active`                               |
+| `FluxFlowConnection`                                       | `animated`, `dashed`, `dotted`        | `is-animated`, `is-dashed`, `is-dotted`   |
+| `FluxVisualBorderBeam`                                     | `active`, `static-colors`             | `is-active`, `has-static-colors`          |
+| `FluxVisualBorderBeam`                                     | variant `sm`, `md`                    | variant `small`, `medium`                 |
+| `FluxVisualAnimatedColors`                                 | `static`                              | `is-static`                               |
+| `FluxVisualNoise`                                          | `animated`                            | `is-animated`                             |
+| `FluxVisualDotPattern`, `FluxVisualGridPattern`            | `glow`                                | `has-glow`                                |
+| `FluxVisualSlotText`                                       | `chromatic`                           | `is-chromatic`                            |
+| `FluxVisualHighlighter`, `FluxVisualHighlighterGroup`      | `multiline`                           | `is-multiline`                            |
+| `FluxVisualHighlighter`                                    | events `shown`, `hidden`              | events `show`, `hide`                     |
+| `FluxVisualTextScramble`, `FluxVisualAttention`            | event `finished`                      | event `finish`                            |
+
+The border beam variant classes follow the variant names: `.sm` and `.md` are `.small` and `.medium`, and the custom properties `--beam-sm-blobs` and `--beam-sm-inner` are `--beam-small-blobs` and `--beam-small-inner`.
+
+In `@flux-ui/visuals`, `duration` is in milliseconds on every component. `FluxVisualBorderBeam`, `FluxVisualBorderShine`, `FluxVisualPing` and `FluxVisualTextShimmer` took seconds, so multiply the value you pass by 1000.
+
+In `@flux-ui/flow`:
+
+- `useFlowLayout` and `useFlowTrunkLayout` are `layoutFlow` and `layoutFlowTrunk`. Neither was a composable; both are plain functions you can call anywhere.
+- `FluxFlowController`, which `useFlowInjection()` and the exposed `controller` return, is narrowed to the viewport, the bounds, the zoom limits, a read-only `nodes`, `getNode`, the two coordinate conversions and the zoom, fit and `setViewport` methods. The registration methods a node or connection uses are internal.
+- These types are no longer exported: `FluxFlowEdgeSpec`, `FluxFlowEdgeRecord`, `FluxFlowBoxRecord`, `FluxFlowPlacementContext`, `FluxFlowPlacementLink`, `FluxFlowNodeContext` and `FluxFlowPortRegistration`.
+- `resetZoom` returns to 100% instead of fitting the flow to the viewport. Call `fitView` for that.
+
+In `@flux-ui/ai`, the type `MarkdownCodeProps` is `FluxAiMarkdownCodeProps`.
+
+## New translation keys
+
+The built-in strings of `@flux-ui/components` grew. All 85 keys of v3 are still there under the same name, so an existing translation map keeps working. Many of the new keys belong to components that are new themselves, among them the repeater, swipe actions and the resizable table header.
 
 A key your map does not carry is not a hole: it falls back to the English the package ships with rather than rendering the raw key. [Translations](./translations) lists the full set, read straight from the source.
 
 ## New dependencies
 
-| Package                                                          | Added                            |
-|------------------------------------------------------------------|----------------------------------|
-| `@flux-ui/components`, `ai`, `application`, `flow`, `statistics` | `vue-i18n`, as a peer dependency |
-| every package                                                    | `luxon`, as a peer dependency    |
+| Package                                                                        | Change                                                                  |
+|--------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| `@flux-ui/components`, `internals`, `ai`, `application`, `flow`, `visuals`     | `vue-i18n` is a peer dependency.                                        |
+| `@flux-ui/ai`, `application`, `flow`, `statistics`, `visuals`                  | `@flux-ui/components` and `@flux-ui/internals` are peer dependencies.   |
+| `@flux-ui/components`, `internals`, `application`, `statistics`, `visuals`     | `@basmilius/common` is a peer dependency.                               |
+| `@flux-ui/components`, `internals`, `ai`, `flow`, `statistics`, `visuals`      | `@basmilius/utils` is a peer dependency.                                |
+| `@flux-ui/components`                                                          | `vue-router` is an optional peer dependency, `^5.6.0`.                  |
+| `@flux-ui/application`                                                         | `vue-router` moved from `^5.2.0` to `^5.6.0`.                           |
+| `@flux-ui/types`                                                               | `vue` is a peer dependency, and `@types/luxon` a regular one.           |
+| `@flux-ui/statistics`                                                          | `lodash-es` is a regular dependency instead of a peer.                  |
+| `@flux-ui/application`, `types`                                                | `luxon` is no longer a peer dependency.                                 |
+| every package                                                                  | `engines.node` is gone, so no Node version is enforced at install.      |
+
+`luxon` stays a peer of `@flux-ui/components` and `@flux-ui/internals`, so an app still installs it; the other packages reach it through those two. `vue-router` on `@flux-ui/components` is optional: only a `to` that points at a route needs it.
 
 `@flux-ui/internals` and `@flux-ui/components` are peer dependencies of the
 packages that build on them, rather than regular dependencies. Both keep
@@ -307,8 +552,8 @@ packages: they are peer dependencies now, resolved from your `node_modules` like
 `vue` is. That is what makes the bundles smaller, and it means their own
 requirements become yours:
 
-- **`luxon`** is required by `@basmilius/utils` and is now declared as a peer on
-  every package that reaches it.
+- **`luxon`** is required by `@basmilius/utils`. `@flux-ui/components` and
+  `@flux-ui/internals` declare it as a peer, which covers the other packages.
 - **`pinia` and `vue-router`** are optional peers of `@basmilius/common`, but its
   bundle imports from both at the top level, so a bundler has to be able to
   resolve them. Install them as dev dependencies if your project does not already
@@ -330,5 +575,6 @@ The breaking part above is the smaller half of this release. The rest is additio
 - **Kanban swimlanes**, through [`FluxKanbanSwimlane`](../../components/kanban/swimlane).
 - **Resizable table columns**, through `is-resizable` and the `resize` event on [Table header](../../components/table/header). The handle is a focusable separator, so a column resizes without a mouse too.
 - **A loading state on the statistics panes**, through `is-loading`. The chart keeps its place and the data it already has while it reloads. See [Chart pane](../../statistics/components/chart-pane).
+- **Typed custom icons**, through the `FluxCustomIcons` interface. Augment it with the names of the icons you register yourself and `FluxIconName` accepts them without a cast. See [Custom icons](../introduction/font-awesome#custom-icons).
 - **Three transitions**: [Sheet](../../components/transitions/sheet), [Scale](../../components/transitions/scale) and [Stagger](../../components/transitions/stagger).
 - **Gesture and motion composables**: `usePointerDrag`, `useWheelDrag` and `useSpring`, which are what the sheet and the swipe actions run on. They live in [`@basmilius/common`](https://github.com/basmilius/packages) rather than in `@flux-ui/internals`, because nothing about them is specific to a component library. Behind the translations sits [`createTranslate`](../../internals/composables/createTranslate), which does stay here.

@@ -1,6 +1,6 @@
 <template>
     <div style="display: flex; justify-content: center; padding: 12px 0">
-        <FluxFlowActionCard title="Build image" icon="server" color="primary" active>
+        <FluxFlowActionCard title="Build image" icon="server" color="primary" is-active>
             <FluxStatisticsMeter
                 color="primary"
                 icon="gauge-high"

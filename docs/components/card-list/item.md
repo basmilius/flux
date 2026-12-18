@@ -6,7 +6,7 @@ emits:
         description: Triggered when the pointer rests on the item for a moment, or when it receives focus. Use it to load the detail ahead of time.
 
 props:
-    -   name: v-model:expanded
+    -   name: v-model:is-expanded
         description: Whether the item is open. Only items with an `expandable` slot can open.
         type: boolean
         optional: true

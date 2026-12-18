@@ -7,8 +7,8 @@ props:
         type: string
 
     -   name: color
-        description: The color swatch of the legend item. Accepts a FluxColor or a custom hex color.
-        type: [ 'FluxColor', '`#${string}`' ]
+        description: The color swatch of the legend item. Accepts a FluxColor, a custom hex color or a CSS variable.
+        type: FluxStatisticsChartColor
         optional: true
 
     -   name: icon

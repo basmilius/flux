@@ -8,7 +8,7 @@
         <FluxPane v-if="isSlideOverOpened">
             <FluxPaneHeader title="Slide over">
                 <FluxSecondaryButton
-                    icon-before="xmark"
+                    icon-leading="xmark"
                     @click="isSlideOverOpened = false"/>
             </FluxPaneHeader>
 
@@ -48,7 +48,7 @@
                 <FluxSpacer/>
 
                 <FluxPrimaryButton
-                    icon-before="circle-check"
+                    icon-leading="circle-check"
                     label="Save"
                     @click="isSlideOverOpened = false"/>
             </FluxPaneFooter>

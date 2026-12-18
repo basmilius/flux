@@ -236,9 +236,15 @@ export default defineConfig({
                     text: 'Composables',
                     collapsed: false,
                     items: [
-                        {text: 'useFlowLayout', link: '/flow/composables/useFlowLayout'},
-                        {text: 'useFlowTrunkLayout', link: '/flow/composables/useFlowTrunkLayout'},
                         {text: 'useFlowInjection', link: '/flow/composables/useFlowInjection'}
+                    ]
+                },
+                {
+                    text: 'Utilities',
+                    collapsed: false,
+                    items: [
+                        {text: 'layoutFlow', link: '/flow/utilities/layoutFlow'},
+                        {text: 'layoutFlowTrunk', link: '/flow/utilities/layoutFlowTrunk'}
                     ]
                 },
                 {
@@ -423,14 +429,7 @@ export default defineConfig({
                     text: 'Composables',
                     collapsed: false,
                     items: [
-                        {text: 'useChartBaseSetup', link: '/statistics/composables/useChartBaseSetup'},
-                        {text: 'useChartHoverSync', link: '/statistics/composables/useChartHoverSync'},
-                        {text: 'useChartLegend', link: '/statistics/composables/useChartLegend'},
-                        {text: 'useChartSeriesSetup', link: '/statistics/composables/useChartSeriesSetup'},
-                        {text: 'useChartSlicesSetup', link: '/statistics/composables/useChartSlicesSetup'},
-                        {text: 'useECharts', link: '/statistics/composables/useECharts'},
-                        {text: 'useLegendVariant', link: '/statistics/composables/useLegendVariant'},
-                        {text: 'useTracker', link: '/statistics/composables/useTracker'}
+                        {text: 'useECharts', link: '/statistics/composables/useECharts'}
                     ]
                 }
             ],

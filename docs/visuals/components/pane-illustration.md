@@ -3,7 +3,7 @@ outline: deep
 
 props:
     -   name: animated-colors
-        description: An array of hex values to use in the color glowing effect.
+        description: The colors of the glowing effect. Accepts any CSS color, including tokens such as var(--primary-solid). The first one also tints the border.
         type: string[]
 
     -   name: animated-opacity

@@ -10,6 +10,7 @@ props:
     -   name: model-value
         description: The value of the toggle.
         type: boolean
+        optional: true
 
     -   name: icon-off
         description: The icon to use when the toggle is off.

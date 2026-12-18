@@ -4,7 +4,7 @@
         direction="vertical"
         :gap="21">
         <FluxVisualSlotText
-            chromatic
+            is-chromatic
             :text="values[index]"
             style="font-size: 33px; font-weight: 700;"/>
 

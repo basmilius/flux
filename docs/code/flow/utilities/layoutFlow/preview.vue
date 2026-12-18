@@ -21,7 +21,7 @@
     setup
     lang="ts">
     import type { FluxIconName } from '@flux-ui/types';
-    import { FluxFlow, FluxFlowActionCard, FluxFlowConnection, FluxFlowNode, useFlowLayout } from '@flux-ui/flow';
+    import { FluxFlow, FluxFlowActionCard, FluxFlowConnection, FluxFlowNode, layoutFlow } from '@flux-ui/flow';
 
     const nodes: { id: string; title: string; icon: FluxIconName }[] = [
         {id: 'intake', title: 'Intake the lead', icon: 'database'},
@@ -37,5 +37,5 @@
         {from: 'enrich', to: 'score'}
     ];
 
-    const {positions, connections} = useFlowLayout(nodes, edges, {nodeHeight: 62});
+    const {positions, connections} = layoutFlow(nodes, edges, {nodeHeight: 62});
 </script>

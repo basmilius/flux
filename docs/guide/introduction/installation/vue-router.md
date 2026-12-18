@@ -2,7 +2,7 @@
 
 Flux is built to work hand-in-hand with [Vue Router](https://router.vuejs.org). All components that accept a `to` prop (such as `FluxLink`, `FluxPressable`, `FluxPrimaryLinkButton`, `FluxSecondaryLinkButton`, `FluxMenuItem` and `FluxMenuCollapsible`) forward it directly to a `<RouterLink>`. The same applies to the menu and navigation components inside `@flux-ui/application`.
 
-This guide walks you through installing Vue Router and integrating it with Flux.
+This guide walks you through installing Vue Router and integrating it with Flux. It assumes Flux is installed as described in [Installation](./manual), including the [requirements](./manual#requirements) and the i18n instance. Flux declares `vue-router` `^5.6.0` as its peer range.
 
 ## Step 1
 
@@ -60,12 +60,18 @@ Register the router in your `main.ts` file:
 
 ```ts [main.ts]
 import { createApp } from 'vue';
+import { createI18n } from 'vue-i18n';
 import { router } from './router';
 import App from './App.vue';
 
 import '@flux-ui/components/style.css';
 
+const i18n = createI18n({
+    legacy: false
+});
+
 createApp(App)
+    .use(i18n)
     .use(router) // [!code focus]
     .mount('#app');
 ```
@@ -122,7 +128,7 @@ Every Flux component that accepts a `to` prop hands it off to Vue Router's `<Rou
             :to="{name: 'about'}"/>
 
         <FluxMenuItem
-            icon="gear"
+            icon-leading="gear"
             label="Settings"
             :to="{name: 'settings'}"/>
     </FluxFlex>

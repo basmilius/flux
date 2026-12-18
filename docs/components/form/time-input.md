@@ -101,12 +101,12 @@ requiredIcons:
     - clock
 ---
 
-# Time
+# Time input
 
 An input for a time of day. Type the time, or open the popup next to it and pick an hour and a minute. The input follows the 12 or 24 hour clock of the browser's locale, and so do the hours in the popup.
 
 ::: render
-render=../../code/components/form/time/preview.vue
+render=../../code/components/form/time-input/preview.vue
 :::
 
 The value is an `HH:mm` string. Bind a `DateTime` to change only the time of that date. Clearing the input sets the model to `null`, and the next time you pick goes on the date the model had. Set `is-date-time` when the model starts empty and must become a `DateTime`; it then gets today's date.
@@ -120,23 +120,23 @@ The input is a native time input, so the arrow keys change the part under the ca
 ## Examples
 
 ::: example Basic || A basic time input.
-example=../../code/components/form/time/basic.vue
+example=../../code/components/form/time-input/basic.vue
 :::
 
 ::: example Limited || A time input between 09:00 and 17:00 in steps of 15 minutes. The popup disables the hours outside that range.
-example=../../code/components/form/time/limited.vue
+example=../../code/components/form/time-input/limited.vue
 :::
 
 ::: example Date and time || A time input that changes the time of a `DateTime` and keeps its date.
-example=../../code/components/form/time/date-time.vue
+example=../../code/components/form/time-input/date-time.vue
 :::
 
 ::: example Disabled and read-only || A disabled time input and a read-only one. Neither opens the popup.
-example=../../code/components/form/time/disabled.vue
+example=../../code/components/form/time-input/disabled.vue
 :::
 
 ::: example Invalid || A time input in a form field with an error message.
-example=../../code/components/form/time/invalid.vue
+example=../../code/components/form/time-input/invalid.vue
 :::
 ## Used components
 

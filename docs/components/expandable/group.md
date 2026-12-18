@@ -3,7 +3,7 @@ outline: deep
 
 props:
     -   name: is-controlled
-        description: Allows the group to be controlled through the is-opened prop of each expandable.
+        description: Allows the group to be controlled through the v-model:is-expanded of each expandable.
         type: boolean
         optional: true
 

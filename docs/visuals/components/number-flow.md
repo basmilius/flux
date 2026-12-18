@@ -19,7 +19,7 @@ props:
         optional: true
 
     -   name: easing
-        description: The easing curve the rAF tween samples each frame. Accepts a JavaScript easing function, a cubic-bezier() string or one of the named keywords. The default matches the --swift-out curve from @flux-ui/components.
+        description: The easing curve the rAF tween samples each frame. Accepts a JavaScript easing function, a cubic-bezier() string or one of the named keywords. The default matches the --swift-out-curve token from @flux-ui/components.
         type: [ '"linear"', '"ease-in"', '"ease-out"', '"ease-in-out"', 'cubic-bezier(x1, y1, x2, y2)', '(t: number) => number' ]
         default: 'cubic-bezier(0.55, 0, 0.1, 1)'
         optional: true

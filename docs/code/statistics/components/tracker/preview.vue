@@ -21,7 +21,7 @@
                 title="Shipment 1">
                 <template #end>
                     <FluxBadge
-                        colored
+                        is-colored
                         color="primary"
                         label="In Progress"/>
                 </template>
@@ -49,7 +49,7 @@
                 title="Shipment 2">
                 <template #end>
                     <FluxBadge
-                        colored
+                        is-colored
                         color="primary"
                         label="In Progress"/>
                 </template>

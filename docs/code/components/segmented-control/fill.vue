@@ -1,7 +1,7 @@
 <template>
     <FluxSegmentedControl
         v-model="view"
-        is-fill>
+        is-filled>
         <FluxSegmentedControlItem
             value="grid"
             icon="grid-2"

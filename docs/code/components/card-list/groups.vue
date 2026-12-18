@@ -21,7 +21,7 @@
             </FluxCardListGroup>
 
             <FluxCardListGroup
-                v-model:expanded="isRejectedOpen"
+                v-model:is-expanded="isRejectedOpen"
                 icon="circle-exclamation"
                 label="Does not match"
                 is-collapsible>

@@ -1,7 +1,7 @@
 <template>
     <FluxProse
         :class="$style.statisticsPlayground"
-        container
+        is-contained
         tag="article">
         <h1>Flux Statistics playground</h1>
         <p>Every export of <code>@flux-ui/statistics</code> on one page. The first section is the arrangement a real product ships: a period select driving a row of KPIs, a chart, a tracker and a details table. Everything after it isolates the parts that have to be judged on their own, because a chart that looks fine inside a dashboard can still be wrong on its own axis.</p>

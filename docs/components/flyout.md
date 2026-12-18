@@ -77,6 +77,10 @@ The flyout pane is exposed as a `role="dialog"` and traps focus while open. Prov
 example=../code/components/flyout/menu.vue
 :::
 
+::: example Submenu || A menu inside a flyout can open submenus of its own.
+example=../code/components/flyout/submenu.vue
+:::
+
 ::: example Information || More information about an entity can also be shown within a flyout.
 example=../code/components/flyout/information.vue
 :::

@@ -1,6 +1,6 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive axis="vertical" background="dots">
+        <FluxFlow :padding="21" is-interactive axis="vertical" background="dots">
             <FluxFlowGraph>
                 <FluxFlowNode id="order">
                     <FluxFlowTriggerCard title="Order placed"/>
@@ -24,7 +24,7 @@
 
                 <FluxFlowConnection from="order" to="charge"/>
                 <FluxFlowConnection from="charge" to="receipt"/>
-                <FluxFlowConnection from="charge" to="note" from-side="right" to-side="left" marker-start="none" marker-end="none" dotted/>
+                <FluxFlowConnection from="charge" to="note" from-side="right" to-side="left" marker-start="none" marker-end="none" is-dotted/>
             </FluxFlowGraph>
         </FluxFlow>
     </div>

@@ -2,7 +2,7 @@
 outline: deep
 
 emits:
-    -   name: update:open
+    -   name: update:open-side
         description: Triggered when the row opens or closes, with the side that is now open.
         type: [ '"start"', '"end"', 'null' ]
 
@@ -12,8 +12,8 @@ props:
         type: boolean
         optional: true
 
-    -   name: open
-        description: The side that is currently open. Use it with v-model:open to control the row from the outside.
+    -   name: open-side
+        description: The side that is currently open. Use it with v-model:open-side to control the row from the outside.
         type: [ '"start"', '"end"', 'null' ]
         default: 'null'
         optional: true
@@ -96,7 +96,7 @@ example=../code/components/swipe-actions/full-swipe.vue
 example=../code/components/swipe-actions/icon-only.vue
 :::
 
-::: example One row at a time || Keeping only one row open is up to the consumer. Bind `open` and remember which row owns it.
+::: example One row at a time || Keeping only one row open is up to the consumer. Bind `open-side` and remember which row owns it.
 example=../code/components/swipe-actions/coordinated.vue
 :::
 

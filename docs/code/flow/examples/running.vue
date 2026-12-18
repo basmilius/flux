@@ -19,7 +19,7 @@
                 :subtitle="stage.subtitle"
                 :icon="isDone(index + 1) ? 'circle-check' : stage.icon"
                 :color="colorOf(index + 1)"
-                :active="isRunning(index + 1)"
+                :is-active="isRunning(index + 1)"
                 :is-loading="isRunning(index + 1)">
                 {{ stage.description }}
 

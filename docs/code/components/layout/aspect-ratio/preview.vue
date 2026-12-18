@@ -14,7 +14,7 @@
 
 <style module>
     .aspectRatioPaneAnimation {
-        animation: aspect-ratio-width 1s var(--swift-out) alternate infinite;
+        animation: aspect-ratio-width 1s var(--swift-out-curve) alternate infinite;
     }
 
     @keyframes aspect-ratio-width {

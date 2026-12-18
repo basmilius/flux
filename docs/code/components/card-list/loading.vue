@@ -4,10 +4,10 @@
             <FluxCardListItem
                 v-for="item of ITEMS"
                 :key="item.id"
-                v-model:expanded="expanded[item.id]"
+                v-model:is-expanded="expanded[item.id]"
                 :is-expand-loading="expanded[item.id] && !loaded[item.id]"
                 @intent="load(item.id)"
-                @update:expanded="value => value && load(item.id)">
+                @update:is-expanded="value => value && load(item.id)">
                 <FluxText :weight="500">{{ item.name }}</FluxText>
                 <FluxText color="muted">Hover or open to load</FluxText>
 

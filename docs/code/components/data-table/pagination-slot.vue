@@ -18,7 +18,7 @@
 
             <template #pagination="{total}">
                 <FluxPagination
-                    arrows
+                    has-arrows
                     is-compact
                     :page="page"
                     :per-page="perPage"

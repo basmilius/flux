@@ -1,12 +1,12 @@
 <template>
     <FluxVisualBorderShine
         :colors="['transparent', 'transparent', 'transparent', '#2563eb', 'transparent', 'transparent', 'transparent']"
-        :duration="12"
+        :duration="12000"
         :width="1">
         <Preview>
             <FluxVisualBorderShine
                 :colors="['transparent', 'transparent', 'transparent', '#10b981', 'transparent', 'transparent', 'transparent']"
-                :duration="3"
+                :duration="3000"
                 :width="1">
                 <FluxSecondaryButton
                     icon-leading="circle-arrow-up"

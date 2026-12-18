@@ -10,6 +10,7 @@ props:
     -   name: model-value
         description: The value of the timezone picker.
         type: [ "string", "null" ]
+        optional: true
 
     -   name: auto-focus
         description: Focus the picker when the form is mounted.
@@ -45,11 +46,6 @@ props:
     -   name: is-secondary
         description: If the field is secondary and is rendered in an alternative style.
         type: boolean
-        optional: true
-
-    -   name: name
-        description: The name attribute passed to the underlying select.
-        type: string
         optional: true
 
     -   name: placeholder

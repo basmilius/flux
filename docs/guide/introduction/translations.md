@@ -80,10 +80,12 @@ blocks below are generated from it by `bun scripts/generate-translations.ts`.
 
 ```yaml [en.yaml]
 flux:
+  all: "All"
   allDay: "All day"
   andNMore: "{n} more"
   back: "Back"
   backToTop: "Back to top"
+  breadcrumb: "Breadcrumb"
   cancel: "Cancel"
   close: "Close"
   collapseGroup: "Collapse group"
@@ -96,6 +98,7 @@ flux:
   customPeriod: "Custom period"
   decrease: "Decrease"
   delete: "Delete"
+  destructiveAction: "Destructive action"
   displayingOf: "{from}–{to} of {total}"
   done: "Done"
   dropFilesOrClick: "Drop files here or click to upload"
@@ -115,11 +118,27 @@ flux:
   hue: "Hue"
   increase: "Increase"
   justNow: "Just now"
+  kanbanBoard: "Kanban board"
+  kanbanColumn: "Kanban column"
+  kanbanDraggableColumn: "Draggable column"
+  kanbanDropCancelled: "Drop cancelled."
+  kanbanDropNotAllowed: "Drop not allowed."
+  kanbanItem: "Kanban item"
+  kanbanItemDropped: "Item dropped in {label}."
+  kanbanItemMoved: "Item moved to {label}."
+  kanbanMovedToColumn: "Moved to column {label}."
+  kanbanMoveNotAllowed: "Move not allowed."
+  kanbanPosition: "Position {position} of {total}."
+  kanbanSwimlane: "Kanban swimlane"
   lowerBound: "Lower bound"
   max: "Max"
   min: "Min"
   minutes: "Minutes"
   moreActions: "More actions"
+  movedDown: "Moved down"
+  movedLeft: "Moved left"
+  movedRight: "Moved right"
+  movedUp: "Moved up"
   next: "Next"
   nextMonth: "Next month"
   nextYears: "Next years"
@@ -151,21 +170,30 @@ flux:
   repeaterRow: "{label} {index} of {total}"
   repeaterRowLabel: "Row"
   resizeColumn: "Resize column"
+  save: "Save"
   search: "Search..."
   selectDate: "Select date"
+  selectDateRange: "Select date range"
   selectMonth: "Select month"
   selectTime: "Select time"
   selectYear: "Select year"
   sheetGrabber: "Resize or close the sheet"
+  showMore: "Show more"
   showN: "Show {n}"
   skip: "Skip"
   sort: "Sort"
   sortAscending: "Ascending"
   sortDescending: "Descending"
   sortRemove: "Remove sorting"
+  splitViewResizeColumns: "Resize columns {first} and {second}"
+  splitViewResizeRows: "Resize rows {first} and {second}"
+  stepOfTotal: "Step {step} of {total}"
   submenu: "Submenu"
   swipeActionsLeading: "Leading actions"
   swipeActionsTrailing: "Trailing actions"
+  tableReorderRow: "Reorder row"
+  tableSelectAll: "Select all rows"
+  tableSelectRow: "Select row"
   timezoneAfrica: "Africa"
   timezoneAmerica: "America"
   timezoneAntarctica: "Antarctica"
@@ -191,10 +219,12 @@ flux:
 ```json [en.json]
 {
   "flux": {
+    "all": "All",
     "allDay": "All day",
     "andNMore": "{n} more",
     "back": "Back",
     "backToTop": "Back to top",
+    "breadcrumb": "Breadcrumb",
     "cancel": "Cancel",
     "close": "Close",
     "collapseGroup": "Collapse group",
@@ -207,6 +237,7 @@ flux:
     "customPeriod": "Custom period",
     "decrease": "Decrease",
     "delete": "Delete",
+    "destructiveAction": "Destructive action",
     "displayingOf": "{from}–{to} of {total}",
     "done": "Done",
     "dropFilesOrClick": "Drop files here or click to upload",
@@ -226,11 +257,27 @@ flux:
     "hue": "Hue",
     "increase": "Increase",
     "justNow": "Just now",
+    "kanbanBoard": "Kanban board",
+    "kanbanColumn": "Kanban column",
+    "kanbanDraggableColumn": "Draggable column",
+    "kanbanDropCancelled": "Drop cancelled.",
+    "kanbanDropNotAllowed": "Drop not allowed.",
+    "kanbanItem": "Kanban item",
+    "kanbanItemDropped": "Item dropped in {label}.",
+    "kanbanItemMoved": "Item moved to {label}.",
+    "kanbanMovedToColumn": "Moved to column {label}.",
+    "kanbanMoveNotAllowed": "Move not allowed.",
+    "kanbanPosition": "Position {position} of {total}.",
+    "kanbanSwimlane": "Kanban swimlane",
     "lowerBound": "Lower bound",
     "max": "Max",
     "min": "Min",
     "minutes": "Minutes",
     "moreActions": "More actions",
+    "movedDown": "Moved down",
+    "movedLeft": "Moved left",
+    "movedRight": "Moved right",
+    "movedUp": "Moved up",
     "next": "Next",
     "nextMonth": "Next month",
     "nextYears": "Next years",
@@ -262,21 +309,30 @@ flux:
     "repeaterRow": "{label} {index} of {total}",
     "repeaterRowLabel": "Row",
     "resizeColumn": "Resize column",
+    "save": "Save",
     "search": "Search...",
     "selectDate": "Select date",
+    "selectDateRange": "Select date range",
     "selectMonth": "Select month",
     "selectTime": "Select time",
     "selectYear": "Select year",
     "sheetGrabber": "Resize or close the sheet",
+    "showMore": "Show more",
     "showN": "Show {n}",
     "skip": "Skip",
     "sort": "Sort",
     "sortAscending": "Ascending",
     "sortDescending": "Descending",
     "sortRemove": "Remove sorting",
+    "splitViewResizeColumns": "Resize columns {first} and {second}",
+    "splitViewResizeRows": "Resize rows {first} and {second}",
+    "stepOfTotal": "Step {step} of {total}",
     "submenu": "Submenu",
     "swipeActionsLeading": "Leading actions",
     "swipeActionsTrailing": "Trailing actions",
+    "tableReorderRow": "Reorder row",
+    "tableSelectAll": "Select all rows",
+    "tableSelectRow": "Select row",
     "timezoneAfrica": "Africa",
     "timezoneAmerica": "America",
     "timezoneAntarctica": "Antarctica",
@@ -309,10 +365,12 @@ flux:
 
 ```yaml [nl.yaml]
 flux:
+  all: "Alles"
   allDay: "Hele dag"
   andNMore: "nog {n}"
   back: "Terug"
   backToTop: "Terug naar boven"
+  breadcrumb: "Kruimelpad"
   cancel: "Annuleren"
   close: "Sluiten"
   collapseGroup: "Groep inklappen"
@@ -325,6 +383,7 @@ flux:
   customPeriod: "Aangepaste periode"
   decrease: "Verlagen"
   delete: "Verwijderen"
+  destructiveAction: "Destructieve actie"
   displayingOf: "{from}–{to} van {total}"
   done: "Klaar"
   dropFilesOrClick: "Sleep bestanden hierheen of klik om te uploaden"
@@ -344,11 +403,27 @@ flux:
   hue: "Tint"
   increase: "Verhogen"
   justNow: "Zojuist"
+  kanbanBoard: "Kanbanbord"
+  kanbanColumn: "Kanbankolom"
+  kanbanDraggableColumn: "Versleepbare kolom"
+  kanbanDropCancelled: "Neerzetten geannuleerd."
+  kanbanDropNotAllowed: "Neerzetten is hier niet toegestaan."
+  kanbanItem: "Kanbankaart"
+  kanbanItemDropped: "Item neergezet in {label}."
+  kanbanItemMoved: "Item verplaatst naar {label}."
+  kanbanMovedToColumn: "Verplaatst naar kolom {label}."
+  kanbanMoveNotAllowed: "Verplaatsen is hier niet toegestaan."
+  kanbanPosition: "Positie {position} van {total}."
+  kanbanSwimlane: "Kanbanbaan"
   lowerBound: "Ondergrens"
   max: "Maximaal"
   min: "Minimaal"
   minutes: "Minuten"
   moreActions: "Meer acties"
+  movedDown: "Omlaag verplaatst"
+  movedLeft: "Naar links verplaatst"
+  movedRight: "Naar rechts verplaatst"
+  movedUp: "Omhoog verplaatst"
   next: "Volgende"
   nextMonth: "Volgende maand"
   nextYears: "Volgende jaren"
@@ -380,21 +455,30 @@ flux:
   repeaterRow: "{label} {index} van {total}"
   repeaterRowLabel: "Rij"
   resizeColumn: "Kolombreedte aanpassen"
+  save: "Opslaan"
   search: "Zoeken..."
   selectDate: "Selecteer datum"
+  selectDateRange: "Selecteer periode"
   selectMonth: "Selecteer maand"
   selectTime: "Selecteer tijd"
   selectYear: "Selecteer jaar"
   sheetGrabber: "Formaat aanpassen of het paneel sluiten"
+  showMore: "Toon meer"
   showN: "Toon {n}"
   skip: "Overslaan"
   sort: "Sorteer"
   sortAscending: "Oplopend"
   sortDescending: "Aflopend"
   sortRemove: "Verwijder"
+  splitViewResizeColumns: "Breedte van kolom {first} en {second} aanpassen"
+  splitViewResizeRows: "Hoogte van rij {first} en {second} aanpassen"
+  stepOfTotal: "Stap {step} van {total}"
   submenu: "Submenu"
   swipeActionsLeading: "Acties aan het begin"
   swipeActionsTrailing: "Acties aan het eind"
+  tableReorderRow: "Rij verplaatsen"
+  tableSelectAll: "Alle rijen selecteren"
+  tableSelectRow: "Rij selecteren"
   timezoneAfrica: "Afrika"
   timezoneAmerica: "Amerika"
   timezoneAntarctica: "Antarctica"
@@ -420,10 +504,12 @@ flux:
 ```json [nl.json]
 {
   "flux": {
+    "all": "Alles",
     "allDay": "Hele dag",
     "andNMore": "nog {n}",
     "back": "Terug",
     "backToTop": "Terug naar boven",
+    "breadcrumb": "Kruimelpad",
     "cancel": "Annuleren",
     "close": "Sluiten",
     "collapseGroup": "Groep inklappen",
@@ -436,6 +522,7 @@ flux:
     "customPeriod": "Aangepaste periode",
     "decrease": "Verlagen",
     "delete": "Verwijderen",
+    "destructiveAction": "Destructieve actie",
     "displayingOf": "{from}–{to} van {total}",
     "done": "Klaar",
     "dropFilesOrClick": "Sleep bestanden hierheen of klik om te uploaden",
@@ -455,11 +542,27 @@ flux:
     "hue": "Tint",
     "increase": "Verhogen",
     "justNow": "Zojuist",
+    "kanbanBoard": "Kanbanbord",
+    "kanbanColumn": "Kanbankolom",
+    "kanbanDraggableColumn": "Versleepbare kolom",
+    "kanbanDropCancelled": "Neerzetten geannuleerd.",
+    "kanbanDropNotAllowed": "Neerzetten is hier niet toegestaan.",
+    "kanbanItem": "Kanbankaart",
+    "kanbanItemDropped": "Item neergezet in {label}.",
+    "kanbanItemMoved": "Item verplaatst naar {label}.",
+    "kanbanMovedToColumn": "Verplaatst naar kolom {label}.",
+    "kanbanMoveNotAllowed": "Verplaatsen is hier niet toegestaan.",
+    "kanbanPosition": "Positie {position} van {total}.",
+    "kanbanSwimlane": "Kanbanbaan",
     "lowerBound": "Ondergrens",
     "max": "Maximaal",
     "min": "Minimaal",
     "minutes": "Minuten",
     "moreActions": "Meer acties",
+    "movedDown": "Omlaag verplaatst",
+    "movedLeft": "Naar links verplaatst",
+    "movedRight": "Naar rechts verplaatst",
+    "movedUp": "Omhoog verplaatst",
     "next": "Volgende",
     "nextMonth": "Volgende maand",
     "nextYears": "Volgende jaren",
@@ -491,21 +594,30 @@ flux:
     "repeaterRow": "{label} {index} van {total}",
     "repeaterRowLabel": "Rij",
     "resizeColumn": "Kolombreedte aanpassen",
+    "save": "Opslaan",
     "search": "Zoeken...",
     "selectDate": "Selecteer datum",
+    "selectDateRange": "Selecteer periode",
     "selectMonth": "Selecteer maand",
     "selectTime": "Selecteer tijd",
     "selectYear": "Selecteer jaar",
     "sheetGrabber": "Formaat aanpassen of het paneel sluiten",
+    "showMore": "Toon meer",
     "showN": "Toon {n}",
     "skip": "Overslaan",
     "sort": "Sorteer",
     "sortAscending": "Oplopend",
     "sortDescending": "Aflopend",
     "sortRemove": "Verwijder",
+    "splitViewResizeColumns": "Breedte van kolom {first} en {second} aanpassen",
+    "splitViewResizeRows": "Hoogte van rij {first} en {second} aanpassen",
+    "stepOfTotal": "Stap {step} van {total}",
     "submenu": "Submenu",
     "swipeActionsLeading": "Acties aan het begin",
     "swipeActionsTrailing": "Acties aan het eind",
+    "tableReorderRow": "Rij verplaatsen",
+    "tableSelectAll": "Alle rijen selecteren",
+    "tableSelectRow": "Rij selecteren",
     "timezoneAfrica": "Afrika",
     "timezoneAmerica": "Amerika",
     "timezoneAntarctica": "Antarctica",
@@ -538,10 +650,12 @@ flux:
 
 ```yaml [fr.yaml]
 flux:
+  all: "Tout"
   allDay: "Toute la journée"
   andNMore: "{n} de plus"
   back: "Retour"
   backToTop: "Retour en haut"
+  breadcrumb: "Fil d'Ariane"
   cancel: "Annuler"
   close: "Fermer"
   collapseGroup: "Réduire le groupe"
@@ -554,6 +668,7 @@ flux:
   customPeriod: "Période personnalisée"
   decrease: "Diminuer"
   delete: "Supprimer"
+  destructiveAction: "Action destructrice"
   displayingOf: "{from}–{to} sur {total}"
   done: "Terminé"
   dropFilesOrClick: "Déposez des fichiers ici ou cliquez pour téléverser"
@@ -573,11 +688,27 @@ flux:
   hue: "Teinte"
   increase: "Augmenter"
   justNow: "À l'instant"
+  kanbanBoard: "Tableau kanban"
+  kanbanColumn: "Colonne kanban"
+  kanbanDraggableColumn: "Colonne déplaçable"
+  kanbanDropCancelled: "Dépôt annulé."
+  kanbanDropNotAllowed: "Dépôt non autorisé."
+  kanbanItem: "Carte kanban"
+  kanbanItemDropped: "Élément déposé dans {label}."
+  kanbanItemMoved: "Élément déplacé vers {label}."
+  kanbanMovedToColumn: "Déplacé vers la colonne {label}."
+  kanbanMoveNotAllowed: "Déplacement non autorisé."
+  kanbanPosition: "Position {position} sur {total}."
+  kanbanSwimlane: "Couloir kanban"
   lowerBound: "Borne inférieure"
   max: "Max"
   min: "Min"
   minutes: "Minutes"
   moreActions: "Plus d'actions"
+  movedDown: "Déplacé vers le bas"
+  movedLeft: "Déplacé vers la gauche"
+  movedRight: "Déplacé vers la droite"
+  movedUp: "Déplacé vers le haut"
   next: "Suivant"
   nextMonth: "Mois suivant"
   nextYears: "Années suivantes"
@@ -609,21 +740,30 @@ flux:
   repeaterRow: "{label} {index} sur {total}"
   repeaterRowLabel: "Ligne"
   resizeColumn: "Redimensionner la colonne"
+  save: "Enregistrer"
   search: "Recherche..."
   selectDate: "Sélectionner la date"
+  selectDateRange: "Sélectionner la période"
   selectMonth: "Sélectionner le mois"
-  selectTime: "Sélectionner l’heure"
+  selectTime: "Sélectionner l'heure"
   selectYear: "Sélectionner l'année"
   sheetGrabber: "Redimensionner ou fermer la feuille"
+  showMore: "Afficher plus"
   showN: "Afficher {n}"
   skip: "Passer"
   sort: "Trier"
   sortAscending: "Ascendant"
   sortDescending: "Descendant"
   sortRemove: "Supprimer le tri"
+  splitViewResizeColumns: "Redimensionner les colonnes {first} et {second}"
+  splitViewResizeRows: "Redimensionner les lignes {first} et {second}"
+  stepOfTotal: "Étape {step} sur {total}"
   submenu: "Sous-menu"
   swipeActionsLeading: "Actions de début"
   swipeActionsTrailing: "Actions de fin"
+  tableReorderRow: "Réorganiser la ligne"
+  tableSelectAll: "Sélectionner toutes les lignes"
+  tableSelectRow: "Sélectionner la ligne"
   timezoneAfrica: "Afrique"
   timezoneAmerica: "Amérique"
   timezoneAntarctica: "Antarctique"
@@ -649,10 +789,12 @@ flux:
 ```json [fr.json]
 {
   "flux": {
+    "all": "Tout",
     "allDay": "Toute la journée",
     "andNMore": "{n} de plus",
     "back": "Retour",
     "backToTop": "Retour en haut",
+    "breadcrumb": "Fil d'Ariane",
     "cancel": "Annuler",
     "close": "Fermer",
     "collapseGroup": "Réduire le groupe",
@@ -665,6 +807,7 @@ flux:
     "customPeriod": "Période personnalisée",
     "decrease": "Diminuer",
     "delete": "Supprimer",
+    "destructiveAction": "Action destructrice",
     "displayingOf": "{from}–{to} sur {total}",
     "done": "Terminé",
     "dropFilesOrClick": "Déposez des fichiers ici ou cliquez pour téléverser",
@@ -684,11 +827,27 @@ flux:
     "hue": "Teinte",
     "increase": "Augmenter",
     "justNow": "À l'instant",
+    "kanbanBoard": "Tableau kanban",
+    "kanbanColumn": "Colonne kanban",
+    "kanbanDraggableColumn": "Colonne déplaçable",
+    "kanbanDropCancelled": "Dépôt annulé.",
+    "kanbanDropNotAllowed": "Dépôt non autorisé.",
+    "kanbanItem": "Carte kanban",
+    "kanbanItemDropped": "Élément déposé dans {label}.",
+    "kanbanItemMoved": "Élément déplacé vers {label}.",
+    "kanbanMovedToColumn": "Déplacé vers la colonne {label}.",
+    "kanbanMoveNotAllowed": "Déplacement non autorisé.",
+    "kanbanPosition": "Position {position} sur {total}.",
+    "kanbanSwimlane": "Couloir kanban",
     "lowerBound": "Borne inférieure",
     "max": "Max",
     "min": "Min",
     "minutes": "Minutes",
     "moreActions": "Plus d'actions",
+    "movedDown": "Déplacé vers le bas",
+    "movedLeft": "Déplacé vers la gauche",
+    "movedRight": "Déplacé vers la droite",
+    "movedUp": "Déplacé vers le haut",
     "next": "Suivant",
     "nextMonth": "Mois suivant",
     "nextYears": "Années suivantes",
@@ -720,21 +879,30 @@ flux:
     "repeaterRow": "{label} {index} sur {total}",
     "repeaterRowLabel": "Ligne",
     "resizeColumn": "Redimensionner la colonne",
+    "save": "Enregistrer",
     "search": "Recherche...",
     "selectDate": "Sélectionner la date",
+    "selectDateRange": "Sélectionner la période",
     "selectMonth": "Sélectionner le mois",
-    "selectTime": "Sélectionner l’heure",
+    "selectTime": "Sélectionner l'heure",
     "selectYear": "Sélectionner l'année",
     "sheetGrabber": "Redimensionner ou fermer la feuille",
+    "showMore": "Afficher plus",
     "showN": "Afficher {n}",
     "skip": "Passer",
     "sort": "Trier",
     "sortAscending": "Ascendant",
     "sortDescending": "Descendant",
     "sortRemove": "Supprimer le tri",
+    "splitViewResizeColumns": "Redimensionner les colonnes {first} et {second}",
+    "splitViewResizeRows": "Redimensionner les lignes {first} et {second}",
+    "stepOfTotal": "Étape {step} sur {total}",
     "submenu": "Sous-menu",
     "swipeActionsLeading": "Actions de début",
     "swipeActionsTrailing": "Actions de fin",
+    "tableReorderRow": "Réorganiser la ligne",
+    "tableSelectAll": "Sélectionner toutes les lignes",
+    "tableSelectRow": "Sélectionner la ligne",
     "timezoneAfrica": "Afrique",
     "timezoneAmerica": "Amérique",
     "timezoneAntarctica": "Antarctique",
@@ -767,10 +935,12 @@ flux:
 
 ```yaml [de.yaml]
 flux:
+  all: "Alle"
   allDay: "Ganztägig"
   andNMore: "{n} weitere"
   back: "Zurück"
   backToTop: "Nach oben"
+  breadcrumb: "Brotkrümelnavigation"
   cancel: "Abbrechen"
   close: "Schließen"
   collapseGroup: "Gruppe einklappen"
@@ -783,6 +953,7 @@ flux:
   customPeriod: "Benutzerdefinierter Zeitraum"
   decrease: "Verringern"
   delete: "Löschen"
+  destructiveAction: "Destruktive Aktion"
   displayingOf: "{from}–{to} von {total}"
   done: "Fertig"
   dropFilesOrClick: "Dateien hierher ziehen oder zum Hochladen klicken"
@@ -802,11 +973,27 @@ flux:
   hue: "Farbton"
   increase: "Erhöhen"
   justNow: "Gerade eben"
+  kanbanBoard: "Kanban-Board"
+  kanbanColumn: "Kanban-Spalte"
+  kanbanDraggableColumn: "Verschiebbare Spalte"
+  kanbanDropCancelled: "Ablegen abgebrochen."
+  kanbanDropNotAllowed: "Ablegen nicht erlaubt."
+  kanbanItem: "Kanban-Karte"
+  kanbanItemDropped: "Element in {label} abgelegt."
+  kanbanItemMoved: "Element nach {label} verschoben."
+  kanbanMovedToColumn: "In Spalte {label} verschoben."
+  kanbanMoveNotAllowed: "Verschieben nicht erlaubt."
+  kanbanPosition: "Position {position} von {total}."
+  kanbanSwimlane: "Kanban-Swimlane"
   lowerBound: "Untergrenze"
   max: "Max"
   min: "Min"
   minutes: "Minuten"
   moreActions: "Weitere Aktionen"
+  movedDown: "Nach unten verschoben"
+  movedLeft: "Nach links verschoben"
+  movedRight: "Nach rechts verschoben"
+  movedUp: "Nach oben verschoben"
   next: "Weiter"
   nextMonth: "Nächster Monat"
   nextYears: "Nächste Jahre"
@@ -838,21 +1025,30 @@ flux:
   repeaterRow: "{label} {index} von {total}"
   repeaterRowLabel: "Zeile"
   resizeColumn: "Spaltenbreite ändern"
+  save: "Speichern"
   search: "Suchen..."
   selectDate: "Datum auswählen"
+  selectDateRange: "Zeitraum auswählen"
   selectMonth: "Monat auswählen"
   selectTime: "Uhrzeit auswählen"
   selectYear: "Jahr auswählen"
   sheetGrabber: "Ansicht anpassen oder schließen"
+  showMore: "Mehr anzeigen"
   showN: "{n} anzeigen"
   skip: "Überspringen"
   sort: "Sortieren"
   sortAscending: "Aufsteigend"
   sortDescending: "Absteigend"
   sortRemove: "Sortierung entfernen"
+  splitViewResizeColumns: "Breite der Spalten {first} und {second} ändern"
+  splitViewResizeRows: "Höhe der Zeilen {first} und {second} ändern"
+  stepOfTotal: "Schritt {step} von {total}"
   submenu: "Untermenü"
   swipeActionsLeading: "Vordere Aktionen"
   swipeActionsTrailing: "Hintere Aktionen"
+  tableReorderRow: "Zeile verschieben"
+  tableSelectAll: "Alle Zeilen auswählen"
+  tableSelectRow: "Zeile auswählen"
   timezoneAfrica: "Afrika"
   timezoneAmerica: "Amerika"
   timezoneAntarctica: "Antarktis"
@@ -878,10 +1074,12 @@ flux:
 ```json [de.json]
 {
   "flux": {
+    "all": "Alle",
     "allDay": "Ganztägig",
     "andNMore": "{n} weitere",
     "back": "Zurück",
     "backToTop": "Nach oben",
+    "breadcrumb": "Brotkrümelnavigation",
     "cancel": "Abbrechen",
     "close": "Schließen",
     "collapseGroup": "Gruppe einklappen",
@@ -894,6 +1092,7 @@ flux:
     "customPeriod": "Benutzerdefinierter Zeitraum",
     "decrease": "Verringern",
     "delete": "Löschen",
+    "destructiveAction": "Destruktive Aktion",
     "displayingOf": "{from}–{to} von {total}",
     "done": "Fertig",
     "dropFilesOrClick": "Dateien hierher ziehen oder zum Hochladen klicken",
@@ -913,11 +1112,27 @@ flux:
     "hue": "Farbton",
     "increase": "Erhöhen",
     "justNow": "Gerade eben",
+    "kanbanBoard": "Kanban-Board",
+    "kanbanColumn": "Kanban-Spalte",
+    "kanbanDraggableColumn": "Verschiebbare Spalte",
+    "kanbanDropCancelled": "Ablegen abgebrochen.",
+    "kanbanDropNotAllowed": "Ablegen nicht erlaubt.",
+    "kanbanItem": "Kanban-Karte",
+    "kanbanItemDropped": "Element in {label} abgelegt.",
+    "kanbanItemMoved": "Element nach {label} verschoben.",
+    "kanbanMovedToColumn": "In Spalte {label} verschoben.",
+    "kanbanMoveNotAllowed": "Verschieben nicht erlaubt.",
+    "kanbanPosition": "Position {position} von {total}.",
+    "kanbanSwimlane": "Kanban-Swimlane",
     "lowerBound": "Untergrenze",
     "max": "Max",
     "min": "Min",
     "minutes": "Minuten",
     "moreActions": "Weitere Aktionen",
+    "movedDown": "Nach unten verschoben",
+    "movedLeft": "Nach links verschoben",
+    "movedRight": "Nach rechts verschoben",
+    "movedUp": "Nach oben verschoben",
     "next": "Weiter",
     "nextMonth": "Nächster Monat",
     "nextYears": "Nächste Jahre",
@@ -949,21 +1164,30 @@ flux:
     "repeaterRow": "{label} {index} von {total}",
     "repeaterRowLabel": "Zeile",
     "resizeColumn": "Spaltenbreite ändern",
+    "save": "Speichern",
     "search": "Suchen...",
     "selectDate": "Datum auswählen",
+    "selectDateRange": "Zeitraum auswählen",
     "selectMonth": "Monat auswählen",
     "selectTime": "Uhrzeit auswählen",
     "selectYear": "Jahr auswählen",
     "sheetGrabber": "Ansicht anpassen oder schließen",
+    "showMore": "Mehr anzeigen",
     "showN": "{n} anzeigen",
     "skip": "Überspringen",
     "sort": "Sortieren",
     "sortAscending": "Aufsteigend",
     "sortDescending": "Absteigend",
     "sortRemove": "Sortierung entfernen",
+    "splitViewResizeColumns": "Breite der Spalten {first} und {second} ändern",
+    "splitViewResizeRows": "Höhe der Zeilen {first} und {second} ändern",
+    "stepOfTotal": "Schritt {step} von {total}",
     "submenu": "Untermenü",
     "swipeActionsLeading": "Vordere Aktionen",
     "swipeActionsTrailing": "Hintere Aktionen",
+    "tableReorderRow": "Zeile verschieben",
+    "tableSelectAll": "Alle Zeilen auswählen",
+    "tableSelectRow": "Zeile auswählen",
     "timezoneAfrica": "Afrika",
     "timezoneAmerica": "Amerika",
     "timezoneAntarctica": "Antarktis",
@@ -996,10 +1220,12 @@ flux:
 
 ```yaml [sv.yaml]
 flux:
+  all: "Alla"
   allDay: "Heldag"
   andNMore: "{n} till"
   back: "Tillbaka"
   backToTop: "Till toppen"
+  breadcrumb: "Brödsmulor"
   cancel: "Avbryt"
   close: "Stäng"
   collapseGroup: "Fäll ihop grupp"
@@ -1012,6 +1238,7 @@ flux:
   customPeriod: "Anpassad period"
   decrease: "Minska"
   delete: "Ta bort"
+  destructiveAction: "Destruktiv åtgärd"
   displayingOf: "{from}–{to} av {total}"
   done: "Klar"
   dropFilesOrClick: "Släpp filer här eller klicka för att ladda upp"
@@ -1031,11 +1258,27 @@ flux:
   hue: "Nyans"
   increase: "Öka"
   justNow: "Just nu"
+  kanbanBoard: "Kanbantavla"
+  kanbanColumn: "Kanbankolumn"
+  kanbanDraggableColumn: "Flyttbar kolumn"
+  kanbanDropCancelled: "Släppet avbröts."
+  kanbanDropNotAllowed: "Det går inte att släppa här."
+  kanbanItem: "Kanbankort"
+  kanbanItemDropped: "Objektet släpptes i {label}."
+  kanbanItemMoved: "Objektet flyttades till {label}."
+  kanbanMovedToColumn: "Flyttat till kolumnen {label}."
+  kanbanMoveNotAllowed: "Det går inte att flytta hit."
+  kanbanPosition: "Position {position} av {total}."
+  kanbanSwimlane: "Kanbanbana"
   lowerBound: "Undre gräns"
   max: "Max"
   min: "Min"
   minutes: "Minuter"
   moreActions: "Fler åtgärder"
+  movedDown: "Flyttat nedåt"
+  movedLeft: "Flyttat åt vänster"
+  movedRight: "Flyttat åt höger"
+  movedUp: "Flyttat uppåt"
   next: "Nästa"
   nextMonth: "Nästa månad"
   nextYears: "Nästa år"
@@ -1067,21 +1310,30 @@ flux:
   repeaterRow: "{label} {index} av {total}"
   repeaterRowLabel: "Rad"
   resizeColumn: "Ändra kolumnbredd"
+  save: "Spara"
   search: "Sök..."
   selectDate: "Välj datum"
+  selectDateRange: "Välj datumintervall"
   selectMonth: "Välj månad"
   selectTime: "Välj tid"
   selectYear: "Välj år"
   sheetGrabber: "Ändra storlek eller stäng panelen"
+  showMore: "Visa mer"
   showN: "Visa {n}"
   skip: "Hoppa över"
   sort: "Sortera"
   sortAscending: "Stigande"
   sortDescending: "Fallande"
   sortRemove: "Ta bort sortering"
+  splitViewResizeColumns: "Ändra bredd på kolumn {first} och {second}"
+  splitViewResizeRows: "Ändra höjd på rad {first} och {second}"
+  stepOfTotal: "Steg {step} av {total}"
   submenu: "Undermeny"
   swipeActionsLeading: "Inledande åtgärder"
   swipeActionsTrailing: "Avslutande åtgärder"
+  tableReorderRow: "Flytta rad"
+  tableSelectAll: "Markera alla rader"
+  tableSelectRow: "Markera rad"
   timezoneAfrica: "Afrika"
   timezoneAmerica: "Amerika"
   timezoneAntarctica: "Antarktis"
@@ -1107,10 +1359,12 @@ flux:
 ```json [sv.json]
 {
   "flux": {
+    "all": "Alla",
     "allDay": "Heldag",
     "andNMore": "{n} till",
     "back": "Tillbaka",
     "backToTop": "Till toppen",
+    "breadcrumb": "Brödsmulor",
     "cancel": "Avbryt",
     "close": "Stäng",
     "collapseGroup": "Fäll ihop grupp",
@@ -1123,6 +1377,7 @@ flux:
     "customPeriod": "Anpassad period",
     "decrease": "Minska",
     "delete": "Ta bort",
+    "destructiveAction": "Destruktiv åtgärd",
     "displayingOf": "{from}–{to} av {total}",
     "done": "Klar",
     "dropFilesOrClick": "Släpp filer här eller klicka för att ladda upp",
@@ -1142,11 +1397,27 @@ flux:
     "hue": "Nyans",
     "increase": "Öka",
     "justNow": "Just nu",
+    "kanbanBoard": "Kanbantavla",
+    "kanbanColumn": "Kanbankolumn",
+    "kanbanDraggableColumn": "Flyttbar kolumn",
+    "kanbanDropCancelled": "Släppet avbröts.",
+    "kanbanDropNotAllowed": "Det går inte att släppa här.",
+    "kanbanItem": "Kanbankort",
+    "kanbanItemDropped": "Objektet släpptes i {label}.",
+    "kanbanItemMoved": "Objektet flyttades till {label}.",
+    "kanbanMovedToColumn": "Flyttat till kolumnen {label}.",
+    "kanbanMoveNotAllowed": "Det går inte att flytta hit.",
+    "kanbanPosition": "Position {position} av {total}.",
+    "kanbanSwimlane": "Kanbanbana",
     "lowerBound": "Undre gräns",
     "max": "Max",
     "min": "Min",
     "minutes": "Minuter",
     "moreActions": "Fler åtgärder",
+    "movedDown": "Flyttat nedåt",
+    "movedLeft": "Flyttat åt vänster",
+    "movedRight": "Flyttat åt höger",
+    "movedUp": "Flyttat uppåt",
     "next": "Nästa",
     "nextMonth": "Nästa månad",
     "nextYears": "Nästa år",
@@ -1178,21 +1449,30 @@ flux:
     "repeaterRow": "{label} {index} av {total}",
     "repeaterRowLabel": "Rad",
     "resizeColumn": "Ändra kolumnbredd",
+    "save": "Spara",
     "search": "Sök...",
     "selectDate": "Välj datum",
+    "selectDateRange": "Välj datumintervall",
     "selectMonth": "Välj månad",
     "selectTime": "Välj tid",
     "selectYear": "Välj år",
     "sheetGrabber": "Ändra storlek eller stäng panelen",
+    "showMore": "Visa mer",
     "showN": "Visa {n}",
     "skip": "Hoppa över",
     "sort": "Sortera",
     "sortAscending": "Stigande",
     "sortDescending": "Fallande",
     "sortRemove": "Ta bort sortering",
+    "splitViewResizeColumns": "Ändra bredd på kolumn {first} och {second}",
+    "splitViewResizeRows": "Ändra höjd på rad {first} och {second}",
+    "stepOfTotal": "Steg {step} av {total}",
     "submenu": "Undermeny",
     "swipeActionsLeading": "Inledande åtgärder",
     "swipeActionsTrailing": "Avslutande åtgärder",
+    "tableReorderRow": "Flytta rad",
+    "tableSelectAll": "Markera alla rader",
+    "tableSelectRow": "Markera rad",
     "timezoneAfrica": "Afrika",
     "timezoneAmerica": "Amerika",
     "timezoneAntarctica": "Antarktis",

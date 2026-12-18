@@ -13,8 +13,8 @@
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 
-    const dates = ref([
-        DateTime.now().minus({days: 1}),
-        DateTime.now().plus({days: 1})
+    const dates = ref<[DateTime, DateTime]>([
+        DateTime.now().minus({days: 1}).startOf('day'),
+        DateTime.now().plus({days: 1}).endOf('day')
     ]);
 </script>

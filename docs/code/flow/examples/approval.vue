@@ -1,6 +1,6 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive background="dots">
+        <FluxFlow :padding="21" is-interactive background="dots">
             <FluxFlowNode id="request" :x="0" :y="60">
                 <FluxFlowTriggerCard title="Expense submitted" subtitle="€ 640 · Travel"/>
             </FluxFlowNode>
@@ -10,7 +10,7 @@
                     title="Manager approval"
                     :icon="approved ? 'circle-check' : 'hourglass-clock'"
                     :color="approved ? 'success' : 'warning'"
-                    :active="!approved">
+                    :is-active="!approved">
                     <FluxDescriptionList>
                         <FluxDescriptionItem label="Reviewer">
                             <span style="display: flex; align-items: center; gap: 9px">
@@ -36,7 +36,7 @@
             </FluxFlowNode>
 
             <FluxFlowNode id="pay" :x="720" :y="38">
-                <FluxFlowActionCard title="Reimburse" icon="money-bill" :color="approved ? 'success' : 'gray'" :active="approved">
+                <FluxFlowActionCard title="Reimburse" icon="money-bill" :color="approved ? 'success' : 'gray'" :is-active="approved">
                     Transfers the amount to the employee.
                 </FluxFlowActionCard>
             </FluxFlowNode>

@@ -14,8 +14,8 @@
             <FluxFlowCard title="Target"/>
         </FluxFlowNode>
 
-        <FluxFlowConnection animated dashed from="dashed-top" to="dashed-bottom" color="primary"/>
-        <FluxFlowConnection animated dotted from="dotted-top" to="dotted-bottom" color="info"/>
+        <FluxFlowConnection is-animated is-dashed from="dashed-top" to="dashed-bottom" color="primary"/>
+        <FluxFlowConnection is-animated is-dotted from="dotted-top" to="dotted-bottom" color="info"/>
     </FluxFlow>
 </template>
 

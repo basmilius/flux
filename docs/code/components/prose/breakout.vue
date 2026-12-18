@@ -1,6 +1,6 @@
 <template>
     <FluxProse
-        container
+        is-contained
         style="width: 100%"
         tag="article">
         <h2>Reading measure with break-out</h2>

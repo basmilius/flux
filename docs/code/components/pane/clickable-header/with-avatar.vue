@@ -3,7 +3,7 @@
         <FluxClickablePaneHeader
             type="link"
             title="Bas Milius"
-            sub-title="View your profile"
+            subtitle="View your profile"
             href="#">
             <template #before>
                 <FluxAvatar

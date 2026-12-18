@@ -51,7 +51,7 @@
                 </FluxTableCell>
 
                 <FluxTableCell>
-                    <FluxFormTime
+                    <FluxFormTimeInput
                         v-model="session.startsAt"
                         :step="15"/>
                 </FluxTableCell>
@@ -90,7 +90,7 @@
 <script
     setup
     lang="ts">
-    import { FluxAction, FluxEditableTable, FluxFormDateInput, FluxFormInput, FluxFormNumberInput, FluxFormRadio, FluxFormSelect, FluxFormTime, FluxPane, FluxTableActions, FluxTableCell, FluxTableDragHandle, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
+    import { FluxAction, FluxEditableTable, FluxFormDateInput, FluxFormInput, FluxFormNumberInput, FluxFormRadio, FluxFormSelect, FluxFormTimeInput, FluxPane, FluxTableActions, FluxTableCell, FluxTableDragHandle, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
     import type { FluxTableMoveEvent } from '@flux-ui/types';
     import { DateTime } from 'luxon';
     import { ref } from 'vue';

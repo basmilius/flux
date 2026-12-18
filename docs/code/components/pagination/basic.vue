@@ -6,11 +6,10 @@
 
         <FluxPaneFooter>
             <FluxPagination
-                arrows
+                v-model:page="page"
+                has-arrows
                 :total="200"
-                :page="page"
-                :per-page="10"
-                @navigate="page = $event"/>
+                :per-page="10"/>
         </FluxPaneFooter>
     </FluxPane>
 </template>

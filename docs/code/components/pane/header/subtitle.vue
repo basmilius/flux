@@ -3,7 +3,7 @@
         <FluxPaneHeader
             icon="book-sparkles"
             title="Flux documentation"
-            sub-title="A component library for Vue 3"/>
+            subtitle="A component library for Vue 3"/>
     </FluxPane>
 </template>
 

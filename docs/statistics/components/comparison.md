@@ -39,7 +39,7 @@ props:
         type: FluxIconName
         optional: true
 
-    -   name: show-delta
+    -   name: is-delta-visible
         description: Whether to show the calculated percentage delta. Defaults to `true`.
         type: boolean
         optional: true

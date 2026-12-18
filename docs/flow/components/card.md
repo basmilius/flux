@@ -33,7 +33,7 @@ props:
         type: FluxColor
         optional: true
 
-    -   name: active
+    -   name: isActive
         description: Highlights the card with an accent border, for example while it runs.
         type: boolean
         optional: true
@@ -74,7 +74,7 @@ render=../../code/flow/components/card/preview.vue
 
 ## Variants
 
-`FluxFlowTriggerCard`, `FluxFlowConditionCard` and `FluxFlowActionCard` are thin wrappers around `FluxFlowCard` that preset the three common automation node types. Each default is overridable with the `label`, `icon` and `color` props.
+`FluxFlowTriggerCard`, `FluxFlowConditionCard` and `FluxFlowActionCard` are thin wrappers around `FluxFlowCard` that preset the three common automation node types. Each default is overridable with the `label`, `icon` and `color` props. The default type follows the app's language through the `flux.flow.*` [translations](../introduction/translations).
 
 - **`FluxFlowTriggerCard`** — type "Trigger", icon `bolt`, color `info`.
 - **`FluxFlowConditionCard`** — type "Condition", icon `code-branch`, color `warning`.

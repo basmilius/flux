@@ -3,7 +3,7 @@
         <FluxStatisticsSparkline
             variant="line"
             color="primary"
-            :series="series"/>
+            :data="data"/>
     </div>
 </template>
 
@@ -12,8 +12,5 @@
     lang="ts">
     import { FluxStatisticsSparkline } from '@flux-ui/statistics';
 
-    const series = [{
-        name: 'Revenue',
-        data: [22, 28, 26, 32, 31, 38, 42, 41, 48, 52]
-    }];
+    const data = [22, 28, 26, 32, 31, 38, 42, 41, 48, 52];
 </script>

@@ -2,7 +2,7 @@
 outline: deep
 
 emits:
-    -   name: finished
+    -   name: finish
         description: Triggered when the effect animation completes. Fires immediately when reduced motion is preferred.
         type: [ ]
 
@@ -30,7 +30,7 @@ slots:
 
 expose:
     -   name: play
-        description: Plays the effect once. Replays cleanly when the same effect is played back to back. When reduced motion is preferred nothing animates and `finished` is emitted right away.
+        description: Plays the effect once. Replays cleanly when the same effect is played back to back. When reduced motion is preferred nothing animates and `finish` is emitted right away.
 ---
 
 # Attention
@@ -41,7 +41,7 @@ A subtle attention nudge that plays a one-shot animation on command. Reach for i
 render=../../code/visuals/attention/preview.vue
 :::
 
-Bind the `trigger` prop to a reactive value to replay the effect whenever it changes, or call the exposed `play()` method through a template ref. The `finished` event fires on animation end. When `prefers-reduced-motion` is set no animation plays and `play()` simply emits `finished` right away.
+Bind the `trigger` prop to a reactive value to replay the effect whenever it changes, or call the exposed `play()` method through a template ref. The `finish` event fires on animation end. When `prefers-reduced-motion` is set no animation plays and `play()` simply emits `finish` right away.
 
 <FrontmatterDocs/>
 

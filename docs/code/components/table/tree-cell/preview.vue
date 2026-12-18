@@ -18,7 +18,7 @@
                     :level="row.level"
                     :is-expandable="row.hasChildren"
                     :is-expanded="!collapsed.has(row.id)"
-                    @toggle="toggle(row.id)">
+                    @update:is-expanded="toggle(row.id)">
                     {{ row.name }}
                 </FluxTableTreeCell>
                 <FluxTableCell>{{ row.hasChildren ? 'Folder' : 'File' }}</FluxTableCell>

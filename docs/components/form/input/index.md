@@ -20,8 +20,9 @@ emits:
 
 props:
     -   name: model-value
-        description: The value of the input.
-        type: [ object, string, number, null ]
+        description: The value of the input. The date, datetime-local, month, time and week types hold a `DateTime`.
+        type: [ DateTime, string, number, null ]
+        optional: true
 
     -   name: aria-label
         description: The accessible name of the input element. Without it, the input takes the label of its form field or the header of its table column.

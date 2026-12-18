@@ -1,5 +1,5 @@
 <template>
-    <FluxApplication show-desktop-menu-toggle>
+    <FluxApplication is-desktop-menu-toggle-visible>
         <template #menu>
             <FluxApplicationMenu>
                 <template #header>
@@ -81,7 +81,7 @@
                             <FluxTableCell>
                                 <FluxBadge
                                     :color="lane.color"
-                                    dot
+                                    has-dot
                                     :label="lane.status"/>
                             </FluxTableCell>
                         </FluxTableRow>

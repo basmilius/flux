@@ -1,6 +1,6 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive background="dots">
+        <FluxFlow :padding="21" is-interactive background="dots">
             <FluxFlowNode id="trigger" :x="210" :y="0">
                 <FluxFlowTriggerCard title="Payment Received"/>
             </FluxFlowNode>

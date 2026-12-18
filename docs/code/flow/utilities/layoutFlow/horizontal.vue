@@ -20,7 +20,7 @@
     setup
     lang="ts">
     import type { FluxColor, FluxIconName } from '@flux-ui/types';
-    import { FluxFlow, FluxFlowConnection, FluxFlowNode, FluxFlowPill, useFlowLayout } from '@flux-ui/flow';
+    import { FluxFlow, FluxFlowConnection, FluxFlowNode, FluxFlowPill, layoutFlow } from '@flux-ui/flow';
 
     const nodes: { id: string; label: string; icon: FluxIconName; color: FluxColor }[] = [
         {id: 'queued', label: 'Queued', icon: 'stopwatch', color: 'gray'},
@@ -39,11 +39,11 @@
     ];
 
     // How a connector looks is yours; where it attaches comes from the layout.
-    const style: Record<string, { dashed?: boolean; label?: string }> = {
-        'released->building': {dashed: true, label: 'Retry'}
+    const style: Record<string, { isDashed?: boolean; label?: string }> = {
+        'released->building': {isDashed: true, label: 'Retry'}
     };
 
-    const {positions, connections} = useFlowLayout(nodes, edges, {
+    const {positions, connections} = layoutFlow(nodes, edges, {
         direction: 'horizontal',
         nodeWidth: 162,
         nodeHeight: 44,

@@ -1,7 +1,7 @@
 <template>
     <FluxProse
         :class="$style.aiPlayground"
-        container
+        is-contained
         tag="article">
         <h1>AI playground</h1>
         <p>Every component of <code>@flux-ui/ai</code> on one page, in the shape it actually ships in. Nothing here is a screenshot: the composer appends a real turn, the stream really streams, every disclosure really opens, and the answers come from a fixed script so the page reads the same on every visit.</p>

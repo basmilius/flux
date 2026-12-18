@@ -2,16 +2,16 @@
 outline: deep
 
 props:
-    -   name: animated
-        description: Whether the grain jitters between frames for a film-like effect.
-        type: boolean
-        default: false
-        optional: true
-
     -   name: blend
         description: The blend mode used to composite the grain over the surface.
         type: "normal | multiply | screen | overlay | soft-light | plus-lighter"
         default: overlay
+        optional: true
+
+    -   name: is-animated
+        description: Whether the grain jitters between frames for a film-like effect.
+        type: boolean
+        default: false
         optional: true
 
     -   name: opacity

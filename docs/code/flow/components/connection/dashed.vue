@@ -22,8 +22,8 @@
         </FluxFlowNode>
 
         <FluxFlowConnection from="solid-top" to="solid-bottom"/>
-        <FluxFlowConnection from="dashed-top" to="dashed-bottom" dashed/>
-        <FluxFlowConnection from="dotted-top" to="dotted-bottom" dotted/>
+        <FluxFlowConnection from="dashed-top" to="dashed-bottom" is-dashed/>
+        <FluxFlowConnection from="dotted-top" to="dotted-bottom" is-dotted/>
     </FluxFlow>
 </template>
 

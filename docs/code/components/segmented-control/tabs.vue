@@ -4,7 +4,7 @@
             <template #tabs="{tabs, modelValue, activate}">
                 <FluxPaneBody>
                     <FluxSegmentedControl
-                        is-fill
+                        is-filled
                         :model-value="modelValue"
                         @update:model-value="activate">
                         <FluxSegmentedControlItem

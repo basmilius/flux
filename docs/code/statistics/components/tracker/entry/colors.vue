@@ -6,7 +6,7 @@
             title="Payment received">
             <template #end>
                 <FluxBadge
-                    colored
+                    is-colored
                     color="success"
                     label="Paid"/>
             </template>
@@ -18,7 +18,7 @@
             title="Awaiting stock">
             <template #end>
                 <FluxBadge
-                    colored
+                    is-colored
                     color="warning"
                     label="On hold"/>
             </template>
@@ -30,7 +30,7 @@
             title="Address could not be verified">
             <template #end>
                 <FluxBadge
-                    colored
+                    is-colored
                     color="danger"
                     label="Action needed"/>
             </template>

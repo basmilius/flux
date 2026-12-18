@@ -1,12 +1,12 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive background="dots">
+        <FluxFlow :padding="21" is-interactive background="dots">
             <FluxFlowNode id="trigger" :x="0" :y="90">
                 <FluxFlowTriggerCard
                     title="New order"
                     subtitle="Shopify webhook"
                     :color="enabled ? 'info' : 'gray'"
-                    :active="enabled">
+                    :is-active="enabled">
                     <FluxDescriptionList>
                         <FluxDescriptionItem label="Automation">
                             <FluxToggle v-model="enabled"/>
@@ -27,8 +27,8 @@
                 </FluxFlowActionCard>
             </FluxFlowNode>
 
-            <FluxFlowConnection from="trigger" to="charge" from-side="right" to-side="left" :color="enabled ? 'primary' : undefined" :dashed="!enabled"/>
-            <FluxFlowConnection from="trigger" to="email" from-side="right" to-side="left" :color="enabled ? 'info' : undefined" :dashed="!enabled"/>
+            <FluxFlowConnection from="trigger" to="charge" from-side="right" to-side="left" :color="enabled ? 'primary' : undefined" :is-dashed="!enabled"/>
+            <FluxFlowConnection from="trigger" to="email" from-side="right" to-side="left" :color="enabled ? 'info' : undefined" :is-dashed="!enabled"/>
         </FluxFlow>
     </div>
 </template>

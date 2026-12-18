@@ -12,7 +12,7 @@ emits:
         
     -   name: select-multiple
         description: Triggered when multiple files are selected.
-        type: [ FileList ]
+        type: [ "File[]" ]
 
 props:
     -   name: accept

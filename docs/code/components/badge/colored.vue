@@ -1,32 +1,32 @@
 <template>
     <FluxBadgeStack>
         <FluxBadge
-            colored
+            is-colored
             label="Neutral"/>
 
         <FluxBadge
             color="primary"
-            colored
+            is-colored
             label="Primary"/>
 
         <FluxBadge
             color="info"
-            colored
+            is-colored
             label="Info"/>
 
         <FluxBadge
             color="success"
-            colored
+            is-colored
             label="Success"/>
 
         <FluxBadge
             color="warning"
-            colored
+            is-colored
             label="Warning"/>
 
         <FluxBadge
             color="danger"
-            colored
+            is-colored
             label="Danger"/>
     </FluxBadgeStack>
 </template>

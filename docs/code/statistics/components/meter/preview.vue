@@ -8,7 +8,7 @@
                     color="success"
                     icon="server"
                     title="CPU usage"
-                    sub-title="4 cores"
+                    subtitle="4 cores"
                     tip="of 100%"
                     footer="Load average: 1.2"
                     :value="0.68"/>
@@ -17,7 +17,7 @@
                     color="warning"
                     icon="database"
                     title="Disk usage"
-                    sub-title="SSD"
+                    subtitle="SSD"
                     tip="of 500 GB"
                     footer="374 GB used"
                     :value="0.74"/>

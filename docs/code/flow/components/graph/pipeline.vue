@@ -1,6 +1,6 @@
 <template>
     <div style="height: 690px">
-        <FluxFlow :padding="21" interactive axis="vertical" background="dots">
+        <FluxFlow :padding="21" is-interactive axis="vertical" background="dots">
             <FluxFlowGraph>
                 <FluxFlowNode id="trigger">
                     <FluxFlowPill
@@ -19,7 +19,7 @@
                         :subtitle="stage.subtitle"
                         :icon="isDone(index + 1) ? 'circle-check' : stage.icon"
                         :color="colorOf(index + 1)"
-                        :active="isRunning(index + 1)"
+                        :is-active="isRunning(index + 1)"
                         :is-loading="isRunning(index + 1)">
                         {{ stage.description }}
 

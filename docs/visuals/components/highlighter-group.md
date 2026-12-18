@@ -32,7 +32,7 @@ props:
         type: number
         optional: true
 
-    -   name: multiline
+    -   name: is-multiline
         description: The default multiline behavior for every highlighter in the group that doesn't set its own.
         type: boolean
         optional: true

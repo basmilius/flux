@@ -1,6 +1,6 @@
 # useFlowInjection
 
-Reads the controller of the surrounding [Flow](../components/flow). It exposes the reactive viewport, the node registry and the imperative viewport methods, which is what [Controls](../components/controls) and [Minimap](../components/minimap) are built on. Use it to build controls of your own: a zoom readout, a jump-to-node list, a button that frames one branch.
+Reads the controller of the surrounding [Flow](../components/flow): the reactive viewport, the measured nodes and the imperative viewport methods. Use it to build controls of your own, such as a zoom readout, a jump-to-node list or a button that frames one branch.
 
 ::: warning
 The composable throws when it is called outside a `FluxFlow`.
@@ -23,7 +23,7 @@ The viewport is reactive, so a readout of your own follows the canvas:
 const zoomLabel = computed(() => `${Math.round(flow.viewport.value.zoom * 100)}%`);
 ```
 
-`nodes` is a registry of everything the flow measured, keyed by node id, so a control can frame or count nodes without owning the list itself:
+`nodes` is a read-only map of everything the flow measured, keyed by node id, so a control can frame or count nodes without owning the list itself:
 
 ```ts
 const node = flow.getNode('verify');
@@ -39,12 +39,25 @@ A `FluxFlow` also exposes the same methods on its own instance, so a parent that
 ## Type declarations
 
 ```ts
+type FluxFlowController = {
+    readonly viewport: Readonly<Ref<FluxFlowViewport>>;
+    readonly bounds: Readonly<Ref<FluxFlowBounds | null>>;
+    readonly minZoom: Readonly<Ref<number>>;
+    readonly maxZoom: Readonly<Ref<number>>;
+    readonly nodes: ReadonlyMap<string, FluxFlowNodeRecord>;
+    getNode(id: string): FluxFlowNodeRecord | undefined;
+    screenToFlow(clientX: number, clientY: number): FluxFlowPosition;
+    flowToScreen(x: number, y: number): FluxFlowPosition;
+    zoomIn(): void;
+    zoomOut(): void;
+    zoomTo(zoom: number): void;
+    resetZoom(): void;
+    fitView(padding?: number): void;
+    centerView(zoom: number): void;
+    setViewport(viewport: FluxFlowViewport): void;
+};
+
 declare function useFlowInjection(): FluxFlowController;
 ```
 
-The full shape of `FluxFlowController` is documented on [Flow](../components/flow).
-
-## Used by
-
-- [Controls](../components/controls)
-- [Minimap](../components/minimap)
+The registries the flow's own components sign up with stay internal: a controller reads the flow and moves its viewport, it does not add nodes or connectors to it.

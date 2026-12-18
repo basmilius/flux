@@ -1,6 +1,6 @@
 # Flux UI
 
-Source repository for **Flux UI** — an opinionated component library for [Vue 3](https://vuejs.org).
+Source repository for **Flux UI**, an opinionated component library for [Vue 3](https://vuejs.org).
 
 Documentation, live examples, and the component API reference live at [flux-ui.dev](https://flux-ui.dev).
 
@@ -15,6 +15,9 @@ This is a [Bun workspaces](https://bun.com/docs/install/workspaces) monorepo. Al
 | [`@flux-ui/internals`](packages/internals)       | Shared composables, utilities, and directives.   |
 | [`@flux-ui/statistics`](packages/statistics)     | Chart components built on Apache ECharts.        |
 | [`@flux-ui/application`](packages/application)   | Application shell components.                    |
+| [`@flux-ui/visuals`](packages/visuals)           | Decorative visual effect components.             |
+| [`@flux-ui/flow`](packages/flow)                 | Display-only node graph components.              |
+| [`@flux-ui/ai`](packages/ai)                     | Conversational and AI building blocks.           |
 
 ## ⭐️ Prerequisites
 
@@ -36,10 +39,7 @@ All commit messages and branch names are in English.
 
 ### Branches
 
-- **main** — Latest stable release; matches what is running in production.
-- **develop** — Latest staging release; matches what is running on staging.
-- **Feature branches** — Each feature gets its own branch. Merge into `develop` once complete, then delete the branch.
-- **Bugfix branches** — Each bug fix gets its own branch. Merge into `develop` once complete, then delete the branch.
+Work happens on `main`. CI builds and checks every push to `main` and every pull request. A release is cut from `main` by creating a GitHub release, which publishes all packages with the same version.
 
 ### Commit messages
 

@@ -32,6 +32,14 @@ type FluxColor = 'gray' | 'primary' | 'danger' | 'info' | 'success' | 'warning';
 
 The six semantic colors that drive everything from [Badge](../../components/badge) and [Notice](../../components/attention/notice) to [Avatar](../../components/avatar) status dots.
 
+### `FluxCustomIcons`
+
+```ts
+interface FluxCustomIcons {}
+```
+
+Empty until your app augments it. Each key you add becomes a valid `FluxIconName`. See [Custom icons](../introduction/font-awesome#custom-icons).
+
 ### `FluxDirection`
 
 ```ts
@@ -47,10 +55,10 @@ type FluxFlexWrap = 'wrap' | 'nowrap' | 'wrap-reverse';
 ### `FluxIconName`
 
 ```ts
-type FluxIconName = string; // re-export of FontAwesome's IconName
+type FluxIconName = IconName | keyof FluxCustomIcons; // IconName from Font Awesome
 ```
 
-Any Font Awesome icon name. The icon must be registered through [`fluxRegisterIcons`](./helpers) before it can be used.
+Any Font Awesome icon name, plus the names of your own icons in `FluxCustomIcons`. The icon must be registered through [`configureIcons`](../introduction/font-awesome) before it can be used.
 
 ### `FluxIconStyle`
 
@@ -131,14 +139,6 @@ The Vue Router location object accepted by every `to` prop. Forwarded directly t
 
 A union of every valid HTML `autocomplete` token (`name`, `email`, `cc-number`, `address-level2`, etc.) plus their grouped variants (`shipping email`, `billing tel`, …). Accepts arbitrary strings as a fallback.
 
-### `FluxMaybePromise`
-
-```ts
-type FluxMaybePromise<T> = T | Promise<T>;
-```
-
-Used by APIs that accept either a synchronous or an asynchronous value.
-
 ## Forms
 
 ### `FluxFormInputBaseProps`
@@ -169,7 +169,7 @@ type FluxFormSelectGroup = {
 
 type FluxFormSelectOption = {
     readonly badge?: string;
-    readonly color?: FluxColor | string;
+    readonly color?: FluxColor | (string & {});
     readonly command?: string;
     readonly commandIcon?: FluxIconName;
     readonly icon?: FluxIconName;
@@ -252,33 +252,6 @@ type FluxFilterDefinition<TValue = FluxFilterValue> = {
 ```
 
 The runtime metadata returned by a filter component's `__filterDefinitionFactory`. Built via [`defineFilter`](./helpers) inside `defineOptions`. `FluxFilterBase` calls the factory on each slot VNode to build the menu, badge labels and lifecycle hooks.
-
-### `FluxFilterBase` and the entry types
-
-```ts
-type FluxFilterBase = {
-    readonly icon?: FluxIconName;
-    readonly label: string;
-    readonly name: string;
-    readonly disabled?: boolean;
-    getValueLabel(value: FluxFilterValue): Promise<string | null>;
-};
-
-type FluxFilterDateEntry = FluxFilterBase & { readonly type: 'date' };
-type FluxFilterDateRangeEntry = FluxFilterBase & { readonly type: 'dateRange' };
-type FluxFilterOptionEntry = FluxFilterBase & { readonly type: 'option' };
-type FluxFilterOptionsEntry = FluxFilterBase & { readonly type: 'options' };
-type FluxFilterRangeEntry = FluxFilterBase & { readonly type: 'range' };
-
-type FluxFilterItem =
-    | FluxFilterDateEntry
-    | FluxFilterDateRangeEntry
-    | FluxFilterOptionEntry
-    | FluxFilterOptionsEntry
-    | FluxFilterRangeEntry;
-```
-
-One registered filter as [Filter](../../components/filter) sees it. `type` narrows the union, so a switch over `FluxFilterItem` covers every filter kind.
 
 ### `FluxFilterOptionRow`
 
@@ -452,7 +425,7 @@ The types exported by [`@flux-ui/visuals`](../../visuals/introduction/installati
 ### `FluxVisualBorderBeamVariant`
 
 ```ts
-type FluxVisualBorderBeamVariant = 'sm' | 'md' | 'line' | 'pulse-inner' | 'pulse-outside';
+type FluxVisualBorderBeamVariant = 'small' | 'medium' | 'line' | 'pulse-inner' | 'pulse-outside';
 ```
 
 ### `FluxVisualHighlighterVariant`

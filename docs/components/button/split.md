@@ -18,7 +18,7 @@ props:
         type: FluxDirection
         optional: true
         
-    -   name: flyout-is-auto-width
+    -   name: is-flyout-auto-width
         description: If the flyout width should be the same as the opener.
         type: boolean
         optional: true

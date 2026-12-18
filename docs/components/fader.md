@@ -2,11 +2,17 @@
 outline: deep
 
 emits:
-    -   name: update
+    -   name: update:current
         description: Triggered when the visible view changes.
         type: [ number ]
 
 props:
+    -   name: current
+        description: The index of the visible view. Use it with v-model:current to follow or control the fader from the outside.
+        type: number
+        default: 0
+        optional: true
+
     -   name: autoplay
         description: Whether the fader automatically advances through its items. Autoplay only runs when there is more than one item.
         type: boolean

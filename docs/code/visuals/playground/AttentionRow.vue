@@ -21,7 +21,7 @@
                     <FluxIcon name="bell"/>
                     <FluxBadge
                         color="danger"
-                        colored
+                        is-colored
                         :label="`${unread}`"/>
                 </span>
             </FluxVisualAttention>

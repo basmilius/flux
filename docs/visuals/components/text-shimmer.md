@@ -9,9 +9,9 @@ props:
         optional: true
 
     -   name: duration
-        description: How long one shimmer sweep takes, in seconds.
+        description: How long one shimmer sweep takes, in milliseconds.
         type: number
-        default: 2
+        default: 2000
         optional: true
 
     -   name: shimmer-color

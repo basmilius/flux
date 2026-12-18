@@ -2,6 +2,16 @@
 outline: deep
 
 props:
+    -   name: default-value
+        description: The value the filter starts with when the filter state has none for it, and the value a reset returns to.
+        type: FluxFilterValue
+        optional: true
+
+    -   name: disabled
+        description: Disables the filter's button in a filter bar.
+        type: boolean
+        optional: true
+
     -   name: icon
         description: The icon of the filter.
         type: FluxIconName

@@ -32,7 +32,7 @@
                         </FluxMenuControl>
 
                         <FluxMenuControl
-                            is-fill
+                            is-filled
                             label="Zoom">
                             <FluxFormSlider
                                 v-model="zoom"

@@ -14,15 +14,15 @@
     import type { FluxStatisticsChartPieSlice } from '@flux-ui/types';
 
     const slices: FluxStatisticsChartPieSlice[] = [
-        { label: 'NL', value: 42 },
-        { label: 'DE', value: 28 },
-        { label: 'BE', value: 22 },
-        { label: 'FR', value: 18 },
-        { label: 'UK', value: 14 },
-        { label: 'ES', value: 11 },
-        { label: 'IT', value: 9 },
-        { label: 'PL', value: 7 },
-        { label: 'SE', value: 5 },
-        { label: 'DK', value: 3 }
+        { name: 'NL', value: 42 },
+        { name: 'DE', value: 28 },
+        { name: 'BE', value: 22 },
+        { name: 'FR', value: 18 },
+        { name: 'UK', value: 14 },
+        { name: 'ES', value: 11 },
+        { name: 'IT', value: 9 },
+        { name: 'PL', value: 7 },
+        { name: 'SE', value: 5 },
+        { name: 'DK', value: 3 }
     ];
 </script>

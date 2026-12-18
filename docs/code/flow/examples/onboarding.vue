@@ -29,7 +29,7 @@
         </FluxFlowNode>
 
         <FluxFlowConnection
-            dashed
+            is-dashed
             from="verify"
             to="bounce"
             from-side="right"

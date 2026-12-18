@@ -33,7 +33,7 @@ props:
         default: primary
         optional: true
 
-    -   name: active
+    -   name: isActive
         description: Highlights the card with an accent border, for example while it runs.
         type: boolean
         optional: true
@@ -63,7 +63,7 @@ render=../../code/flow/components/action-card/preview.vue
 :::
 
 ::: tip
-Set `isLoading` while the action runs and `active` once it is the step in focus, so a running flow reads without moving anything on the canvas.
+Set `isLoading` while the action runs and `isActive` once it is the step in focus, so a running flow reads without moving anything on the canvas.
 :::
 
 <FrontmatterDocs/>

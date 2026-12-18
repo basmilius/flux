@@ -3,7 +3,7 @@ outline: deep
 
 props:
     -   name: color
-        description: The color of the flickering grid.
+        description: The color of the flickering grid. Accepts any CSS color, including tokens such as var(--primary-solid).
         type: string
         default: "#1d4ed8"
         optional: true

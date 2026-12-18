@@ -14,7 +14,7 @@
     import type { FluxStatisticsChartPieSlice } from '@flux-ui/types';
 
     const slices: FluxStatisticsChartPieSlice[] = [
-        { label: 'Used', value: 78, color: 'primary' },
-        { label: 'Free', value: 22, color: 'gray' }
+        { name: 'Used', value: 78, color: 'primary' },
+        { name: 'Free', value: 22, color: 'gray' }
     ];
 </script>

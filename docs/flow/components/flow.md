@@ -24,7 +24,7 @@ props:
         optional: true
         default: none
 
-    -   name: interactive
+    -   name: isInteractive
         description: Fills its container with a pannable and zoomable viewport, starting at 100% zoom from the top of the flow. Without it the flow sizes its own height to its content and scrolls when wider than its container.
         type: boolean
         optional: true
@@ -75,7 +75,7 @@ slots:
 
 expose:
     -   name: controller
-        description: The flow controller, holding the registered nodes and edges, the live viewport and every method the flow steers itself with.
+        description: The same FluxFlowController that useFlowInjection returns, with the live viewport, the measured nodes and the zoom and fit methods.
 
     -   name: fitView
         description: Zooms and pans so the whole flow fits in the viewport. Takes an optional padding, in pixels, falling back to the `padding` prop.
@@ -100,7 +100,7 @@ expose:
 
 `FluxFlow` is the root of a flow: a shared coordinate space that connectors use to route between nodes. By default it lays its content out naturally, sizes its own height, and scrolls horizontally when the content is wider than its container, so it drops inline without a fixed-height wrapper.
 
-Add `interactive` to opt into a pannable and zoomable viewport that fills its container instead: drag or scroll with two fingers to pan, and pinch or hold `ctrl`/`cmd` while scrolling to zoom towards the cursor.
+Add `is-interactive` to opt into a pannable and zoomable viewport that fills its container instead: drag or scroll with two fingers to pan, and pinch or hold `ctrl`/`cmd` while scrolling to zoom towards the cursor.
 
 ::: render
 render=../../code/flow/components/flow/preview.vue
@@ -126,7 +126,7 @@ example=../../code/flow/components/flow/axis.vue
 example=../../code/flow/components/flow/background.vue
 :::
 
-::: example Interactive || With `interactive` the flow fills its container as a pannable, zoomable canvas, starting at 100% from the top of the flow. Drag or scroll with two fingers to pan, and pinch or hold `ctrl`/`cmd` while scrolling to zoom.
+::: example Interactive || With `is-interactive` the flow fills its container as a pannable, zoomable canvas, starting at 100% from the top of the flow. Drag or scroll with two fingers to pan, and pinch or hold `ctrl`/`cmd` while scrolling to zoom.
 example=../../code/flow/components/flow/interactive.vue
 :::
 

@@ -12,7 +12,7 @@ props:
         type: FluxIconName
         optional: true
 
-    -   name: is-fill
+    -   name: is-filled
         description: Lets the control take the remaining width instead of the label. Use it for controls without an intrinsic width, such as a slider.
         type: boolean
         optional: true
@@ -32,7 +32,7 @@ slots:
 
 # Menu control
 
-A row that puts a label next to a control, in the same rhythm as a [Menu item](./item). It is the place for a component that brings its own keyboard behavior: a small [Segmented control](../segmented-control/), a [Slider](../form/slider), a [Quantity selector](../quantity-selector) or a search field.
+A row that puts a label next to a control, in the same rhythm as a [Menu item](./item). It is the place for a component that brings its own keyboard behavior: a small [Segmented control](../segmented-control/), a [Slider](../form/slider), a [Quantity selector](../form/quantity-selector) or a search field.
 
 Where a [Menu pane](./pane) is a padded container for a full component, a menu control is a single row aligned to the items above and below it. Both opt their subtree out of the menu's roving focus zone in the same way, so the embedded control keeps its own arrow keys.
 
@@ -56,11 +56,11 @@ Arrow navigation across the surrounding menu skips the row; reach it with `Tab`.
 example=../../code/components/menu/control/theme.vue
 :::
 
-::: example Slider || A control without an intrinsic width. is-fill lets it take the remaining space instead of the label.
+::: example Slider || A control without an intrinsic width. is-filled lets it take the remaining space instead of the label.
 example=../../code/components/menu/control/slider.vue
 :::
 
-::: example Search || Without a label the control fills the row on its own, no is-fill needed.
+::: example Search || Without a label the control fills the row on its own, no is-filled needed.
 example=../../code/components/menu/control/search.vue
 :::
 

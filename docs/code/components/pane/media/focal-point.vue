@@ -1,9 +1,9 @@
 <template>
     <FluxPane style="max-width: 360px">
         <FluxPaneMedia
-            image-url="/assets/demo/image-4.jpg"
+            image-src="/assets/demo/image-4.jpg"
             :aspect-ratio="21 / 9"
-            :image-focal-point="[50, 20]"/>
+            :image-focal-point="{x: 50, y: 20}"/>
 
         <FluxPaneHeader title="Focal point"/>
 

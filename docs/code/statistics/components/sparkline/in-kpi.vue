@@ -12,7 +12,7 @@
             <FluxStatisticsSparkline
                 color="success"
                 variant="area"
-                :series="mrr"/>
+                :data="mrr"/>
         </FluxStatisticsMetric>
 
         <FluxStatisticsMetric
@@ -24,7 +24,7 @@
             <FluxStatisticsSparkline
                 color="danger"
                 variant="line"
-                :series="orders"/>
+                :data="orders"/>
         </FluxStatisticsMetric>
 
         <FluxStatisticsMetric
@@ -36,7 +36,7 @@
             <FluxStatisticsSparkline
                 color="primary"
                 variant="line"
-                :series="signups"/>
+                :data="signups"/>
         </FluxStatisticsMetric>
     </FluxStatisticsGrid>
 </template>
@@ -46,7 +46,7 @@
     lang="ts">
     import { FluxStatisticsGrid, FluxStatisticsMetric, FluxStatisticsSparkline } from '@flux-ui/statistics';
 
-    const mrr = [{ name: 'MRR', data: [18, 19, 20, 21, 22, 23, 24, 25] }];
-    const orders = [{ name: 'Orders', data: [2400, 2380, 2320, 2280, 2210, 2180, 2160, 2142] }];
-    const signups = [{ name: 'Signups', data: [42, 48, 54, 51, 58, 66, 72, 80] }];
+    const mrr = [18, 19, 20, 21, 22, 23, 24, 25];
+    const orders = [2400, 2380, 2320, 2280, 2210, 2180, 2160, 2142];
+    const signups = [42, 48, 54, 51, 58, 66, 72, 80];
 </script>

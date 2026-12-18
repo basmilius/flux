@@ -122,7 +122,7 @@
             icon="chart-pie"
             title="One slice">
             <FluxStatisticsDonutChart
-                :slices="[{label: 'Direct', value: 100}]"
+                :slices="[{name: 'Direct', value: 100}]"
                 title="Sessions"
                 tooltip/>
 
@@ -159,7 +159,7 @@
             value="82">
             <FluxStatisticsSparkline
                 color="primary"
-                :series="[{name: 'Signups', data: [82]}]"/>
+                :data="[82]"/>
         </FluxStatisticsMetric>
 
         <FluxStatisticsMetric
@@ -169,7 +169,7 @@
             value="82">
             <FluxStatisticsSparkline
                 color="primary"
-                :series="[{name: 'Signups', data: [64, 82]}]"/>
+                :data="[64, 82]"/>
         </FluxStatisticsMetric>
 
         <FluxStatisticsMetric
@@ -179,7 +179,7 @@
             value="0">
             <FluxStatisticsSparkline
                 color="primary"
-                :series="[{name: 'Signups', data: [0, 0, 0, 0, 0, 0]}]"
+                :data="[0, 0, 0, 0, 0, 0]"
                 variant="bar"/>
         </FluxStatisticsMetric>
 
@@ -216,7 +216,7 @@
             <FluxFlex
                 direction="vertical"
                 :gap="18">
-                <FluxStatisticsPercentageBar :items="[{color: 'primary', label: 'Direct', value: 1, displayValue: '100%'}]"/>
+                <FluxStatisticsPercentageBar :items="[{color: 'primary', label: 'Direct', value: 1, formatted: '100%'}]"/>
                 <FluxStatisticsPercentageBar :items="emptyShare"/>
                 <FluxStatisticsPercentageBar :items="lopsidedShare"/>
             </FluxFlex>
@@ -234,15 +234,15 @@
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
     const emptyShare: FluxStatisticsPercentageBarItemObject[] = [
-        {color: 'primary', label: 'Direct', value: 0, displayValue: '0%'},
-        {color: 'info', label: 'Search', value: 0, displayValue: '0%'},
-        {color: 'success', label: 'Social', value: 0, displayValue: '0%'}
+        {color: 'primary', label: 'Direct', value: 0, formatted: '0%'},
+        {color: 'info', label: 'Search', value: 0, formatted: '0%'},
+        {color: 'success', label: 'Social', value: 0, formatted: '0%'}
     ];
 
     const lopsidedShare: FluxStatisticsPercentageBarItemObject[] = [
-        {color: 'primary', label: 'Direct', value: 0.985, displayValue: '98.5%'},
-        {color: 'info', label: 'Search', value: 0.01, displayValue: '1%'},
-        {color: 'success', label: 'Social', value: 0.005, displayValue: '0.5%'}
+        {color: 'primary', label: 'Direct', value: 0.985, formatted: '98.5%'},
+        {color: 'info', label: 'Search', value: 0.01, formatted: '1%'},
+        {color: 'success', label: 'Social', value: 0.005, formatted: '0.5%'}
     ];
 </script>
 

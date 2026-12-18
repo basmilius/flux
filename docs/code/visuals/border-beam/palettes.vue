@@ -3,7 +3,7 @@
         v-for="palette of palettes"
         :key="palette"
         :color-variant="palette"
-        variant="sm">
+        variant="small">
         <FluxSecondaryButton :label="palette"/>
     </FluxVisualBorderBeam>
 </template>

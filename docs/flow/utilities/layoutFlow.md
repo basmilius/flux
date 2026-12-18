@@ -1,15 +1,15 @@
-# useFlowLayout
+# layoutFlow
 
-`useFlowLayout` turns a graph into a drawing. Hand it your nodes and edges and it returns a position per node id plus the connections between them, ready to bind to `FluxFlowNode` and `FluxFlowConnection`. Where a [Chain](../components/chain) places a run of steps in a line, this places a graph that branches and comes back together.
+`layoutFlow` turns a graph into a drawing. Hand it your nodes and edges and it returns a position per node id plus the connections between them, ready to bind to `FluxFlowNode` and `FluxFlowConnection`. Where a [Chain](../components/chain) places a run of steps in a line, this places a graph that branches and comes back together.
 
 It is a plain function: no component, no DOM and no reactivity. Nodes are laid out in layers, every node lands one layer past its furthest source, and every layer is centered against the widest one, so a straight stretch of the graph stays straight.
 
 ## Usage
 
 ```ts
-import { useFlowLayout } from '@flux-ui/flow';
+import { layoutFlow } from '@flux-ui/flow';
 
-const {positions, connections} = useFlowLayout(
+const {positions, connections} = layoutFlow(
     [{id: 'intake'}, {id: 'verify'}, {id: 'score'}],
     [{from: 'intake', to: 'verify'}, {from: 'verify', to: 'score'}]
 );
@@ -36,7 +36,7 @@ Both are meant to be spread straight onto the components:
 ```
 
 ::: render
-render=../../code/flow/composables/useFlowLayout/preview.vue
+render=../../code/flow/utilities/layoutFlow/preview.vue
 :::
 
 ::: tip
@@ -50,7 +50,7 @@ The sides come with the connections, so you never name them yourself. Binding a 
 ## Example
 
 ::: example Left to right || A release pipeline laid out with `direction: 'horizontal'`. The retry edge closes a cycle, which the layout cuts open instead of following, so the run still lands in four layers.
-example=../../code/flow/composables/useFlowLayout/horizontal.vue
+example=../../code/flow/utilities/layoutFlow/horizontal.vue
 :::
 
 ## Options
@@ -115,7 +115,7 @@ type FluxFlowLayoutResult = {
     readonly connections: readonly FluxFlowLayoutConnection[];
 };
 
-declare function useFlowLayout(
+declare function layoutFlow(
     nodes: readonly FluxFlowLayoutNode[],
     edges: readonly FluxFlowLayoutEdge[],
     options?: FluxFlowLayoutOptions

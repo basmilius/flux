@@ -13,7 +13,7 @@
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 
-    const dates = ref([
+    const dates = ref<[DateTime, DateTime]>([
         DateTime.now().startOf('week'),
         DateTime.now().endOf('week')
     ]);

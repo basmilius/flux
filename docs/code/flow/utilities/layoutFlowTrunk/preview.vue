@@ -30,7 +30,7 @@
 <script
     setup
     lang="ts">
-    import { FluxFlow, FluxFlowActionCard, FluxFlowConnection, FluxFlowNode, FluxFlowStep, useFlowTrunkLayout } from '@flux-ui/flow';
+    import { FluxFlow, FluxFlowActionCard, FluxFlowConnection, FluxFlowNode, FluxFlowStep, layoutFlowTrunk } from '@flux-ui/flow';
     import type { FluxIconName } from '@flux-ui/types';
 
     const trunk: { id: string; value: number }[] = [
@@ -55,5 +55,5 @@
         {from: 'rule-2', to: 'hold'}
     ];
 
-    const {positions, connections} = useFlowTrunkLayout(nodes, edges, ['rule-1', 'rule-2']);
+    const {positions, connections} = layoutFlowTrunk(nodes, edges, ['rule-1', 'rule-2']);
 </script>

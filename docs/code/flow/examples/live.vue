@@ -1,6 +1,6 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive background="dots">
+        <FluxFlow :padding="21" is-interactive background="dots">
             <FluxFlowNode id="trigger" :x="0" :y="60">
                 <FluxFlowTriggerCard title="Deploy requested" subtitle="main branch">
                     <template #footer>
@@ -15,7 +15,7 @@
             </FluxFlowNode>
 
             <FluxFlowNode id="build" :x="360" :y="78">
-                <FluxFlowActionCard title="Build image" icon="server" color="primary" :active="building">
+                <FluxFlowActionCard title="Build image" icon="server" color="primary" :is-active="building">
                     <FluxStatisticsMeter
                         color="primary"
                         icon="gauge-high"
@@ -25,7 +25,7 @@
             </FluxFlowNode>
 
             <FluxFlowNode id="ship" :x="720" :y="74">
-                <FluxFlowActionCard title="Ship to production" icon="circle-check" color="success" :active="done">
+                <FluxFlowActionCard title="Ship to production" icon="circle-check" color="success" :is-active="done">
                     Rolls the new image out to production.
                 </FluxFlowActionCard>
             </FluxFlowNode>

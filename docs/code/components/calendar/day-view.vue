@@ -9,7 +9,7 @@
             <FluxCalendarItem
                 :date="event.date"
                 :duration="event.duration"
-                :all-day="event.allDay"
+                :is-all-day="event.allDay"
                 :id="event.id">
                 <div :style="cardStyle(event.color)">
                     {{ event.label }}

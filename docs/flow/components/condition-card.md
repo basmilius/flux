@@ -33,7 +33,7 @@ props:
         default: warning
         optional: true
 
-    -   name: active
+    -   name: isActive
         description: Highlights the card with an accent border, for example while it runs.
         type: boolean
         optional: true

@@ -14,7 +14,7 @@
             <FluxFlow
                 axis="horizontal"
                 background="dots"
-                interactive
+                is-interactive
                 :padding="30">
                 <FluxFlowNode id="trigger" :x="0" :y="210">
                     <FluxFlowPill color="info" icon="bolt" label="Order received"/>

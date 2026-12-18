@@ -31,6 +31,8 @@ type UseApplicationMenu = {
     readonly contexts: ComputedRef<readonly FluxApplicationContextInfo[]>;
     readonly isMainMenuVisible: ComputedRef<boolean>;
     readonly isMenuCollapsed: Ref<boolean>;
+    readonly isMenuExpanded: Ref<boolean>;
+    readonly isMenuOpen: Ref<boolean>;
     readonly layout: Ref<FluxApplicationLayout>;
     readonly totalLevels: ComputedRef<number>;
     readonly viewIndex: Ref<number>;

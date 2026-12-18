@@ -2,8 +2,8 @@
 outline: deep
 
 emits:
-    -   name: click
-        description: Triggered when a node is clicked.
+    -   name: select
+        description: Triggered when a node is clicked, or activated with Enter or Space.
         type: [ FluxTreeViewOption ]
 
     -   name: dblclick
@@ -36,7 +36,7 @@ requiredIcons:
 
 # Tree view
 
-A standalone tree view component that renders a hierarchical list of nodes with expand/collapse support. Nodes emit `click` and `dblclick` events so the parent can react to user interaction. The tree is rendered inline (not in a popup) and includes connecting lines. Every node ends its guide line with a marker of the same size: nodes with children render it as the expand toggle holding the chevron, leaf nodes as a plain circle. Markers can be colored per node or per depth level.
+A standalone tree view component that renders a hierarchical list of nodes with expand/collapse support. Nodes emit `select` and `dblclick` events so the parent can react to user interaction. The tree is rendered inline (not in a popup) and includes connecting lines. Every node ends its guide line with a marker of the same size: nodes with children render it as the expand toggle holding the chevron, leaf nodes as a plain circle. Markers can be colored per node or per depth level.
 
 ::: render
 render=../code/components/tree-view/preview.vue
@@ -54,7 +54,7 @@ Each entry in the `options` array (and nested `children` arrays) is a `FluxTreeV
 | `label`    | `string`               | Display label for the node.                                                                                                         |
 | `icon`     | `FluxIconName`         | Optional icon shown before the label.                                                                                               |
 | `color`    | `FluxColor \| string`  | Color of this node's marker, either a `FluxColor` name or any CSS color string. Takes precedence over `level-colors`.               |
-| `disabled` | `boolean`              | Dims the node and stops it emitting `click` and `dblclick`. Its marker stays clickable, so a disabled branch can still be expanded. |
+| `disabled` | `boolean`              | Dims the node and stops it emitting `select` and `dblclick`. Its marker stays clickable, so a disabled branch can still be expanded. |
 | `children` | `FluxTreeViewOption[]` | Nested child nodes. A node with children shows an expand/collapse chevron.                                                          |
 
 ## Keyboard navigation
@@ -65,7 +65,7 @@ Each entry in the `options` array (and nested `children` arrays) is a `FluxTreeV
 | <kbd>Arrow Up</kbd>                 | Move highlight to the previous visible node.                                               |
 | <kbd>Arrow Right</kbd>              | Expand the highlighted node (if collapsed). If already expanded, moves to its first child. |
 | <kbd>Arrow Left</kbd>               | Collapse the highlighted node (if expanded). If already collapsed, moves to its parent.    |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | Emit `click` for the highlighted node.                                                     |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Emit `select` for the highlighted node.                                                    |
 | Any letter                          | Jump to the first visible node whose label starts with that letter.                        |
 
 ## Accessibility
@@ -84,7 +84,7 @@ example=../code/components/tree-view/basic.vue
 example=../code/components/tree-view/expanded-depth.vue
 :::
 
-::: example Events || Responding to click and double-click events.
+::: example Events || Responding to select and double-click events.
 example=../code/components/tree-view/events.vue
 :::
 

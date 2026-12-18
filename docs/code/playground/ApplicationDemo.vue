@@ -3,7 +3,7 @@
         :class="$style.demoFrame"
         data-prose-full>
         <div :class="$style.scroller">
-            <FluxApplication show-desktop-menu-toggle>
+            <FluxApplication is-desktop-menu-toggle-visible>
                 <template #menu>
                     <FluxApplicationMenu>
                         <template #header>
@@ -280,7 +280,7 @@
                                     <FluxTableCell>
                                         <FluxBadge
                                             :color="invoice.color"
-                                            dot
+                                            has-dot
                                             :label="invoice.status"/>
                                     </FluxTableCell>
 

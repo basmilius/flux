@@ -5,7 +5,7 @@
 
             <FluxBadge
                 color="danger"
-                dot
+                has-dot
                 label="Attention"/>
 
             <FluxBadge
@@ -15,7 +15,7 @@
 
             <FluxBadge
                 color="primary"
-                colored
+                is-colored
                 label="Featured"/>
 
             <FluxBadge

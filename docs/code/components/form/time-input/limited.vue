@@ -5,7 +5,7 @@
                 <FluxFormField
                     hint="Between 09:00 and 17:00, every quarter of an hour."
                     label="Pickup time">
-                    <FluxFormTime
+                    <FluxFormTimeInput
                         v-model="value"
                         max="17:00"
                         min="09:00"
@@ -19,7 +19,7 @@
 <script
     lang="ts"
     setup>
-    import { FluxForm, FluxFormField, FluxFormTime, FluxPane, FluxPaneBody } from '@flux-ui/components';
+    import { FluxForm, FluxFormField, FluxFormTimeInput, FluxPane, FluxPaneBody } from '@flux-ui/components';
     import { ref } from 'vue';
 
     const value = ref<string | null>('10:15');

@@ -195,6 +195,14 @@ All components use `<script lang="ts" setup>`. The Options API is disabled (`__V
 
 `packages/components/src/component/` groups four clusters into subdirectories, on **name prefix** alone: `FluxForm*` in `form/`, `FluxFilter*` in `filter/`, `FluxTable*` in `table/`, `FluxMenu*` in `menu/`. Everything else stays at the top level, which is why `FluxDataTable`, `FluxToggle`, `FluxContextMenu` and `FluxDatePicker` sit next to the folders instead of inside one. The rule is mechanical on purpose: a new component goes in a folder when its name starts with that prefix, and nowhere else. The CSS module does not follow it - `css/component/` stays flat.
 
+### Prop, model and slot names
+
+These names are part of the public API from 4.0.0 on, so a new component follows them from the start:
+
+- A boolean prop starts with `is` or `has` (`isClearable`, `isFilled`, `hasArrows`). The exceptions are native attribute names (`disabled`) and the verb-phrase props `saveOnBlur`, `pauseOnHover`, `asChild` and `noWrap`.
+- Something that expands and collapses takes `v-model:isExpanded`. Something that opens and closes takes `v-model:isOpen`.
+- The element that opens a flyout goes in a slot called `opener`.
+
 ### Props pattern
 
 **Inline prop, emit and slot definitions are the default.** Keep types next to the component that owns them:
@@ -226,6 +234,10 @@ Use `clsx` for conditional class binding in templates. CSS Module classes are im
 :class="clsx($style.foo, isActive && $style.isActive)"
 ```
 
+### Teleported popups
+
+A popup that teleports out of its component (a submenu, a context menu, a select popup) takes its target from `useTeleportTarget(anchorRef, isOpen)` in `composable/private/` and binds both fields: `<Teleport :key="teleport.key" :to="teleport.to">`. `FluxFlyout` is a modal `<dialog>`, which makes everything outside it inert, so a popup teleported straight to `<body>` cannot be clicked when it opens from inside a flyout.
+
 ---
 
 ## CSS / SCSS conventions
@@ -239,6 +251,8 @@ Every component's styles live in a corresponding `.module.scss` file under:
 - `packages/application/src/css/`, `packages/statistics/src/css/`, `packages/flow/src/css/`, `packages/visuals/src/css/`
 
 CSS module class names are compiled in **kebab-case** for the library build (configured in `@basmilius/vite-preset`).
+
+Every module wraps the rules it emits (style rules, `@keyframes`, `@media`, `@include`s that emit rules) in `@layer flux-component { ... }` and starts with `@use '~flux/components/css/layers'`, so each package's stylesheet carries the layer order before its first layered rule. `@use`, top-level variables, `@function`s and `@property` rules stay outside the wrapper, as do blocks that belong in `flux-base`; a `%placeholder` goes inside, next to the rules that `@extend` it.
 
 ### SCSS mixins
 
@@ -279,11 +293,18 @@ These follow their own scale and are **not** bound to the 3px grid:
 - `border-radius`
 - `font-size` (type scale, e.g. `13px`, `14px`, `15px`)
 
-### The 24px line box
+### The body line box
 
-The base line height is **24px**: `line-height: 1.6` on `body` (`css/reset.scss`) x `--font-size: 15px` (`css/variables.scss`). Fixed-height components that must fit inside a line of text lean on this with a negative `margin-block` that pulls their margin box back to exactly 24px, e.g. `FluxBadge` (`height: 28px` + `margin-block: -2px`) and `FluxSkeleton.isText` (`margin-block: calc((1lh - 1em) / 2)`, self-adjusting).
+The base line height is **22px**. `css/base.scss` sets `line-height: var(--line-height-default)` on `body`, and `css/variables.scss` pairs `--font-size-default: 15px` with `--line-height-default: 22px`. `reset.scss` sets no line height. Every other text size has its own pair (`--font-size-small` / `--line-height-small` and so on), applied together through `mixin.text($size)`.
 
-Change the body line height and every one of those components silently stretches its line and falls off the 3px grid. Note that `reset.scss` sets it on `body` (so it inherits everywhere, including flex contexts like tab bar items and table cells) while `typography.scss` only sets it on `h1`-`h6` and `p`; editing typography therefore does not affect badges.
+Because `body` sets it, the value inherits everywhere, including flex contexts like tab bar items and table cells. `typography.scss` only overrides it on `h1`-`h6` (fixed values on `h1` and `h2`, `mixin.text()` on the rest), so editing typography does not affect components inside body text.
+
+Two components care about the line box:
+
+- `FluxSkeleton.isText` is `height: 1em` with `margin-block: calc((1lh - 1em) / 2)`, so its margin box is exactly one line high whatever the line height is.
+- `FluxBadge` is a fixed `height: 24px` (21px `isSmall`, 33px `isLarge`) with its own `mixin.text(2xsmall)` and no negative `margin-block`. A default badge is 2px taller than the 22px body line, so placed inline in body text it makes that line taller.
+
+Change `--line-height-default` and the skeleton follows on its own, while the gap between a badge and the line around it changes.
 
 ---
 
@@ -306,7 +327,7 @@ All public types are in `packages/types/src/`. Key files:
 Common types to know:
 - `FluxColor`: `'gray' | 'primary' | 'danger' | 'info' | 'success' | 'warning'`
 - `FluxSize`: `'small' | 'medium' | 'large'`
-- `FluxIconName`: FontAwesome icon name (from `@fortawesome/fontawesome-common-types`)
+- `FluxIconName`: FontAwesome icon name (from `@fortawesome/fontawesome-common-types`) plus the keys of `FluxCustomIcons`, an empty interface an app augments with the names of the icons it registers itself
 - `FluxPressableType`: `'button' | 'link' | 'route' | 'none'`
 - `FluxTo`: Vue Router location object
 
@@ -315,6 +336,8 @@ Common types to know:
 ## Internals package (`@flux-ui/internals`)
 
 Shared utilities and composables used across packages. Built with `tsdown`.
+
+The exports documented under `docs/internals/` are public and follow semver, so a breaking change to one of them needs a major. Everything else the package exports is internal.
 
 What lives here is what a component library needs and a general-purpose package
 should not carry: focus management, vnode work and i18n. Generic behaviour
@@ -336,6 +359,8 @@ Composables (`packages/internals/src/composable/`):
 - Translations - `createTranslate`
 
 `useFocusZone` takes an optional `ignore?: string` selector (threaded through `getFocusableElements` / `getFocusableElement` / `getBidirectionalFocusElement`) to exclude a subtree from roving focus. `FluxMenu` uses it with `ignore: '[data-flux-menu-pane]'` so an interactive component inside a `FluxMenuPane` (color picker, slider, search field) keeps its own keyboard behavior. The shared `getFocusableElements` default is deliberately unchanged so focus traps still reach those controls via Tab.
+
+`useFocusTrapLock(isActive = true)` joins the lock stack when `isActive` turns true and leaves it when it turns false, so the stack follows the order in which traps open, not the order in which their components mount.
 
 ---
 
@@ -362,8 +387,8 @@ Exported publicly:
 - `useBreakpoints()` - reactive breakpoint detection
 - `useDisabled(disabledRef)` - resolves disabled state (considers parent `FluxDisabled` injection)
 
-Injection composables (not public, used internally):
-- `useAdaptiveGroupInjection`, `useCalendarInjection`, `useDisabledInjection`, `useExpandableGroupInjection`
+Injection composables, also exported from the package root and public. All but `useCardListInjection` have a page under `docs/guide/composables/`. The injection keys they read are not exported:
+- `useAdaptiveGroupInjection`, `useCalendarInjection`, `useCardListInjection`, `useDisabledInjection`, `useExpandableGroupInjection`
 - `useFilterInjection`, `useFlyoutInjection`, `useFormCheckboxGroupInjection`, `useFormFieldInjection`, `useFormRadioGroupInjection`
 - `useKanbanInjection`, `useSegmentedControlInjection`, `useTabBarInjection`, `useTableInjection`, `useTooltipInjection`
 
@@ -372,7 +397,8 @@ Injection composables (not public, used internally):
 ## Data layer (`packages/components/src/data/`)
 
 Functions exported from the package root:
-- `fluxRegisterIcons(icons)` - register FontAwesome icons
+- `configureIcons({icons})` registers FontAwesome icons; the same options object sets the render mode and icon styles
+- `getIcon(name)` reads one registered icon back
 - `showAlert(options)`, `showConfirm(options)`, `showPrompt(options)` - programmatic overlays
 - `showSnackbar(options)` - programmatic snackbar
 - `useFluxStore()` - global state; a plain `reactive()` module store, not Pinia (the workspace has no Pinia dependency)
@@ -449,7 +475,7 @@ example=../code/components/component-name/example.vue
 
 The `requiredIcons` frontmatter lists **only** icons the component renders itself
 (e.g. `xmark` for the delete button on `FluxBadge`); it tells consumers what to
-register via `fluxRegisterIcons`. Icons that merely appear in an example do not
+register via `configureIcons({icons})`. Icons that merely appear in an example do not
 belong there, but they do have to be registered in `docs/.vitepress/theme/icons.ts`,
 otherwise they render blank on the docs site.
 

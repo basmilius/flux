@@ -1,12 +1,12 @@
 <template>
     <FluxTagStack>
         <FluxTag
-            dot
+            has-dot
             color="success"
             label="Online"/>
 
         <FluxTag
-            dot
+            has-dot
             color="danger"
             label="Boot failure"/>
     </FluxTagStack>

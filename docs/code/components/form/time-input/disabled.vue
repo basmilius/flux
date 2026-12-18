@@ -3,13 +3,13 @@
         <FluxForm>
             <FluxPaneBody>
                 <FluxFormField label="Doors open">
-                    <FluxFormTime
+                    <FluxFormTimeInput
                         v-model="value"
                         disabled/>
                 </FluxFormField>
 
                 <FluxFormField label="Doors close">
-                    <FluxFormTime
+                    <FluxFormTimeInput
                         v-model="closes"
                         is-readonly/>
                 </FluxFormField>
@@ -21,7 +21,7 @@
 <script
     lang="ts"
     setup>
-    import { FluxForm, FluxFormField, FluxFormTime, FluxPane, FluxPaneBody } from '@flux-ui/components';
+    import { FluxForm, FluxFormField, FluxFormTimeInput, FluxPane, FluxPaneBody } from '@flux-ui/components';
     import { ref } from 'vue';
 
     const value = ref<string | null>('19:30');

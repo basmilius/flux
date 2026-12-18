@@ -15,9 +15,9 @@ props:
         optional: true
 
     -   name: duration
-        description: The length of one ping cycle in seconds.
+        description: The length of one ping cycle in milliseconds.
         type: number
-        default: 1.4
+        default: 1400
         optional: true
 ---
 

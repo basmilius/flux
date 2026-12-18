@@ -130,18 +130,18 @@
     import type { FluxStatisticsChartPieSlice } from '@flux-ui/types';
 
     const sources: FluxStatisticsChartPieSlice[] = [
-        {label: 'Organic', value: 4820, formatted: '4,820'},
-        {label: 'Direct', value: 3140, formatted: '3,140'},
-        {label: 'Referral', value: 1860, formatted: '1,860'},
-        {label: 'Social', value: 1240, formatted: '1,240'},
-        {label: 'Paid', value: 720, formatted: '720'}
+        {name: 'Organic', value: 4820, formatted: '4,820'},
+        {name: 'Direct', value: 3140, formatted: '3,140'},
+        {name: 'Referral', value: 1860, formatted: '1,860'},
+        {name: 'Social', value: 1240, formatted: '1,240'},
+        {name: 'Paid', value: 720, formatted: '720'}
     ];
 
     const channels: FluxStatisticsChartPieSlice[] = [
-        {icon: 'store', label: 'Retail', value: 44, formatted: '44%'},
-        {icon: 'truck', label: 'Wholesale', value: 26, formatted: '26%'},
-        {icon: 'cart-shopping', label: 'Marketplace', value: 18, formatted: '18%'},
-        {icon: 'envelope', label: 'Direct sales', value: 12, formatted: '12%'}
+        {icon: 'store', name: 'Retail', value: 44, formatted: '44%'},
+        {icon: 'truck', name: 'Wholesale', value: 26, formatted: '26%'},
+        {icon: 'cart-shopping', name: 'Marketplace', value: 18, formatted: '18%'},
+        {icon: 'envelope', name: 'Direct sales', value: 12, formatted: '12%'}
     ];
 
     const languageNames = [
@@ -153,7 +153,7 @@
 
     const languages: FluxStatisticsChartPieSlice[] = languageNames.map((name, index) => ({
         color: CHART_COLORFUL_COLORS[index % CHART_COLORFUL_COLORS.length],
-        label: name,
+        name: name,
         value: languageValues[index],
         formatted: `${languageValues[index]}`
     }));

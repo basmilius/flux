@@ -22,9 +22,15 @@ props:
     -   name: model-value
         description: The value being edited.
         type: string
+        optional: true
 
     -   name: disabled
         description: Whether editing is disabled.
+        type: boolean
+        optional: true
+
+    -   name: is-multiline
+        description: Whether to edit with a multi-line text area instead of a single-line input.
         type: boolean
         optional: true
 
@@ -35,11 +41,6 @@ props:
 
     -   name: is-readonly
         description: Whether the value is read-only and cannot be edited.
-        type: boolean
-        optional: true
-
-    -   name: multiline
-        description: Whether to edit with a multi-line text area instead of a single-line input.
         type: boolean
         optional: true
 

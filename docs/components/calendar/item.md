@@ -12,7 +12,7 @@ props:
         type: DateTime
 
     -   name: id
-        description: A unique identifier for the item. Required when the parent FluxCalendar has `draggable` enabled.
+        description: A unique identifier for the item, reported in the drag, resize and keyboard events. Falls back to a generated id, so set it when the parent FluxCalendar has `is-draggable` enabled.
         type: string | number
         optional: true
 
@@ -22,7 +22,7 @@ props:
         default: '60'
         optional: true
 
-    -   name: all-day
+    -   name: is-all-day
         description: Force the item to render in the all-day section of time-grid views. Ignored in `month`.
         type: boolean
         default: 'false'
@@ -37,7 +37,7 @@ slots:
 
 This component is used within the [Calendar](../calendar) component to render a single calendar entry. The
 `default` slot is yours to fill. Render any content (icons, labels, badges, copy) you like. When the parent
-calendar has `draggable` enabled, items with an `id` can be dragged between day-cells (in month view) or between
+calendar has `is-draggable` enabled, items with an `id` can be dragged between day-cells (in month view) or between
 day-cells and time-slots (in time-grid views).
 
 To add a tooltip, wrap your slot content in a [Tooltip](../tooltip) component.
@@ -91,7 +91,7 @@ To add a tooltip, wrap your slot content in a [Tooltip](../tooltip) component.
 <template>
     <FluxCalendarItem
         :date="DateTime.now()"
-        :all-day="true"
+        is-all-day
         :id="3">
         <div class="my-card">
             On call

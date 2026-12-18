@@ -12,7 +12,7 @@ props:
         type: number
 
     -   name: current
-        description: The current step.
+        description: The zero-based index of the current step, the same index the activate event gives.
         type: number
 
 requiredIcons:

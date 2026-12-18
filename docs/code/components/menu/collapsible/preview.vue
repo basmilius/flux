@@ -9,7 +9,7 @@
 
                     <FluxMenuCollapsible
                         icon-leading="cubes"
-                        is-opened
+                        is-expanded
                         label="Projects">
                         <FluxMenuItem label="Active"/>
 

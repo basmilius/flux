@@ -1,43 +1,31 @@
 <template>
-    <div style="display: flex; flex-flow: column; gap: 15px">
-        <div style="display: flex; align-items: center; gap: 9px">
-            <FluxToggle
-                v-model="showCone"/>
+    <FluxPane style="width: 300px">
+        <FluxMenu>
+            <FluxMenuGroup>
+                <FluxMenuItem
+                    icon-leading="plus"
+                    label="New file"/>
 
-            Prediction cone
-        </div>
+                <FluxMenuFlyout
+                    icon="arrow-up-from-square"
+                    label="Export as">
+                    <FluxMenu>
+                        <FluxMenuGroup>
+                            <FluxMenuItem label="PDF"/>
 
-        <FluxPane style="width: 300px">
-            <FluxMenu :debug-cone="showCone">
-                <FluxMenuGroup>
-                    <FluxMenuItem
-                        icon-leading="plus"
-                        label="New file"/>
+                            <FluxMenuItem label="PNG"/>
 
-                    <FluxMenuFlyout
-                        icon="arrow-up-from-square"
-                        label="Export as">
-                        <FluxMenu>
-                            <FluxMenuGroup>
-                                <FluxMenuItem label="PDF"/>
-
-                                <FluxMenuItem label="PNG"/>
-
-                                <FluxMenuItem label="SVG"/>
-                            </FluxMenuGroup>
-                        </FluxMenu>
-                    </FluxMenuFlyout>
-                </FluxMenuGroup>
-            </FluxMenu>
-        </FluxPane>
-    </div>
+                            <FluxMenuItem label="SVG"/>
+                        </FluxMenuGroup>
+                    </FluxMenu>
+                </FluxMenuFlyout>
+            </FluxMenuGroup>
+        </FluxMenu>
+    </FluxPane>
 </template>
 
 <script
     lang="ts"
     setup>
-    import { FluxMenu, FluxMenuFlyout, FluxMenuGroup, FluxMenuItem, FluxPane, FluxToggle } from '@flux-ui/components';
-    import { ref } from 'vue';
-
-    const showCone = ref(false);
+    import { FluxMenu, FluxMenuFlyout, FluxMenuGroup, FluxMenuItem, FluxPane } from '@flux-ui/components';
 </script>

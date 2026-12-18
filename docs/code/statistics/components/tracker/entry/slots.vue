@@ -18,7 +18,7 @@
             when="Mar 10, 2026 · 11:08 am">
             <template #end>
                 <FluxBadge
-                    colored
+                    is-colored
                     color="primary"
                     icon="box"
                     label="2 parcels"/>

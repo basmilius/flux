@@ -3,7 +3,7 @@
         <FluxKanbanSwimlane
             v-for="lane in lanes"
             :key="lane.id"
-            v-model:is-collapsed="collapsed[lane.id]"
+            v-model:is-expanded="expanded[lane.id]"
             :swimlane-id="lane.id"
             :label="lane.label">
             <FluxKanbanColumn
@@ -42,9 +42,9 @@
         {id: 'backlog', label: 'Backlog'}
     ];
 
-    const collapsed = ref<Record<string, boolean>>({
-        current: false,
-        backlog: true
+    const expanded = ref<Record<string, boolean>>({
+        current: true,
+        backlog: false
     });
 
     const cards = [
@@ -65,7 +65,7 @@
         background: var(--surface);
         border: 1px solid var(--surface-stroke);
         border-radius: var(--radius);
-        transition: box-shadow 180ms var(--swift-out);
+        transition: box-shadow 180ms var(--swift-out-curve);
     }
 
     .card:hover {

@@ -2,8 +2,8 @@
 outline: deep
 
 emits:
-    -   name: toggle
-        description: Triggered when the expandable is being opened or closed.
+    -   name: update:is-expanded
+        description: Triggered when the expandable expands or collapses.
         type: [ boolean ]
 
 props:
@@ -12,9 +12,10 @@ props:
         type: FluxIconName
         optional: true
 
-    -   name: is-opened
-        description: The state of the expandable.
+    -   name: is-expanded
+        description: Whether the expandable is expanded. Use it with v-model:is-expanded to control the expandable from the outside.
         type: boolean
+        default: false
         optional: true
 
     -   name: label
@@ -32,7 +33,7 @@ slots:
             contentId: string
             headerId: string
             label: string
-            isOpen: boolean
+            isExpanded: boolean
             close: "(): void"
             open: "(): void"
             toggle: "(): void"
@@ -52,8 +53,8 @@ expose:
     -   name: headerId
         description: The id of the expandable header.
 
-    -   name: isOpen
-        description: Whether the expandable is currently open.
+    -   name: isExpanded
+        description: Whether the expandable is currently expanded.
 
     -   name: close
         description: Closes the expandable.
@@ -101,7 +102,7 @@ example=../../code/components/expandable/basic.vue
 example=../../code/components/expandable/pane.vue
 :::
 
-::: example Custom || The header of an expandable can be overwritten with a slot called header. That slot is provided with an isOpen boolean and three functions to control the expandable.
+::: example Custom || The header of an expandable can be overwritten with a slot called header. That slot is provided with an isExpanded boolean and three functions to control the expandable.
 example=../../code/components/expandable/custom.vue
 :::
 

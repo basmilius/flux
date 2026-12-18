@@ -6,7 +6,7 @@ emits:
         description: Triggered when the filter state changes.
         type: [ FluxFilterState ]
 
-    -   name: update:search
+    -   name: update:search-query
         description: Triggered when the search query changes.
         type: [ string ]
 
@@ -23,8 +23,8 @@ props:
         description: The filter state.
         type: FluxFilterState
 
-    -   name: search
-        description: The current search query.
+    -   name: search-query
+        description: The current search query. Use `v-model:search-query` to control or observe the search input.
         type: string
         optional: true
 

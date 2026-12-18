@@ -21,8 +21,8 @@
         </FluxFlowNode>
 
         <FluxFlowConnection from="sync" to="import"/>
-        <FluxFlowConnection from="window" to="sync" to-side="right" marker-start="none" marker-end="none" color="warning" dashed/>
-        <FluxFlowConnection from="mapping" to="import" to-side="right" marker-start="none" marker-end="none" dashed/>
+        <FluxFlowConnection from="window" to="sync" to-side="right" marker-start="none" marker-end="none" color="warning" is-dashed/>
+        <FluxFlowConnection from="mapping" to="import" to-side="right" marker-start="none" marker-end="none" is-dashed/>
     </FluxFlow>
 </template>
 

@@ -159,7 +159,6 @@ Both themes are shown side by side. The value under each swatch is what the brow
 |-----------------------------|------------------------------|
 | <kbd>--font-sans</kbd>      | `inter-variable, sans-serif` |
 | <kbd>--font-monospace</kbd> | `jetbrains-mono, monospace`  |
-| <kbd>--font-serif</kbd>     | `serif`                      |
 
 ### Text scale
 
@@ -185,13 +184,42 @@ Headings sit outside this scale and carry their own pair: `h1` is 27/42, `h2` is
 
 The motion tokens drive every Flux transition. Use them when you build custom animations so timings stay consistent with the rest of the system.
 
-| Token                           | Value                           |
-|---------------------------------|---------------------------------|
-| <kbd>--acceleration-curve</kbd> | `cubic-bezier(0.4, 0, 1, 1)`    |
-| <kbd>--deceleration-curve</kbd> | `cubic-bezier(0, 0, 0.2, 1)`    |
-| <kbd>--standard-curve</kbd>     | `cubic-bezier(0.4, 0, 0.2, 1)`  |
-| <kbd>--swift-out</kbd>          | `cubic-bezier(0.55, 0, 0.1, 1)` |
-| <kbd>--transition-default</kbd> | `180ms var(--swift-out)`        |
+| Token                           | Value                            |
+|---------------------------------|----------------------------------|
+| <kbd>--acceleration-curve</kbd> | `cubic-bezier(0.4, 0, 1, 1)`     |
+| <kbd>--deceleration-curve</kbd> | `cubic-bezier(0, 0, 0.2, 1)`     |
+| <kbd>--standard-curve</kbd>     | `cubic-bezier(0.4, 0, 0.2, 1)`   |
+| <kbd>--swift-out-curve</kbd>    | `cubic-bezier(0.55, 0, 0.1, 1)`  |
+| <kbd>--transition-default</kbd> | `180ms var(--swift-out-curve)`   |
+
+## Sizing, shadows and component tokens
+
+These are the other tokens you may override. Anything not on this page is internal: Flux reads it, but it can be renamed or removed in any release.
+
+| Token                                                                                                                      | Default                                   | Usage                                                                                                         |
+|----------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| <kbd>--control-height-small</kbd> <kbd>--control-height-medium</kbd> <kbd>--control-height-large</kbd> <kbd>--control-height-xlarge</kbd> | `30px` `36px` `42px` `48px`               | Height of buttons, inputs and other controls per size.                                                        |
+| <kbd>--shadow-px</kbd> <kbd>--shadow-xs</kbd> <kbd>--shadow-sm</kbd> <kbd>--shadow-md</kbd> <kbd>--shadow-lg</kbd> <kbd>--shadow-xl</kbd> <kbd>--shadow-2xl</kbd> | from a hairline up to a deep drop shadow  | Drop shadows, darker in dark mode. <kbd>--shadow-color</kbd> holds the base color they share.                 |
+| <kbd>--pane-padding</kbd>                                                                                                  | `15px`                                    | Inner padding of a pane and the parts it is built of.                                                         |
+| <kbd>--foreground-secondary</kbd>                                                                                          | a semantic color                          | Secondary text: captions, meta rows, placeholders.                                                            |
+| <kbd>--overlay-width</kbd>                                                                                                 | `420px` `540px` `720px`                   | Maximum width of a `FluxOverlay`, per size. The overlay never grows past the viewport minus `90px`.          |
+| <kbd>--overlay-max-height</kbd>                                                                                            | `840px`                                   | Maximum height of a `FluxOverlay`. The overlay never grows past the viewport minus `180px`.                  |
+| <kbd>--snackbar-offset</kbd>                                                                                               | `calc(15px + env(safe-area-inset-bottom))` | Distance between the snackbars and the bottom of the screen on small screens, for example above a bottom bar. |
+| <kbd>--flux-table-cell-padding-block</kbd> <kbd>--flux-table-cell-padding-inline</kbd>                                     | `9px` `15px`                              | Padding of a table cell.                                                                                      |
+| <kbd>--card-list-inset</kbd>                                                                                               | `15px`                                    | Horizontal inset of an expanded card in a `FluxCardList`.                                                     |
+| <kbd>--application-*</kbd>                                                                                                 | see below                                 | The layout of `FluxApplication` from `@flux-ui/application`.                                                  |
+
+The application tokens are <kbd>--application-duration</kbd> (`360ms`), <kbd>--application-height</kbd> (`100dvh`), <kbd>--application-menu-surface</kbd>, <kbd>--application-menu-surface-stroke</kbd>, <kbd>--application-menu-width</kbd> (`300px`), <kbd>--application-menu-width-collapsed</kbd>, <kbd>--application-side-width</kbd> (`300px`), <kbd>--application-surface</kbd> and <kbd>--application-top-height</kbd> (`60px`).
+
+The overlay and snackbar tokens have no value on `:root`; Flux falls back to the default when you leave them unset. Set them on `:root` for every overlay, or on one overlay through its `style` or `class`:
+
+```vue
+<FluxOverlay style="--overlay-width: 960px">
+    <!-- ... -->
+</FluxOverlay>
+```
+
+The application tokens live on `:root` like the rest. The table and card list tokens are declared on the component itself, so override them on that element rather than on an ancestor.
 
 ## Overriding tokens
 
@@ -235,5 +263,18 @@ To change a single role rather than a whole scale, override the token itself. `-
 ```
 
 Overriding a semantic token on a subtree is how a section gets its own surface without touching anything global.
+
+### A custom color for one component
+
+A component with a `color` prop styles itself against six local roles: <kbd>--intent-solid</kbd>, <kbd>--intent-muted</kbd>, <kbd>--intent-soft</kbd>, <kbd>--intent-soft-hover</kbd>, <kbd>--intent-border</kbd> and <kbd>--intent-text</kbd>. That contract is public, and it is the supported way to give one component a color outside the six intents. The `color` prop sets the roles on the component's root with a single class, so set yours on the same element with a selector that outranks it, or inline.
+
+```css
+.badge-brand.badge-brand {
+    --intent-muted: #7c3aed;
+    --intent-soft: light-dark(#f3ecfe, #2a1a4a);
+    --intent-border: light-dark(#dccbfb, #4b2f86);
+    --intent-text: light-dark(#5b21b6, #c4a8fb);
+}
+```
 
 Note which line does the edge. An elevation level draws its border with `--surface-stroke-out`, the translucent hairline that comes with the level, so a pane keeps its ordinary edge until that one is overridden. `--surface-stroke` is the opaque line *inside* it: separators, table rules, input borders. Change whichever you mean, or both, as above.

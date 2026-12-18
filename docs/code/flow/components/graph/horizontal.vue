@@ -1,6 +1,6 @@
 <template>
     <div style="height: 300px">
-        <FluxFlow :padding="21" interactive axis="horizontal" background="dots">
+        <FluxFlow :padding="21" is-interactive axis="horizontal" background="dots">
             <FluxFlowGraph direction="horizontal" :layer-gap="90">
                 <FluxFlowNode id="push">
                     <FluxFlowTriggerCard title="Push to main"/>

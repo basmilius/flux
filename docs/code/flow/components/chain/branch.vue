@@ -25,7 +25,7 @@
         </FluxFlowNode>
 
         <FluxFlowConnection
-            dashed
+            is-dashed
             from="build"
             to="alert"
             from-side="right"

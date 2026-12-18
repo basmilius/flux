@@ -2,7 +2,7 @@
     <FluxPane :style="{ width: '25%' }">
         <FluxPaneBody>
             <FluxGalleryItem
-                url="/assets/demo/image-1.jpg"/>
+                src="/assets/demo/image-1.jpg"/>
         </FluxPaneBody>
     </FluxPane>
 </template>

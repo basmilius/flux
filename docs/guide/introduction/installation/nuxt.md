@@ -2,7 +2,7 @@
 
 Flux works out of the box with [Nuxt](https://nuxt.com). The components are SSR-safe and gate any browser-only logic behind a runtime check, so you can render Flux on the server and hydrate it on the client without extra configuration.
 
-This guide walks you through installing Flux in a Nuxt project.
+This guide walks you through installing Flux in a Nuxt project. Check the [requirements](./manual#requirements) first: the Vue version, the peer dependencies, the `pinia` and `vue-router` dev dependencies and the browser baseline apply to Nuxt too.
 
 ## Plain installation
 
@@ -48,23 +48,43 @@ export default defineNuxtConfig({
 
 ### Step 3
 
+Every component that renders text calls `useI18n({useScope: 'global'})` from [vue-i18n](https://vue-i18n.intlify.dev/), so the app needs an i18n instance created with `legacy: false`. Register one through a Nuxt plugin. Create `plugins/i18n.ts`:
+
+```ts [plugins/i18n.ts]
+import { createI18n } from 'vue-i18n';
+
+export default defineNuxtPlugin(nuxtApp => {
+    const i18n = createI18n({ // [!code focus:3]
+        legacy: false
+    });
+
+    nuxtApp.vueApp.use(i18n);
+});
+```
+
+Flux falls back to English for every key you did not translate. [Translations](../translations) covers the setup and lists the strings.
+
+### Step 4
+
 Register Font Awesome icons through a client-side Nuxt plugin. Create `plugins/flux.client.ts`:
 
 ```ts [plugins/flux.client.ts]
-import { fluxRegisterIcons } from '@flux-ui/components';
+import { configureIcons } from '@flux-ui/components';
 import { faRocket, faUser } from '@fortawesome/pro-regular-svg-icons';
 
 export default defineNuxtPlugin(() => {
-    fluxRegisterIcons([
-        faRocket,
-        faUser
-    ]);
+    configureIcons({
+        icons: [
+            faRocket,
+            faUser
+        ]
+    });
 });
 ```
 
 For more information about icon usage, please refer to [Font Awesome](../font-awesome).
 
-### Step 4
+### Step 5
 
 Use the components in your pages and layouts as you would in any Vue application:
 
@@ -140,11 +160,11 @@ export default defineNuxtConfig({
 
 ### Step 3
 
-For setting up icons, follow step 3 of the plain installation.
+Register the i18n instance and the icons as shown in steps 3 and 4 of the plain installation.
 
 ### Step 4
 
-Import the components you want to use as shown in step 4 of the plain installation.
+Import the components you want to use as shown in step 5 of the plain installation.
 
 ## Nuxt-specific notes
 

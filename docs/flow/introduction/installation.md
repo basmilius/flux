@@ -62,5 +62,5 @@ Make sure the icons used by your flow cards are registered with Font Awesome, th
 ```
 
 ::: tip
-By default `FluxFlow` sizes its own height to its content, so it drops inline without a wrapper. Add `interactive` for a fixed-size, pannable canvas instead (give that a sized parent).
+By default `FluxFlow` sizes its own height to its content, so it drops inline without a wrapper. Add `is-interactive` for a fixed-size, pannable canvas instead (give that a sized parent).
 :::

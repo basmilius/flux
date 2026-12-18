@@ -22,28 +22,29 @@ props:
     -   name: model-value
         description: The rows. Each entry is rendered through the default slot.
         type: T[]
+        optional: true
 
     -   name: add-label
         description: The label of the add action. Defaults to a translated "Add".
         type: string
         optional: true
 
-    -   name: can-add
+    -   name: disabled
+        description: Whether the repeater is disabled. The rows are disabled with it.
+        type: boolean
+        optional: true
+
+    -   name: is-addable
         description: Whether rows can be added.
         type: boolean
         optional: true
         default: true
 
-    -   name: can-remove
+    -   name: is-removable
         description: Whether rows can be removed.
         type: boolean
         optional: true
         default: true
-
-    -   name: disabled
-        description: Whether the repeater is disabled. The rows are disabled with it.
-        type: boolean
-        optional: true
 
     -   name: is-reorderable
         description: Whether rows can be reordered, by dragging the handle or by grabbing it with the keyboard.

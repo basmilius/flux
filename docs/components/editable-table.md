@@ -34,7 +34,7 @@ Toggles, checkboxes and other compact controls sit at the top of the cell, like 
 |---|---|
 | [Input](./form/input/), [Number input](./form/number-input), [Text area](./form/text-area), [Tags input](./form/tags-input) | Fills the cell |
 | [Select](./form/select/), [Combobox](./form/combobox), [Tree view select](./form/tree-view-select), [Time zone picker](./form/time-zone-picker) | Fills the cell, with a popup as wide as the cell |
-| [Date](./form/date), [Date time](./form/date-time), [Date range](./form/date-range), [Time](./form/time) | Fills the cell |
+| [Date](./form/date), [Date time](./form/date-time), [Date range](./form/date-range), [Time](./form/time-input) | Fills the cell |
 | [Toggle](./form/toggle), [Checkbox](./form/checkbox/), [Radio](./form/radio/), [Rating](./form/rating) | On the first line. Set `align="center"` on the header to center them horizontally |
 | [Slider](./form/slider/) | Spans the cell, with the track on the first line |
 | [Quantity selector](./form/quantity-selector), [Segmented control](./segmented-control/) with `size="small"`, buttons | On the first line |

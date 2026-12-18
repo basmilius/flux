@@ -1,6 +1,6 @@
 <template>
     <div style="height: 540px">
-        <FluxFlow :padding="21" interactive background="dots">
+        <FluxFlow :padding="21" is-interactive background="dots">
             <FluxFlowGraph :trunk="['trigger', 'step-1', 'step-2']">
                 <FluxFlowNode id="trigger">
                     <FluxFlowPill color="info" icon="bolt" label="Order Released"/>

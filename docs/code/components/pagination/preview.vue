@@ -3,7 +3,7 @@
         <FluxPane>
             <FluxPaneBody>
                 <FluxPagination
-                    arrows
+                    has-arrows
                     :total="200"
                     :page="13"
                     :per-page="10"/>

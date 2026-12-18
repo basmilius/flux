@@ -21,10 +21,10 @@
     import type { FluxStatisticsPercentageBarItemObject } from '@flux-ui/types';
 
     const items: FluxStatisticsPercentageBarItemObject[] = [
-        { label: 'Aldi', color: '#00529B', icon: 'store', value: 0.25, displayValue: '25%' },
-        { label: 'Albert Heijn', color: '#00A1E4', icon: 'store', value: 0.1, displayValue: '10%' },
-        { label: 'Jumbo', color: '#FFD700', icon: 'store', value: 0.5, displayValue: '50%' },
-        { label: 'Plus', color: '#6BA539', icon: 'store', value: 0.1, displayValue: '10%' },
-        { label: 'Other', color: '#CBD5E1', icon: 'store', value: 0.05, displayValue: '5%' }
+        { label: 'Aldi', color: '#00529B', icon: 'store', value: 0.25, formatted: '25%' },
+        { label: 'Albert Heijn', color: '#00A1E4', icon: 'store', value: 0.1, formatted: '10%' },
+        { label: 'Jumbo', color: '#FFD700', icon: 'store', value: 0.5, formatted: '50%' },
+        { label: 'Plus', color: '#6BA539', icon: 'store', value: 0.1, formatted: '10%' },
+        { label: 'Other', color: '#CBD5E1', icon: 'store', value: 0.05, formatted: '5%' }
     ];
 </script>

@@ -14,7 +14,7 @@ props:
         optional: true
         default: 9
         
-    -   name: is-fill
+    -   name: is-filled
         description: If the buttons should fill the available space.
         type: boolean
         optional: true

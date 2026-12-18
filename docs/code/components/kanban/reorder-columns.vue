@@ -1,6 +1,6 @@
 <template>
     <FluxKanban
-        reorderable-columns
+        has-reorderable-columns
         @move="onMove"
         @move-column="onMoveColumn">
         <FluxKanbanColumn
@@ -91,7 +91,7 @@
         background: var(--surface);
         border: 1px solid var(--surface-stroke);
         border-radius: var(--radius);
-        transition: box-shadow 180ms var(--swift-out);
+        transition: box-shadow 180ms var(--swift-out-curve);
     }
 
     .card:hover {

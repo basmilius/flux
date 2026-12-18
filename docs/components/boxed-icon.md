@@ -11,7 +11,7 @@ props:
         type: FluxColor
         optional: true
 
-    -   name: rounded
+    -   name: is-rounded
         description: Renders the box as a circle instead of a rounded square.
         type: boolean
         optional: true
@@ -38,7 +38,7 @@ render=../code/components/boxed-icon/preview.vue
 example=../code/components/boxed-icon/standalone.vue
 :::
 
-::: example Rounded || Set `rounded` to draw the box as a circle.
+::: example Rounded || Set `is-rounded` to draw the box as a circle.
 example=../code/components/boxed-icon/rounded.vue
 :::
 

@@ -12,7 +12,7 @@
                         @click="open"/>
                 </template>
 
-                <FluxPaneHeader title="Bas Milius" sub-title="Flux engineer">
+                <FluxPaneHeader title="Bas Milius" subtitle="Flux engineer">
                     <template #before>
                         <FluxAvatar
                             :size="36"

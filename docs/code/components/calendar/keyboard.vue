@@ -7,7 +7,7 @@
 
         <FluxCalendar
             :initial-date="anchorDate"
-            draggable
+            is-draggable
             @reschedule="onReschedule">
             <template
                 v-for="event of events"

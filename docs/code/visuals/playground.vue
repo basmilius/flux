@@ -1,7 +1,7 @@
 <template>
     <FluxProse
         :class="$style.visualsPlayground"
-        container
+        is-contained
         tag="article">
         <h1>Flux Visuals playground</h1>
         <p>All sixteen components of <code>@flux-ui/visuals</code> are effects, and an effect can only be judged in the composition it was made for. This page puts each of them where it would actually ship, and then pulls the ones that are easy to confuse back out and lines them up side by side. It is a review sheet, not a tutorial.</p>
@@ -13,7 +13,7 @@
             :class="$style.hero"
             data-prose-full>
             <FluxVisualGridPattern
-                glow
+                has-glow
                 :height="30"
                 :stroke-dasharray="3"
                 :width="30"/>
@@ -23,7 +23,7 @@
             <div :class="$style.heroContent">
                 <FluxBadge
                     color="primary"
-                    colored
+                    is-colored
                     icon="sparkles"
                     label="Flux Visuals"/>
                 <span :class="$style.heroTitle">Movement that belongs to the design system</span>
@@ -38,7 +38,7 @@
                 </FluxButtonStack>
             </div>
         </div>
-        <p>The grid pattern above carries <code>glow</code>, so it lights up under the pointer. Move across the band and check that the halo tracks without lag and that it stays inside the rounded corners. The grain over it is a plain <code>FluxVisualNoise</code> at five percent, which is lifted by half again in dark; if the band looks dirty rather than textured, that lift is the first thing to question.</p>
+        <p>The grid pattern above carries <code>has-glow</code>, so it lights up under the pointer. Move across the band and check that the halo tracks without lag and that it stays inside the rounded corners. The grain over it is a plain <code>FluxVisualNoise</code> at five percent, which is lifted by half again in dark; if the band looks dirty rather than textured, that lift is the first thing to question.</p>
         <div
             :class="$style.effectGrid"
             data-prose-full>
@@ -173,7 +173,7 @@
                         align="start"
                         direction="vertical"
                         :gap="15">
-                        <FluxVisualBorderBeam variant="sm">
+                        <FluxVisualBorderBeam variant="small">
                             <FluxSecondaryButton
                                 icon-leading="sparkles"
                                 label="Generate with a beam"/>
@@ -189,7 +189,7 @@
             </FluxPane>
         </div>
         <p>The two buttons in the last pane are the pair to look at hardest. The beam adds a wrapper and paints inside it, so it follows the button's corner radius; the shine clones the button and draws a conic gradient on a <code>::before</code>, so its radius comes from <code>--radius</code> and has to be corrected with the <code>radius</code> prop the moment the element it decorates is rounder or squarer than the default.</p>
-        <p>The beam has five variants and they are not interchangeable: <code>sm</code> and <code>md</code> rotate a soft window around the perimeter, <code>line</code> sends a single travelling stroke along it, and the two pulse variants breathe without rotating at all. The pulse pair is the only one driven from JavaScript, through one shared frame-capped loop; the rest is CSS. A <code>mono</code> color variant, or <code>static-colors</code>, freezes the hue shift but keeps the movement.</p>
+        <p>The beam has five variants and they are not interchangeable: <code>small</code> and <code>medium</code> rotate a soft window around the perimeter, <code>line</code> sends a single traveling stroke along it, and the two pulse variants breathe without rotating at all. The pulse pair is the only one driven from JavaScript, through one shared frame-capped loop; the rest is CSS. A <code>mono</code> color variant, or <code>has-static-colors</code>, freezes the hue shift but keeps the movement.</p>
         <div
             :class="$style.beams"
             data-prose-full>
@@ -245,13 +245,13 @@
             <div :class="$style.tile">
                 <FluxAspectRatio :aspect-ratio="4 / 3">
                     <FluxVisualNoise
-                        animated
+                        is-animated
                         :opacity=".06"/>
                 </FluxAspectRatio>
                 <span :class="$style.tileLabel">Noise, animated, blended</span>
             </div>
         </div>
-        <p>The flickering grid is the odd one out: its <code>color</code> is resolved by painting it onto a detached canvas, so it takes a literal color and a design token handed to it silently paints black. It is shown here on its default blue, which is the same blue in both themes.</p>
+        <p>The flickering grid is the odd one out: it paints in its own <code>color</code> instead of a stroke token. A design token works too, because the canvas resolves it through the element, but it is read once and does not follow a theme switch until the color changes. It is shown here on its default blue, which is the same blue in both themes.</p>
         <p>Two more backdrops belong in this comparison, both painting in color rather than in a stroke token. The animated colors field is a canvas of drifting polygons under a heavy blur, and the pane illustration is not a separate effect at all: it is the grid pattern and that same field stacked under a mask, which is why it is the one to reach for at the top of a pane.</p>
         <div
             :class="$style.tiles"
@@ -273,7 +273,7 @@
                         :colors="['#d37709', '#d32475', '#6615de']"
                         :opacity="1"
                         :seed="130496"
-                        static/>
+                        is-static/>
                 </FluxAspectRatio>
                 <span :class="$style.tileLabel">The same field, static</span>
             </div>
@@ -318,31 +318,26 @@
 
         <h2>Motion</h2>
         <p>Every component on this page moves, so the package has to hold up with <code>prefers-reduced-motion: reduce</code> switched on at the operating system. Turn it on and reload before checking the list below: the animated colors field and the flickering grid read the preference once when they start, so an already-running instance will not notice the switch.</p>
-        <FluxNotice
-            color="danger"
-            icon="triangle-exclamation"
-            title="Two effects keep moving">
-            <p><strong>Border shine</strong> ignores the preference completely: its conic gradient spins forever with no guard in the component or in <code>Visual.module.scss</code>. <strong>Border beam</strong> only honors it for the two pulse variants; <code>sm</code>, <code>md</code> and <code>line</code> keep rotating, because the media query in <code>BorderBeam.module.scss</code> lists the pulse classes only.</p>
-        </FluxNotice>
-        <p>What the rest should do:</p>
+        <p>What each effect should do:</p>
         <ul>
             <li><strong>Animated colors</strong> paints one frame and stops. <strong>Pane illustration</strong> inherits that, on top of a pattern that never moved.</li>
-            <li><strong>Attention</strong> does not move the target at all, and still emits <code>finished</code> straight away, so anything chained to it keeps working.</li>
-            <li><strong>Border beam</strong>, <code>pulse-inner</code> and <code>pulse-outside</code>: the glow holds still and the shared loop is never registered.</li>
+            <li><strong>Attention</strong> does not move the target at all, and still emits <code>finish</code> straight away, so anything chained to it keeps working.</li>
+            <li><strong>Border beam</strong>, every variant: an active beam holds still at full strength, and the shared pulse loop is never registered.</li>
+            <li><strong>Border shine</strong> keeps its colored border but stops spinning.</li>
             <li><strong>Flickering grid</strong> draws one frozen field of squares, and redraws it on resize.</li>
             <li><strong>Highlighter</strong> and <strong>highlighter group</strong> appear fully drawn instead of sketching in, and the cascade collapses into a single step.</li>
-            <li><strong>Noise</strong> keeps its grain but stops jumping. Only the <code>animated</code> variant is affected.</li>
+            <li><strong>Noise</strong> keeps its grain but stops jumping. Only the <code>is-animated</code> variant is affected.</li>
             <li><strong>Number flow</strong>, <strong>slot text</strong> and <strong>text scramble</strong> snap to the new value with no tween, no roll and no decode.</li>
             <li><strong>Ping</strong> becomes a plain dot: both rings are dropped rather than paused, so nothing sits frozen mid-expansion.</li>
             <li><strong>Text shimmer</strong> falls back to a solid color and stays legible.</li>
-            <li><strong>Dot pattern</strong> and <strong>grid pattern</strong> never animated. Their <code>glow</code> is a pointer-driven reveal, not autonomous motion, so it stays on.</li>
+            <li><strong>Dot pattern</strong> and <strong>grid pattern</strong> never animated. Their <code>has-glow</code> is a pointer-driven reveal, not autonomous motion, so it stays on.</li>
         </ul>
         <p>The other half of the motion question is what it costs while nothing is being interacted with. Five of these run continuously rather than per event, and only three of the five stop when they scroll out of view.</p>
         <ul>
-            <li><strong>Animated colors</strong> is the most expensive: a full canvas repaint per frame under a 60px blur and a saturate filter. It stops off-screen through <code>useInView</code>, and a single frame can be had with <code>static</code>.</li>
+            <li><strong>Animated colors</strong> is the most expensive: a full canvas repaint per frame under a 60px blur and a saturate filter. It stops off-screen through <code>useInView</code>, and a single frame can be had with <code>is-static</code>.</li>
             <li><strong>Flickering grid</strong> fills one rectangle per cell per frame, so its cost scales with the area divided by <code>size</code> plus <code>gap</code>. It stops off-screen through <code>useInView</code>.</li>
             <li><strong>Border beam</strong> pauses its animations off-screen with a 256px margin, and unregisters the pulse loop at the same time.</li>
-            <li><strong>Border shine</strong> re-rasterizes a conic gradient on the main thread on every frame, through a registered <code>@property</code> angle, and it never stops. Off-screen, in a background tab or under reduced motion, it keeps going.</li>
+            <li><strong>Border shine</strong> re-rasterizes a conic gradient on the main thread on every frame, through a registered <code>@property</code> angle, and it only stops under reduced motion. Off-screen or in a background tab, it keeps going.</li>
             <li><strong>Noise</strong>, <strong>text shimmer</strong> and <strong>ping</strong> also run forever, but they animate a background position or a transform, so the browser can keep them cheap. None of the three watches the viewport.</li>
         </ul>
         <p>Put the flickering grid and the animated colors field side by side in one view, scroll them off, and watch the frame time recover. If it does not, the in-view gating is the first thing to check.</p>
@@ -352,7 +347,7 @@
 <script
     lang="ts"
     setup>
-    import { FluxAspectRatio, FluxBadge, FluxBoxedIcon, FluxButtonStack, FluxFlex, FluxNotice, FluxPane, FluxPaneBody, FluxPaneHeader, FluxPlaceholder, FluxPrimaryButton, FluxProse, FluxSecondaryButton, FluxSpacer } from '@flux-ui/components';
+    import { FluxAspectRatio, FluxBadge, FluxBoxedIcon, FluxButtonStack, FluxFlex, FluxPane, FluxPaneBody, FluxPaneHeader, FluxPlaceholder, FluxPrimaryButton, FluxProse, FluxSecondaryButton, FluxSpacer } from '@flux-ui/components';
     import type { FluxColor, FluxVisualBorderBeamVariant } from '@flux-ui/types';
     import { FluxVisualAnimatedColors, FluxVisualBorderBeam, FluxVisualBorderShine, FluxVisualDotPattern, FluxVisualFlickeringGrid, FluxVisualGridPattern, FluxVisualHighlighter, FluxVisualHighlighterGroup, FluxVisualNoise, FluxVisualNumberFlow, FluxVisualPaneIllustration, FluxVisualPing, FluxVisualSlotText, FluxVisualTextShimmer } from '@flux-ui/visuals';
     import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue';
@@ -360,7 +355,7 @@
     import NumberFlowLab from './playground/NumberFlowLab.vue';
     import TextEffectsRow from './playground/TextEffectsRow.vue';
 
-    const BEAM_VARIANTS: FluxVisualBorderBeamVariant[] = ['sm', 'md', 'line', 'pulse-inner', 'pulse-outside'];
+    const BEAM_VARIANTS: FluxVisualBorderBeamVariant[] = ['small', 'medium', 'line', 'pulse-inner', 'pulse-outside'];
     const CURRENCY: Intl.NumberFormatOptions = {currency: 'EUR', maximumFractionDigits: 0, style: 'currency'};
 
     const services: { name: string; status: string; color: FluxColor }[] = [

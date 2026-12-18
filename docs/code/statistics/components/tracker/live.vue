@@ -24,7 +24,7 @@
                 :color="isDelivered ? 'success' : 'primary'">
                 <template #end>
                     <FluxBadge
-                        colored
+                        is-colored
                         :color="isDelivered ? 'success' : 'primary'"
                         :label="isDelivered ? 'Delivered' : 'In Progress'"/>
                 </template>

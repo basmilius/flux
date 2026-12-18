@@ -56,11 +56,6 @@ props:
         type: boolean
         optional: true
 
-    -   name: name
-        description: The name attribute passed to a hidden form control.
-        type: string
-        optional: true
-
     -   name: options
         description: The available options.
         type: FluxFormSelectEntry[]

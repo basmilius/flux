@@ -25,7 +25,7 @@
             @click="start"/>
 
         <FluxTour
-            v-model:active="active"
+            v-model:is-active="active"
             v-model:step="step">
             <FluxTourItem
                 target="#custom-create"

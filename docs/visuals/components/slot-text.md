@@ -12,12 +12,6 @@ props:
         default: 0.6
         optional: true
 
-    -   name: chromatic
-        description: Rolls every incoming glyph in with its own hue for a rainbow sweep across the line, then fades back to the resting color. Overrides color.
-        type: boolean
-        default: false
-        optional: true
-
     -   name: color
         description: A CSS color the incoming glyphs are tinted with as they roll in, fading back to the resting color once they land.
         type: string
@@ -57,6 +51,12 @@ props:
         description: When true, a new roll interrupts any roll in flight and starts fresh. When false, the current roll finishes and the latest request plays after it lands, dropping duplicates, ideal for spam-prone triggers.
         type: boolean
         default: true
+        optional: true
+
+    -   name: is-chromatic
+        description: Rolls every incoming glyph in with its own hue for a rainbow sweep across the line, then fades back to the resting color. Overrides color.
+        type: boolean
+        default: false
         optional: true
 
     -   name: skip-unchanged
@@ -122,6 +122,6 @@ example=../../code/visuals/slot-text/flash.vue
 example=../../code/visuals/slot-text/direction.vue
 :::
 
-::: example Chromatic || Enable chromatic for a rainbow hue sweep that fades back to the resting color as the glyphs land.
+::: example Chromatic || Enable `is-chromatic` for a rainbow hue sweep that fades back to the resting color as the glyphs land.
 example=../../code/visuals/slot-text/chromatic.vue
 :::

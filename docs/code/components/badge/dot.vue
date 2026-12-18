@@ -2,22 +2,22 @@
     <FluxBadgeStack>
         <FluxBadge
             color="success"
-            dot
+            has-dot
             label="Operational"/>
 
         <FluxBadge
             color="warning"
-            dot
+            has-dot
             label="Degraded"/>
 
         <FluxBadge
             color="info"
-            dot
+            has-dot
             label="Maintenance"/>
 
         <FluxBadge
             color="danger"
-            dot
+            has-dot
             label="Boot failure"/>
     </FluxBadgeStack>
 </template>

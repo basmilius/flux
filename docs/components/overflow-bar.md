@@ -2,7 +2,7 @@
 outline: deep
 
 props:
-    -   name: alignment
+    -   name: align
         description: The alignment of the visible items.
         type: FluxAlignment
         optional: true

@@ -80,6 +80,10 @@ Called when the filter is cleared, and when reset has no <code>default-value</co
 Clearing a filter removes its key from the state entirely and calls <code>on-clear</code>. Resetting a filter that has a <code>default-value</code> writes that value back and calls <code>on-change</code>; resetting a filter without a <code>default-value</code> behaves like clear and removes the key while calling <code>on-clear</code>.
 :::
 
+::: warning `null` means no value
+A filter whose value is `null` (or absent) has no value. The filter shows nothing selected and its button disappears from a [Filter bar](./bar), and so does an empty array. An option such as "All" therefore needs a real value, like `'all'`, if it should show up as a choice that was made.
+:::
+
 ## Custom filter types
 
 Build your own filter component by calling `defineFilter()` on the top level of `<script setup>`. The macro registers a factory that `FluxFilter` and `FluxFilterBar` invoke to obtain the filter's runtime metadata (label, icon, badge text, lifecycle, …). The component name does not matter. Any component that calls `defineFilter()` is accepted.

@@ -1,7 +1,7 @@
 <template>
     <FluxProse
         :class="$style.componentsPlayground"
-        container
+        is-contained
         tag="article">
         <h1>Flux playground</h1>
         <p>This whole page is a single <code>FluxProse</code> container. The headings, paragraphs, lists and tables sit at a readable measure and flow in the prose rhythm, while Flux components are dropped straight in between them. No wrappers, no resets: prose only styles its own HTML elements, so every component keeps its own look and still lines up in the vertical rhythm.</p>
@@ -165,11 +165,11 @@
                 label="Completed"/>
             <FluxBadge
                 color="danger"
-                dot
+                has-dot
                 label="Attention"/>
             <FluxBadge
                 color="primary"
-                colored
+                is-colored
                 label="Featured"/>
         </FluxBadgeStack>
         <p>The same badge in all six intents, first with a tinted dot on a neutral surface and then fully colored.</p>
@@ -178,7 +178,7 @@
                 v-for="color of colors"
                 :key="color"
                 :color="color"
-                dot
+                has-dot
                 :label="color"/>
         </FluxBadgeStack>
         <FluxBadgeStack>
@@ -186,7 +186,7 @@
                 v-for="color of colors"
                 :key="color"
                 :color="color"
-                colored
+                is-colored
                 icon="circle-check"
                 :label="color"/>
         </FluxBadgeStack>
@@ -702,8 +702,8 @@
                         <FluxFormField label="Rating">
                             <FluxFormRating
                                 v-model="form.rating"
-                                allow-half
-                                clearable/>
+                                is-clearable
+                                is-half-allowed/>
                         </FluxFormField>
                     </FluxFormColumn>
                 </FluxPaneBody>
@@ -1003,7 +1003,7 @@
                     title="Pagination"/>
                 <FluxPaneBody>
                     <FluxPagination
-                        arrows
+                        has-arrows
                         :page="13"
                         :per-page="10"
                         :total="200"/>
@@ -1027,7 +1027,7 @@
                 <FluxPaneMedia
                     :aspect-ratio="16 / 9"
                     image-alt=""
-                    image-url="/assets/demo/image-2.jpg"/>
+                    image-src="/assets/demo/image-2.jpg"/>
                 <FluxClickablePaneHeader
                     href="#"
                     icon="image"
@@ -1118,7 +1118,7 @@
                     <FluxTableCell>
                         <FluxBadge
                             :color="deployment.color ?? 'gray'"
-                            dot
+                            has-dot
                             :label="deployment.status"/>
                     </FluxTableCell>
 
@@ -1524,7 +1524,7 @@
                 </FluxMenu>
             </FluxPane>
 
-            <FluxContextMenu debug-cone>
+            <FluxContextMenu>
                 <FluxPane>
                     <FluxPaneHeader
                         icon="grip"
@@ -1983,7 +1983,7 @@
                         <FluxItemActions is-center>
                             <FluxBadge
                                 :color="entry.color ?? 'gray'"
-                                dot
+                                has-dot
                                 :label="entry.status"/>
                         </FluxItemActions>
                     </FluxItem>
@@ -2130,7 +2130,7 @@
         <p>A filter bar keeps its state in a single object and renders one flyout per filter.</p>
         <FluxFilterBar
             v-model="filterState"
-            v-model:search="search"
+            v-model:search-query="search"
             is-searchable
             search-placeholder="Search invoices...">
             <FluxFilterOption
@@ -2202,7 +2202,7 @@
                                 <FluxBadgeStack>
                                     <FluxBadge
                                         :color="card.color"
-                                        dot
+                                        has-dot
                                         :label="card.label"/>
                                 </FluxBadgeStack>
                             </FluxFlex>
@@ -2371,7 +2371,7 @@
                 :key="color"
                 :color="color"
                 name="heart"
-                rounded/>
+                is-rounded/>
         </FluxFlex>
         <FluxFlex
             :gap="18"
@@ -2829,7 +2829,7 @@ const article = FluxProse;</code></pre>
     const invoicePage = ref(1);
     const commandPalette = useTemplateRef<InstanceType<typeof FluxCommandPalette>>('commandPalette');
     const startDate = ref<DateTime | null>(DateTime.now());
-    const pickedDate = ref<DateTime | DateTime[] | null>(DateTime.now());
+    const pickedDate = ref<DateTime | [DateTime, DateTime] | null>(DateTime.now());
 
     const form = reactive({
         accent: '#4f46e5',

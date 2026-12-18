@@ -32,6 +32,11 @@ props:
         type: boolean
         optional: true
 
+    -   name: is-hidden
+        description: Hides the row while keeping it mounted. A hidden row leaves the tab order. This is how a data table hides the rows of a collapsed group in `hide` collapse mode.
+        type: boolean
+        optional: true
+
     -   name: is-selected
         description: Marks the row as selected, applying the selected styling.
         type: boolean

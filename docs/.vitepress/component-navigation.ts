@@ -142,7 +142,7 @@ const navigation: SidebarItem[] = [
             {text: 'Step', link: '/components/form/step'},
             {text: 'Tags input', link: '/components/form/tags-input'},
             {text: 'Text area', link: '/components/form/text-area'},
-            {text: 'Time', link: '/components/form/time'},
+            {text: 'Time input', link: '/components/form/time-input'},
             {text: 'Time zone picker', link: '/components/form/time-zone-picker'},
             {text: 'Toggle', link: '/components/form/toggle'},
             {text: 'Tree view select', link: '/components/form/tree-view-select'}

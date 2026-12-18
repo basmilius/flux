@@ -51,7 +51,7 @@ Import the components you want to use, like this:
 
 ```vue [Hero.vue]
 <template>
-    <FluxVisualBorderBeam variant="md"> <!-- [!code focus:3] -->
+    <FluxVisualBorderBeam variant="medium"> <!-- [!code focus:3] -->
         <FluxPane>...</FluxPane>
     </FluxVisualBorderBeam>
 </template>

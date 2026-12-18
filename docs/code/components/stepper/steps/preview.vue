@@ -4,7 +4,7 @@
             <FluxPaneBody>
                 <FluxStepperSteps
                     :amount="4"
-                    :current="current + 1"
+                    :current="current"
                     @activate="current = $event"/>
             </FluxPaneBody>
         </FluxPane>

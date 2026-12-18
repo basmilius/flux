@@ -17,7 +17,7 @@ props:
         type: [ '"small"', '"medium"', '"large"', '"display"' ]
         optional: true
 
-    -   name: tabular
+    -   name: is-tabular
         description: Renders digits with tabular figures, useful for aligning numbers in columns.
         type: boolean
         optional: true
@@ -27,7 +27,7 @@ props:
         type: string
         optional: true
 
-    -   name: truncate
+    -   name: is-truncated
         description: Truncates the text to a single line with an ellipsis.
         type: boolean
         optional: true

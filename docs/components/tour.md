@@ -18,7 +18,25 @@ emits:
         description: Triggered when going back a step, with the new step index.
         type: [ number ]
 
+    -   name: update:is-active
+        description: Triggered when the tour starts or ends.
+        type: [ boolean ]
+
+    -   name: update:step
+        description: Triggered when the current step changes, with the new step index.
+        type: [ number ]
+
 props:
+    -   name: is-active
+        description: Whether the tour is running. Works with v-model.
+        type: boolean
+
+    -   name: step
+        description: The index of the current step, starting at 0. Works with v-model.
+        type: number
+        optional: true
+        default: 0
+
     -   name: mask-padding
         description: The padding in pixels around the highlighted element.
         type: number
@@ -42,14 +60,14 @@ requiredIcons:
 
 # Tour
 
-The Tour component guides users through a sequence of steps, highlighting a target element with a spotlight and showing a popover next to it. Steps are declared with [Tour Item](#tour-item) components. It is controlled through `v-model:active` and `v-model:step`. While active, the rest of the page is dimmed and not interactive and Escape skips the tour.
+The Tour component guides users through a sequence of steps, highlighting a target element with a spotlight and showing a popover next to it. Steps are declared with [Tour Item](#tour-item) components. It is controlled through `v-model:is-active` and `v-model:step`. While active, the rest of the page is dimmed and not interactive and Escape skips the tour.
 
 ::: render
 render=../code/components/tour/preview.vue
 :::
 
 ::: tip
-Each step's `target` is a CSS selector or a function returning an element. Make sure the target exists in the DOM when its step becomes active.
+Each step's `target` is a CSS selector or a function returning an element. Make sure the target exists in the DOM when its step becomes active; a step whose target is missing shows its popover in the middle of the screen without a spotlight.
 :::
 
 ::: tip

@@ -16,7 +16,7 @@
                     :color="levelColors[row.level] ?? 'gray'"
                     :is-expandable="row.hasChildren"
                     :is-expanded="!collapsed.has(row.id)"
-                    @toggle="toggle(row.id)">
+                    @update:is-expanded="toggle(row.id)">
                     {{ row.name }}
                 </FluxTableTreeCell>
                 <FluxTableCell>{{ row.members ?? '—' }}</FluxTableCell>

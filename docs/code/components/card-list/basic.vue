@@ -4,7 +4,7 @@
             <FluxCardListItem
                 v-for="candidate of CANDIDATES"
                 :key="candidate.id"
-                v-model:expanded="expanded[candidate.id]">
+                v-model:is-expanded="expanded[candidate.id]">
                 <FluxFlex
                     align="center"
                     :gap="12">

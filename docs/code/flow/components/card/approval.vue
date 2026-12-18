@@ -5,7 +5,7 @@
             subtitle="Expense over € 500"
             :icon="approved ? 'circle-check' : 'hourglass-clock'"
             :color="approved ? 'success' : 'warning'"
-            :active="!approved">
+            :is-active="!approved">
             <FluxDescriptionList>
                 <FluxDescriptionItem label="Reviewer">
                     <span style="display: flex; align-items: center; gap: 9px">

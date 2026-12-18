@@ -34,10 +34,35 @@ emits:
         description: Triggered when a group is collapsed or expanded, with the array of collapsed group ids.
         type: [ "(string | number)[]" ]
 
+    -   name: update:page
+        description: Triggered along with `navigate`, so the active page can be bound with `v-model:page`.
+        type: [ number ]
+
+    -   name: update:per-page
+        description: Triggered along with `limit`, so the per-page limit can be bound with `v-model:per-page`.
+        type: [ number ]
+
 props:
     -   name: items
         description: The data to show in the table. This should already be the current page's data. Pagination is handled server-side. Pass the subset of items for the active page here.
         type: T[]
+
+    -   name: selected
+        description: The selected row ids. A single id (or `null`) when `selection-mode` is `single`, an array of ids when it is `multiple`. Works with v-model.
+        type: "string | number | null | (string | number)[]"
+        optional: true
+
+    -   name: expanded
+        description: The ids of the expanded rows. Works with v-model.
+        type: "(string | number)[]"
+        optional: true
+        default: "[]"
+
+    -   name: collapsed-groups
+        description: The ids of the collapsed groups. Only applies when `group-by` is set. Works with v-model.
+        type: "(string | number)[]"
+        optional: true
+        default: "[]"
 
     -   name: is-filled
         description: Renders a filler row that stretches to the bottom of the table when the page has fewer items than `per-page`.
@@ -104,7 +129,7 @@ props:
         default: "[]"
 
     -   name: page
-        description: The currently active page, starting from 1. Used for slot bindings and the pagination bar display only; it does not slice the items array.
+        description: The currently active page, starting from 1. Used for slot bindings and the pagination bar display only; it does not slice the items array. Works with v-model.
         type: number
         optional: true
         default: 1
@@ -116,7 +141,7 @@ props:
         default: pages
 
     -   name: per-page
-        description: The number of rows to show per page. Defaults to the number of items.
+        description: The number of rows to show per page. Defaults to the number of items. Works with v-model.
         type: number
         optional: true
 

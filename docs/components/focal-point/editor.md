@@ -4,12 +4,12 @@ outline: deep
 emits:
     -   name: update:model-value
         description: Triggered when the selected focal point changes.
-        type: [ "number, number" ]
+        type: [ FluxFocalPointObject ]
 
 props:
     -   name: model-value
-        description: The focal point.
-        type: "[number, number]"
+        description: The focal point, with `x` and `y` as percentages from 0 to 100.
+        type: FluxFocalPointObject
 
     -   name: src
         description: Source of the image.

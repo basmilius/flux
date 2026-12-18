@@ -3,7 +3,7 @@
         <FluxPane style="width: min(100%, 480px)">
             <FluxPaneBody>
                 <FluxOverflowBar
-                    alignment="end"
+                    align="end"
                     :gap="9">
                     <FluxSecondaryButton
                         v-for="label in buttons"

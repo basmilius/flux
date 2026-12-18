@@ -37,7 +37,7 @@ props:
 
 `FluxFlowMinimap` is the whole flow at a glance: a block per node and a frame around the part of it currently on screen. Click or drag on the map to move the viewport there, which is how you cross a flow that reaches well past its container without panning your way over.
 
-It renders nothing on a flow without `interactive`, since a flow that shows all of itself has nothing to map.
+It renders nothing on a flow without `is-interactive`, since a flow that shows all of itself has nothing to map.
 
 ::: render
 render=../../code/flow/components/minimap/preview.vue

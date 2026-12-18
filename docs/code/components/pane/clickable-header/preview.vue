@@ -5,7 +5,7 @@
                 type="link"
                 icon="chart-line"
                 title="Performance"
-                sub-title="View detailed analytics"
+                subtitle="View detailed analytics"
                 href="#"/>
 
             <FluxPane>

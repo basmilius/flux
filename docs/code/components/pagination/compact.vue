@@ -6,7 +6,7 @@
 
         <FluxPaneFooter>
             <FluxPagination
-                arrows
+                has-arrows
                 is-compact
                 :total="200"
                 :page="page"

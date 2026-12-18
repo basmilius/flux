@@ -1,7 +1,7 @@
 <template>
     <FluxProse
         :class="$style.applicationPlayground"
-        container
+        is-contained
         tag="article">
         <h1>Application playground</h1>
         <p>Every component of <code>@flux-ui/application</code> in one page, in the only setting where these components say anything: a running shell. Each scenario below is a route of its own, rendered in an iframe that can be resized. That detour is the point. Almost every breakpoint in this package is a viewport media query, and <code>FluxApplication</code> reads <code>window.innerWidth</code> through <code>useBreakpoints</code>, so resizing a <code>div</code> would tell them nothing. An iframe has a viewport of its own, and answers as if the browser window had changed.</p>

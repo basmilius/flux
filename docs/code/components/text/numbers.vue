@@ -4,12 +4,12 @@
         :gap="9">
         <FluxText
             size="display"
-            tabular
+            is-tabular
             :weight="600">8,412</FluxText>
 
         <FluxText
             color="muted"
-            tabular>67.4%</FluxText>
+            is-tabular>67.4%</FluxText>
     </FluxFlex>
 </template>
 

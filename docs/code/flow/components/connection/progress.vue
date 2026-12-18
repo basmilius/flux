@@ -1,7 +1,7 @@
 <template>
     <FluxFlow :padding="21">
         <FluxFlowNode id="extract" :x="0" :y="0">
-            <FluxFlowActionCard title="Extract" label="Running" icon="gauge" color="primary" active/>
+            <FluxFlowActionCard title="Extract" label="Running" icon="gauge" color="primary" is-active/>
         </FluxFlowNode>
 
         <FluxFlowNode id="load" :x="0" :y="180">

@@ -1,6 +1,6 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive background="grid">
+        <FluxFlow :padding="21" is-interactive background="grid">
             <FluxFlowNode id="start" :x="0" :y="0">
                 <FluxFlowTerminal color="info" icon="play" label="Start"/>
             </FluxFlowNode>

@@ -4,7 +4,7 @@
             type="link"
             icon="book-sparkles"
             title="Flux documentation"
-            sub-title="Browse the component guide"
+            subtitle="Browse the component guide"
             href="#"/>
     </FluxPane>
 </template>

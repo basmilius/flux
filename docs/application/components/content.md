@@ -2,6 +2,12 @@
 outline: deep
 
 props:
+    -   name: is-bounded
+        description: Bounds the content to the viewport height so its children scroll inside it instead of the page.
+        type: boolean
+        optional: true
+        default: false
+
     -   name: layout
         description: The layout mode used to constrain the width and padding of the content area.
         type: FluxApplicationLayout

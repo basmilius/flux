@@ -3,7 +3,7 @@
         <FluxFormRating
             v-model="rating"
             :count="5"
-            clearable/>
+            is-clearable/>
     </FluxFormField>
 </template>
 

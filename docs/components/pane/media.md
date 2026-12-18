@@ -14,10 +14,10 @@ props:
 
     -   name: image-focal-point
         description: The focal point of the image.
-        type: '[number, number]'
+        type: FluxFocalPointObject
         optional: true
 
-    -   name: image-url
+    -   name: image-src
         description: The source of the image.
         type: string
         optional: true

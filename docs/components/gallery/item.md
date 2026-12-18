@@ -22,8 +22,8 @@ props:
         type: boolean
         optional: true
 
-    -   name: url
-        description: The url of the image.
+    -   name: src
+        description: The URL of the image.
         type: string
 
 requiredIcons:

@@ -2,8 +2,8 @@
 outline: deep
 
 emits:
-    -   name: toggle
-        description: Triggered when the expandable pane is being opened or closed.
+    -   name: update:is-expanded
+        description: Triggered when the expandable pane expands or collapses.
         type: [ boolean ]
 
 props:
@@ -18,9 +18,10 @@ props:
         type: FluxIconName
         optional: true
 
-    -   name: is-opened
-        description: The state of the expandable pane.
+    -   name: is-expanded
+        description: Whether the expandable pane is expanded. Use it with v-model:is-expanded to control the pane from the outside.
         type: boolean
+        default: false
         optional: true
 
     -   name: subtitle
@@ -47,7 +48,7 @@ slots:
             headerId: string
             subtitle: string
             title: string
-            isOpen: boolean
+            isExpanded: boolean
             close: "(): void"
             open: "(): void"
             toggle: "(): void"
@@ -68,8 +69,8 @@ expose:
     -   name: headerId
         description: The id of the expandable header.
 
-    -   name: isOpen
-        description: Whether the expandable pane is currently open.
+    -   name: isExpanded
+        description: Whether the expandable pane is currently expanded.
 
     -   name: close
         description: Closes the expandable pane.

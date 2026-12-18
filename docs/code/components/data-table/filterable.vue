@@ -16,7 +16,7 @@
                 <FluxTableBar>
                     <FluxFilterBar
                         v-model="filterState"
-                        v-model:search="search"
+                        v-model:search-query="search"
                         is-searchable
                         search-placeholder="Search products...">
                         <FluxFilterOption

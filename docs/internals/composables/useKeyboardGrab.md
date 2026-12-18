@@ -33,7 +33,19 @@ The value `onGrab` returns is handed back to `onCommit` and `onCancel` as `origi
 
 ## Announcements
 
-Messages are announced through `defaultKeyboardGrabAnnounce`, which writes into a single polite live region appended to the document. Pass an `announce` of your own to route them elsewhere, for example through your application's own live region or to translate them.
+Messages are announced through `defaultKeyboardGrabAnnounce`, which writes into a single polite live region appended to the document. Pass an `announce` of your own to route them elsewhere, for example through your application's own live region.
+
+The messages themselves are English by default. Pass `messages` to translate them; a message you leave out keeps its default. A getter is read at the moment of the announcement, so it follows a change of locale.
+
+```ts
+useKeyboardGrab({
+    // ...
+    messages: () => ({
+        grabbed: t('grabbed'),
+        dropped: t('dropped')
+    })
+});
+```
 
 ```ts
 import { defaultKeyboardGrabAnnounce } from '@flux-ui/internals';
@@ -44,7 +56,7 @@ defaultKeyboardGrabAnnounce('Dropped');
 ## Type declarations
 
 ```ts
-import type { ComputedRef, Ref } from 'vue';
+import type { ComputedRef, MaybeRefOrGetter, Ref } from 'vue';
 
 declare function useKeyboardGrab<TPos>(options: UseKeyboardGrabOptions<TPos>): UseKeyboardGrabReturn;
 
@@ -61,6 +73,17 @@ type UseKeyboardGrabOptions<TPos> = {
     onCommit(origin: TPos | null): void;
     onCancel(origin: TPos | null): void;
     announce?(message: string): void;
+    readonly messages?: MaybeRefOrGetter<Partial<KeyboardGrabMessages>>;
+};
+
+type KeyboardGrabMessages = {
+    readonly grabbed: string;
+    readonly movedUp: string;
+    readonly movedDown: string;
+    readonly movedLeft: string;
+    readonly movedRight: string;
+    readonly dropped: string;
+    readonly cancelled: string;
 };
 
 type UseKeyboardGrabReturn = {

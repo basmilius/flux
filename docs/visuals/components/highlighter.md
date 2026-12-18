@@ -2,12 +2,12 @@
 outline: deep
 
 emits:
-    -   name: shown
-        description: Triggered when the draw animation completes. Inside a Highlighter group the group draws the annotation, so this is not emitted there.
+    -   name: hide
+        description: Triggered when the annotation is hidden through the exposed hide() method.
         type: [ ]
 
-    -   name: hidden
-        description: Triggered when the annotation is hidden through the exposed hide() method.
+    -   name: show
+        description: Triggered when the draw animation completes. Inside a Highlighter group the group draws the annotation, so this is not emitted there.
         type: [ ]
 
 props:
@@ -47,7 +47,7 @@ props:
         default: 2
         optional: true
 
-    -   name: multiline
+    -   name: is-multiline
         description: Annotate wrapped inline text line by line instead of as a single block.
         type: boolean
         default: true

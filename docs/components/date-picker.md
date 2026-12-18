@@ -4,12 +4,12 @@ outline: deep
 emits:
     -   name: update:model-value
         description: Triggered when a new value is selected.
-        type: [ "DateTime | DateTime[] | null" ]
+        type: [ "DateTime | [DateTime, DateTime] | null" ]
 
 props:
     -   name: model-value
-        description: The selected value.
-        type: [ 'DateTime', 'DateTime[]', 'null' ]
+        description: The selected value. With a range mode this is a start and end, from the start of the first day to the end of the last day.
+        type: [ 'DateTime', '[DateTime, DateTime]', 'null' ]
 
     -   name: max
         description: The maximum date that can be selected.
@@ -37,6 +37,10 @@ The date picker enables seamless date selection with navigable views for months 
 
 ::: render
 render=../code/components/date-picker/preview.vue
+:::
+
+::: tip Accessibility
+One day in the grid is a tab stop. The arrow keys move by day and week, <kbd>Home</kbd> and <kbd>End</kbd> jump to the start and end of the week, and <kbd>Page Up</kbd> / <kbd>Page Down</kbd> move a month (hold <kbd>Shift</kbd> for a year). The month and year views move with the arrow keys as well, and <kbd>Page Up</kbd> / <kbd>Page Down</kbd> page through the years.
 :::
 
 <FrontmatterDocs/>

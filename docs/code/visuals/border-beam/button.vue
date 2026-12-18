@@ -1,5 +1,5 @@
 <template>
-    <FluxVisualBorderBeam variant="sm">
+    <FluxVisualBorderBeam variant="small">
         <FluxSecondaryButton
             icon-leading="sparkles"
             label="Generate"/>

@@ -3,7 +3,7 @@
         :initial-date="anchorDate"
         :hour-range="[8, 18]"
         view="day"
-        draggable
+        is-draggable
         @reschedule="onReschedule"
         @resize="onResize">
         <template

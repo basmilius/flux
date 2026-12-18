@@ -17,10 +17,10 @@
         </FluxFlowNode>
 
         <FluxFlowNode id="refund" :x="390" :y="74">
-            <FluxFlowCard title="Refund handling" active>
+            <FluxFlowCard title="Refund handling" is-active>
                 <FluxDescriptionList>
                     <FluxDescriptionItem label="Status">
-                        <FluxBadge label="Current" color="success" dot/>
+                        <FluxBadge label="Current" color="success" has-dot/>
                     </FluxDescriptionItem>
                     <FluxDescriptionItem label="Sources">4</FluxDescriptionItem>
                     <FluxDescriptionItem label="Used by">3 agents</FluxDescriptionItem>
@@ -32,7 +32,7 @@
             <FluxFlowCard title="Pricing exceptions">
                 <FluxDescriptionList>
                     <FluxDescriptionItem label="Status">
-                        <FluxBadge label="Needs review" color="warning" dot/>
+                        <FluxBadge label="Needs review" color="warning" has-dot/>
                     </FluxDescriptionItem>
                     <FluxDescriptionItem label="Sources">2</FluxDescriptionItem>
                     <FluxDescriptionItem label="Used by">4 agents</FluxDescriptionItem>
@@ -54,10 +54,10 @@
         <FluxFlowConnection from="gmail" to="refund" from-side="right" to-side="left"/>
         <FluxFlowConnection from="zendesk" to="refund" from-side="right" to-side="left"/>
         <FluxFlowConnection from="postgres" to="pricing" from-side="right" to-side="left"/>
-        <FluxFlowConnection from="notion" to="pricing" from-side="right" to-side="left" color="warning" dashed/>
+        <FluxFlowConnection from="notion" to="pricing" from-side="right" to-side="left" color="warning" is-dashed/>
 
         <FluxFlowConnection from="refund" to="output" from-side="right" to-side="left" color="success"/>
-        <FluxFlowConnection from="pricing" to="output" from-side="right" to-side="left" color="warning" dashed/>
+        <FluxFlowConnection from="pricing" to="output" from-side="right" to-side="left" color="warning" is-dashed/>
     </FluxFlow>
 </template>
 

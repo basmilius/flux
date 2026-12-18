@@ -4,7 +4,7 @@
             <span :class="$style.textEffectLabel">Shimmer</span>
             <FluxVisualTextShimmer
                 :class="$style.textEffectValue"
-                :duration="1.8"
+                :duration="1800"
                 :spread="25">{{ text }}</FluxVisualTextShimmer>
         </div>
 

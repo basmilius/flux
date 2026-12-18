@@ -33,7 +33,7 @@
 
         <FluxFlowConnection from="route" from-port="billing" to="finance"/>
         <FluxFlowConnection from="route" from-port="technical" to="oncall" color="warning"/>
-        <FluxFlowConnection from="route" from-port="other" to="inbox" color="gray" dashed/>
+        <FluxFlowConnection from="route" from-port="other" to="inbox" color="gray" is-dashed/>
     </FluxFlow>
 </template>
 

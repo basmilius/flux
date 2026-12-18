@@ -36,7 +36,7 @@
             <FluxTableBar>
                 <FluxFilterBar
                     v-model="filters"
-                    v-model:search="search"
+                    v-model:search-query="search"
                     is-searchable
                     search-placeholder="Search work orders...">
                     <FluxFilterOption
@@ -329,7 +329,7 @@
                 <FluxFormField label="Priority">
                     <FluxBadge
                         color="danger"
-                        dot
+                        has-dot
                         label="High"/>
                 </FluxFormField>
 
@@ -347,7 +347,7 @@
                 </FluxFormField>
 
                 <FluxFormField label="Estimated hours">
-                    <FluxText tabular>6.0</FluxText>
+                    <FluxText is-tabular>6.0</FluxText>
                 </FluxFormField>
 
                 <FluxFormField label="Contact">
@@ -731,7 +731,7 @@
         <FluxBadge
             v-for="label of labels"
             :key="label.name"
-            colored
+            is-colored
             :label="label.name"
             :style="customBadgeColor(label.color)"/>
 
@@ -780,7 +780,7 @@
         <FluxStatisticsBase>
             <FluxStatisticsMeter
                 icon="circle-check"
-                sub-title="of 1,284 orders"
+                subtitle="of 1,284 orders"
                 title="Completed"
                 :value="0.872"/>
         </FluxStatisticsBase>
@@ -788,7 +788,7 @@
         <FluxStatisticsBase>
             <FluxStatisticsMeter
                 icon="hourglass-clock"
-                sub-title="waiting on approval"
+                subtitle="waiting on approval"
                 title="Pending"
                 :value="0.094"
                 variant="blocks"/>
@@ -797,7 +797,7 @@
         <FluxStatisticsBase>
             <FluxStatisticsMeter
                 icon="circle-xmark"
-                sub-title="rejected this month"
+                subtitle="rejected this month"
                 title="Rejected"
                 :value="0.034"/>
         </FluxStatisticsBase>

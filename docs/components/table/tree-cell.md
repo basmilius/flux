@@ -2,9 +2,9 @@
 outline: deep
 
 emits:
-    -   name: toggle
-        description: Triggered when the marker of an expandable node is clicked. Expansion state is owned by your application, so handle this by flipping your own expanded state and re-rendering the visible rows.
-        type: [ ]
+    -   name: update:is-expanded
+        description: Triggered with the new state when the marker of an expandable node is clicked. Bind it with `v-model:is-expanded`, or handle it by flipping your own expanded state and re-rendering the visible rows.
+        type: [ boolean ]
 
 props:
     -   name: level
@@ -45,7 +45,7 @@ render=../../code/components/table/tree-cell/preview.vue
 :::
 
 ::: tip Expansion stays in your app
-The tree cell holds no expansion state. It only draws the marker and emits `toggle` when an expandable marker is clicked. Keep your own expanded/collapsed state, flatten your tree into the rows you want to render, and pass each node its `level` and `is-expanded`. Collapsing a node simply means rendering fewer rows.
+The tree cell does not decide which rows render. It only draws the marker and updates `v-model:is-expanded` when an expandable marker is clicked. Keep your own expanded/collapsed state, flatten your tree into the rows you want to render, and pass each node its `level` and `is-expanded`. Collapsing a node simply means rendering fewer rows.
 :::
 
 ::: tip Reordering

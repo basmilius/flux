@@ -5,13 +5,13 @@
         <FluxButtonStack align="center">
             <FluxSecondaryButton
                 label="Toggle"
-                @click="isOpened = !isOpened"/>
+                @click="isExpanded = !isExpanded"/>
         </FluxButtonStack>
 
         <FluxPane style="width: 300px">
             <FluxMenu>
                 <FluxMenuCollapsible
-                    v-model:is-opened="isOpened"
+                    v-model:is-expanded="isExpanded"
                     icon-leading="cubes"
                     label="Projects">
                     <FluxMenuItem label="Active"/>
@@ -29,5 +29,5 @@
     import { FluxButtonStack, FluxFlex, FluxMenu, FluxMenuCollapsible, FluxMenuItem, FluxPane, FluxSecondaryButton } from '@flux-ui/components';
     import { ref } from 'vue';
 
-    const isOpened = ref(true);
+    const isExpanded = ref(true);
 </script>

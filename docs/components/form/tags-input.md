@@ -22,15 +22,11 @@ props:
     -   name: model-value
         description: The list of tags.
         type: string[]
+        optional: true
 
     -   name: search-query
         description: The current input text. Use `v-model:search-query` to control or observe it.
         type: string
-        optional: true
-
-    -   name: allow-duplicates
-        description: Whether duplicate tags are allowed.
-        type: boolean
         optional: true
 
     -   name: delimiters
@@ -51,6 +47,11 @@ props:
 
     -   name: is-condensed
         description: If the input is rendered at a reduced height.
+        type: boolean
+        optional: true
+
+    -   name: is-duplicates-allowed
+        description: Whether duplicate tags are allowed.
         type: boolean
         optional: true
 

@@ -6,7 +6,7 @@
         <FluxVisualTextShimmer
             color="var(--primary-border)"
             shimmer-color="var(--primary-text)"
-            :duration="1.6"
+            :duration="1600"
             :spread="25"
             style="font-size: 21px; font-weight: 600;">
             Syncing data
@@ -15,7 +15,7 @@
         <FluxVisualTextShimmer
             color="var(--success-border)"
             shimmer-color="var(--success-text)"
-            :duration="1.6"
+            :duration="1600"
             :spread="25"
             style="font-size: 21px; font-weight: 600;">
             Deploying release

@@ -11,12 +11,6 @@ props:
         description: The selected value(s) of the tree view select.
         type: FluxFormTreeViewSelectValue
 
-    -   name: auto-focus
-        description: Focus the trigger when the form is mounted.
-        type: boolean
-        optional: true
-        default: false
-
     -   name: disabled
         description: If the tree view select is disabled.
         type: boolean
@@ -66,11 +60,6 @@ props:
     -   name: is-secondary
         description: If the field is secondary and is rendered in an alternative style.
         type: boolean
-        optional: true
-
-    -   name: name
-        description: The name attribute passed to the underlying form control.
-        type: string
         optional: true
 
     -   name: level-colors

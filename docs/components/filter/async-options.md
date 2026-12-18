@@ -1,7 +1,22 @@
 ---
 outline: deep
 
+emits:
+    -   name: update:search-query
+        description: Triggered when the search query changes.
+        type: [ string ]
+
 props:
+    -   name: default-value
+        description: The value the filter starts with when the filter state has none for it, and the value a reset returns to.
+        type: FluxFilterValue
+        optional: true
+
+    -   name: disabled
+        description: Disables the filter's button in a filter bar.
+        type: boolean
+        optional: true
+
     -   name: fetch-options
         description: A function that returns the option objects based on the selected value.
         type: "(ids: FluxFilterValue[]) => Promise<FluxFilterOptionRow[]>"
@@ -26,6 +41,11 @@ props:
     -   name: name
         description: The name of the filter within the filter state.
         type: string
+
+    -   name: search-query
+        description: The current search query. Use `v-model:search-query` to control or observe the search input.
+        type: string
+        optional: true
 
     -   name: search-placeholder
         description: The placeholder to show in the search bar.

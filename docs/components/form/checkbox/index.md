@@ -10,6 +10,12 @@ props:
     -   name: model-value
         description: The value of the checkbox. Used when the checkbox is standalone.
         type: [ boolean, null ]
+        optional: true
+
+    -   name: aria-label
+        description: The accessible name of the input element, for a checkbox without a visible label.
+        type: string
+        optional: true
 
     -   name: label
         description: The label that is shown next to the checkbox.

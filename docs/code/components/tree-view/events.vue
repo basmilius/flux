@@ -4,7 +4,7 @@
             <FluxTreeView
                 :level-colors="['primary', 'info', 'success']"
                 :options="options"
-                @click="onItemClick"
+                @select="onItemClick"
                 @dblclick="onItemDblClick"/>
         </FluxMenu>
 

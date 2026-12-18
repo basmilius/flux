@@ -20,7 +20,8 @@
     lang="ts"
     setup>
     import { FluxFocalPointEditor, FluxPrimaryButton, FluxSecondaryButton } from '@flux-ui/components';
+    import type { FluxFocalPointObject } from '@flux-ui/types';
     import { ref } from 'vue';
 
-    const focalPoint = ref<[number, number]>([75, 50]);
+    const focalPoint = ref<FluxFocalPointObject>({x: 75, y: 50});
 </script>

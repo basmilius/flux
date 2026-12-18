@@ -6,8 +6,8 @@
             <FluxSeparator v-if="index > 0"/>
 
             <FluxSwipeActions
-                :open="open && open.subject === mail.subject ? open.side : null"
-                @update:open="onOpen(mail.subject, $event)">
+                :open-side="open && open.subject === mail.subject ? open.side : null"
+                @update:open-side="onOpen(mail.subject, $event)">
                 <FluxItem style="padding: 18px">
                     <FluxItemContent is-center>
                         <strong>{{ mail.from }}</strong>

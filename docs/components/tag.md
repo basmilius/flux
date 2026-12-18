@@ -25,7 +25,7 @@ props:
         optional: true
         default: gray
 
-    -   name: dot
+    -   name: has-dot
         description: If the tag should have a colored dot.
         type: boolean
         optional: true

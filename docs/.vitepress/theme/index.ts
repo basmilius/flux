@@ -18,7 +18,7 @@ import './style.css';
 
 import { inBrowser, type Theme } from 'vitepress';
 
-import { fluxRegisterIcons } from '@flux-ui/components';
+import { configureIcons } from '@flux-ui/components';
 import * as icons from './icons';
 import ColorPalette from './ColorPalette.vue';
 import ComponentGrid from './ComponentGrid.vue';
@@ -45,7 +45,7 @@ if (inBrowser) {
     Settings.defaultLocale = navigator.language;
 }
 
-fluxRegisterIcons(icons);
+configureIcons({icons});
 
 const theme: Theme = {
     Layout,

@@ -14,7 +14,7 @@
                 <FluxStatisticsSparkline
                     color="success"
                     variant="area"
-                    :series="series"/>
+                    :data="data"/>
             </FluxStatisticsMetric>
         </FluxFlex>
     </Preview>
@@ -26,8 +26,5 @@
     import { FluxFlex } from '@flux-ui/components';
     import { FluxStatisticsMetric, FluxStatisticsSparkline } from '@flux-ui/statistics';
 
-    const series = [{
-        name: 'Active users',
-        data: [820, 840, 860, 900, 950, 970, 1010, 1080, 1140, 1210, 1240, 1284]
-    }];
+    const data = [820, 840, 860, 900, 950, 970, 1010, 1080, 1140, 1210, 1240, 1284];
 </script>

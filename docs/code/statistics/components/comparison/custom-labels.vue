@@ -4,7 +4,7 @@
         :gap="18"
         style="width: 100%; max-width: 380px">
         <FluxStatisticsComparison
-            show-delta
+            is-delta-visible
             icon="stopwatch"
             title="Response time"
             current-label="This week"

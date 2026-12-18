@@ -2,7 +2,7 @@
 outline: deep
 
 emits:
-    -   name: update:is-collapsed
+    -   name: update:is-expanded
         description: Triggered when the swimlane is collapsed or expanded.
         type: [ boolean ]
 
@@ -18,11 +18,11 @@ props:
         type: number
         optional: true
 
-    -   name: is-collapsed
-        description: Controls whether the swimlane is folded shut. Its cards are hidden while collapsed, the column headers stay in place.
+    -   name: is-expanded
+        description: Controls whether the swimlane is open. Its cards are hidden while collapsed, the column headers stay in place.
         type: boolean
         optional: true
-        default: false
+        default: true
 
     -   name: label
         description: The swimlane title, shown in the header and used as the accessible name of the lane.
@@ -58,7 +58,7 @@ The board lays all lanes out on one grid. Give every lane the same set of column
 :::
 
 ::: warning No column reordering
-`reorderable-columns` is ignored on a board with swimlanes. Every lane repeats the same columns, so a reorder would either have to apply to the whole board or be scoped to one lane, and the `move-column` event cannot express that difference.
+`has-reorderable-columns` is ignored on a board with swimlanes. Every lane repeats the same columns, so a reorder would either have to apply to the whole board or be scoped to one lane, and the `move-column` event cannot express that difference.
 :::
 
 <FrontmatterDocs/>
@@ -80,7 +80,7 @@ Both are `undefined` on a board without swimlanes. `fromColumnId` and `toColumnI
 example=../../code/components/kanban/swimlane/basic.vue
 :::
 
-::: example Collapsed || Binding is-collapsed with v-model folds a lane shut without disturbing the rest of the board.
+::: example Collapsed || Binding is-expanded with v-model folds a lane shut without disturbing the rest of the board.
 example=../../code/components/kanban/swimlane/collapsed.vue
 :::
 

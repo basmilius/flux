@@ -62,6 +62,7 @@ flux:
     back: "Back"
     closeMenu: "Close menu"
     closePanel: "Close panel"
+    mainMenu: "Main menu"
     statusErrorDescription: "We could not load this page. Try again in a moment."
     statusErrorTitle: "Something went wrong"
     statusMaintenanceDescription: "We are making some improvements. Please check back shortly."
@@ -80,6 +81,7 @@ flux:
       "back": "Back",
       "closeMenu": "Close menu",
       "closePanel": "Close panel",
+      "mainMenu": "Main menu",
       "statusErrorDescription": "We could not load this page. Try again in a moment.",
       "statusErrorTitle": "Something went wrong",
       "statusMaintenanceDescription": "We are making some improvements. Please check back shortly.",
@@ -106,6 +108,7 @@ flux:
     back: "Terug"
     closeMenu: "Menu sluiten"
     closePanel: "Paneel sluiten"
+    mainMenu: "Hoofdmenu"
     statusErrorDescription: "We konden deze pagina niet laden. Probeer het zo nog eens."
     statusErrorTitle: "Er ging iets mis"
     statusMaintenanceDescription: "We voeren wat verbeteringen door. Kom straks nog eens terug."
@@ -124,6 +127,7 @@ flux:
       "back": "Terug",
       "closeMenu": "Menu sluiten",
       "closePanel": "Paneel sluiten",
+      "mainMenu": "Hoofdmenu",
       "statusErrorDescription": "We konden deze pagina niet laden. Probeer het zo nog eens.",
       "statusErrorTitle": "Er ging iets mis",
       "statusMaintenanceDescription": "We voeren wat verbeteringen door. Kom straks nog eens terug.",
@@ -150,6 +154,7 @@ flux:
     back: "Retour"
     closeMenu: "Fermer le menu"
     closePanel: "Fermer le panneau"
+    mainMenu: "Menu principal"
     statusErrorDescription: "Nous n'avons pas pu charger cette page. Réessayez dans un instant."
     statusErrorTitle: "Une erreur est survenue"
     statusMaintenanceDescription: "Nous apportons quelques améliorations. Revenez dans un moment."
@@ -168,6 +173,7 @@ flux:
       "back": "Retour",
       "closeMenu": "Fermer le menu",
       "closePanel": "Fermer le panneau",
+      "mainMenu": "Menu principal",
       "statusErrorDescription": "Nous n'avons pas pu charger cette page. Réessayez dans un instant.",
       "statusErrorTitle": "Une erreur est survenue",
       "statusMaintenanceDescription": "Nous apportons quelques améliorations. Revenez dans un moment.",
@@ -194,6 +200,7 @@ flux:
     back: "Zurück"
     closeMenu: "Menü schließen"
     closePanel: "Bereich schließen"
+    mainMenu: "Hauptmenü"
     statusErrorDescription: "Diese Seite konnte nicht geladen werden. Versuchen Sie es gleich noch einmal."
     statusErrorTitle: "Etwas ist schiefgelaufen"
     statusMaintenanceDescription: "Wir nehmen einige Verbesserungen vor. Schauen Sie später noch einmal vorbei."
@@ -212,6 +219,7 @@ flux:
       "back": "Zurück",
       "closeMenu": "Menü schließen",
       "closePanel": "Bereich schließen",
+      "mainMenu": "Hauptmenü",
       "statusErrorDescription": "Diese Seite konnte nicht geladen werden. Versuchen Sie es gleich noch einmal.",
       "statusErrorTitle": "Etwas ist schiefgelaufen",
       "statusMaintenanceDescription": "Wir nehmen einige Verbesserungen vor. Schauen Sie später noch einmal vorbei.",
@@ -238,6 +246,7 @@ flux:
     back: "Tillbaka"
     closeMenu: "Stäng menyn"
     closePanel: "Stäng panelen"
+    mainMenu: "Huvudmeny"
     statusErrorDescription: "Vi kunde inte läsa in sidan. Försök igen om en stund."
     statusErrorTitle: "Något gick fel"
     statusMaintenanceDescription: "Vi gör några förbättringar. Kom tillbaka om en stund."
@@ -256,6 +265,7 @@ flux:
       "back": "Tillbaka",
       "closeMenu": "Stäng menyn",
       "closePanel": "Stäng panelen",
+      "mainMenu": "Huvudmeny",
       "statusErrorDescription": "Vi kunde inte läsa in sidan. Försök igen om en stund.",
       "statusErrorTitle": "Något gick fel",
       "statusMaintenanceDescription": "Vi gör några förbättringar. Kom tillbaka om en stund.",

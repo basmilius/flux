@@ -8,7 +8,7 @@
         <FluxPane v-if="isOpen">
             <FluxPaneHeader title="Overlay">
                 <FluxSecondaryButton
-                    icon-before="xmark"
+                    icon-leading="xmark"
                     @click="isOpen = false"/>
             </FluxPaneHeader>
 
@@ -54,7 +54,7 @@
                 <FluxSpacer/>
 
                 <FluxPrimaryButton
-                    icon-before="circle-check"
+                    icon-leading="circle-check"
                     label="Save"
                     @click="isOpen = false"/>
             </FluxPaneFooter>

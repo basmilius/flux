@@ -3,13 +3,18 @@ outline: deep
 
 props:
     -   name: colors
-        description: The colors of the animation.
+        description: The colors of the animation. Accepts any CSS color, including tokens such as var(--primary-solid).
         type: string[]
 
     -   name: incrementor
         description: Specifies how fast the animation goes.
         type: number
         default: 1
+        optional: true
+
+    -   name: is-static
+        description: Paints the visual once and leaves it there, instead of animating it. The animation also pauses on its own while the visual is out of view or when reduced motion is preferred.
+        type: boolean
         optional: true
 
     -   name: opacity
@@ -21,11 +26,6 @@ props:
     -   name: seed
         description: A seed to use for the randomizer of the animation.
         type: number
-        optional: true
-
-    -   name: static
-        description: Paints the visual once and leaves it there, instead of animating it. The animation also pauses on its own while the visual is out of view or when reduced motion is preferred.
-        type: boolean
         optional: true
 ---
 

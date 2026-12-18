@@ -17,7 +17,7 @@
                         is-center>
                         <FluxBadge
                             color="warning"
-                            colored
+                            is-colored
                             icon="star"
                             label="Starred"/>
                     </FluxItemActions>

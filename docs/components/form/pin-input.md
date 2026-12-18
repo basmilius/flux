@@ -6,10 +6,19 @@ emits:
         description: Triggered when the value is changed.
         type: [ string ]
 
+    -   name: blur
+        description: Triggered when focus leaves the fields.
+        type: [ ]
+
+    -   name: focus
+        description: Triggered when focus enters the fields.
+        type: [ ]
+
 props:
     -   name: model-value
         description: The value of the input.
         type: string
+        optional: true
 
     -   name: aria-label
         description: An accessible label for the group of pin fields, announced by assistive technology.
@@ -37,11 +46,6 @@ props:
         type: [ string, null ]
         optional: true
 
-    -   name: is-loading
-        description: Marks the input as loading.
-        type: boolean
-        optional: true
-
     -   name: is-private
         description: If the input is private.
         type: boolean
@@ -59,7 +63,7 @@ props:
         default: 6
 
     -   name: name
-        description: The name attribute for the underlying fieldset.
+        description: The name of the field, rendered as a hidden input with the whole code for form submission.
         type: string
         optional: true
 ---

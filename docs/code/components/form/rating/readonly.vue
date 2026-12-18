@@ -1,7 +1,7 @@
 <template>
     <FluxFormRating
         v-model="rating"
-        allow-half
+        is-half-allowed
         is-readonly/>
 </template>
 

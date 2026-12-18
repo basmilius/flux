@@ -8,7 +8,7 @@
             <FluxFlowTerminal color="success" icon="circle-check" label="Delivered"/>
         </FluxFlowNode>
 
-        <FluxFlowConnection from="fetch" to="fetch" color="warning" label="Retry" dashed/>
+        <FluxFlowConnection from="fetch" to="fetch" color="warning" label="Retry" is-dashed/>
         <FluxFlowConnection from="fetch" to="done"/>
     </FluxFlow>
 </template>

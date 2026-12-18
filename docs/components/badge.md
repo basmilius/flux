@@ -25,12 +25,12 @@ props:
         optional: true
         default: gray
 
-    -   name: colored
+    -   name: is-colored
         description: Fills the badge with a tinted background matching its color.
         type: boolean
         optional: true
 
-    -   name: dot
+    -   name: has-dot
         description: Shows a dot instead of an icon at the start of the badge.
         type: boolean
         optional: true

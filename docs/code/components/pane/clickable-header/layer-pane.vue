@@ -4,7 +4,7 @@
             type="link"
             icon="folder"
             title="Documents"
-            sub-title="24 files"
+            subtitle="24 files"
             href="#"/>
 
         <FluxPane>

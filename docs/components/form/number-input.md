@@ -18,6 +18,11 @@ props:
         type: [ number, "null" ]
         optional: true
 
+    -   name: aria-label
+        description: The accessible name of the input element. Without it, the input takes the label of its form field or the header of its table column.
+        type: string
+        optional: true
+
     -   name: min
         description: The minimum allowed value. The value is clamped to this on blur and when stepping.
         type: number

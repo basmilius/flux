@@ -3,7 +3,7 @@
         <FluxFlowActionCard
             title="Sync inventory"
             subtitle="Warehouse API"
-            :active="isRunning"
+            :is-active="isRunning"
             :is-loading="isRunning">
             <FluxDescriptionList>
                 <FluxDescriptionItem label="Products">1.284</FluxDescriptionItem>

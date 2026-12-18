@@ -3,7 +3,7 @@
         <FluxForm>
             <FluxPaneBody>
                 <FluxFormField label="Reminder at">
-                    <FluxFormTime
+                    <FluxFormTimeInput
                         v-model="value"
                         is-date-time/>
                 </FluxFormField>
@@ -19,7 +19,7 @@
 <script
     lang="ts"
     setup>
-    import { FluxForm, FluxFormField, FluxFormTime, FluxPane, FluxPaneBody, FluxText } from '@flux-ui/components';
+    import { FluxForm, FluxFormField, FluxFormTimeInput, FluxPane, FluxPaneBody, FluxText } from '@flux-ui/components';
     import { DateTime } from 'luxon';
     import { ref } from 'vue';
 

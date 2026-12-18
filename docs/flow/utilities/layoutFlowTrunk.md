@@ -1,25 +1,25 @@
-# useFlowTrunkLayout
+# layoutFlowTrunk
 
-`useFlowTrunkLayout` lays a graph out as a trunk with branches: the nodes you name in `trunk` run straight down, each one centered under the one before it, and everything hanging off one of them is walked out to the right, each level indented past the one before it. Like [`useFlowLayout`](./useFlowLayout) it is a plain function: no component, no DOM and no reactivity.
+`layoutFlowTrunk` lays a graph out as a trunk with branches: the nodes you name in `trunk` run straight down, each one centered under the one before it, and everything hanging off one of them is walked out to the right, each level indented past the one before it. Like [`layoutFlow`](./layoutFlow) it is a plain function: no component, no DOM and no reactivity.
 
-This is the shape of a rule list rather than of a pipeline. `useFlowLayout` stacks a graph in layers, which puts the second rule's condition beside the first rule's actions; a trunk keeps each rule's own fan-out together and reads top to bottom down the numbered steps.
+This is the shape of a rule list rather than of a pipeline. `layoutFlow` stacks a graph in layers, which puts the second rule's condition beside the first rule's actions; a trunk keeps each rule's own fan-out together and reads top to bottom down the numbered steps.
 
 ## Usage
 
 ```ts
-import { useFlowTrunkLayout } from '@flux-ui/flow';
+import { layoutFlowTrunk } from '@flux-ui/flow';
 
-const {positions, connections} = useFlowTrunkLayout(
+const {positions, connections} = layoutFlowTrunk(
     [{id: 'step-1'}, {id: 'check'}],
     [{from: 'step-1', to: 'check'}],
     ['step-1']
 );
 ```
 
-The result is the same shape [`useFlowLayout`](./useFlowLayout) returns, so it binds onto `FluxFlowNode` and `FluxFlowConnection` in exactly the same way.
+The result is the same shape [`layoutFlow`](./layoutFlow) returns, so it binds onto `FluxFlowNode` and `FluxFlowConnection` in exactly the same way.
 
 ::: render
-render=../../code/flow/composables/useFlowTrunkLayout/preview.vue
+render=../../code/flow/utilities/layoutFlowTrunk/preview.vue
 :::
 
 ::: tip
@@ -58,7 +58,7 @@ The sides come with the connections. Down the trunk a connector runs bottom to t
 ## Type declarations
 
 ```ts
-declare function useFlowTrunkLayout(
+declare function layoutFlowTrunk(
     nodes: readonly FluxFlowLayoutNode[],
     edges: readonly FluxFlowLayoutEdge[],
     trunk: readonly string[],
@@ -76,4 +76,4 @@ type FluxFlowTrunkLayoutOptions = {
 };
 ```
 
-`FluxFlowLayoutNode`, `FluxFlowLayoutEdge` and `FluxFlowLayoutResult` are documented on [`useFlowLayout`](./useFlowLayout).
+`FluxFlowLayoutNode`, `FluxFlowLayoutEdge` and `FluxFlowLayoutResult` are documented on [`layoutFlow`](./layoutFlow).

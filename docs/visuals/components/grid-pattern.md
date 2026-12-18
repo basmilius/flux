@@ -25,7 +25,7 @@ props:
         type: "Array<[x: number, y: number]>"
         optional: true
 
-    -   name: glow
+    -   name: has-glow
         description: Light up the grid lines with the primary color around the cursor.
         type: boolean
         default: false
@@ -48,6 +48,6 @@ render=../../code/visuals/grid-pattern/preview.vue
 example=../../code/visuals/grid-pattern/free.vue
 :::
 
-::: example Glow || With `glow` enabled, the grid lines light up around the cursor as it moves across the container, while the rest stays dimmed.
+::: example Glow || With `has-glow` enabled, the grid lines light up around the cursor as it moves across the container, while the rest stays dimmed.
 example=../../code/visuals/grid-pattern/glow.vue
 :::

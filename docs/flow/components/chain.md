@@ -95,4 +95,4 @@ A chain only claims the pairs it can see: a connector between two links has to s
 
 ## See also
 
-- [useFlowLayout](../composables/useFlowLayout) for a graph that branches instead of running in a line.
+- [layoutFlow](../utilities/layoutFlow) for a graph that branches instead of running in a line.

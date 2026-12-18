@@ -40,7 +40,7 @@
         <FluxFlowConnection from="check" from-port="true" to="ship" color="success"/>
         <FluxFlowConnection from="check" from-port="false" to="hold" color="danger"/>
         <FluxFlowConnection from="ship" to="done" marker-end="none"/>
-        <FluxFlowConnection from="note" to="hold" to-side="bottom" marker-start="none" marker-end="none" dashed/>
+        <FluxFlowConnection from="note" to="hold" to-side="bottom" marker-start="none" marker-end="none" is-dashed/>
     </FluxFlow>
 </template>
 

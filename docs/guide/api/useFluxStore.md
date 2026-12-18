@@ -57,8 +57,7 @@ interface FluxStore {
     showAlert(spec: Omit<FluxAlertObject, 'id' | 'onClose'>): Promise<void>;
     showConfirm(spec: Omit<FluxConfirmObject, 'id' | 'onCancel' | 'onConfirm'>): Promise<boolean>;
     showPrompt(spec: Omit<FluxPromptObject, 'id' | 'onCancel' | 'onConfirm'>): Promise<string | false>;
-    showSnackbar(spec: Omit<FluxSnackbarObject, 'id'> & { duration?: number }): Promise<void>;
-    showSnackbarSync(spec: Omit<FluxSnackbarObject, 'id'> & { duration?: number }): void;
+    showSnackbar(options: FluxSnackbarOptions): Promise<void>;
 }
 
 interface FluxDialogRegistration {

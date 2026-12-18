@@ -3,7 +3,7 @@
         <FluxMenu>
             <FluxMenuControl
                 icon-leading="sun-bright"
-                is-fill>
+                is-filled>
                 <FluxFormSlider
                     v-model="brightness"
                     aria-label="Brightness"/>
@@ -11,7 +11,7 @@
 
             <FluxMenuControl
                 icon-leading="bolt"
-                is-fill>
+                is-filled>
                 <FluxFormSlider
                     v-model="contrast"
                     aria-label="Contrast"/>

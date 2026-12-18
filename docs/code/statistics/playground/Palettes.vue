@@ -110,18 +110,18 @@
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     const countries = [
-        {label: 'Netherlands', value: 4820},
-        {label: 'Germany', value: 4310},
-        {label: 'Belgium', value: 3760},
-        {label: 'France', value: 3240},
-        {label: 'Spain', value: 2880},
-        {label: 'Italy', value: 2510},
-        {label: 'Sweden', value: 2130},
-        {label: 'Denmark', value: 1840},
-        {label: 'Poland', value: 1520},
-        {label: 'Portugal', value: 1260},
-        {label: 'Ireland', value: 980},
-        {label: 'Austria', value: 740}
+        {name: 'Netherlands', value: 4820},
+        {name: 'Germany', value: 4310},
+        {name: 'Belgium', value: 3760},
+        {name: 'France', value: 3240},
+        {name: 'Spain', value: 2880},
+        {name: 'Italy', value: 2510},
+        {name: 'Sweden', value: 2130},
+        {name: 'Denmark', value: 1840},
+        {name: 'Poland', value: 1520},
+        {name: 'Portugal', value: 1260},
+        {name: 'Ireland', value: 980},
+        {name: 'Austria', value: 740}
     ];
 
     const regions: FluxStatisticsChartLineSeries[] = [

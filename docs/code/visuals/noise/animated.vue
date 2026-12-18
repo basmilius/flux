@@ -4,7 +4,7 @@
         <span style="display: block; margin-top: 6px; font-size: 14px; color: rgb(255 255 255 / .65);">Animated noise adds a lively, cinematic texture.</span>
 
         <FluxVisualNoise
-            animated
+            is-animated
             :opacity="0.08"/>
     </div>
 </template>

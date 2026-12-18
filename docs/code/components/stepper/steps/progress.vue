@@ -3,15 +3,15 @@
         <FluxPaneBody style="display: flex; flex-direction: column; gap: 24px">
             <FluxStepperSteps
                 :amount="4"
-                :current="1"/>
+                :current="0"/>
 
             <FluxStepperSteps
                 :amount="4"
-                :current="3"/>
+                :current="2"/>
 
             <FluxStepperSteps
                 :amount="4"
-                :current="5"/>
+                :current="4"/>
         </FluxPaneBody>
     </FluxPane>
 </template>

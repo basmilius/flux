@@ -74,17 +74,17 @@ props:
         type: FluxIconName
         optional: true
 
-    -   name: dashed
+    -   name: isDashed
         description: Draws the base line dashed instead of solid.
         type: boolean
         optional: true
 
-    -   name: dotted
+    -   name: isDotted
         description: Draws the base line dotted instead of solid.
         type: boolean
         optional: true
 
-    -   name: animated
+    -   name: isAnimated
         description: Travels the dashes or dots along the line, towards the target. Only affects a dashed or dotted connector.
         type: boolean
         optional: true
@@ -167,11 +167,11 @@ example=../../code/flow/components/connection/label-placement.vue
 example=../../code/flow/components/connection/icons.vue
 :::
 
-::: example Line styles || Connectors are solid by default; set `dashed` or `dotted` for other styles. A connector leaves its source with a port dot and reaches its target with an arrow head; `marker-start` and `marker-end` swap either for the other shape, or drop it entirely.
+::: example Line styles || Connectors are solid by default; set `is-dashed` or `is-dotted` for other styles. A connector leaves its source with a port dot and reaches its target with an arrow head; `marker-start` and `marker-end` swap either for the other shape, or drop it entirely.
 example=../../code/flow/components/connection/dashed.vue
 :::
 
-::: example Animated || Add `animated` to a dashed or dotted connector to travel its pattern towards the target, which reads as work in flight. It respects reduced motion.
+::: example Animated || Add `isAnimated` to a dashed or dotted connector to travel its pattern towards the target, which reads as work in flight. It respects reduced motion.
 example=../../code/flow/components/connection/animated.vue
 :::
 

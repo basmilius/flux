@@ -26,7 +26,7 @@ props:
         type: boolean
         optional: true
 
-    -   name: sub-title
+    -   name: subtitle
         description: A secondary title shown next to the main title.
         type: string
         optional: true

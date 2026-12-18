@@ -18,6 +18,7 @@ props:
     -   name: model-value
         description: The value of the textarea.
         type: string
+        optional: true
 
     -   name: auto-complete
         description: Please refer to the HTMLTextAreaElement documentation for examples of values that can be given here.

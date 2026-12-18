@@ -3,7 +3,7 @@
         <FluxPaneBody>
             <FluxGalleryItem
                 is-deletable
-                url="/assets/demo/image-1.jpg"/>
+                src="/assets/demo/image-1.jpg"/>
         </FluxPaneBody>
     </FluxPane>
 </template>

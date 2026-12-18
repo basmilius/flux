@@ -28,7 +28,7 @@
 
 <script lang="ts" setup>
     import { FluxFormField, FluxFormSelect, FluxFormTreeViewSelect, FluxPane, FluxPaneBody, FluxSecondaryButton } from '@flux-ui/components';
-    import { useFlowLayout } from '@flux-ui/flow';
+    import { layoutFlow } from '@flux-ui/flow';
     import type { FluxFormTreeViewSelectOption } from '@flux-ui/types';
     import { ref } from 'vue';
 
@@ -53,7 +53,7 @@
 
     function measureLayout(): void {
         const start = performance.now();
-        useFlowLayout(nodes, []);
+        layoutFlow(nodes, []);
         layoutTime.value = performance.now() - start;
     }
 </script>

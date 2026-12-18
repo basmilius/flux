@@ -1,6 +1,6 @@
 <template>
     <div style="height: 390px">
-        <FluxFlow :padding="21" interactive axis="vertical" background="dots">
+        <FluxFlow :padding="21" is-interactive axis="vertical" background="dots">
             <FluxFlowGraph>
                 <FluxFlowNode id="fetch">
                     <FluxFlowActionCard title="Fetch the invoice" icon="database"/>
@@ -26,7 +26,7 @@
                     to-side="right"
                     color="warning"
                     label="No"
-                    dashed/>
+                    is-dashed/>
             </FluxFlowGraph>
         </FluxFlow>
     </div>

@@ -25,7 +25,7 @@
                     </FluxTableCell>
 
                     <FluxTableCell>
-                        <FluxFormTime
+                        <FluxFormTimeInput
                             v-model="session.startsAt"
                             :step="15"/>
                     </FluxTableCell>
@@ -42,7 +42,7 @@
 <script
     setup
     lang="ts">
-    import { FluxEditableTable, FluxFormInput, FluxFormTime, FluxPane, FluxTableCell, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
+    import { FluxEditableTable, FluxFormInput, FluxFormTimeInput, FluxPane, FluxTableCell, FluxTableHeader, FluxTableRow, FluxToggle } from '@flux-ui/components';
     import { ref } from 'vue';
 
     type Session = {

@@ -2,7 +2,7 @@
 outline: deep
 
 emits:
-    -   name: finished
+    -   name: finish
         description: Triggered when the decode animation settles on the final text.
         type: [ ]
 
@@ -54,7 +54,7 @@ render=../../code/visuals/text-scramble/preview.vue
 The decode respects `prefers-reduced-motion`: when reduced motion is requested the text swaps straight to its target instead of scrambling. The current `text` is always exposed as the accessible label, so screen readers read the real value rather than the random glyphs.
 :::
 
-The component also exposes two imperative methods through a template ref: `set(text)` decodes to new text, and `replay()` re-runs the decode on the current text. A `finished` event fires once the animation settles.
+The component also exposes two imperative methods through a template ref: `set(text)` decodes to new text, and `replay()` re-runs the decode on the current text. A `finish` event fires once the animation settles.
 
 <FrontmatterDocs/>
 

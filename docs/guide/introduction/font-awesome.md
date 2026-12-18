@@ -42,7 +42,21 @@ configureIcons({icons});
 
 :::
 
-> The standalone `fluxRegisterIcons(icons)` function still works but is deprecated in favor of `configureIcons({icons})`.
+## Custom icons
+
+`configureIcons` also takes icons of your own, as long as they have the shape of a Font Awesome `IconDefinition`. `FluxIconName` only knows Font Awesome's names, so add yours to the `FluxCustomIcons` interface. Each key becomes a valid `FluxIconName`, and the `name` prop of an icon accepts it without a cast.
+
+```ts [flux-icons.d.ts]
+export {};
+
+declare module '@flux-ui/types' {
+    interface FluxCustomIcons {
+        'my-logo': true;
+    }
+}
+```
+
+Only the keys count. The value is never read, so `true` is enough. Keep the `export {}`, or any other import or export, in the file. Without one, TypeScript reads the block as a new declaration of `@flux-ui/types` that hides the real one. When your names follow a pattern, a template literal key covers all of them, for example ``[name: `report-${string}`]: true``.
 
 ## Using the icon font
 

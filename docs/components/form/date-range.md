@@ -12,11 +12,6 @@ props:
         description: The selected date range as a `[start, end]` tuple, or `null` when nothing is selected.
         type: "[DateTime, DateTime] | null"
 
-    -   name: auto-focus
-        description: Automatically focuses the input when mounted.
-        type: boolean
-        optional: true
-
     -   name: disabled
         description: Disables the input.
         type: boolean
@@ -29,11 +24,6 @@ props:
 
     -   name: is-condensed
         description: If the input is rendered at a reduced height.
-        type: boolean
-        optional: true
-
-    -   name: is-loading
-        description: Marks the input as loading.
         type: boolean
         optional: true
 
@@ -55,11 +45,6 @@ props:
     -   name: min
         description: The minimum selectable date.
         type: DateTime
-        optional: true
-
-    -   name: name
-        description: The name attribute for the underlying form control.
-        type: string
         optional: true
 
     -   name: placeholder

@@ -13,7 +13,7 @@ props:
 
     -   name: tooltip-value-formatter
         description: Formats the value of every tooltip entry. Receives the raw value and the tooltip item it belongs to, and returns the string to show.
-        type: "(value: number | string, item: SharedTooltipItem) => string"
+        type: "(value: number | string, item: FluxStatisticsChartTooltipItem) => string"
         optional: true
 
     -   name: x-axis-labels

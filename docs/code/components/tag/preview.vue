@@ -5,7 +5,7 @@
                 label="Tag"/>
 
             <FluxTag
-                dot
+                has-dot
                 color="danger"
                 label="Tag"/>
 

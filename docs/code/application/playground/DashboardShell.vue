@@ -1,5 +1,5 @@
 <template>
-    <FluxApplication show-desktop-menu-toggle>
+    <FluxApplication is-desktop-menu-toggle-visible>
         <template #menu>
             <FluxApplicationMenu>
                 <template #header>
@@ -282,7 +282,7 @@
                                     <FluxTableCell>
                                         <FluxBadge
                                             :color="shipment.color"
-                                            dot
+                                            has-dot
                                             :label="shipment.status"/>
                                     </FluxTableCell>
 
@@ -377,7 +377,7 @@
                                 <FluxTableCell>
                                     <FluxBadge
                                         :color="order.color"
-                                        dot
+                                        has-dot
                                         :label="order.status"/>
                                 </FluxTableCell>
 

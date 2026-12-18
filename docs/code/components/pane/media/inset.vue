@@ -1,7 +1,7 @@
 <template>
     <FluxPane style="max-width: 360px">
         <FluxPaneMedia
-            image-url="/assets/demo/image-2.jpg"
+            image-src="/assets/demo/image-2.jpg"
             is-inset/>
 
         <FluxPaneHeader title="Starry stones"/>

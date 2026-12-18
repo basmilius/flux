@@ -5,7 +5,7 @@
             disabled
             icon="lock"
             title="Restricted section"
-            sub-title="You don't have access"
+            subtitle="You don't have access"
             href="#"/>
     </FluxPane>
 </template>

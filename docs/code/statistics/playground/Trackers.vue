@@ -32,7 +32,7 @@
                     <template #end>
                         <FluxBadge
                             color="primary"
-                            colored
+                            is-colored
                             label="In progress"/>
                     </template>
 
@@ -190,7 +190,7 @@
                 <template #end>
                     <FluxBadge
                         color="danger"
-                        colored
+                        is-colored
                         label="Nearly full"/>
                 </template>
 

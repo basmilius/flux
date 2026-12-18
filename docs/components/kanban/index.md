@@ -13,7 +13,7 @@ props:
         optional: true
         default: 'false'
 
-    -   name: reorderable-columns
+    -   name: has-reorderable-columns
         description: Allows columns to be reordered by dragging their header. Ignored on a board with swimlanes.
         type: boolean
         optional: true
@@ -25,7 +25,7 @@ emits:
         type: [ FluxKanbanSwimlaneMoveEvent ]
 
     -   name: move-column
-        description: Triggered when a column is reordered. Only fires when reorderable-columns is enabled.
+        description: Triggered when a column is reordered. Only fires when has-reorderable-columns is enabled.
         type: [ FluxKanbanMoveColumnEvent ]
 
 slots:
@@ -44,7 +44,7 @@ render=../../code/components/kanban/preview.vue
 ::: tip Keyboard support
 Tab to an item, press <kbd>Space</kbd> or <kbd>Enter</kbd> to grab it, use the arrow keys to move, <kbd>Enter</kbd>/<kbd>Space</kbd> to drop and <kbd>Escape</kbd> to cancel.
 
-When `reorderable-columns` is enabled, Tab to a column header and use <kbd>←</kbd>/<kbd>→</kbd> to move the column left or right.
+When `has-reorderable-columns` is enabled, Tab to a column header and use <kbd>←</kbd>/<kbd>→</kbd> to move the column left or right.
 :::
 
 <FrontmatterDocs/>

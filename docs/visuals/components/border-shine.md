@@ -9,9 +9,9 @@ props:
         optional: true
 
     -   name: duration
-        description: The duration of the animation.
+        description: The duration of one rotation in milliseconds.
         type: number
-        default: 9
+        default: 9000
         optional: true
 
     -   name: offset

@@ -137,7 +137,7 @@
                         <template #end>
                             <FluxBadge
                                 color="primary"
-                                colored
+                                is-colored
                                 label="Scheduled"/>
                         </template>
 

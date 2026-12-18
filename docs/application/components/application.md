@@ -8,7 +8,7 @@ props:
         optional: true
         default: 'menu'
 
-    -   name: show-desktop-menu-toggle
+    -   name: is-desktop-menu-toggle-visible
         description: Whether the menu toggle button is visible on desktop. By default the menu is always shown on desktop.
         type: boolean
         optional: true

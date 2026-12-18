@@ -11,12 +11,6 @@ emits:
         type: [ ]
 
 props:
-    -   name: active
-        description: Whether the beam is playing. Toggling this fades the beam in and out.
-        type: boolean
-        default: true
-        optional: true
-
     -   name: brightness
         description: Brightness multiplier for the glow effect. Defaults to a tuned value per variant and theme.
         type: number
@@ -29,15 +23,27 @@ props:
         optional: true
 
     -   name: duration
-        description: The animation cycle length in seconds.
+        description: The animation cycle length in milliseconds.
         type: number
-        default: 1.96 (md / sm), 3.1 (line) or 2.3 (pulse)
+        default: 1960 (medium / small), 3100 (line) or 2300 (pulse)
+        optional: true
+
+    -   name: has-static-colors
+        description: Disables the hue-shift animation for static colors. The mono palette is always static.
+        type: boolean
+        default: false
         optional: true
 
     -   name: hue-range
         description: Hue rotation range in degrees for the hue-shift animation.
         type: number
         default: 30
+        optional: true
+
+    -   name: is-active
+        description: Whether the beam is playing. Toggling this fades the beam in and out.
+        type: boolean
+        default: true
         optional: true
 
     -   name: radius
@@ -51,12 +57,6 @@ props:
         type: number
         optional: true
 
-    -   name: static-colors
-        description: Disables the hue-shift animation for static colors. The mono palette is always static.
-        type: boolean
-        default: false
-        optional: true
-
     -   name: strength
         description: Overall strength of the effect, between 0 and 1. Only affects the beam, glow and bloom layers, not the content.
         type: number
@@ -64,9 +64,9 @@ props:
         optional: true
 
     -   name: variant
-        description: The size/type preset. The rotate family (sm, md) travels around the element, line travels along the bottom edge and the pulse family breathes without rotation.
-        type: [ '"sm"', '"md"', '"line"', '"pulse-inner"', '"pulse-outside"' ]
-        default: md
+        description: The size/type preset. The rotate family (small, medium) travels around the element, line travels along the bottom edge and the pulse family breathes without rotation.
+        type: [ '"small"', '"medium"', '"line"', '"pulse-inner"', '"pulse-outside"' ]
+        default: medium
         optional: true
 
 slots:
@@ -82,17 +82,17 @@ This component adds a traveling or breathing glow animation around any element, 
 render=../../code/visuals/border-beam/preview.vue
 :::
 
-The beam pauses automatically when it is scrolled offscreen. The pulse variants are driven by a single shared animation loop that is capped at ~30fps and respect `prefers-reduced-motion`.
+The beam pauses automatically when it is scrolled offscreen. The pulse variants are driven by a single shared animation loop that is capped at ~30fps. Every variant respects `prefers-reduced-motion`: an active beam holds still instead of moving.
 
 <FrontmatterDocs/>
 
 ## Examples
 
-::: example Button || Use the compact sm variant on buttons to guide the user to important actions.
+::: example Button || Use the compact small variant on buttons to guide the user to important actions.
 example=../../code/visuals/border-beam/button.vue
 :::
 
-::: example Pane || Use the md variant on panes to highlight new or prominent features.
+::: example Pane || Use the medium variant on panes to highlight new or prominent features.
 example=../../code/visuals/border-beam/pane.vue
 :::
 

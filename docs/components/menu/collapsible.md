@@ -2,12 +2,8 @@
 outline: deep
 
 emits:
-    -   name: toggle
-        description: Triggered when the collapsible opens or closes.
-        type: [ boolean ]
-
-    -   name: update:isOpened
-        description: Two-way binding for the open state.
+    -   name: update:isExpanded
+        description: Two-way binding for the expanded state.
         type: [ boolean ]
 
 props:
@@ -26,8 +22,8 @@ props:
         type: FluxIconName
         optional: true
 
-    -   name: is-opened
-        description: Controls the open state externally. Works with v-model.
+    -   name: is-expanded
+        description: Controls the expanded state externally. Works with v-model.
         type: boolean
         optional: true
 
@@ -85,7 +81,7 @@ example=../../code/components/menu/collapsible/basic.vue
 example=../../code/components/menu/collapsible/navigate.vue
 :::
 
-::: example Controlled || Control the open state from outside with v-model:isOpened.
+::: example Controlled || Control the expanded state from outside with v-model:is-expanded.
 example=../../code/components/menu/collapsible/controlled.vue
 :::
 

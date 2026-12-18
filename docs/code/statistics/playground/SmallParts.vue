@@ -48,7 +48,7 @@
 
                     <FluxStatisticsSparkline
                         :color="intent.color"
-                        :series="[{name: intent.title, data: intent.spark}]"
+                        :data="intent.spark"
                         variant="area"/>
                 </FluxFlex>
             </FluxStatisticsMetric>
@@ -81,7 +81,7 @@
                         :color="intent.color"
                         :footer="intent.footer"
                         :icon="intent.icon"
-                        :sub-title="intent.label"
+                        :subtitle="intent.label"
                         :tip="intent.tip"
                         :title="intent.title"
                         :value="intent.meter"/>
@@ -162,16 +162,16 @@
                     :gap="18">
                     <FluxStatisticsSparkline
                         color="primary"
-                        :series="[{name: 'Line', data: trend}]"/>
+                        :data="trend"/>
 
                     <FluxStatisticsSparkline
                         color="success"
-                        :series="[{name: 'Area', data: trend}]"
+                        :data="trend"
                         variant="area"/>
 
                     <FluxStatisticsSparkline
                         color="warning"
-                        :series="[{name: 'Bar', data: trend}]"
+                        :data="trend"
                         variant="bar"/>
                 </FluxFlex>
             </FluxStatisticsBase>
@@ -302,23 +302,23 @@
     ];
 
     const intentShare: FluxStatisticsPercentageBarItemObject[] = [
-        {color: 'primary', icon: 'money-bill', label: 'Subscriptions', value: 0.42, displayValue: '42%'},
-        {color: 'info', icon: 'cart-shopping', label: 'One-off', value: 0.24, displayValue: '24%'},
-        {color: 'success', icon: 'store', label: 'Marketplace', value: 0.16, displayValue: '16%'},
-        {color: 'warning', icon: 'truck', label: 'Shipping', value: 0.1, displayValue: '10%'},
-        {color: 'danger', icon: 'receipt', label: 'Refunds', value: 0.05, displayValue: '5%'},
-        {color: 'gray', icon: 'circle', label: 'Other', value: 0.03, displayValue: '3%'}
+        {color: 'primary', icon: 'money-bill', label: 'Subscriptions', value: 0.42, formatted: '42%'},
+        {color: 'info', icon: 'cart-shopping', label: 'One-off', value: 0.24, formatted: '24%'},
+        {color: 'success', icon: 'store', label: 'Marketplace', value: 0.16, formatted: '16%'},
+        {color: 'warning', icon: 'truck', label: 'Shipping', value: 0.1, formatted: '10%'},
+        {color: 'danger', icon: 'receipt', label: 'Refunds', value: 0.05, formatted: '5%'},
+        {color: 'gray', icon: 'circle', label: 'Other', value: 0.03, formatted: '3%'}
     ];
 
     const paletteShare: FluxStatisticsPercentageBarItemObject[] = [
-        {color: 'var(--chart-1)', label: 'Organic', value: 0.28, displayValue: '28%'},
-        {color: 'var(--chart-2)', label: 'Direct', value: 0.21, displayValue: '21%'},
-        {color: 'var(--chart-3)', label: 'Referral', value: 0.15, displayValue: '15%'},
-        {color: 'var(--chart-4)', label: 'Social', value: 0.12, displayValue: '12%'},
-        {color: 'var(--chart-5)', label: 'E-mail', value: 0.09, displayValue: '9%'},
-        {color: 'var(--chart-6)', label: 'Paid', value: 0.07, displayValue: '7%'},
-        {color: 'var(--chart-7)', label: 'Affiliate', value: 0.05, displayValue: '5%'},
-        {color: 'var(--chart-8)', label: 'Other', value: 0.03, displayValue: '3%'}
+        {color: 'var(--chart-1)', label: 'Organic', value: 0.28, formatted: '28%'},
+        {color: 'var(--chart-2)', label: 'Direct', value: 0.21, formatted: '21%'},
+        {color: 'var(--chart-3)', label: 'Referral', value: 0.15, formatted: '15%'},
+        {color: 'var(--chart-4)', label: 'Social', value: 0.12, formatted: '12%'},
+        {color: 'var(--chart-5)', label: 'E-mail', value: 0.09, formatted: '9%'},
+        {color: 'var(--chart-6)', label: 'Paid', value: 0.07, formatted: '7%'},
+        {color: 'var(--chart-7)', label: 'Affiliate', value: 0.05, formatted: '5%'},
+        {color: 'var(--chart-8)', label: 'Other', value: 0.03, formatted: '3%'}
     ];
 </script>
 

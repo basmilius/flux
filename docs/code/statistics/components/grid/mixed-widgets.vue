@@ -19,7 +19,7 @@
             <FluxStatisticsSparkline
                 color="success"
                 variant="area"
-                :series="revenue"/>
+                :data="revenue"/>
         </FluxStatisticsMetric>
 
         <FluxStatisticsBase
@@ -52,5 +52,5 @@
     import { FluxFlex } from '@flux-ui/components';
     import { FluxStatisticsBase, FluxStatisticsGrid, FluxStatisticsKpi, FluxStatisticsMeter, FluxStatisticsMetric, FluxStatisticsSparkline } from '@flux-ui/statistics';
 
-    const revenue = [{ name: 'Revenue', data: [38, 41, 39, 44, 46, 45, 47, 48] }];
+    const revenue = [38, 41, 39, 44, 46, 45, 47, 48];
 </script>

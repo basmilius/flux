@@ -59,7 +59,7 @@ export type UseStreamingMarkdownOptions = {
     readonly content: MaybeRefOrGetter<string>;
     readonly fadeClass?: MaybeRefOrGetter<string | null>;
     readonly isStreaming?: MaybeRefOrGetter<boolean>;
-    renderCode(props: MarkdownCodeProps): VNode;
+    renderCode(props: FluxAiMarkdownCodeProps): VNode;
 };
 
 export type UseStreamingMarkdownReturn = {

@@ -2,7 +2,7 @@
 outline: deep
 
 props:
-    -   name: v-model:expanded
+    -   name: v-model:is-expanded
         description: Whether the items of a collapsible group are shown.
         type: boolean
         optional: true

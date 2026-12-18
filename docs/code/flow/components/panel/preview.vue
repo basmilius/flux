@@ -1,7 +1,7 @@
 <template>
     <Preview flush>
         <div style="height: 390px">
-            <FluxFlow :padding="21" interactive background="dots">
+            <FluxFlow :padding="21" is-interactive background="dots">
                 <FluxFlowNode id="trigger" :x="0" :y="0">
                     <FluxFlowTriggerCard title="Nightly sync" subtitle="03:00"/>
                 </FluxFlowNode>

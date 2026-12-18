@@ -12,7 +12,7 @@ props:
         type: [ string, number ]
         optional: true
 
-    -   name: is-fill
+    -   name: is-filled
         description: Allows the segmented control to fill in its parent.
         type: boolean
         optional: true
