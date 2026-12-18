@@ -20,7 +20,7 @@
     lang="ts"
     setup>
     import { unwrapElement } from '@basmilius/common';
-    import { roundStep } from '@basmilius/utils';
+    import { countDecimals, roundStep } from '@basmilius/utils';
     import { computed, onUnmounted, ref, toRef, unref, useTemplateRef, watch } from 'vue';
     import { useDisabled } from '~flux/components/composable';
     import CoordinatePickerThumb from './CoordinatePickerThumb.vue';
@@ -79,24 +79,12 @@
         return Math.max(0, Math.min(1, (value - axisMin) / span));
     }
 
-    function getStepDecimals(stepValue: number): number {
-        const stepString = stepValue.toString();
-
-        if (stepString.includes('e-')) {
-            const [base, exponent] = stepString.split('e-');
-
-            return (base.split('.')[1]?.length ?? 0) + Number(exponent);
-        }
-
-        return stepString.split('.')[1]?.length ?? 0;
-    }
-
     function roundToStep(value: number, stepValue: number): number {
         if (stepValue <= 0) {
             return value;
         }
 
-        return +roundStep(value, stepValue).toFixed(getStepDecimals(stepValue));
+        return +roundStep(value, stepValue).toFixed(countDecimals(stepValue));
     }
 
     function onDecrement(x: boolean, y: boolean): void {

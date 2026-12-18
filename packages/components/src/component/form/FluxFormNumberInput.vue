@@ -64,6 +64,7 @@
     lang="ts"
     setup>
     import { unwrapElement } from '@basmilius/common';
+    import { countDecimals } from '@basmilius/utils';
     import type { FluxFormInputBaseProps } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, toRef, unref, useTemplateRef } from 'vue';
@@ -123,7 +124,7 @@
     }
 
     function round(value: number): number {
-        const decimals = (step.toString().split('.')[1] ?? '').length;
+        const decimals = countDecimals(step);
 
         return decimals > 0 ? Number(value.toFixed(decimals)) : value;
     }

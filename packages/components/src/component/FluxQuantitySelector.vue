@@ -46,7 +46,7 @@
     lang="ts"
     setup>
     import { unwrapElement } from '@basmilius/common';
-    import { clamp } from '@basmilius/utils';
+    import { clamp, countDecimals } from '@basmilius/utils';
     import { onMounted, ref, toRef, unref, useTemplateRef, watch } from 'vue';
     import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
     import { useTranslate } from '~flux/components/composable/private';
@@ -99,15 +99,18 @@
         sizeToContent();
     });
 
+    function round(value: number): number {
+        const decimals = countDecimals(step);
+
+        return decimals > 0 ? Number(value.toFixed(decimals)) : value;
+    }
+
     function snap(value: number): number {
         if (step <= 0) {
             return value;
         }
 
-        const decimals = (step.toString().split('.')[1] ?? '').length;
-        const snapped = min + Math.round((value - min) / step) * step;
-
-        return decimals > 0 ? Number(snapped.toFixed(decimals)) : snapped;
+        return round(min + Math.round((value - min) / step) * step);
     }
 
     function decrement(): void {
@@ -115,7 +118,7 @@
             return;
         }
 
-        modelValue.value = clamp(unref(modelValue) - step, min, max);
+        modelValue.value = clamp(round(unref(modelValue) - step), min, max);
     }
 
     function increment(): void {
@@ -123,7 +126,7 @@
             return;
         }
 
-        modelValue.value = clamp(unref(modelValue) + step, min, max);
+        modelValue.value = clamp(round(unref(modelValue) + step), min, max);
     }
 
     function onInput(): void {

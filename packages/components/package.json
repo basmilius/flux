@@ -55,7 +55,7 @@
     },
     "peerDependencies": {
         "@basmilius/common": "^3.59.0",
-        "@basmilius/utils": "^3.59.0",
+        "@basmilius/utils": "^3.63.2",
         "@flux-ui/internals": "workspace:^",
         "@fortawesome/fontawesome-common-types": "^7.3.1",
         "luxon": "^3.7.2",
@@ -69,9 +69,9 @@
         }
     },
     "devDependencies": {
-        "@basmilius/common": "^3.63.1",
-        "@basmilius/utils": "^3.63.1",
-        "@basmilius/vite-preset": "^3.63.1",
+        "@basmilius/common": "^3.63.2",
+        "@basmilius/utils": "^3.63.2",
+        "@basmilius/vite-preset": "^3.63.2",
         "@fortawesome/fontawesome-common-types": "^7.3.1",
         "@types/luxon": "^3.7.6",
         "@types/node": "^26.6.12",

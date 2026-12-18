@@ -58,9 +58,9 @@
         "vue-i18n": "^11.4.8"
     },
     "devDependencies": {
-        "@basmilius/common": "^3.63.1",
-        "@basmilius/utils": "^3.63.1",
-        "@basmilius/vite-preset": "^3.63.1",
+        "@basmilius/common": "^3.63.2",
+        "@basmilius/utils": "^3.63.2",
+        "@basmilius/vite-preset": "^3.63.2",
         "@types/node": "^26.6.12",
         "@vitejs/plugin-vue": "^6.1.2",
         "@vue/tsconfig": "^0.9.1",

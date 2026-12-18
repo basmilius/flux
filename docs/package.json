@@ -8,7 +8,7 @@
         "preview": "vitepress preview"
     },
     "dependencies": {
-        "@basmilius/common": "^3.63.1",
+        "@basmilius/common": "^3.63.2",
         "@faker-js/faker": "^10.6.0",
         "@flux-ui/ai": "workspace:*",
         "@flux-ui/application": "workspace:*",
@@ -31,7 +31,7 @@
         "vue-router": "^5.7.6"
     },
     "devDependencies": {
-        "@basmilius/vite-preset": "^3.63.1",
+        "@basmilius/vite-preset": "^3.63.2",
         "@flux-ui/types": "workspace:*",
         "@types/luxon": "^3.7.6",
         "pinia": "^4.1.1",
