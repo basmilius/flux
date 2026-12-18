@@ -12,7 +12,7 @@
     lang="ts"
     setup>
     import { flattenVNodeTree } from '@flux-ui/internals';
-    import { computed, provide, shallowReactive, useSlots } from 'vue';
+    import { computed, onMounted, provide, ref, shallowReactive, useSlots } from 'vue';
     import { type FluxFlowAlign, type FluxFlowDirection, FluxFlowPlacementInjectionKey, type FluxFlowPlacementLink, type FluxFlowPosition } from '~flux/flow/data';
     import { LABELED_GAP } from '~flux/flow/util';
     import FluxFlowConnection from './FluxFlowConnection.vue';
@@ -41,6 +41,7 @@
 
     const slots = useSlots();
 
+    const isMounted = ref(false);
     const links = shallowReactive<FluxFlowPlacementLink[]>([]);
 
     const positions = computed(() => {
@@ -66,8 +67,10 @@
         return placed;
     });
 
+    // The server knows every link while it renders this list and the browser does not yet, so the list
+    // stays empty until hydration is done.
     const autoConnections = computed(() => {
-        if (!autoConnect) {
+        if (!autoConnect || !isMounted.value) {
             return [];
         }
 
@@ -91,6 +94,10 @@
         }
 
         return claimed;
+    });
+
+    onMounted(() => {
+        isMounted.value = true;
     });
 
     provide(FluxFlowPlacementInjectionKey, {

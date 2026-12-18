@@ -17,9 +17,8 @@
     lang="ts"
     setup>
     import { upperFirst } from '@basmilius/utils';
-    import { isSSR } from '@flux-ui/internals';
     import type { FluxFormInputBaseProps, FluxFormSelectEntry } from '@flux-ui/types';
-    import { computed, toRef } from 'vue';
+    import { computed, onMounted, ref, toRef } from 'vue';
     import { useDisabled } from '~flux/components/composable';
     import { useTranslate } from '~flux/components/composable/private';
     import type { FluxTranslation } from '~flux/components/data';
@@ -34,11 +33,14 @@
         disabled: componentDisabled
     } = defineProps<Omit<FluxFormInputBaseProps, 'name'>>();
 
+    const isMounted = ref(false);
+
     const disabled = useDisabled(toRef(() => componentDisabled));
     const translate = useTranslate();
 
     const options = computed<FluxFormSelectEntry[]>(() => {
-        if (isSSR) {
+        // The server has no navigator, and hydration needs the same empty list in the browser.
+        if (!isMounted.value) {
             return [];
         }
 
@@ -104,5 +106,9 @@
         }
 
         return options;
+    });
+
+    onMounted(() => {
+        isMounted.value = true;
     });
 </script>

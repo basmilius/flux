@@ -1,5 +1,8 @@
 <template>
-    <TransitionGroup
+    <!-- Bound through `is`, because the server compiler of Vue wraps the slot of a literal TransitionGroup in a
+         fragment that the browser does not expect. -->
+    <Component
+        :is="TransitionGroup"
         :appear="appear"
         :tag="tag"
         :class="$style.staggerTransition"
@@ -14,14 +17,14 @@
         :move-class="$style.staggerTransitionMove"
         @before-enter="applyIndex">
         <slot/>
-    </TransitionGroup>
+    </Component>
 </template>
 
 <script
     lang="ts"
     setup>
     import { isHtmlElement } from '@basmilius/utils';
-    import { nextTick, type VNode } from 'vue';
+    import { nextTick, TransitionGroup, type VNode } from 'vue';
     import $style from '~flux/components/css/component/Transition.module.scss';
 
     const {

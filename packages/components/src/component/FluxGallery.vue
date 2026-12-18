@@ -6,7 +6,10 @@
         is-multiple
         @select-multiple="onFilesSelected">
         <template #default="{showPicker}">
-            <TransitionGroup
+            <!-- Bound through `is`, because the server compiler of Vue wraps the slot of a literal TransitionGroup in a
+                 fragment that the browser does not expect. -->
+            <Component
+                :is="TransitionGroup"
                 :class="$style.galleryGrid"
                 :move-class="$style.galleryMove"
                 tag="div">
@@ -46,7 +49,7 @@
                     @click="showPicker()">
                     <FluxIcon name="plus"/>
                 </button>
-            </TransitionGroup>
+            </Component>
         </template>
     </FluxDropZone>
 </template>
@@ -55,7 +58,7 @@
     lang="ts"
     setup>
     import type { FluxFocalPointObject } from '@flux-ui/types';
-    import type { VNode } from 'vue';
+    import { TransitionGroup, type VNode } from 'vue';
     import { useTranslate } from '~flux/components/composable/private';
     import FluxDropZone from './FluxDropZone.vue';
     import FluxGalleryItem from './FluxGalleryItem.vue';
