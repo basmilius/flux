@@ -3,6 +3,7 @@ export type {
     FluxAlignment,
     FluxAutoCompleteType,
     FluxColor,
+    FluxCustomIcons,
     FluxDirection,
     FluxFlexWrap,
     FluxIconName,
@@ -10,7 +11,6 @@ export type {
     FluxInputMask,
     FluxInputType,
     FluxJustify,
-    FluxMaybePromise,
     FluxPressableType,
     FluxSize,
     FluxTo
@@ -34,23 +34,16 @@ export type {
 } from './components';
 
 export type {
-    FluxFilterBase,
-    FluxFilterDateEntry,
-    FluxFilterDateRangeEntry,
     FluxFilterDateRangeSpec,
     FluxFilterDateSpec,
     FluxFilterDefinition,
-    FluxFilterItem,
     FluxFilterOptionAsyncSpec,
-    FluxFilterOptionEntry,
     FluxFilterOptionHeader,
     FluxFilterOptionItem,
     FluxFilterOptionRow,
     FluxFilterOptionSpec,
     FluxFilterOptionsAsyncSpec,
-    FluxFilterOptionsEntry,
     FluxFilterOptionsSpec,
-    FluxFilterRangeEntry,
     FluxFilterRangeSpec,
     FluxFilterSpec,
     FluxFilterState,
@@ -103,7 +96,6 @@ export type {
     FluxStatisticsChartScatterPoint,
     FluxStatisticsChartScatterSeries,
     FluxStatisticsChartTreemapNode,
-    FluxStatisticsChartTreemapSeries,
     FluxStatisticsPercentageBarItemObject
 } from './statistics';
 

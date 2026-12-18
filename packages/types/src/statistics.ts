@@ -13,7 +13,7 @@ export interface FluxStatisticsPercentageBarItemObject {
     readonly icon?: FluxIconName;
     readonly label: string;
     readonly value: number;
-    readonly displayValue?: string | number;
+    readonly formatted?: string | number;
 }
 
 export interface FluxStatisticsChartCategoryPoint {
@@ -37,7 +37,7 @@ export interface FluxStatisticsChartMixedSeries extends FluxStatisticsChartCarte
 }
 
 export interface FluxStatisticsChartPieSlice {
-    readonly label: string;
+    readonly name: string;
     readonly value: number;
     readonly formatted?: string;
     readonly color?: FluxStatisticsChartColor;
@@ -131,14 +131,8 @@ export interface FluxStatisticsChartTreemapNode {
     readonly children?: readonly FluxStatisticsChartTreemapNode[];
 }
 
-export interface FluxStatisticsChartTreemapSeries {
-    readonly name?: string;
-    readonly data: readonly FluxStatisticsChartTreemapNode[];
-    readonly icon?: FluxIconName;
-}
-
 export interface FluxStatisticsChartGaugeSeries {
-    readonly name: string;
+    readonly name?: string;
     readonly value: number;
     readonly radius?: number;
     readonly color?: FluxStatisticsChartColor;

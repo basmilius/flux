@@ -59,7 +59,7 @@ export type FluxSnackbarObject = {
 export type FluxTooltipObject = {
     readonly id: number;
     readonly content?: string;
-    readonly contentSlot?: Function;
+    readonly contentSlot?: () => unknown;
     readonly direction: FluxDirection;
     readonly origin?: HTMLElement;
 };

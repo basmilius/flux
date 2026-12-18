@@ -16,7 +16,7 @@ export type FluxFormTreeViewSelectOption = {
     readonly id: string | number;
     readonly label: string;
     readonly icon?: FluxIconName;
-    readonly color?: FluxColor | string;
+    readonly color?: FluxColor | (string & {});
     readonly disabled?: boolean;
     readonly selectable?: boolean;
     readonly children?: FluxFormTreeViewSelectOption[];
@@ -35,7 +35,7 @@ export type FluxFormSelectOption = {
     readonly badge?: string;
 
     /** A `FluxColor` name or any CSS color. The option then shows as a tag in that color, in the list and once selected, like a label. */
-    readonly color?: FluxColor | string;
+    readonly color?: FluxColor | (string & {});
 
 
     readonly command?: string;

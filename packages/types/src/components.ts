@@ -1,3 +1,4 @@
+import type { VNode } from 'vue';
 import type { FluxColor, FluxIconName, FluxPressableType, FluxSize, FluxTo } from './common';
 
 export type FluxButtonSize = FluxSize | 'xl';
@@ -27,12 +28,12 @@ export type FluxButtonProps = {
 };
 
 export type FluxButtonSlots = {
-    default(): any;
-    after(): any;
-    before(): any;
-    iconLeading(): any;
-    iconTrailing(): any;
-    label(): any;
+    default(): VNode[];
+    after(): VNode[];
+    before(): VNode[];
+    iconLeading(): VNode[];
+    iconTrailing(): VNode[];
+    label(): VNode[];
 };
 
 export type FluxFocalPointObject = {

@@ -1,6 +1,13 @@
 import type { IconName as FontAwesome } from '@fortawesome/fontawesome-common-types';
 
-export type FluxIconName = FontAwesome;
+/**
+ * Empty on purpose. An app augments it with the names of the icons it registers
+ * itself, and each key becomes a valid `FluxIconName`.
+ */
+export interface FluxCustomIcons {
+}
+
+export type FluxIconName = FontAwesome | Extract<keyof FluxCustomIcons, string>;
 
 export type FluxIconStyle =
     | 'solid'
@@ -85,8 +92,6 @@ export type FluxTo = {
     append?: boolean;
     replace?: boolean;
 };
-
-export type FluxMaybePromise<T> = T | Promise<T>;
 
 export type FluxAutoCompleteType =
     | AutoCompleteToken
