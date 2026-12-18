@@ -61,7 +61,6 @@
         "@basmilius/utils": "^3.59.0",
         "@flux-ui/components": "workspace:^",
         "@flux-ui/internals": "workspace:^",
-        "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
         "vue-i18n": "^11.4.8",
       },
@@ -89,10 +88,9 @@
         "@basmilius/common": "^3.59.0",
         "@flux-ui/components": "workspace:^",
         "@flux-ui/internals": "workspace:^",
-        "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
         "vue-i18n": "^11.4.8",
-        "vue-router": "^5.2.0",
+        "vue-router": "^5.6.0",
       },
     },
     "packages/components": {
@@ -126,7 +124,7 @@
         "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
         "vue-i18n": "^11.4.8",
-        "vue-router": "^5.2.0",
+        "vue-router": "^5.6.0",
       },
       "optionalPeers": [
         "vue-router",
@@ -155,7 +153,6 @@
         "@basmilius/utils": "^3.59.0",
         "@flux-ui/components": "workspace:^",
         "@flux-ui/internals": "workspace:^",
-        "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
         "vue-i18n": "^11.4.8",
       },
@@ -190,6 +187,7 @@
       "dependencies": {
         "@flux-ui/types": "workspace:^",
         "clsx": "^2.1.1",
+        "lodash-es": "^4.18.1",
       },
       "devDependencies": {
         "@basmilius/common": "^3.59.0",
@@ -211,8 +209,6 @@
         "@flux-ui/components": "workspace:^",
         "@flux-ui/internals": "workspace:^",
         "echarts": "^6.1.0",
-        "lodash-es": "^4.18.1",
-        "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
         "vue-i18n": "^11.4.8",
       },
@@ -220,14 +216,17 @@
     "packages/types": {
       "name": "@flux-ui/types",
       "version": "0.0.0",
+      "dependencies": {
+        "@types/luxon": "^3.7.2",
+      },
       "devDependencies": {
         "@fortawesome/fontawesome-common-types": "^7.3.1",
-        "@types/luxon": "^3.7.2",
         "luxon": "^3.7.2",
+        "vue": "^3.6.0-rc.2",
       },
       "peerDependencies": {
         "@fortawesome/fontawesome-common-types": "^7.3.1",
-        "luxon": "^3.7.2",
+        "vue": "^3.6.0-rc.2",
       },
     },
     "packages/visuals": {
@@ -248,14 +247,16 @@
         "sass-embedded": "^1.100.0",
         "typescript": "6.0.3",
         "vite": "^8.2.0",
+        "vue-i18n": "^11.4.8",
         "vue-tsc": "^3.3.8",
       },
       "peerDependencies": {
         "@basmilius/common": "^3.59.0",
         "@basmilius/utils": "^3.59.0",
+        "@flux-ui/components": "workspace:^",
         "@flux-ui/internals": "workspace:^",
-        "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
+        "vue-i18n": "^11.4.8",
       },
     },
   },

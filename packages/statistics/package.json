@@ -26,9 +26,6 @@
         "build": "vue-tsc --build && vite build",
         "dev": "vite build --watch --mode development"
     },
-    "engines": {
-        "node": ">=23"
-    },
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -49,7 +46,8 @@
     "types": "./dist/index.d.ts",
     "dependencies": {
         "@flux-ui/types": "workspace:^",
-        "clsx": "^2.1.1"
+        "clsx": "^2.1.1",
+        "lodash-es": "^4.18.1"
     },
     "peerDependencies": {
         "@basmilius/common": "^3.59.0",
@@ -57,8 +55,6 @@
         "@flux-ui/components": "workspace:^",
         "@flux-ui/internals": "workspace:^",
         "echarts": "^6.1.0",
-        "lodash-es": "^4.18.1",
-        "luxon": "^3.7.2",
         "vue": "^3.6.0-rc.2",
         "vue-i18n": "^11.4.8"
     },

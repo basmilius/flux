@@ -5,6 +5,9 @@
         "docs",
         "packages/*"
     ],
+    "engines": {
+        "node": ">=23"
+    },
     "overrides": {
         "@disabled-basmilius/common": "link:@basmilius/common",
         "@disabled-basmilius/utils": "link:@basmilius/utils",

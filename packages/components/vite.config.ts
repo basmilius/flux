@@ -2,7 +2,7 @@ import { closeBundle, preset } from '@basmilius/vite-preset';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import defineFilterMacro from './src/vite/defineFilterMacro';
+import defineFilterMacro from './src/vite/defineFilterMacro.ts';
 
 export default defineConfig(({mode}) => ({
     plugins: [
