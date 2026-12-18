@@ -3,7 +3,7 @@
         <FluxTree style="max-width: 450px">
             <FluxTreeItem
                 color="primary"
-                label="Meridian Studio — Digital product design and platform engineering">
+                label="Meridian Studio, digital product design and platform engineering">
                 <FluxTreeItem
                     color="info"
                     label="Customer platform">

@@ -2,9 +2,11 @@
     <Preview>
         <FluxPane>
             <FluxPaneBody>
-                <FluxGridColumn
-                    class="column-example"
-                    :xs="6"/>
+                <FluxGrid>
+                    <FluxGridColumn
+                        class="column-example"
+                        :xs="6"/>
+                </FluxGrid>
             </FluxPaneBody>
         </FluxPane>
     </Preview>
@@ -13,5 +15,5 @@
 <script
     setup
     lang="ts">
-    import { FluxGridColumn, FluxPane, FluxPaneBody } from '@flux-ui/components';
+    import { FluxGrid, FluxGridColumn, FluxPane, FluxPaneBody } from '@flux-ui/components';
 </script>

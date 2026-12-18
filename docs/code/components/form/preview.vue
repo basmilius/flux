@@ -7,13 +7,13 @@
                         <FluxFormRow>
                             <FluxFormField label="First name">
                                 <FluxFormInput
-                                    auto-complete="given_name"
+                                    auto-complete="given-name"
                                     placeholder="E.g. John"/>
                             </FluxFormField>
 
                             <FluxFormField label="Last name">
                                 <FluxFormInput
-                                    auto-complete="family_name"
+                                    auto-complete="family-name"
                                     placeholder="E.g. Doe"/>
                             </FluxFormField>
                         </FluxFormRow>
@@ -26,7 +26,7 @@
                         </FluxFormField>
 
                         <FluxFormField label="Question">
-                            <FluxFormTextArea auto-complete="email"/>
+                            <FluxFormTextArea/>
                         </FluxFormField>
                     </FluxFormColumn>
                 </FluxPaneBody>

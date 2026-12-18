@@ -7,10 +7,13 @@ This composable drives a month switcher. It returns the twelve months in the yea
 ```ts
 import { useCalendarMonthSwitcher } from '@flux-ui/internals';
 import { DateTime } from 'luxon';
+import { ref } from 'vue';
+
+const currentDate = ref(DateTime.now());
 
 const {
     months
-} = useCalendarMonthSwitcher(DateTime.now(), 'short');
+} = useCalendarMonthSwitcher(currentDate, 'short');
 ```
 
 ## Type declarations

@@ -10,6 +10,14 @@ emits:
         description: Triggered when the page changes.
         type: [ number ]
 
+    -   name: update:page
+        description: Triggered along with `navigate`, so the current page can be bound with `v-model:page`.
+        type: [ number ]
+
+    -   name: update:per-page
+        description: Triggered along with `limit`, so the per-page limit can be bound with `v-model:per-page`.
+        type: [ number ]
+
 props:
     -   name: limits
         description: The different limits that are available.

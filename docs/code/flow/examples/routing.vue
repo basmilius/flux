@@ -16,7 +16,7 @@
 
         <FluxFlowNode id="fulfilment-1" :x="270" :y="249">
             <FluxFlowActionCard>
-                Set the order's fulfilment profile to Prestons AU
+                Set the order's fulfillment profile to Prestons AU
             </FluxFlowActionCard>
         </FluxFlowNode>
 

@@ -3,7 +3,7 @@
         direction="vertical"
         :gap="9">
         <FluxToggle v-model="showPrimary">
-            Emphasise the action
+            Emphasize the action
         </FluxToggle>
 
         <FluxDynamicView :vnode="action"/>

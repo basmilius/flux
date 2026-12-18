@@ -44,7 +44,7 @@ The function runs without a DOM, so it cannot measure a card. Nodes without a `w
 :::
 
 ::: tip
-The sides come with the connections, so you never name them yourself. Binding a bare `from` and `to` instead leaves each connector picking the shortest axis between the two cards, and in a layer wider than it is deep that is the wrong one. Setting [`axis`](../components/flow) on the surrounding `FluxFlow` fixes that for hand placed nodes too.
+The sides come with the connections, so you never name them yourself. Binding a bare `from` and `to` instead leaves each connector on the axis on which the two cards are furthest apart, and in a layer wider than it is deep that is the wrong one. Setting [`axis`](../components/flow) on the surrounding `FluxFlow` fixes that for hand placed nodes too.
 :::
 
 ## Example

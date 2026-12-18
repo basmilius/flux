@@ -6,7 +6,7 @@
                 label="Option A"/>
 
             <FluxFormRadio value="b">
-                <strong>Option B</strong>&nbsp;&mdash; with custom content
+                <strong>Option B</strong>, with custom content
             </FluxFormRadio>
         </FluxFormRadioGroup>
     </Preview>

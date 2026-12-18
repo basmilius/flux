@@ -4,7 +4,7 @@
         is-contained
         tag="article">
         <h1>Flux Visuals playground</h1>
-        <p>All sixteen components of <code>@flux-ui/visuals</code> are effects, and an effect can only be judged in the composition it was made for. This page puts each of them where it would actually ship, and then pulls the ones that are easy to confuse back out and lines them up side by side. It is a review sheet, not a tutorial.</p>
+        <p>All seventeen components of <code>@flux-ui/visuals</code> are effects, and an effect can only be judged in the composition it was made for. This page puts all of them except the drum roll where they would actually ship, and then pulls the ones that are easy to confuse back out and lines them up side by side. It is a review sheet, not a tutorial.</p>
         <p>Read it twice, once in light and once in dark. An effect tuned against a dark surface tends to disappear on a light one, and the noise, the shimmer and the beams are the usual casualties. Then read it a third time with <code>prefers-reduced-motion</code> on and work through the checklist at the bottom of the page.</p>
 
         <h2>In place</h2>
@@ -27,7 +27,7 @@
                     icon="sparkles"
                     label="Flux Visuals"/>
                 <span :class="$style.heroTitle">Movement that belongs to the design system</span>
-                <span :class="$style.heroText">Sixteen decorative effects built on the same tokens as the rest of Flux, so a backdrop, a beam or a rolling number never looks like it was bolted on from a separate animation library.</span>
+                <span :class="$style.heroText">Seventeen decorative effects built on the same tokens as the rest of Flux, so a backdrop, a beam or a rolling number never looks like it was bolted on from a separate animation library.</span>
                 <FluxButtonStack>
                     <FluxPrimaryButton
                         icon-leading="rocket"

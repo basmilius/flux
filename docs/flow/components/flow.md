@@ -14,7 +14,7 @@ props:
         default: center
 
     -   name: axis
-        description: The axis every connector leaves and enters its nodes on. Without one each connector picks the shorter of the two, which is the wrong one as soon as a row of nodes is wider than the gap between two rows. A connector that names its own from-side or to-side still wins.
+        description: The axis every connector leaves and enters its nodes on. Without one each connector takes the axis on which its two nodes are furthest apart, which is the wrong one as soon as a row of nodes is wider than the gap between two rows. A connector that names its own from-side or to-side still wins.
         type: "'horizontal' | 'vertical'"
         optional: true
 
@@ -118,7 +118,7 @@ Everything inside a flow, both `FluxFlowNode` and `FluxFlowConnection`, is writt
 example=../../code/flow/components/flow/branching.vue
 :::
 
-::: example Axis || Two branches sitting further apart than the row below them is deep. Without `axis` each connector would take the shorter way out, leaving the card sideways and crossing back over it; naming the axis keeps every line running with the flow.
+::: example Axis || Two branches sitting further apart than the row below them is deep. Without `axis` each connector would take the axis on which its nodes are furthest apart, leaving the card sideways and crossing back over it; naming the axis keeps every line running with the flow.
 example=../../code/flow/components/flow/axis.vue
 :::
 

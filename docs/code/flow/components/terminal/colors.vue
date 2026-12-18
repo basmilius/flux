@@ -5,7 +5,7 @@
         <FluxFlowTerminal icon="circle-check" label="Done" color="primary"/>
         <FluxFlowTerminal icon="circle-xmark" label="Failed" color="danger"/>
         <FluxFlowTerminal icon="bell" label="Waiting" color="warning"/>
-        <FluxFlowTerminal label="Cancelled" color="info"/>
+        <FluxFlowTerminal label="Canceled" color="info"/>
     </div>
 </template>
 

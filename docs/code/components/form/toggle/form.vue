@@ -1,7 +1,7 @@
 <template>
     <FluxPane style="max-width: 390px">
         <FluxPaneBody>
-            <FluxFormField label="Do you agree with the terms of conditions?">
+            <FluxFormField label="Do you agree with the terms and conditions?">
                 <FluxToggle
                     v-model="value"
                     icon-off="xmark"

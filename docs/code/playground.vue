@@ -1530,7 +1530,7 @@
                         icon="grip"
                         subtitle="Right click anywhere in this pane"
                         title="Context menu"/>
-                    <FluxPaneBody>The menu opens at the cursor on its own raised surface, which is where the hover state has to hold up against the shadow behind it. Submenus draw their prediction cone, so the safe triangle and the pointer are visible while you move.</FluxPaneBody>
+                    <FluxPaneBody>The menu opens at the cursor on its own raised surface, which is where the hover state has to hold up against the shadow behind it. A submenu stays open while the pointer moves diagonally toward it, even when it crosses another item on the way.</FluxPaneBody>
                 </FluxPane>
 
                 <template #menu="{close}">
@@ -2468,7 +2468,7 @@
         </FluxPane>
 
         <h2>Application shell</h2>
-        <p>The shell from <code>@flux-ui/application</code>, embedded in a 600px frame rather than the viewport it normally fills. The rail sits on <code>--surface-canvas</code> and the top bar on the page, so this is where the two page level neutrals have to hold apart. Use the toggle in the top bar to switch the rail between collapsed and expanded.</p>
+        <p>The shell from <code>@flux-ui/application</code>, embedded in a 1080px frame rather than the viewport it normally fills. The rail sits on <code>--surface-canvas</code> and the top bar on the page, so this is where the two page level neutrals have to hold apart. Use the toggle in the top bar to switch the rail between collapsed and expanded.</p>
         <ApplicationDemo/>
 
         <Patterns/>
@@ -2534,7 +2534,7 @@ const article = FluxProse;</code></pre>
                 <tr>
                     <td>Body</td>
                     <td>15px</td>
-                    <td>24px</td>
+                    <td>22px</td>
                     <td>Paragraphs and lists</td>
                 </tr>
             </tbody>
@@ -2714,7 +2714,7 @@ const article = FluxProse;</code></pre>
 
     const invoices: Invoice[] = [
         {id: 1, number: 'INV-2024-001', customer: 'Northwind Studio', status: 'Paid', amount: 1240},
-        {id: 2, number: 'INV-2024-002', customer: 'Harbour Collective', status: 'Open', amount: 3180},
+        {id: 2, number: 'INV-2024-002', customer: 'Harbor Collective', status: 'Open', amount: 3180},
         {id: 3, number: 'INV-2024-003', customer: 'Meridian Labs', status: 'Overdue', amount: 940},
         {id: 4, number: 'INV-2024-004', customer: 'Alder & Finch', status: 'Paid', amount: 2260},
         {id: 5, number: 'INV-2024-005', customer: 'Sable Works', status: 'Draft', amount: 610}
@@ -2943,7 +2943,7 @@ const article = FluxProse;</code></pre>
 
         showSnackbar({
             icon: result ? 'circle-check' : 'xmark',
-            message: result ? 'Item deleted.' : 'Cancelled.'
+            message: result ? 'Item deleted.' : 'Canceled.'
         });
     }
 
@@ -2958,7 +2958,7 @@ const article = FluxProse;</code></pre>
 
         showSnackbar({
             icon: result ? 'circle-check' : 'xmark',
-            message: result ? `Renamed to ${result}.` : 'Cancelled.'
+            message: result ? `Renamed to ${result}.` : 'Canceled.'
         });
     }
 </script>

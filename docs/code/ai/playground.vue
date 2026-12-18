@@ -139,22 +139,22 @@
                         excerpt="Hairline borders and outlines, border-radius and font-size are not bound to the 3px grid."
                         :index="2"
                         title="Spacing and sizing"
-                        url="https://flux-ui.dev/guide/introduction"/> The base line box is 24px, and a component with a fixed height pulls its
-                    margin box back to fit inside
-                    one.<FluxAiCitation
-                        excerpt="The base line height is 24px: line-height 1.6 on body times a font size of 15px. FluxBadge is 28px tall with a margin-block of -2px."
+                        url="https://flux-ui.dev/guide/introduction"/> The base line box is 22px, and a badge is 2px taller, so a badge
+                    in body text stretches its
+                    line.<FluxAiCitation
+                        excerpt="The base line height is 22px at a font size of 15px. A default FluxBadge is 24px tall."
                         :index="3"
-                        title="The 24px line box"
+                        title="The 22px line box"
                         url="https://flux-ui.dev/guide/introduction"/>
                 </p>
 
-                <p>Change the line height of the body and every one of those components stretches its line and falls off the grid.</p>
+                <p>Change the line height of the body and a text skeleton follows it, while a badge keeps its height.</p>
             </FluxProse>
 
             <FluxProse>
-                <p>Spacing, sizing and every positional offset sit on a 3px grid. Border radius, hairlines and font sizes follow a scale of their own. The base line box is 24px, and a component with a fixed height pulls its margin box back to fit inside one.</p>
+                <p>Spacing, sizing and every positional offset sit on a 3px grid. Border radius, hairlines and font sizes follow a scale of their own. The base line box is 22px, and a badge is 2px taller, so a badge in body text stretches its line.</p>
 
-                <p>Change the line height of the body and every one of those components stretches its line and falls off the grid.</p>
+                <p>Change the line height of the body and a text skeleton follows it, while a badge keeps its height.</p>
             </FluxProse>
         </div>
 

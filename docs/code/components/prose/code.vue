@@ -1,6 +1,6 @@
 <template>
     <FluxProse>
-        <p>Install the package with your favourite manager, then import <code>FluxProse</code> where you need it.</p>
+        <p>Install the package with your favorite manager, then import <code>FluxProse</code> where you need it.</p>
         <pre><code>import { FluxProse } from '@flux-ui/components';
 
 const article = FluxProse;</code></pre>

@@ -42,7 +42,7 @@
                         <FluxApplicationMenuContext
                             v-if="activePage === 'clients'"
                             subtitle="Client"
-                            title="Riverside Supply — Rotterdam office"
+                            title="Riverside Supply, Rotterdam office"
                             @click="activePage = 'dashboard'"/>
 
                         <FluxMenuGroup>

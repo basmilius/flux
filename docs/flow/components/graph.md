@@ -59,7 +59,7 @@ render=../../code/flow/components/graph/preview.vue
 :::
 
 ::: tip
-Name the axis on the surrounding [Flow](./flow) that matches the graph's `direction`, so every connector runs with the flow instead of taking the shorter way out.
+Name the axis on the surrounding [Flow](./flow) that matches the graph's `direction`, so every connector runs with the flow instead of taking the axis on which its two nodes are furthest apart.
 :::
 
 ::: tip

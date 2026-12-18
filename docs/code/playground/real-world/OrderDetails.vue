@@ -20,7 +20,7 @@
         <FluxPaneBody>
             <FluxDescriptionList
                 :label-width="150"
-                title="Fulfilment">
+                title="Fulfillment">
                 <FluxDescriptionItem
                     icon="building"
                     label="Customer">
@@ -62,7 +62,7 @@
                 <FluxDescriptionItem
                     icon="clock"
                     label="Receiving hours">
-                    08:00–16:30
+                    08:00 to 16:30
                 </FluxDescriptionItem>
                 <FluxDescriptionItem
                     icon="file-lines"

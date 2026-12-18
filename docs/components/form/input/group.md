@@ -38,6 +38,6 @@ render=../../../code/components/form/input/group/preview.vue
 example=../../../code/components/form/input/group/basic.vue
 :::
 
-::: example Labelled || An accessible group label via `aria-label`; the group only takes `role="group"` when labeled.
+::: example Labeled || An accessible group label via `aria-label`; the group only takes `role="group"` when labeled.
 example=../../../code/components/form/input/group/labelled.vue
 :::

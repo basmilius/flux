@@ -124,8 +124,8 @@ Import the components you want to use as shown in step 3 of the plain installati
 
 ## Translating names
 
-The charts render no text of their own; the only words on them are the series
-names, slice labels and axis names you hand over. Those go through
+The words on a chart are the series names, slice labels and axis names you hand
+over. Those go through
 [vue-i18n](https://vue-i18n.intlify.dev/) like every other string in Flux, so you
 can pass a translation key where you would otherwise pass finished text.
 
@@ -139,3 +139,7 @@ can pass a translation key where you would otherwise pass finished text.
 
 A name without a message behind it is rendered exactly as it was given, so labels
 that are already written in the reader's language need nothing at all.
+
+Four labels have an English default that works the same way: `Current` and
+`Previous` in `FluxStatisticsComparison`, and `Up` and `Down` in the legend of
+`FluxStatisticsCandlestickChart`. Add a message under that exact word to translate it.

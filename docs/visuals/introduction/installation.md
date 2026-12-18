@@ -101,12 +101,7 @@ Once the installation is complete, you need to configure your `vite.config.ts` f
 ```ts [vite.config.ts]
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { composeLibrary, flux, preset } from '@basmilius/vite-preset'
-
-const fluxVisuals = composeLibrary({
-    name: '@flux-ui/visuals',
-    alias: '~flux/visuals'
-});
+import { flux, fluxVisuals, preset } from '@basmilius/vite-preset'
 
 export default defineConfig({
     plugins: [

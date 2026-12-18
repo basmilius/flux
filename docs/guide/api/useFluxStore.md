@@ -32,6 +32,7 @@ interface FluxStore {
     readonly dialogs: number[];
     readonly dialogCount: number;
     readonly inertMain: ComputedRef<boolean>;
+    readonly shadeOpacity: ComputedRef<number>;
     readonly tooltip: ComputedRef<FluxTooltipObject | null>;
 
     addAlert(spec: Omit<FluxAlertObject, 'id'>): number;
@@ -46,8 +47,8 @@ interface FluxStore {
     removeSnackbar(id: number): void;
     removeTooltip(id: number): void;
 
-    updateSnackbar(id: number, spec: Partial<FluxSnackbarObject>): void;
-    updateTooltip(id: number, spec: Partial<FluxTooltipObject>): void;
+    updateSnackbar(id: number, spec: Partial<Omit<FluxSnackbarObject, 'id'>>): void;
+    updateTooltip(id: number, spec: Partial<Omit<FluxTooltipObject, 'id'>>): void;
 
     pauseSnackbar(id: number): void;
     resumeSnackbar(id: number): void;
@@ -65,9 +66,17 @@ interface FluxDialogRegistration {
 
     getPosition(): number;
     isCurrent(): boolean;
+    setShadeOpacity(opacity: number): void;
     unregister(): void;
 }
+
+type FluxSnackbarOptions = Omit<FluxSnackbarObject, 'id'> & {
+    readonly duration?: number;
+    readonly signal?: AbortSignal;
+};
 ```
+
+`shadeOpacity` is the opacity of the shade behind the top dialog, from `0` to `1`. A dialog changes its own with `setShadeOpacity`. `duration` is in milliseconds and defaults to `6000`; `0` or `Infinity` keeps the snackbar open. Aborting `signal` closes it.
 
 ::: tip
 To show dialogs and snackbars, use [showAlert](../../components/attention/alert), [showConfirm](../../components/attention/confirm), [showPrompt](../../components/attention/prompt) and [showSnackbar](../../components/attention/snackbar) instead of the store.

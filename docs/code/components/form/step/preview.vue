@@ -25,7 +25,7 @@
 
                     <FluxFormStep
                         title="Name your workspace"
-                        subtitle="Pick a name your team will recognise.">
+                        subtitle="Pick a name your team will recognize.">
                         <FluxFormField label="Workspace name">
                             <FluxFormInput placeholder="E.g. Acme Inc."/>
                         </FluxFormField>

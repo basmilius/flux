@@ -726,7 +726,7 @@
             </FluxTableRow>
         </FluxTable>
     </FluxPane>
-    <p>Colors that come from the data rather than from a meaning are the one place this breaks down. A label picked by a user is an arbitrary hue, and a badge only takes one of the six intents, so both applications mix the hue into the <code>--intent-*</code> properties a colored badge styles against and hand those to it as an inline style. It works, but it writes to a contract the library fills through a mixin and treats as internal, so this is the one pattern on this page that a future version could break. A badge that accepts a color of its own is the real fix.</p>
+    <p>Colors that come from the data rather than from a meaning are the one place this breaks down. A label picked by a user is an arbitrary hue, and a badge only takes one of the six intents, so both applications mix the hue into the <code>--intent-*</code> properties a colored badge styles against and hand those to it as an inline style. That contract is public and documented, so this is the supported way to give one component a color outside the six intents.</p>
     <FluxBadgeStack>
         <FluxBadge
             v-for="label of labels"
@@ -868,7 +868,7 @@
         {color: 'primary', icon: 'sparkles', label: 'Featured', meaning: 'Brand emphasis only, never a state of the record.'},
         {color: 'info', icon: 'circle-info', label: 'Open', meaning: 'In progress, awaiting a first action, or purely informational.'},
         {color: 'success', icon: 'circle-check', label: 'Completed', meaning: 'Finished, approved, paid or valid.'},
-        {color: 'warning', icon: 'hourglass-clock', label: 'Pending', meaning: 'Waiting, cancelled, refunded or holding unsaved changes.'},
+        {color: 'warning', icon: 'hourglass-clock', label: 'Pending', meaning: 'Waiting, canceled, refunded or holding unsaved changes.'},
         {color: 'danger', icon: 'circle-xmark', label: 'Rejected', meaning: 'Failed, denied, expired or otherwise blocking.'}
     ];
 

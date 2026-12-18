@@ -55,7 +55,7 @@ type FluxFlexWrap = 'wrap' | 'nowrap' | 'wrap-reverse';
 ### `FluxIconName`
 
 ```ts
-type FluxIconName = IconName | keyof FluxCustomIcons; // IconName from Font Awesome
+type FluxIconName = IconName | Extract<keyof FluxCustomIcons, string>; // IconName from Font Awesome
 ```
 
 Any Font Awesome icon name, plus the names of your own icons in `FluxCustomIcons`. The icon must be registered through [`configureIcons`](../introduction/font-awesome) before it can be used.
@@ -148,6 +148,7 @@ type FluxFormInputBaseProps = {
     readonly autoFocus?: boolean;
     readonly disabled?: boolean;
     readonly error?: string | null;
+    readonly isCondensed?: boolean;
     readonly isLoading?: boolean;
     readonly isReadonly?: boolean;
     readonly isSecondary?: boolean;
@@ -207,6 +208,8 @@ type FluxFormTreeViewSelectOption = {
     readonly id: string | number;
     readonly label: string;
     readonly icon?: FluxIconName;
+    readonly color?: FluxColor | (string & {});
+    readonly disabled?: boolean;
     readonly selectable?: boolean;
     readonly children?: FluxFormTreeViewSelectOption[];
 };
@@ -330,7 +333,7 @@ type FluxAlertObject = {
 ### `FluxConfirmObject`
 
 ```ts
-type FluxConfirmObject = FluxAlertObject & {
+type FluxConfirmObject = Omit<FluxAlertObject, 'onClose'> & {
     onCancel(): void;
     onConfirm(): void;
 };
@@ -339,7 +342,7 @@ type FluxConfirmObject = FluxAlertObject & {
 ### `FluxPromptObject`
 
 ```ts
-type FluxPromptObject = FluxAlertObject & {
+type FluxPromptObject = Omit<FluxAlertObject, 'onClose'> & {
     readonly fieldLabel: string;
     readonly fieldPlaceholder?: string;
     readonly fieldType?: FluxInputType;
@@ -383,7 +386,7 @@ type FluxSnackbarObject = {
 type FluxTooltipObject = {
     readonly id: number;
     readonly content?: string;
-    readonly contentSlot?: Function;
+    readonly contentSlot?: () => unknown;
     readonly direction: FluxDirection;
     readonly origin?: HTMLElement;
 };
@@ -402,6 +405,7 @@ These types are exported from `@flux-ui/types` but are typically only referenced
 | `FluxCommandSource` / `FluxCommandSourceItem` / `FluxCommandSubAction` | [Command palette](../../components/command-palette) |
 | `FluxFocalPointObject`                                                 | [Focal point](../../components/focal-point)         |
 | `FluxKanbanMoveEvent` / `FluxKanbanMoveColumnEvent` / `FluxKanbanSwimlaneMoveEvent` | [Kanban](../../components/kanban/)     |
+| `FluxTableMoveEvent` / `FluxTableSortOption`                           | [Table](../../components/table/)                    |
 | `FluxTreeViewOption`                                                   | [Tree view](../../components/tree-view)             |
 
 ## Statistics
@@ -412,11 +416,11 @@ These types are exported from `@flux-ui/types` but are typically only referenced
 type FluxStatisticsChange = {
     readonly color?: FluxColor;
     readonly icon?: FluxIconName;
-    readonly value: string;
+    readonly value: string | number;
 };
 ```
 
-The trend indicator passed to [`FluxStatisticsKpi`](../../statistics/components/kpi) and [`FluxStatisticsChange`](../../statistics/components/change).
+The trend indicator passed to [`FluxStatisticsKpi`](../../statistics/components/kpi) and [`FluxStatisticsChange`](../../statistics/components/change). [Chart types](../../statistics/introduction/types) covers the series and point types of the charts.
 
 ## Visuals
 
@@ -451,7 +455,7 @@ type FluxVisualHighlighterGroupProps = {
     readonly animationDuration?: number;
     readonly iterations?: number;
     readonly padding?: number;
-    readonly multiline?: boolean;
+    readonly isMultiline?: boolean;
     readonly whenInView?: boolean;
 };
 ```

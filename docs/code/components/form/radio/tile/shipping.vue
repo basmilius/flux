@@ -10,7 +10,7 @@
                             value="standard"
                             icon="truck"
                             label="Standard"
-                            sub-label="Arrives in 5–7 business days. Free."/>
+                            sub-label="Arrives in 5 to 7 business days. Free."/>
 
                         <FluxFormRadioTile
                             value="express"

@@ -1,29 +1,27 @@
 <template>
-    <Preview>
-        <FluxPane style="width: 300px">
-            <FluxMenu>
-                <FluxMenuSubHeader label="Notifications"/>
+    <FluxPane style="width: 300px">
+        <FluxMenu>
+            <FluxMenuSubHeader label="Notifications"/>
 
-                <FluxMenuGroup>
-                    <FluxMenuToggle
-                        v-model="email"
-                        icon-leading="envelope"
-                        label="Email"/>
+            <FluxMenuGroup>
+                <FluxMenuToggle
+                    v-model="email"
+                    icon-leading="envelope"
+                    label="Email"/>
 
-                    <FluxMenuToggle
-                        v-model="push"
-                        icon-leading="bell"
-                        label="Push"/>
+                <FluxMenuToggle
+                    v-model="push"
+                    icon-leading="bell"
+                    label="Push"/>
 
-                    <FluxMenuToggle
-                        v-model="sound"
-                        icon-leading="bolt"
-                        label="Sound"
-                        :disabled="!push"/>
-                </FluxMenuGroup>
-            </FluxMenu>
-        </FluxPane>
-    </Preview>
+                <FluxMenuToggle
+                    v-model="sound"
+                    icon-leading="bolt"
+                    label="Sound"
+                    :disabled="!push"/>
+            </FluxMenuGroup>
+        </FluxMenu>
+    </FluxPane>
 </template>
 
 <script

@@ -73,7 +73,7 @@
         </FluxFlowNode>
 
         <FluxFlowNode id="end-cancelled-review" :x="2080" :y="1100">
-            <FluxFlowTerminal label="Cancelled" icon="ban" color="danger"/>
+            <FluxFlowTerminal label="Canceled" icon="ban" color="danger"/>
         </FluxFlowNode>
 
         <FluxFlowNode id="pay-3ds" :x="2600" :y="220">
@@ -93,7 +93,7 @@
         </FluxFlowNode>
 
         <FluxFlowNode id="end-cancelled-pay" :x="3120" :y="880">
-            <FluxFlowTerminal label="Cancelled" icon="ban" color="danger"/>
+            <FluxFlowTerminal label="Canceled" icon="ban" color="danger"/>
         </FluxFlowNode>
 
         <FluxFlowNode id="inv-reserve" :x="3640" :y="220">

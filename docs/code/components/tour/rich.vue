@@ -34,7 +34,7 @@
                     <span>Let's finish setting up your workspace. Here's how far you've come.</span>
 
                     <FluxProgressBar
-                        :value="40"
+                        :value="0.4"
                         status="2 of 5 steps complete"/>
                 </div>
             </FluxTourItem>

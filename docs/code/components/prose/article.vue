@@ -46,7 +46,7 @@
         </FluxPane>
 
         <h2>A quick reference</h2>
-        <p>The scale below summarises the default roles.</p>
+        <p>The scale below summarizes the default roles.</p>
         <table>
             <thead>
                 <tr>

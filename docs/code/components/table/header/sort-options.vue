@@ -2,21 +2,23 @@
     <FluxPane>
         <FluxTable>
             <template #header>
-                <FluxTableHeader
-                    is-sortable
-                    :sort="field === 'name' ? direction ?? undefined : undefined"
-                    @sort="sortDirection => onSort('name', sortDirection)">
-                    Name
-                </FluxTableHeader>
+                <FluxTableRow>
+                    <FluxTableHeader
+                        is-sortable
+                        :sort="field === 'name' ? direction ?? undefined : undefined"
+                        @sort="sortDirection => onSort('name', sortDirection)">
+                        Name
+                    </FluxTableHeader>
 
-                <FluxTableHeader
-                    is-sortable
-                    :sort="field === 'start' || field === 'filled' ? direction ?? undefined : undefined"
-                    :sort-field="field ?? undefined"
-                    :sort-options="periodOptions"
-                    @sort="(sortDirection, option) => onSort(option ?? 'start', sortDirection)">
-                    Period and progress
-                </FluxTableHeader>
+                    <FluxTableHeader
+                        is-sortable
+                        :sort="field === 'start' || field === 'filled' ? direction ?? undefined : undefined"
+                        :sort-field="field ?? undefined"
+                        :sort-options="periodOptions"
+                        @sort="(sortDirection, option) => onSort(option ?? 'start', sortDirection)">
+                        Period and progress
+                    </FluxTableHeader>
+                </FluxTableRow>
             </template>
 
             <FluxTableRow

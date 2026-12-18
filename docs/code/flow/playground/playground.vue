@@ -4,7 +4,7 @@
             <h1>Routing playground</h1>
             <p>A reference page for how connectors and cards share the canvas. Connectors route around the cards they would otherwise cross and draw under them by default; each flow below can toggle that last part to compare.</p>
             <ul>
-                <li><strong>Under cards</strong> — draws the connectors behind the cards instead of over them, so a crossing line tucks away. On by default.</li>
+                <li><strong>Under cards</strong> draws the connectors behind the cards instead of over them, so a crossing line tucks away. On by default.</li>
             </ul>
         </header>
 
@@ -64,7 +64,7 @@
 
                 <FluxFlowNode id="done" :x="1470" :y="210">
                     <FluxFlowActionCard title="Complete" icon="truck" color="success">
-                        Hands the order to fulfilment.
+                        Hands the order to fulfillment.
                     </FluxFlowActionCard>
                 </FluxFlowNode>
 
@@ -91,7 +91,7 @@
         </PlaygroundStage>
 
         <PlaygroundStage
-            title="Order fulfilment (large graph)"
+            title="Order fulfillment (large graph)"
             tall>
             <Fulfilment/>
         </PlaygroundStage>

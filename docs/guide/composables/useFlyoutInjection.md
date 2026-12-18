@@ -19,6 +19,8 @@ declare function useFlyoutInjection(): {
     readonly isClosing: Ref<boolean>;
     readonly isOpen: Ref<boolean>;
     readonly isOpening: Ref<boolean>;
+
+    close(): void;
 };
 ```
 

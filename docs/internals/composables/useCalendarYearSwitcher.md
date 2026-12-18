@@ -7,12 +7,15 @@ This composable drives a year switcher. It determines which years are visible an
 ```ts
 import { useCalendarYearSwitcher } from '@flux-ui/internals';
 import { DateTime } from 'luxon';
+import { ref } from 'vue';
+
+const currentDate = ref(DateTime.now());
 
 const {
     years,
     next,
     previous
-} = useCalendarYearSwitcher(DateTime.now(), 10);
+} = useCalendarYearSwitcher(currentDate, 10);
 ```
 
 ## Type declarations

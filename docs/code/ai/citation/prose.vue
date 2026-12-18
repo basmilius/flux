@@ -8,11 +8,11 @@
             their own scale.<FluxAiCitation
                 excerpt="Hairline borders, border-radius and font-size are not bound to the 3px grid."
                 :index="2"
-                title="Spacing and sizing"/> The base line box is 24px, which every fixed
-            height component leans on.<FluxAiCitation
-                excerpt="The base line height is 24px: line-height 1.6 on body times a 15px font size."
+                title="Spacing and sizing"/> The base line box is 22px, and a text
+            skeleton is exactly one line high.<FluxAiCitation
+                excerpt="The base line height is 22px at a font size of 15px."
                 :index="3"
-                title="The 24px line box"/>
+                title="The 22px line box"/>
         </p>
 
         <p>

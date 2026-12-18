@@ -50,13 +50,28 @@ Register the [Font Awesome](../../guide/introduction/font-awesome) icons the com
         </FluxAiMessage>
     </FluxAiConversation>
 
-    <FluxAiPromptInput @submit="send"/> <!-- [!code focus] -->
+    <FluxAiPromptInput v-model="prompt" @submit="send"/> <!-- [!code focus] -->
 </template>
 
 <script
     setup
     lang="ts">
-    import { FluxAiConversation, FluxAiMessage, FluxAiPromptInput, FluxAiStreamingText } from '@flux-ui/ai' // [!code focus:2]
+    import { FluxAiConversation, FluxAiMessage, FluxAiPromptInput, FluxAiStreamingText } from '@flux-ui/ai' // [!code focus:16]
+    import { ref } from 'vue'
+
+    type Message = {
+        readonly id: number;
+        readonly role: 'assistant' | 'user';
+        readonly content: string;
+    };
+
+    const messages = ref<Message[]>([]);
+    const prompt = ref('');
+
+    function send(content: string): void {
+        messages.value.push({id: messages.value.length, role: 'user', content});
+        prompt.value = '';
+    }
 </script>
 ```
 

@@ -48,7 +48,7 @@ example=../code/components/avatar-group/basic.vue
 example=../code/components/avatar-group/overflow.vue
 :::
 
-::: example Labelled || A labeled group whose "+N" indicator reveals the names of the hidden members on hover.
+::: example Labeled || A labeled group whose "+N" indicator reveals the names of the hidden members on hover.
 example=../code/components/avatar-group/labelled.vue
 :::
 

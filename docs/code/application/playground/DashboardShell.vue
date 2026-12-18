@@ -470,7 +470,7 @@
 
     const operationsNavigation: Page[] = [
         {icon: 'gauge', id: 'overview', label: 'Overview', tabs: ['Summary', 'Activity']},
-        {icon: 'cart-shopping', id: 'orders', label: 'Orders', tabs: ['All orders', 'Unfulfilled', 'On hold', 'Cancelled']},
+        {icon: 'cart-shopping', id: 'orders', label: 'Orders', tabs: ['All orders', 'Unfulfilled', 'On hold', 'Canceled']},
         {icon: 'truck', id: 'shipments', label: 'Shipments', tabs: ['In transit', 'Delivered']}
     ];
 
@@ -536,7 +536,7 @@
         {color: 'warning', customer: 'Halcyon Studio', number: 'HRB-24186', placed: '17 Jun 2026', filters: ['On hold'], status: 'On hold', total: '€ 4,940.00'},
         {color: 'gray', customer: 'Meridian Labs', number: 'HRB-24185', placed: '17 Jun 2026', filters: ['Unfulfilled'], status: 'Unfulfilled', total: '€ 218.75'},
         {color: 'success', customer: 'Northgate Rail', number: 'HRB-24184', placed: '16 Jun 2026', filters: [], status: 'Fulfilled', total: '€ 3,015.00'},
-        {color: 'danger', customer: 'Ivy & Stone', number: 'HRB-24183', placed: '15 Jun 2026', filters: ['Cancelled'], status: 'Cancelled', total: '€ 96.00'},
+        {color: 'danger', customer: 'Ivy & Stone', number: 'HRB-24183', placed: '15 Jun 2026', filters: ['Canceled'], status: 'Canceled', total: '€ 96.00'},
         {color: 'warning', customer: 'Bellweather Foods', number: 'HRB-24182', placed: '15 Jun 2026', filters: ['On hold'], status: 'On hold', total: '€ 1,760.40'}
     ] satisfies readonly {
         readonly color: FluxColor;

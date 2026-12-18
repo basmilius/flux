@@ -9,7 +9,7 @@
 
             <FluxFlowNode id="b" :x="330" :y="90">
                 <FluxFlowCard title="Node B">
-                    Positioned at (360, 120) in flow coordinates.
+                    Positioned at (330, 90) in flow coordinates.
                 </FluxFlowCard>
             </FluxFlowNode>
         </FluxFlow>
