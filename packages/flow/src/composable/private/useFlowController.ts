@@ -1,6 +1,6 @@
 import { clamp } from '@basmilius/utils';
 import { computed, type ComputedRef, type Ref, shallowReactive, shallowRef } from 'vue';
-import type { FluxFlowBounds, FluxFlowBoxRecord, FluxFlowController, FluxFlowDirection, FluxFlowEdgeRecord, FluxFlowNodeRecord, FluxFlowPosition, FluxFlowViewport } from '~flux/flow/data';
+import type { FluxFlowBounds, FluxFlowBoxRecord, FluxFlowContext, FluxFlowController, FluxFlowDirection, FluxFlowEdgeRecord, FluxFlowNodeRecord, FluxFlowPosition, FluxFlowViewport } from '~flux/flow/data';
 import { boundsOfNodes } from '~flux/flow/util';
 
 type FlowControllerOptions = {
@@ -34,7 +34,31 @@ function stableBounds(measure: () => FluxFlowBounds | null): ComputedRef<FluxFlo
     });
 }
 
-export default function useFlowController(options: FlowControllerOptions): FluxFlowController {
+/**
+ * Picks the public controller out of the context, so a consumer cannot reach
+ * the registries even past the type.
+ */
+export function toFlowController(context: FluxFlowContext): FluxFlowController {
+    return {
+        viewport: context.viewport,
+        bounds: context.bounds,
+        minZoom: context.minZoom,
+        maxZoom: context.maxZoom,
+        nodes: context.nodes,
+        getNode: context.getNode,
+        screenToFlow: context.screenToFlow,
+        flowToScreen: context.flowToScreen,
+        zoomIn: context.zoomIn,
+        zoomOut: context.zoomOut,
+        zoomTo: context.zoomTo,
+        resetZoom: context.resetZoom,
+        fitView: context.fitView,
+        centerView: context.centerView,
+        setViewport: context.setViewport
+    };
+}
+
+export default function useFlowController(options: FlowControllerOptions): FluxFlowContext {
     const nodes = shallowReactive(new Map<string, FluxFlowNodeRecord>());
     const edges = shallowReactive(new Map<number, FluxFlowEdgeRecord>());
     const boxes = shallowReactive(new Map<number, FluxFlowBoxRecord>());
@@ -273,7 +297,7 @@ export default function useFlowController(options: FlowControllerOptions): FluxF
         zoomIn: () => zoomByStep(1),
         zoomOut: () => zoomByStep(-1),
         zoomTo: zoom => zoomAtCenter(zoom / viewport.value.zoom),
-        resetZoom: () => fitView(),
+        resetZoom: () => zoomAtCenter(1 / viewport.value.zoom),
         fitView,
         centerView,
         setViewport

@@ -1,6 +1,6 @@
 .flowCardSurface {
     width: 300px;
-    transition: border-color 240ms var(--swift-out), box-shadow 240ms var(--swift-out);
+    transition: border-color 240ms var(--swift-out-curve), box-shadow 240ms var(--swift-out-curve);
 }
 
 .flowCardSurface.isActive {

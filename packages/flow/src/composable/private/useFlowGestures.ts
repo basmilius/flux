@@ -1,6 +1,7 @@
 import { clamp } from '@basmilius/utils';
 import { onBeforeUnmount, onMounted, type Ref, ref, type ShallowRef, watchEffect } from 'vue';
-import type { FluxFlowController } from '~flux/flow/data';
+import type { FluxFlowContext, FluxFlowPosition } from '~flux/flow/data';
+
 // WebKit-only: Safari reports a trackpad pinch as a gesture instead of the
 // ctrl + wheel every other browser sends, so it is missing from the DOM lib.
 type GestureEvent = Event & {
@@ -11,7 +12,7 @@ type GestureEvent = Event & {
 
 type FlowGesturesOptions = {
     readonly clip: Readonly<ShallowRef<HTMLElement | null>>;
-    readonly controller: FluxFlowController;
+    readonly controller: FluxFlowContext;
     isInteractive(): boolean;
     zoomStep(): number;
 };
@@ -51,7 +52,11 @@ export default function useFlowGestures(options: FlowGesturesOptions): FlowGestu
     const isPanning = ref(false);
     const isGesturing = ref(false);
 
-    let lastPointer: { x: number; y: number } | null = null;
+    // Every pointer pressed on the canvas, by id. One pans, two pinch; a pointer
+    // only ever moves by the distance from its own previous position.
+    const pointers = new Map<number, FluxFlowPosition>();
+
+    let pinch: { distance: number; center: FluxFlowPosition } | null = null;
     let gestureTimer = 0;
     let gestureScale = 1;
 
@@ -99,28 +104,65 @@ export default function useFlowGestures(options: FlowGesturesOptions): FlowGestu
             return;
         }
 
-        lastPointer = {x: event.clientX, y: event.clientY};
+        pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
         isPanning.value = true;
         clip.value?.setPointerCapture(event.pointerId);
+
+        if (pointers.size === 2) {
+            pinch = measurePinch();
+        }
     }
 
     function onPointerMove(event: PointerEvent): void {
-        if (!lastPointer) {
+        const previous = pointers.get(event.pointerId);
+
+        if (!previous) {
             return;
         }
 
-        controller.panBounded(event.clientX - lastPointer.x, event.clientY - lastPointer.y);
-        lastPointer = {x: event.clientX, y: event.clientY};
+        pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+
+        if (pointers.size === 1) {
+            controller.panBounded(event.clientX - previous.x, event.clientY - previous.y);
+            return;
+        }
+
+        // A third finger is tracked, but only the first two steer the pinch.
+        const next = measurePinch();
+
+        if (!pinch || !next) {
+            return;
+        }
+
+        controller.panBounded(next.center.x - pinch.center.x, next.center.y - pinch.center.y);
+        controller.zoomAt(next.center.x, next.center.y, next.distance / pinch.distance);
+        pinch = next;
     }
 
     function onPointerUp(event: PointerEvent): void {
-        if (!lastPointer) {
+        if (!pointers.delete(event.pointerId)) {
             return;
         }
 
-        lastPointer = null;
-        isPanning.value = false;
         clip.value?.releasePointerCapture(event.pointerId);
+
+        // The fingers that stay keep panning or pinching from where they are now,
+        // so lifting one never makes the viewport jump.
+        pinch = pointers.size >= 2 ? measurePinch() : null;
+        isPanning.value = pointers.size > 0;
+    }
+
+    function measurePinch(): { distance: number; center: FluxFlowPosition } | null {
+        const [first, second] = pointers.values();
+
+        if (!first || !second) {
+            return null;
+        }
+
+        return {
+            distance: Math.max(Math.hypot(second.x - first.x, second.y - first.y), 1),
+            center: {x: (first.x + second.x) / 2, y: (first.y + second.y) / 2}
+        };
     }
 
     function onWheel(event: WheelEvent): void {
@@ -177,6 +219,12 @@ export default function useFlowGestures(options: FlowGesturesOptions): FlowGestu
 
         event.preventDefault();
         keepGesture();
+
+        // iOS reports a touch pinch as a gesture too, but the pointers already
+        // steer that one.
+        if (pointers.size >= 2) {
+            return;
+        }
 
         // Safari reports the scale of the whole gesture, so each step is what it
         // grew by since the previous one.

@@ -104,8 +104,8 @@
     z-index: 2;
 }
 
-// PROTOTYPE: draws the connectors below the nodes (z-index 1). Level 0 keeps
-// them above the backdrop, which shares that level but sits earlier in the DOM.
+// The default: connectors draw below the nodes (z-index 1). Level 0 keeps them
+// above the backdrop, which shares that level but sits earlier in the DOM.
 .flowEdges.isUnder {
     z-index: 0;
 }

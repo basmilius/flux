@@ -1,18 +1,18 @@
 import { inject } from 'vue';
 import { type FluxFlowController, FluxFlowInjectionKey } from '~flux/flow/data';
+import { toFlowController } from './private';
 
 /**
- * Reads the FluxFlow controller from the surrounding `FluxFlow`. Exposes the
- * reactive viewport, the node registry and the imperative viewport methods
- * (`fitView`, `zoomIn`, `zoomOut`, ...) so consumers can build their own
- * controls on top of a flow.
+ * Reads the controller of the surrounding `FluxFlow`: the reactive viewport,
+ * the measured nodes and the imperative viewport methods (`fitView`, `zoomIn`,
+ * `zoomOut`, ...) so consumers can build their own controls on top of a flow.
  */
 export default function useFlowInjection(): FluxFlowController {
-    const controller = inject(FluxFlowInjectionKey);
+    const context = inject(FluxFlowInjectionKey);
 
-    if (!controller) {
+    if (!context) {
         throw new Error('useFlowInjection() must be called within a <FluxFlow>.');
     }
 
-    return controller;
+    return toFlowController(context);
 }

@@ -8,7 +8,7 @@
     <FluxBoxedIcon
         v-else
         data-flow-anchor
-        rounded
+        is-rounded
         :color="color"
         :name="name"
         :size="30"/>

@@ -1,6 +1,6 @@
 import { computed, type ComputedRef, type CSSProperties, getCurrentInstance, onBeforeUnmount } from 'vue';
-import { useFlowInjection } from '~flux/flow/composable';
 import type { FluxFlowBounds, FluxFlowPosition, FluxFlowSize } from '~flux/flow/data';
+import useFlowContext from './useFlowContext';
 
 type FlowRect = FluxFlowPosition & FluxFlowSize;
 
@@ -16,7 +16,7 @@ type FlowBox = {
  */
 export default function useFlowBox(rect: () => FlowRect | null): FlowBox {
     const uid = getCurrentInstance()!.uid;
-    const controller = useFlowInjection();
+    const controller = useFlowContext();
 
     const bounds = computed<FluxFlowBounds | null>(() => {
         const value = rect();

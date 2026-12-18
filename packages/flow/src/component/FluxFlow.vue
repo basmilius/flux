@@ -1,9 +1,11 @@
 <template>
     <div
         ref="clip"
-        :class="clsx($style.flow, interactive && $style.isInteractive, isPanning && $style.isPanning)"
+        :class="clsx($style.flow, isInteractive && $style.isInteractive, isPanning && $style.isPanning)"
         :style="flowStyle"
-        :tabindex="interactive ? 0 : undefined"
+        :role="isInteractive ? 'group' : undefined"
+        :aria-label="isInteractive ? translate('flux.flow.canvas') : undefined"
+        :tabindex="isInteractive ? 0 : undefined"
         @keydown="onKeyDown"
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
@@ -23,7 +25,9 @@
                 :style="worldStyle">
                 <!-- Sits beneath the nodes, so it captures hover for the edge
                      highlight without ever shadowing interactive card content. -->
-                <svg :class="$style.flowEdgesHit">
+                <svg
+                    aria-hidden="true"
+                    :class="$style.flowEdgesHit">
                     <path
                         v-for="edge of hitEdges"
                         :key="edge.id"
@@ -41,7 +45,9 @@
 
                 <slot/>
 
-                <svg :class="clsx($style.flowEdges, resolvedEdgeLayer === 'under' && $style.isUnder)">
+                <svg
+                    aria-hidden="true"
+                    :class="clsx($style.flowEdges, resolvedEdgeLayer === 'under' && $style.isUnder)">
                     <defs>
                         <!-- Cuts every label out of every connector, so a line ends
                              flush against a badge instead of running behind it,
@@ -84,7 +90,7 @@
                         :style="edge.spec.styleVars"
                         :mask="labelBoxes.size > 0 ? `url(#${uid}-labels)` : undefined">
                         <path
-                            :class="clsx($edge.flowConnectionLine, edge.spec.animated && $edge.isAnimated, edge.spec.dashed && $edge.isDashed, edge.spec.dotted && $edge.isDotted)"
+                            :class="clsx($edge.flowConnectionLine, edge.spec.isAnimated && $edge.isAnimated, edge.spec.isDashed && $edge.isDashed, edge.spec.isDotted && $edge.isDotted)"
                             :d="edge.spec.path"/>
                         <path
                             v-if="edge.spec.hasProgress"
@@ -136,7 +142,7 @@
     import { FluxBadge } from '@flux-ui/components';
     import { clsx } from 'clsx';
     import { computed, type CSSProperties, inject, onBeforeUnmount, onMounted, provide, ref, toRef, useId, useTemplateRef, watch } from 'vue';
-    import { useFlowController, useFlowGestures, useFlowKeyboard, useFlowLabels } from '~flux/flow/composable/private';
+    import { toFlowController, useFlowController, useFlowGestures, useFlowKeyboard, useFlowLabels, useTranslate } from '~flux/flow/composable/private';
     import { type FluxFlowDirection, FluxFlowEdgeLayerInjectionKey, type FluxFlowEdgeRecord, type FluxFlowEdgeSpec, FluxFlowInjectionKey, type FluxFlowMarkerFill, type FluxFlowViewport } from '~flux/flow/data';
     import $style from '~flux/flow/css/component/Flow.module.scss';
     import $edge from '~flux/flow/css/component/FlowConnection.module.scss';
@@ -152,7 +158,7 @@
         align = 'center',
         axis,
         background = 'none',
-        interactive = false,
+        isInteractive = false,
         start,
         padding = 0,
         minZoom = 0.4,
@@ -168,7 +174,7 @@
          */
         readonly axis?: FluxFlowDirection;
         readonly background?: 'dots' | 'grid' | 'none';
-        readonly interactive?: boolean;
+        readonly isInteractive?: boolean;
         readonly start?: string;
         readonly padding?: number;
         readonly minZoom?: number;
@@ -197,9 +203,11 @@
 
     let initialFrame = 0;
 
+    const translate = useTranslate();
+
     const controller = useFlowController({
         axis: toRef(() => axis),
-        isStatic: toRef(() => !interactive),
+        isStatic: toRef(() => !isInteractive),
         minZoom: () => minZoom,
         maxZoom: () => maxZoom,
         zoomStep: () => zoomStep,
@@ -218,13 +226,13 @@
     const {isPanning, onPointerDown, onPointerMove, onPointerUp, onWheel} = useFlowGestures({
         clip,
         controller,
-        isInteractive: () => interactive,
+        isInteractive: () => isInteractive,
         zoomStep: () => zoomStep
     });
 
     const {onKeyDown} = useFlowKeyboard({
         controller,
-        isInteractive: () => interactive
+        isInteractive: () => isInteractive
     });
 
     const edgeList = computed(() => Array.from(controller.edges.values()));
@@ -250,22 +258,22 @@
     const drawnEdges = computed(() => drawable(orderedEdges.value));
     const labelledEdges = computed(() => hitEdges.value.filter(edge => edge.spec.label || edge.spec.icon));
 
-    const flowStyle = computed<CSSProperties | undefined>(() => (interactive ? {height: '100%'} : undefined));
+    const flowStyle = computed<CSSProperties | undefined>(() => (isInteractive ? {height: '100%'} : undefined));
 
-    const scrollStyle = computed<CSSProperties>(() => (interactive
+    const scrollStyle = computed<CSSProperties>(() => (isInteractive
         ? {height: '100%', overflow: 'hidden'}
         // Center the flow when the container is wider than it, but fall back to
         // the start (scrollable) when it overflows.
         : {display: 'flex', justifyContent: 'safe center', overflowX: 'auto', overflowY: 'hidden'}));
 
     const worldStyle = computed<CSSProperties>(() => {
-        if (interactive) {
+        if (isInteractive) {
             const {x, y, zoom} = controller.viewport.value;
             return {
                 transform: `translate(${x}px, ${y}px) scale(${zoom})`,
                 // Animate a stepped zoom, but never lag behind a viewport that is
                 // being steered by hand, or behind the initial view.
-                transition: isReady.value && !controller.isTracking.value ? 'transform 210ms var(--swift-out)' : 'none'
+                transition: isReady.value && !controller.isTracking.value ? 'transform 210ms var(--swift-out-curve)' : 'none'
             };
         }
 
@@ -289,7 +297,7 @@
         backgroundSize: `${gridSize}px ${gridSize}px`,
         // The backdrop follows the viewport pan so it stays aligned with the
         // content, but never scales with the zoom.
-        backgroundPosition: interactive
+        backgroundPosition: isInteractive
             ? `${controller.viewport.value.x}px ${controller.viewport.value.y}px`
             : '0 0'
     }));
@@ -314,7 +322,7 @@
 
         // Natural layout drives its own view through worldStyle; only an interactive
         // viewport needs an initial view.
-        if (!interactive) {
+        if (!isInteractive) {
             return;
         }
 
@@ -374,7 +382,7 @@
     }
 
     defineExpose({
-        controller,
+        controller: toFlowController(controller),
         fitView: controller.fitView,
         centerView: controller.centerView,
         zoomIn: controller.zoomIn,

@@ -17,7 +17,7 @@
     // A zero gap renders solid, but expresses the solid state as a dash pattern so
     // toggling to isDashed/isDotted morphs the gaps instead of snapping.
     stroke-dasharray: 6 0;
-    transition: stroke 360ms var(--swift-out), stroke-dasharray 360ms var(--swift-out);
+    transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
 }
 
 // A plain gray connector fades its whole group as one, so a colored group frame
@@ -67,7 +67,7 @@
     stroke: var(--connection-marker);
     stroke-width: 2px;
     stroke-linejoin: round;
-    transition: fill 360ms var(--swift-out), stroke 360ms var(--swift-out);
+    transition: fill 360ms var(--swift-out-curve), stroke 360ms var(--swift-out-curve);
 }
 
 .flowConnectionMarkerOutline.isActive {
@@ -78,7 +78,7 @@
 .flowConnectionMarkerSolid {
     fill: var(--connection-color);
     stroke: none;
-    transition: fill 360ms var(--swift-out);
+    transition: fill 360ms var(--swift-out-curve);
 }
 
 .flowConnectionMarkerSolid.isActive {
@@ -92,7 +92,7 @@
     stroke-width: 2px;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: stroke 360ms var(--swift-out);
+    transition: stroke 360ms var(--swift-out-curve);
 }
 
 .flowConnectionMarkerStroke.isActive {
@@ -110,7 +110,7 @@
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: var(--connection-progress) calc(1 - var(--connection-progress));
-    transition: stroke 360ms var(--swift-out), stroke-dasharray 360ms var(--swift-out);
+    transition: stroke 360ms var(--swift-out-curve), stroke-dasharray 360ms var(--swift-out-curve);
 }
 
 @media (prefers-reduced-motion: reduce) {

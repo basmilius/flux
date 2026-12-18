@@ -67,8 +67,7 @@
     setup>
     import { FluxButtonGroup, FluxButtonStack, FluxFlyout, FluxMenu, FluxMenuGroup, FluxMenuItem, FluxSecondaryButton, FluxSeparator } from '@flux-ui/components';
     import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue';
-    import { useFlowInjection } from '~flux/flow/composable';
-    import { useTranslate } from '~flux/flow/composable/private';
+    import { useFlowContext, useTranslate } from '~flux/flow/composable/private';
     import type { FluxFlowPanelPosition } from '~flux/flow/data';
     import FluxFlowPanel from './FluxFlowPanel.vue';
     import $style from '~flux/flow/css/component/FlowControls.module.scss';
@@ -95,7 +94,7 @@
     const isFullscreenAvailable = shallowRef(false);
 
     const translate = useTranslate();
-    const controller = useFlowInjection();
+    const controller = useFlowContext();
 
     // A static flow has nothing to zoom, and a dead row of buttons is worse than
     // no buttons at all.

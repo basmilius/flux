@@ -1,6 +1,6 @@
 <template>
     <FluxFlowCard
-        :="{title, subtitle, label, icon, color, active, isLoading}"
+        :="{title, subtitle, label, icon, color, isActive, isLoading}"
         variant="trigger">
         <template
             v-for="slot of forwardedSlots"
@@ -23,7 +23,7 @@
         readonly label?: string;
         readonly icon?: FluxIconName;
         readonly color?: FluxColor;
-        readonly active?: boolean;
+        readonly isActive?: boolean;
         readonly isLoading?: boolean;
     }>();
 

@@ -37,7 +37,7 @@
     lang="ts"
     setup>
     import { computed } from 'vue';
-    import { useFlowInjection } from '~flux/flow/composable';
+    import { useFlowContext } from '~flux/flow/composable/private';
     import type { FluxFlowPanelPosition, FluxFlowPosition } from '~flux/flow/data';
     import FluxFlowPanel from './FluxFlowPanel.vue';
     import $style from '~flux/flow/css/component/FlowMinimap.module.scss';
@@ -64,7 +64,7 @@
         readonly width?: number;
     }>();
 
-    const controller = useFlowInjection();
+    const controller = useFlowContext();
 
     const isStatic = controller.isStatic;
 

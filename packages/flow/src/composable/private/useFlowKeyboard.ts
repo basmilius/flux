@@ -1,7 +1,7 @@
-import type { FluxFlowController } from '~flux/flow/data';
+import type { FluxFlowContext } from '~flux/flow/data';
 
 type FlowKeyboardOptions = {
-    readonly controller: FluxFlowController;
+    readonly controller: FluxFlowContext;
     isInteractive(): boolean;
 };
 

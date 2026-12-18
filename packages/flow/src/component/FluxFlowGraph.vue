@@ -7,9 +7,8 @@
     setup>
     import { flattenVNodeTree } from '@flux-ui/internals';
     import { computed, provide, shallowReactive, useSlots } from 'vue';
-    import { useFlowLayout, useFlowTrunkLayout } from '~flux/flow/composable';
     import { type FluxFlowDirection, FluxFlowPlacementInjectionKey, type FluxFlowPlacementLink } from '~flux/flow/data';
-    import { LABELLED_GAP } from '~flux/flow/util';
+    import { LABELLED_GAP, layoutFlow, layoutFlowTrunk } from '~flux/flow/util';
     import FluxFlowConnection from './FluxFlowConnection.vue';
 
     const {
@@ -90,7 +89,7 @@
         if (trunk) {
             // A branch runs sideways, so a badge on one needs room across rather
             // than down: the indent is what has to give, not the gap.
-            return useFlowTrunkLayout(measured, edges, trunk, {
+            return layoutFlowTrunk(measured, edges, trunk, {
                 x,
                 y,
                 indent: indent ?? (labelled ? LABELLED_GAP.horizontal : INDENT),
@@ -99,7 +98,7 @@
             }).positions;
         }
 
-        return useFlowLayout(measured, edges, {
+        return layoutFlow(measured, edges, {
             x,
             y,
             direction,

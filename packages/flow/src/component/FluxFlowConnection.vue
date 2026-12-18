@@ -8,7 +8,7 @@
     import { clamp } from '@basmilius/utils';
     import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { computed, getCurrentInstance, onBeforeUnmount } from 'vue';
-    import { useFlowInjection } from '~flux/flow/composable';
+    import { useFlowContext } from '~flux/flow/composable/private';
     import type { FluxFlowAlign, FluxFlowConnectionType, FluxFlowEdgeSpec, FluxFlowLabelPlacement, FluxFlowMarker, FluxFlowMarkerFill, FluxFlowNodeRecord, FluxFlowPortRecord, FluxFlowPosition, FluxFlowSide } from '~flux/flow/data';
     import { anchorPoint, autoSides, collectObstacles, getBezierPath, getSelfLoopPath, getSmoothStepPath, getStepPath, getStraightPath, markerPath, offsetPoint, portPoint, portSide, routeAvoid, selfLoopPoints } from '~flux/flow/util';
 
@@ -27,9 +27,9 @@
         readonly label?: string;
         readonly labelPlacement?: FluxFlowLabelPlacement;
         readonly icon?: FluxIconName;
-        readonly animated?: boolean;
-        readonly dashed?: boolean;
-        readonly dotted?: boolean;
+        readonly isAnimated?: boolean;
+        readonly isDashed?: boolean;
+        readonly isDotted?: boolean;
         readonly markerStart?: FluxFlowMarker;
         readonly markerEnd?: FluxFlowMarker;
         readonly progressColor?: FluxColor | string;
@@ -63,7 +63,7 @@
     };
 
     const uid = getCurrentInstance()!.uid;
-    const controller = useFlowInjection();
+    const controller = useFlowContext();
 
     const hasProgress = computed(() => props.progressValue !== undefined && props.progressValue !== null);
     const markerStart = computed<FluxFlowMarker>(() => props.markerStart ?? 'dot');
@@ -151,9 +151,9 @@
                 '--connection-badge-background': resolveBadgeBackground(props.color),
                 '--connection-badge-foreground': resolveBadgeForeground(props.color)
             },
-            animated: !!props.animated,
-            dashed: !!props.dashed,
-            dotted: !!props.dotted,
+            isAnimated: !!props.isAnimated,
+            isDashed: !!props.isDashed,
+            isDotted: !!props.isDotted,
             fromMarkerFill: MARKER_FILLS[markerStart.value],
             toMarkerFill: MARKER_FILLS[markerEnd.value],
             fromActive: hasProgress.value && progress > 0,

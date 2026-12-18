@@ -25,8 +25,7 @@
     setup>
     import type { FluxColor } from '@flux-ui/types';
     import { computed, type CSSProperties } from 'vue';
-    import { useFlowInjection } from '~flux/flow/composable';
-    import { useFlowBox } from '~flux/flow/composable/private';
+    import { useFlowBox, useFlowContext } from '~flux/flow/composable/private';
     import { boundsOfNodes } from '~flux/flow/util';
     import $style from '~flux/flow/css/component/FlowGroup.module.scss';
 
@@ -48,7 +47,7 @@
     // that is not counted twice.
     const TITLE_BAND = 60;
 
-    const controller = useFlowInjection();
+    const controller = useFlowContext();
 
     const backdrop = controller.backdropElement;
     const foreground = controller.foregroundElement;

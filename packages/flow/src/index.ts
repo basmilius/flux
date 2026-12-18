@@ -5,25 +5,29 @@ export {
     FluxFlowEdgeLayerInjectionKey,
     type FluxFlowAlign,
     type FluxFlowBounds,
-    type FluxFlowBoxRecord,
     type FluxFlowConnectionType,
     type FluxFlowController,
     type FluxFlowDirection,
     type FluxFlowEdgeLayer,
-    type FluxFlowEdgeRecord,
-    type FluxFlowEdgeSpec,
     type FluxFlowLabelPlacement,
     type FluxFlowMarker,
     type FluxFlowMarkerFill,
-    type FluxFlowNodeContext,
     type FluxFlowNodeRecord,
     type FluxFlowPanelPosition,
-    type FluxFlowPlacementContext,
-    type FluxFlowPlacementLink,
     type FluxFlowPortRecord,
-    type FluxFlowPortRegistration,
     type FluxFlowPosition,
     type FluxFlowSide,
     type FluxFlowSize,
     type FluxFlowViewport
 } from './data';
+
+export {
+    layoutFlow,
+    layoutFlowTrunk,
+    type FluxFlowLayoutConnection,
+    type FluxFlowLayoutEdge,
+    type FluxFlowLayoutNode,
+    type FluxFlowLayoutOptions,
+    type FluxFlowLayoutResult,
+    type FluxFlowTrunkLayoutOptions
+} from './util';

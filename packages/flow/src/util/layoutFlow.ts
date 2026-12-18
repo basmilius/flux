@@ -68,13 +68,13 @@ export type FluxFlowLayoutOptions = {
  * the diagram instead of cutting across it.
  *
  * ```ts
- * const {positions, connections} = useFlowLayout(
+ * const {positions, connections} = layoutFlow(
  *     [{id: 'trigger'}, {id: 'charge'}],
  *     [{from: 'trigger', to: 'charge'}]
  * );
  * ```
  */
-export default function useFlowLayout(nodes: readonly FluxFlowLayoutNode[], edges: readonly FluxFlowLayoutEdge[], options: FluxFlowLayoutOptions = {}): FluxFlowLayoutResult {
+export function layoutFlow(nodes: readonly FluxFlowLayoutNode[], edges: readonly FluxFlowLayoutEdge[], options: FluxFlowLayoutOptions = {}): FluxFlowLayoutResult {
     const {
         x = 0,
         y = 0,

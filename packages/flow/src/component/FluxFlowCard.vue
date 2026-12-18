@@ -1,5 +1,5 @@
 <template>
-    <FluxPane :class="clsx($style.flowCardSurface, active && $style.isActive)">
+    <FluxPane :class="clsx($style.flowCardSurface, isActive && $style.isActive)">
         <FluxPaneHeader
             :class="$style.flowCardHeader"
             :title="effectiveTitle"
@@ -43,6 +43,8 @@
     import type { FluxColor, FluxIconName } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed } from 'vue';
+    import { useTranslate } from '~flux/flow/composable/private';
+    import type { FluxFlowTranslation } from '~flux/flow/data';
     import FluxFlowIcon from './FluxFlowIcon.vue';
     import $style from '~flux/flow/css/component/FlowCard.module.scss';
 
@@ -52,7 +54,7 @@
         readonly label?: string;
         readonly icon?: FluxIconName;
         readonly color?: FluxColor;
-        readonly active?: boolean;
+        readonly isActive?: boolean;
         readonly isLoading?: boolean;
         readonly variant?: 'default' | 'trigger' | 'condition' | 'action';
     }>();
@@ -63,17 +65,19 @@
         header(): any;
     }>();
 
-    const VARIANT_DEFAULTS = {
-        default: {color: 'gray' as FluxColor, icon: 'circle-dot' as FluxIconName, label: 'Step'},
-        trigger: {color: 'info' as FluxColor, icon: 'bolt' as FluxIconName, label: 'Trigger'},
-        condition: {color: 'warning' as FluxColor, icon: 'code-branch' as FluxIconName, label: 'Condition'},
-        action: {color: 'primary' as FluxColor, icon: 'play' as FluxIconName, label: 'Action'}
+    const VARIANT_DEFAULTS: Record<'default' | 'trigger' | 'condition' | 'action', { color: FluxColor; icon: FluxIconName; label: FluxFlowTranslation; }> = {
+        default: {color: 'gray', icon: 'circle-dot', label: 'flux.flow.step'},
+        trigger: {color: 'info', icon: 'bolt', label: 'flux.flow.trigger'},
+        condition: {color: 'warning', icon: 'code-branch', label: 'flux.flow.condition'},
+        action: {color: 'primary', icon: 'play', label: 'flux.flow.action'}
     };
+
+    const translate = useTranslate();
 
     const defaults = computed(() => VARIANT_DEFAULTS[props.variant ?? 'default']);
     const effectiveColor = computed<FluxColor>(() => props.color ?? defaults.value.color);
     const effectiveIcon = computed<FluxIconName>(() => props.icon ?? defaults.value.icon);
 
     // A bare <FluxFlowConditionCard/> still reads as "Condition".
-    const effectiveTitle = computed<string>(() => props.title ?? props.label ?? defaults.value.label);
+    const effectiveTitle = computed<string>(() => props.title ?? props.label ?? translate(defaults.value.label));
 </script>

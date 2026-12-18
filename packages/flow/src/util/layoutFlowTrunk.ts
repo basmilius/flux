@@ -1,6 +1,6 @@
 import type { FluxFlowPosition, FluxFlowSide } from '~flux/flow/data';
-import { alignOffset, FALLBACK_INSET } from '~flux/flow/util';
-import type { FluxFlowLayoutConnection, FluxFlowLayoutEdge, FluxFlowLayoutNode, FluxFlowLayoutResult } from './useFlowLayout';
+import { alignOffset, FALLBACK_INSET } from './geometry';
+import type { FluxFlowLayoutConnection, FluxFlowLayoutEdge, FluxFlowLayoutNode, FluxFlowLayoutResult } from './layoutFlow';
 
 export type FluxFlowTrunkLayoutOptions = {
     /** The top-left corner the trunk starts from. */
@@ -23,7 +23,7 @@ export type FluxFlowTrunkLayoutOptions = {
  * the one before it. It is a plain function: no component, no DOM and no
  * reactivity.
  *
- * This is the shape of a rule list rather than of a pipeline. `useFlowLayout`
+ * This is the shape of a rule list rather than of a pipeline. `layoutFlow`
  * stacks a graph in layers, which puts the second rule's condition beside the
  * first rule's actions; a trunk keeps each rule's own fan-out together and reads
  * top to bottom down the numbered steps.
@@ -38,14 +38,14 @@ export type FluxFlowTrunkLayoutOptions = {
  * the origin.
  *
  * ```ts
- * const {positions} = useFlowTrunkLayout(
+ * const {positions} = layoutFlowTrunk(
  *     [{id: 'step-1'}, {id: 'check'}],
  *     [{from: 'step-1', to: 'check'}],
  *     ['step-1']
  * );
  * ```
  */
-export default function useFlowTrunkLayout(nodes: readonly FluxFlowLayoutNode[], edges: readonly FluxFlowLayoutEdge[], trunk: readonly string[], options: FluxFlowTrunkLayoutOptions = {}): FluxFlowLayoutResult {
+export function layoutFlowTrunk(nodes: readonly FluxFlowLayoutNode[], edges: readonly FluxFlowLayoutEdge[], trunk: readonly string[], options: FluxFlowTrunkLayoutOptions = {}): FluxFlowLayoutResult {
     const {
         x = 0,
         y = 0,

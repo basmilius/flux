@@ -117,9 +117,9 @@ export type FluxFlowEdgeSpec = {
      */
     readonly waypoints: readonly FluxFlowPosition[];
     readonly styleVars: Record<string, string>;
-    readonly animated: boolean;
-    readonly dashed: boolean;
-    readonly dotted: boolean;
+    readonly isAnimated: boolean;
+    readonly isDashed: boolean;
+    readonly isDotted: boolean;
     readonly fromMarkerPath: string;
     readonly fromMarkerFill: FluxFlowMarkerFill;
     readonly toMarkerPath: string;
@@ -152,7 +152,34 @@ export type FluxFlowBoxRecord = {
     readonly bounds: Readonly<Ref<FluxFlowBounds | null>>;
 };
 
+/**
+ * The part of a flow a consumer may steer: the live viewport, what the flow
+ * measured and the methods that move the viewport. `useFlowInjection()` and the
+ * `controller` a `FluxFlow` exposes both return this.
+ */
 export type FluxFlowController = {
+    readonly viewport: Readonly<Ref<FluxFlowViewport>>;
+    readonly bounds: Readonly<Ref<FluxFlowBounds | null>>;
+    readonly minZoom: Readonly<Ref<number>>;
+    readonly maxZoom: Readonly<Ref<number>>;
+    readonly nodes: ReadonlyMap<string, FluxFlowNodeRecord>;
+    getNode(id: string): FluxFlowNodeRecord | undefined;
+    screenToFlow(clientX: number, clientY: number): FluxFlowPosition;
+    flowToScreen(x: number, y: number): FluxFlowPosition;
+    zoomIn(): void;
+    zoomOut(): void;
+    zoomTo(zoom: number): void;
+    resetZoom(): void;
+    fitView(padding?: number): void;
+    centerView(zoom: number): void;
+    setViewport(viewport: FluxFlowViewport): void;
+};
+
+/**
+ * Everything the components of a flow share through `FluxFlowInjectionKey`,
+ * the registries included. Internal: a consumer gets a `FluxFlowController`.
+ */
+export type FluxFlowContext = {
     readonly viewport: Ref<FluxFlowViewport>;
     /**
      * The axis connectors leave and enter their nodes on, or `undefined` to let
@@ -269,7 +296,7 @@ export type FluxFlowPlacementContext = {
  */
 export type FluxFlowEdgeLayer = 'over' | 'under';
 
-export const FluxFlowInjectionKey: InjectionKey<FluxFlowController> = Symbol('flux.flow');
+export const FluxFlowInjectionKey: InjectionKey<FluxFlowContext> = Symbol('flux.flow');
 export const FluxFlowEdgeLayerInjectionKey: InjectionKey<Readonly<Ref<FluxFlowEdgeLayer>>> = Symbol('flux.flow.edge-layer');
 export const FluxFlowNodeInjectionKey: InjectionKey<FluxFlowNodeContext> = Symbol('flux.flow.node');
 export const FluxFlowPlacementInjectionKey: InjectionKey<FluxFlowPlacementContext> = Symbol('flux.flow.placement');

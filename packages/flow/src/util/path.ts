@@ -41,7 +41,7 @@ export function offsetPoint(point: FluxFlowPosition, side: FluxFlowSide, offset:
 export function markerPath(marker: FluxFlowMarker, point: FluxFlowPosition, direction: readonly [number, number]): string {
     const [nx, ny] = direction;
     // The perpendicular, to lay a marker out across the line as well as along it.
-    const [px, py] = [ny, nx];
+    const [px, py] = [-ny, nx];
 
     const along = (distance: number): FluxFlowPosition => ({x: point.x + nx * distance, y: point.y + ny * distance});
     const across = (from: FluxFlowPosition, distance: number): FluxFlowPosition => ({x: from.x + px * distance, y: from.y + py * distance});
