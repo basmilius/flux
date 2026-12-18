@@ -5,7 +5,7 @@
             $style.formRadio,
             disabled && $style.isDisabled,
             isReadonly && $style.isReadonly,
-            error && $style.isInvalid
+            (error || isInvalid) && $style.isInvalid
         )"
         :for="isBareControl ? undefined : id">
         <input

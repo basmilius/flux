@@ -5,7 +5,7 @@
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
 }
 
-.isPacked {
+.masonry.isPacked {
     margin-bottom: calc(var(--gap) * -1);
     grid-auto-rows: 1px;
     row-gap: 0;

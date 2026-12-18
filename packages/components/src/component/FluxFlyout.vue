@@ -18,13 +18,13 @@
                     '--pane-x': `${paneX - 30}px`,
                     '--pane-y': `${paneY - 30}px`
                 }"
+                @cancel="onDialogCancel"
                 @click="onDialogBackdropClick"
+                @close="onDialogClose"
                 @keydown="onDialogKeyDown">
                 <FluxPane
                     v-if="isOpen"
                     ref="pane"
-                    :aria-label="label"
-                    role="dialog"
                     :class="clsx(
                         $style.flyoutPane,
                         isAutoWidth && $style.isAutoWidth,
@@ -104,8 +104,19 @@
 
     useEventListener(() => window, 'resize', () => unref(isOpen) && reposition());
 
-    useHotKey('esc', () => close(), {
+    // A popup inside the flyout (a menu, a select) that handled Escape marks it as handled,
+    // so only that popup closes.
+    useHotKey('esc', evt => {
+        if (evt.defaultPrevented) {
+            return;
+        }
+
+        evt.preventDefault();
+        close();
+    }, {
         enabled: isOpen,
+        ignoreWhileTyping: false,
+        preventDefault: false,
         target: dialogRef
     });
 
@@ -127,23 +138,21 @@
         }
     }, {flush: 'post'});
 
-    onUnmounted(() => {
+    onUnmounted(() => removeAnimationListeners());
+
+    function removeAnimationListeners(): void {
         const pane = unwrapElement(paneRef);
 
-        if (!pane) {
-            return;
-        }
-
         if (closeAnimationEndListener) {
-            pane.removeEventListener('animationend', closeAnimationEndListener);
+            pane?.removeEventListener('animationend', closeAnimationEndListener);
             closeAnimationEndListener = null;
         }
 
         if (openAnimationEndListener) {
-            pane.removeEventListener('animationend', openAnimationEndListener);
+            pane?.removeEventListener('animationend', openAnimationEndListener);
             openAnimationEndListener = null;
         }
-    });
+    }
 
     function close(): void {
         const pane = unwrapElement(paneRef);
@@ -284,6 +293,25 @@
 
         evt.preventDefault();
         (evt.shiftKey ? elements.at(-1) : elements[0])?.focus();
+    }
+
+    function onDialogCancel(evt: Event): void {
+        evt.preventDefault();
+        close();
+    }
+
+    function onDialogClose(): void {
+        // The browser may close the dialog itself (a repeated Escape without user activation
+        // ignores the cancel); no close animation runs then, so settle the state here.
+        if (!unref(isOpen) || unref(dialogRef)?.open) {
+            return;
+        }
+
+        removeAnimationListeners();
+        isClosing.value = false;
+        isOpening.value = false;
+        isOpen.value = false;
+        emit('close');
     }
 
     function onDialogBackdropClick(evt: Event): void {

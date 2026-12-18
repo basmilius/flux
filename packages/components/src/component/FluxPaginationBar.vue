@@ -2,11 +2,11 @@
     <div :class="$style.paginationBar">
         <FluxPagination
             v-if="total > perPage"
-            arrows
+            has-arrows
             :page="page"
             :per-page="perPage"
             :total="total"
-            @navigate="$emit('navigate', $event)"/>
+            @navigate="onNavigate"/>
 
         <FluxSpacer/>
 
@@ -37,6 +37,8 @@
     const emit = defineEmits<{
         limit: [number];
         navigate: [number];
+        'update:page': [number];
+        'update:perPage': [number];
     }>();
 
     const {
@@ -72,7 +74,13 @@
         }
 
         emit('limit', value);
+        emit('update:perPage', value);
     });
 
     watch(() => perPage, value => limit.value = value, {immediate: true});
+
+    function onNavigate(target: number): void {
+        emit('navigate', target);
+        emit('update:page', target);
+    }
 </script>

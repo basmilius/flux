@@ -30,11 +30,11 @@
                             <div
                                 :class="clsx(
                                     $style.timeGridAllDayCell,
-                                    draggable && dropTargetAllDay === d.toSQLDate() && $style.isDropTarget
+                                    isDraggable && dropTargetAllDay === d.toSQLDate() && $style.isDropTarget
                                 )"
-                                @dragover="draggable ? onAllDayDragOver(d, $event) : undefined"
-                                @dragleave="draggable ? onAllDayDragLeave(d) : undefined"
-                                @drop="draggable ? onAllDayDrop(d, $event) : undefined">
+                                @dragover="isDraggable ? onAllDayDragOver(d, $event) : undefined"
+                                @dragleave="isDraggable ? onAllDayDragLeave(d) : undefined"
+                                @drop="isDraggable ? onAllDayDrop(d, $event) : undefined">
                                 <FluxCalendarItemDisplay
                                     v-for="item of getAllDayItems(d)"
                                     :key="item.id"
@@ -64,12 +64,12 @@
                             <div
                                 :class="clsx(
                                     $style.timeGridDay,
-                                    draggable && dropTargetDay === d.toSQLDate() && $style.isDropTarget
+                                    isDraggable && dropTargetDay === d.toSQLDate() && $style.isDropTarget
                                 )"
                                 :style="{height: `${totalHeight}px`}"
-                                @dragover="draggable ? onColumnDragOver(d, $event) : undefined"
-                                @dragleave="draggable ? onColumnDragLeave(d) : undefined"
-                                @drop="draggable ? onColumnDrop(d, $event) : undefined">
+                                @dragover="isDraggable ? onColumnDragOver(d, $event) : undefined"
+                                @dragleave="isDraggable ? onColumnDragLeave(d) : undefined"
+                                @drop="isDraggable ? onColumnDrop(d, $event) : undefined">
                                 <template
                                     v-for="positioned of getTimedItems(d)"
                                     :key="positioned.id">
@@ -89,7 +89,7 @@
                                         <div :class="$style.timeGridDayItemBody">
                                             <FluxCalendarItemDisplay :data="positioned.data"/>
 
-                                            <template v-if="draggable && !hasActiveDrag">
+                                            <template v-if="isDraggable && !hasActiveDrag">
                                                 <div
                                                     :class="clsx($style.timeGridDayItemHandle, $style.isTop)"
                                                     @mousedown="(evt) => onResizeStart(positioned, 'top', evt)"/>
@@ -164,7 +164,7 @@
     } = defineProps<{
         readonly viewDates: DateTime[];
         readonly isTransitioningToPast: boolean;
-        readonly draggable: boolean;
+        readonly isDraggable: boolean;
         readonly items: FluxCalendarItemData[];
         readonly hasActiveDrag: boolean;
         readonly hourRange: readonly [number, number];

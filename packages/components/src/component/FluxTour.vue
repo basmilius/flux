@@ -2,7 +2,7 @@
     <Teleport to="body">
         <FluxFadeTransition>
             <div
-                v-if="active"
+                v-if="isActive && currentItem"
                 :class="$style.tour">
                 <div
                     v-if="targetRect"
@@ -15,13 +15,14 @@
                     }"/>
 
                 <AnchorPopup
-                    v-if="targetRect && currentItem"
+                    v-if="(targetRect || isTargetMissing) && currentItem"
                     ref="popup"
                     :anchor="virtualAnchor"
                     aria-modal="true"
                     :aria-labelledby="currentItem.title ? titleId : undefined"
                     :class="clsx($style.tourPopover, isStepping && $style.isStepping)"
-                    :position="currentItem.position ?? 'bottom'"
+                    :margin="POPUP_MARGIN"
+                    :position="isTargetMissing ? 'bottom' : currentItem.position ?? 'bottom'"
                     clamp-to-viewport
                     role="dialog">
                     <FluxPane
@@ -97,7 +98,7 @@
 <script
     lang="ts"
     setup>
-    import { useEventListener } from '@basmilius/common';
+    import { unwrapElement, useEventListener } from '@basmilius/common';
     import { isHtmlElement } from '@basmilius/utils';
     import { flattenVNodeTree, useFocusTrap } from '@flux-ui/internals';
     import { clsx } from 'clsx';
@@ -132,7 +133,7 @@
         prev: [number];
     }>();
 
-    const active = defineModel<boolean>('active', {
+    const isActive = defineModel<boolean>('isActive', {
         required: true
     });
 
@@ -152,18 +153,21 @@
         default(): VNode[];
     }>();
 
+    const POPUP_MARGIN = 12;
+
     const popup = useTemplateRef<{ reposition(): void; resize(): void }>('popup');
     const popover = useTemplateRef<HTMLElement>('popover');
     const bodyViewport = useTemplateRef<HTMLElement>('bodyViewport');
     const targetRect = ref<DOMRect | null>(null);
     const isStepping = ref(false);
+    const isTargetMissing = ref(false);
     const titleId = useId();
 
     let steppingTimer: ReturnType<typeof setTimeout> | undefined;
 
     const translate = useTranslate();
 
-    useFocusTrap(popover, {disable: computed(() => !active.value)});
+    useFocusTrap(popover, {disable: computed(() => !isActive.value)});
 
     const items = computed<readonly TourItem[]>(() => {
         const vnodes = flattenVNodeTree(slots.default?.() ?? []);
@@ -198,6 +202,14 @@
     const virtualAnchor = {
         $el: {
             getBoundingClientRect: () => {
+                // Without a target the popover sits in the middle of the viewport: placed 'bottom'
+                // of this point, it lands centered on both axes.
+                if (isTargetMissing.value) {
+                    const height = unwrapElement(popover)?.getBoundingClientRect().height ?? 0;
+
+                    return new DOMRect(innerWidth / 2, innerHeight / 2 - height / 2 - POPUP_MARGIN, 0, 0);
+                }
+
                 const rect = targetRect.value;
 
                 if (!rect) {
@@ -210,7 +222,7 @@
     } as unknown as ComponentPublicInstance;
 
     watch(step, (newStep, oldStep) => {
-        if (active.value && newStep !== oldStep) {
+        if (isActive.value && newStep !== oldStep) {
             if (bodyViewport.value) {
                 bodyViewport.value.style.height = `${bodyViewport.value.offsetHeight}px`;
             }
@@ -223,9 +235,10 @@
         }
     });
 
-    watch([active, step], async () => {
-        if (!active.value) {
+    watch([isActive, step], async () => {
+        if (!isActive.value) {
             targetRect.value = null;
+            isTargetMissing.value = false;
             isStepping.value = false;
             clearTimeout(steppingTimer);
             return;
@@ -266,9 +279,12 @@
 
         if (!element) {
             targetRect.value = null;
+            isTargetMissing.value = !!currentItem.value;
+            requestAnimationFrame(() => popup.value?.reposition());
             return;
         }
 
+        isTargetMissing.value = false;
         element.scrollIntoView({block: 'center', inline: 'center'});
 
         requestAnimationFrame(() => {
@@ -296,12 +312,12 @@
     }
 
     function skip(): void {
-        active.value = false;
+        isActive.value = false;
         emit('skip');
     }
 
     function finish(): void {
-        active.value = false;
+        isActive.value = false;
         emit('finish');
     }
 
@@ -326,7 +342,7 @@
     }
 
     function onRemeasure(): void {
-        if (active.value && targetRect.value) {
+        if (isActive.value && targetRect.value) {
             const resolved = resolveTarget();
             targetRect.value = resolved ? resolved.getBoundingClientRect() : null;
         }
@@ -335,7 +351,7 @@
     useEventListener(() => window, 'resize', onRemeasure);
     useEventListener(() => window, 'scroll', onRemeasure, {capture: true, passive: true});
     useEventListener(() => window, 'keydown', (evt: KeyboardEvent) => {
-        if (active.value && evt.key === 'Escape') {
+        if (isActive.value && evt.key === 'Escape') {
             skip();
         }
     });

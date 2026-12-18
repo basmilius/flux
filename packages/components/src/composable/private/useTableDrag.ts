@@ -1,6 +1,6 @@
-import { useKeyboardGrab } from '@flux-ui/internals';
+import { type KeyboardGrabMessages, useKeyboardGrab } from '@flux-ui/internals';
 import type { FluxTableMoveEvent } from '@flux-ui/types';
-import { computed, nextTick, ref, type Ref, shallowReactive } from 'vue';
+import { computed, type MaybeRefOrGetter, nextTick, ref, type Ref, shallowReactive } from 'vue';
 
 type DragRowRegistration = {
     readonly element: Readonly<Ref<HTMLElement | null>>;
@@ -22,6 +22,7 @@ export type DragBlock<T> = {
 };
 
 const DRAGGING_ATTRIBUTE = 'data-flux-table-dragging';
+const GROUP_ROW_ATTRIBUTE = 'data-flux-table-group-row';
 
 /**
  * Splits rows into the blocks that move together. A row with a drag id starts
@@ -79,7 +80,7 @@ export function siblingBlocks<T>(blocks: readonly DragBlock<T>[], id: string | n
  * The table renders slots, so it never owns the rows: it only reports the move
  * and leaves the reordering to the data behind them.
  */
-export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (event: FluxTableMoveEvent) => void) {
+export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (event: FluxTableMoveEvent) => void, messages?: MaybeRefOrGetter<Partial<KeyboardGrabMessages>>) {
     const registrations = shallowReactive(new Set<DragRowRegistration>());
     const draggedRowId = ref<string | number | null>(null);
     const grabbedRowId = ref<string | number | null>(null);
@@ -107,6 +108,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         isDraggable: computed(() => draggedRowId.value === null),
         itemId: focusedRowId,
         grabbedId: grabbedRowId,
+        messages,
         onGrab() {
             grabbedRowId.value = focusedRowId.value;
 
@@ -168,16 +170,25 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
             }
         }
 
+        const bodyElement = body.value;
+
+        if (!bodyElement) {
+            return [];
+        }
+
         const rows: DragRow<HTMLElement>[] = [];
 
-        for (const child of body.value?.children ?? []) {
-            if (child.getAttribute('role') !== 'row') {
+        // A FluxTableGroup nests its rows in a section of its own, while a nested
+        // table has a body of its own; the closest row group tells them apart. The
+        // header of a group belongs to no block.
+        for (const row of bodyElement.querySelectorAll<HTMLElement>('[role="row"]')) {
+            if (row.closest('[role="rowgroup"]') !== bodyElement || row.hasAttribute(GROUP_ROW_ATTRIBUTE)) {
                 continue;
             }
 
-            const registration = registered.get(child);
+            const registration = registered.get(row);
 
-            rows.push({row: child as HTMLElement, id: registration?.id.value, group: registration?.group.value});
+            rows.push({row, id: registration?.id.value, group: registration?.group.value});
         }
 
         return buildDragBlocks(rows);
@@ -194,16 +205,18 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         return index === -1 ? null : ids[index + 1] ?? null;
     }
 
-    function refocus(id: string | number): void {
-        nextTick(() => {
-            for (const registration of registrations) {
-                if (registration.id.value === id) {
-                    registration.element.value?.querySelector<HTMLElement>('[data-flux-table-drag-handle]')?.focus();
-
-                    return;
-                }
+    function findHandle(id: string | number): HTMLElement | null {
+        for (const registration of registrations) {
+            if (registration.id.value === id) {
+                return registration.element.value?.querySelector<HTMLElement>('[data-flux-table-drag-handle]') ?? null;
             }
-        });
+        }
+
+        return null;
+    }
+
+    function refocus(id: string | number): void {
+        nextTick(() => findHandle(id)?.focus());
     }
 
     // A plain row is display: contents and has no box of its own; its first cell
@@ -369,6 +382,25 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         }
     }
 
+    function onBodyFocusOut(): void {
+        const rowId = grabbedRowId.value;
+
+        if (rowId === null) {
+            return;
+        }
+
+        // A move re-renders the rows, which blurs the handle until refocus() gives
+        // the focus back; only a focus that stays elsewhere commits the grab.
+        setTimeout(() => {
+            if (grabbedRowId.value !== rowId || document.activeElement === findHandle(rowId)) {
+                return;
+            }
+
+            grabbedRowId.value = null;
+            release();
+        });
+    }
+
     function onBodyDragLeave(evt: DragEvent): void {
         if (draggedRowId.value === null || body.value?.contains(evt.relatedTarget as Node | null)) {
             return;
@@ -382,6 +414,7 @@ export function useTableDrag(body: Readonly<Ref<HTMLElement | null>>, onMove: (e
         grabbedRowId,
         hasDragRows,
         onBodyDragLeave,
+        onBodyFocusOut,
         onHandleDragEnd,
         onHandleDragStart,
         onHandleKeyDown,

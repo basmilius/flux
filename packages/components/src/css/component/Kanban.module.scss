@@ -35,7 +35,7 @@
     outline: 2px dashed transparent;
     outline-offset: -2px;
     overflow: hidden;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border, outline-color, opacity, z-index;
     z-index: 0;
 
@@ -96,7 +96,7 @@
     min-height: 60px;
     flex: 1;
     overflow-y: auto;
-    transition: background 180ms var(--swift-out);
+    transition: background 180ms var(--swift-out-curve);
 }
 
 .kanbanColumn.isOver.isDropDisallowed .kanbanColumnBody {
@@ -140,7 +140,7 @@
     background: var(--primary-solid);
     opacity: 0;
     pointer-events: none;
-    transition: 300ms var(--swift-out);
+    transition: 300ms var(--swift-out-curve);
     transition-property: background, opacity;
     will-change: transform;
 }
@@ -160,7 +160,7 @@
     border: 0;
     cursor: grab;
     scroll-margin: 9px;
-    transition: opacity 180ms var(--swift-out), transform 180ms var(--swift-out);
+    transition: opacity 180ms var(--swift-out-curve), transform 180ms var(--swift-out-curve);
     user-select: none;
 
     @include mixin.focus-ring(2);
@@ -247,7 +247,7 @@
 }
 
 .kanbanSwimlaneChevron {
-    transition: rotate 210ms var(--swift-out);
+    transition: rotate 210ms var(--swift-out-curve);
 
     &.isExpanded {
         rotate: 90deg;

@@ -1,16 +1,16 @@
 <template>
-    <div :class="isOpen ? $style.menuCollapsibleOpened : $style.menuCollapsible">
+    <div :class="isExpanded ? $style.menuCollapsibleOpened : $style.menuCollapsible">
         <FluxMenuItem
             :disabled="disabled"
             :href="href"
             :icon-leading="iconLeading"
-            :icon-trailing="isOpen ? 'angle-down' : 'angle-right'"
+            :icon-trailing="isExpanded ? 'angle-down' : 'angle-right'"
             is-persistent
             :label="label"
             :rel="rel"
             :target="target"
             :to="to"
-            :aria-expanded="isOpen"
+            :aria-expanded="isExpanded"
             :aria-controls="bodyId"
             @click="onHeaderClick">
             <template
@@ -22,7 +22,7 @@
 
         <FluxAutoHeightTransition>
             <div
-                v-if="isOpen"
+                v-if="isExpanded"
                 :id="bodyId"
                 :class="$style.menuCollapsibleBody"
                 role="group">
@@ -57,11 +57,7 @@
         readonly $route?: RouteLike;
     };
 
-    const emit = defineEmits<{
-        toggle: [boolean];
-    }>();
-
-    const isOpen = defineModel<boolean>('isOpened', {
+    const isExpanded = defineModel<boolean>('isExpanded', {
         default: false
     });
 
@@ -109,25 +105,23 @@
     });
 
     function open(): void {
-        if (isOpen.value) {
+        if (isExpanded.value) {
             return;
         }
 
-        isOpen.value = true;
-        emit('toggle', true);
+        isExpanded.value = true;
     }
 
     function close(): void {
-        if (!isOpen.value) {
+        if (!isExpanded.value) {
             return;
         }
 
-        isOpen.value = false;
-        emit('toggle', false);
+        isExpanded.value = false;
     }
 
     function toggle(): void {
-        if (isOpen.value) {
+        if (isExpanded.value) {
             close();
         } else {
             open();
@@ -167,7 +161,7 @@
     }
 
     defineExpose({
-        isOpen,
+        isExpanded,
         open,
         close,
         toggle

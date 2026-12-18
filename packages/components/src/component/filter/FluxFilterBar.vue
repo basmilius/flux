@@ -19,7 +19,7 @@
                     :placeholder="searchPlaceholder"
                     type="search"/>
 
-                <FluxOverflowBar alignment="end">
+                <FluxOverflowBar align="end">
                     <template
                         v-for="button of buttons"
                         :key="button.name">
@@ -124,7 +124,7 @@
         reset: [string];
     }>();
 
-    const modelSearch = defineModel<string>('search', {
+    const modelSearch = defineModel<string>('searchQuery', {
         default: ''
     });
 

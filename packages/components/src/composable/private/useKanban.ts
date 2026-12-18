@@ -3,6 +3,7 @@ import { computed, ref, type Ref, unref } from 'vue';
 import type { FluxKanbanColumnDragState, FluxKanbanDragState, FluxKanbanInjection, FluxKanbanKeyboardDirection } from '~flux/components/data';
 import { useKanbanAutoScroll } from './useKanbanAutoScroll';
 import { KANBAN_CELL_SELECTOR } from './useKanbanSwimlane';
+import useTranslate from './useTranslate';
 
 export type UseKanbanOptions = {
     readonly disabled: Ref<boolean>;
@@ -37,6 +38,8 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
     let boardElement: Element | null = null;
     let clearTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const translate = useTranslate();
 
     const autoScroll = useKanbanAutoScroll({
         getBoardElement: () => boardElement,
@@ -134,6 +137,10 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
 
     function getItemInfo(element: Element): { readonly itemId: string | number } | undefined {
         return itemRegistry.get(element);
+    }
+
+    function getColumnLabel(columnId: string | number): string {
+        return columnElementsById.get(columnId)?.getAttribute('aria-label') || String(columnId);
     }
 
     function registerColumn(element: Element, columnId: string | number): void {
@@ -260,12 +267,12 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         }
 
         if (!validateMove(event)) {
-            options.onAnnounce('Drop not allowed.');
+            options.onAnnounce(translate('flux.kanbanDropNotAllowed'));
             return;
         }
 
         options.onMove(event);
-        options.onAnnounce(`Item moved to ${String(event.toColumnId)}.`);
+        options.onAnnounce(translate('flux.kanbanItemMoved', {label: getColumnLabel(event.toColumnId)}));
     }
 
     /* region keyboard */
@@ -306,7 +313,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
             beforeItemId: null,
             originBeforeItemId: findCurrentBeforeItemId(itemId, fromColumnId)
         };
-        options.onAnnounce('Item grabbed. Use arrow keys to move, Enter to drop, Escape to cancel.');
+        options.onAnnounce(translate('flux.grabbedAnnounce'));
     }
 
     function moveKeyboard(direction: FluxKanbanKeyboardDirection): void {
@@ -339,7 +346,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         };
 
         if (!validateMove(event)) {
-            options.onAnnounce('Move not allowed.');
+            options.onAnnounce(translate('flux.kanbanMoveNotAllowed'));
             return;
         }
 
@@ -370,12 +377,12 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         };
 
         if (!validateMove(event)) {
-            options.onAnnounce('Move not allowed.');
+            options.onAnnounce(translate('flux.kanbanMoveNotAllowed'));
             return;
         }
 
         options.onMove(event);
-        options.onAnnounce(`Item moved to ${String(toColumnId)}.`);
+        options.onAnnounce(translate('flux.kanbanItemMoved', {label: getColumnLabel(toColumnId)}));
         restoreItemFocus(itemId);
     }
 
@@ -413,7 +420,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         return {
             columnId,
             beforeItemId,
-            announcement: `Position ${targetIdx + 1} of ${items.length}.`
+            announcement: translate('flux.kanbanPosition', {position: targetIdx + 1, total: items.length})
         };
     }
 
@@ -438,7 +445,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         return {
             columnId: nextColumn.columnId,
             beforeItemId: targetItems[0] ?? null,
-            announcement: `Moved to column ${String(nextColumn.columnId)}.`
+            announcement: translate('flux.kanbanMovedToColumn', {label: getColumnLabel(nextColumn.columnId)})
         };
     }
 
@@ -453,7 +460,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         dragState.value = null;
 
         if (currentColumnId !== null) {
-            options.onAnnounce(`Item dropped in ${String(currentColumnId)}.`);
+            options.onAnnounce(translate('flux.kanbanItemDropped', {label: getColumnLabel(currentColumnId)}));
         }
     }
 
@@ -483,7 +490,7 @@ export function useKanban(options: UseKanbanOptions): FluxKanbanInjection {
         }
 
         dragState.value = null;
-        options.onAnnounce('Drop cancelled.');
+        options.onAnnounce(translate('flux.kanbanDropCancelled'));
     }
 
     function isItemGrabbed(itemId: string | number): boolean {

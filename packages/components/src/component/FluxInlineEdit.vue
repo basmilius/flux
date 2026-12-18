@@ -5,7 +5,7 @@
         tabindex="-1">
         <template v-if="isEditing">
             <FluxFormTextArea
-                v-if="multiline"
+                v-if="isMultiline"
                 v-model="draft"
                 ref="field"
                 :class="$style.inlineEditField"
@@ -33,10 +33,12 @@
                     :cancel="cancel">
                     <FluxSecondaryButton
                         icon-leading="check"
+                        :aria-label="translate('flux.save')"
                         @click="save"/>
 
                     <FluxSecondaryButton
                         icon-leading="xmark"
+                        :aria-label="translate('flux.cancel')"
                         @click="cancel"/>
                 </slot>
             </div>
@@ -69,6 +71,7 @@
     import { clsx } from 'clsx';
     import { computed, nextTick, ref, toRef, useTemplateRef, type VNode } from 'vue';
     import { useDisabled } from '~flux/components/composable';
+    import { useTranslate } from '~flux/components/composable/private';
     import FluxFormInput from './form/FluxFormInput.vue';
     import FluxFormTextArea from './form/FluxFormTextArea.vue';
     import FluxSecondaryButton from './FluxSecondaryButton.vue';
@@ -86,14 +89,14 @@
 
     const {
         disabled: componentDisabled,
+        isMultiline = false,
         isReadonly,
-        multiline = false,
         saveOnBlur = true
     } = defineProps<{
         readonly disabled?: boolean;
         readonly error?: string | null;
+        readonly isMultiline?: boolean;
         readonly isReadonly?: boolean;
-        readonly multiline?: boolean;
         readonly placeholder?: string;
         readonly saveOnBlur?: boolean;
     }>();
@@ -112,6 +115,7 @@
     const draft = ref('');
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const translate = useTranslate();
 
     const isInteractive = computed(() => !disabled.value && !isReadonly);
 
@@ -178,7 +182,7 @@
         }
 
         if (evt.key === 'Enter') {
-            if (multiline) {
+            if (isMultiline) {
                 if (evt.metaKey || evt.ctrlKey) {
                     evt.preventDefault();
                     save();

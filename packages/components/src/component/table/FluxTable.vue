@@ -29,7 +29,8 @@
                 ref="body"
                 :class="$style.tableBody"
                 role="rowgroup"
-                @dragleave="onBodyDragLeave">
+                @dragleave="onBodyDragLeave"
+                @focusout="onBodyFocusOut">
                 <slot
                     v-if="isLoading && slots.loading"
                     name="loading"/>
@@ -51,7 +52,7 @@
             </div>
 
             <FluxTableRow
-                v-if="isFilled"
+                v-if="isFilled && !slots.empty"
                 :class="$style.tableFill"
                 aria-hidden="true">
                 <FluxTableCell
@@ -108,7 +109,7 @@
     import { animationFrameDebounce } from '@basmilius/utils';
     import { computed, inject, onMounted, onScopeDispose, provide, type Ref, ref, shallowReactive, shallowRef, unref, useId, useTemplateRef, type VNode, watch, watchEffect } from 'vue';
     import type { FluxTableMoveEvent } from '@flux-ui/types';
-    import { countColumns, getColumnSpan, useTableDrag, useTableTree } from '~flux/components/composable/private';
+    import { countColumns, getColumnSpan, useKeyboardGrabMessages, useTableDrag, useTableTree } from '~flux/components/composable/private';
     import { FluxEditableTableInjectionKey, type FluxTableColumnDef, FluxTableInjectionKey, type FluxTablePinnedEdges } from '~flux/components/data';
     import { subscribeToRootFontSize } from '~flux/components/util';
     import FluxPaneBody from '../FluxPaneBody.vue';
@@ -173,7 +174,7 @@
     const columnRegistrations = shallowReactive(new Set<ColumnRegistration>());
 
     const {measureTree, registerTreeNode, treeLines} = useTableTree(bodyRef);
-    const {dropIndicatorTop, grabbedRowId, hasDragRows, onBodyDragLeave, onHandleDragEnd, onHandleDragStart, onHandleKeyDown, onRowDragOver, onRowDrop, registerDragRow} = useTableDrag(bodyRef, event => emit('move', event));
+    const {dropIndicatorTop, grabbedRowId, hasDragRows, onBodyDragLeave, onBodyFocusOut, onHandleDragEnd, onHandleDragStart, onHandleKeyDown, onRowDragOver, onRowDrop, registerDragRow} = useTableDrag(bodyRef, event => emit('move', event), useKeyboardGrabMessages());
 
     const isScrolledStart = computed(() => x.value > 0);
     const isScrollableEnd = computed(() => x.value < maxScrollLeft.value - 1);
@@ -277,6 +278,7 @@
     // measurement pass doing so a frame later. Slot presence is not reactive,
     // so this resolves during render instead of in a cached computed; a
     // late-appearing empty slot would otherwise never get its 1fr track.
+    // The empty row takes over from the filler, so the two never split the height.
     function resolveGridTemplateRows(): string | undefined {
         const rows: string[] = [];
 
@@ -288,11 +290,7 @@
             rows.push('auto');
         }
 
-        if (isFilled) {
-            rows.push('1fr');
-        }
-
-        if (slots.empty) {
+        if (isFilled || slots.empty) {
             rows.push('1fr');
         }
 

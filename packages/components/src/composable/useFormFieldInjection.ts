@@ -8,7 +8,12 @@ type UseFormFieldInjectionReturn = {
     readonly isInvalid: Readonly<Ref<boolean>>;
 };
 
-export default function (): UseFormFieldInjectionReturn {
+type UseFormFieldInjectionOptions = {
+    // A div with a role or a fieldset is not reached by <label for>, so it needs aria-labelledby.
+    readonly isLabelable?: boolean;
+};
+
+export default function ({isLabelable = true}: UseFormFieldInjectionOptions = {}): UseFormFieldInjectionReturn {
     const attrs = useAttrs();
     const field = inject(FluxFormFieldInjectionKey, null);
 
@@ -23,7 +28,7 @@ export default function (): UseFormFieldInjectionReturn {
     });
 
     // An aria-label of the control itself names it better than its column header.
-    const labelledBy = computed(() => field?.isLabelledBy && !attrs['aria-label'] ? field.labelId : undefined);
+    const labelledBy = computed(() => (field?.isLabelledBy || !isLabelable) && !attrs['aria-label'] && !attrs['aria-labelledby'] ? field?.labelId : undefined);
 
     const isInvalid = computed(() => field?.isInvalid?.value ?? false);
 

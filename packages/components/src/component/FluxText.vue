@@ -18,8 +18,8 @@
             align === 'start' && $style.textAlignStart,
             align === 'center' && $style.textAlignCenter,
             align === 'end' && $style.textAlignEnd,
-            tabular && $style.textTabular,
-            truncate && $style.textTruncate
+            isTabular && $style.textTabular,
+            isTruncated && $style.textTruncate
         )"
         :style="{
             fontWeight: weight
@@ -39,10 +39,10 @@
     defineProps<{
         readonly align?: 'start' | 'center' | 'end';
         readonly color?: FluxColor | 'muted' | 'prominent';
+        readonly isTabular?: boolean;
+        readonly isTruncated?: boolean;
         readonly size?: 'small' | 'medium' | 'large' | 'display';
-        readonly tabular?: boolean;
         readonly tag?: keyof HTMLElementTagNameMap;
-        readonly truncate?: boolean;
         readonly weight?: 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
     }>();
 

@@ -10,7 +10,7 @@
 .item.isControl {
     cursor: pointer;
     user-select: none;
-    transition: background-color .15s var(--swift-out);
+    transition: background-color .15s var(--swift-out-curve);
 
     @include mixin.hover {
         background-color: var(--surface-hover);

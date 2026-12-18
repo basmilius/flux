@@ -7,7 +7,7 @@
             color === 'info' && $style.badgeInfo,
             color === 'success' && $style.badgeSuccess,
             color === 'warning' && $style.badgeWarning,
-            colored && $style.badgeColored,
+            isColored && $style.badgeColored,
             size === 'small' && $style.isSmall,
             size === 'large' && $style.isLarge
         )"
@@ -26,7 +26,7 @@
             :size="iconSize"/>
 
         <span
-            v-else-if="dot"
+            v-else-if="hasDot"
             :class="$style.badgeDot"/>
 
         <FluxIcon
@@ -72,9 +72,9 @@
         type = 'none'
     } = defineProps<{
         readonly color?: FluxColor;
-        readonly colored?: boolean;
-        readonly dot?: boolean;
+        readonly hasDot?: boolean;
         readonly icon?: FluxIconName;
+        readonly isColored?: boolean;
         readonly isDeletable?: boolean;
         readonly isLoading?: boolean;
         readonly label: string;

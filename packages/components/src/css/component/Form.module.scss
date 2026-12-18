@@ -1,5 +1,15 @@
 @use '~flux/components/css/mixin';
 
+// A cell of an editable table is the field: its control fills the cell and the table
+// lines become its border. Only direct children, so controls in popups keep their look.
+$-cell-controls: '> .formInput, > .flyout > .formInput, > .formDateTimeInput > .formInput';
+
+// The field takes over the cell's inline padding, which is larger in the edge columns of a
+// table in a pane or an application layout. Its text starts and its buttons and icons end
+// where the content of a normal cell would.
+$-cell-padding-start: var(--flux-table-cell-padding-start);
+$-cell-padding-end: var(--flux-table-cell-padding-end);
+
 %-form-input-group-inner-styles {
     height: 100%;
     min-height: unset;
@@ -723,13 +733,15 @@
 }
 
 .formSelectPopup {
+    --width: auto;
+
     composes: basePaneRaised from './base/Pane.module.scss';
 
     position: fixed;
     display: block;
     top: 0;
     left: 0;
-    width: var(--width, auto);
+    width: var(--width);
     max-height: max(330px, 50dvh);
     min-width: 120px;
     box-shadow: var(--shadow-md);
@@ -929,7 +941,7 @@
     color: var(--primary-on-solid);
     cursor: pointer;
     pointer-events: none;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border-color, color, mixin.focus-ring-transition-properties();
 
     @include mixin.focus-outline;
@@ -1009,7 +1021,7 @@
     border-radius: var(--radius);
     color: var(--foreground);
     cursor: pointer;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border-color, color, mixin.focus-ring-transition-properties();
 
     @include mixin.focus-outline;
@@ -1191,7 +1203,7 @@
     border-radius: 50%;
     cursor: pointer;
     pointer-events: none;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border-color, mixin.focus-ring-transition-properties();
 
     @include mixin.focus-outline;
@@ -1270,7 +1282,7 @@
     border-radius: var(--radius);
     color: var(--foreground);
     cursor: pointer;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border-color, color, mixin.focus-ring-transition-properties();
 
     @include mixin.focus-outline;
@@ -1542,7 +1554,7 @@
 .formToggleIcon,
 .formToggleInput,
 .formToggleInput::after {
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border-color, color, opacity, scale, translate, mixin.focus-ring-transition-properties();
 }
 
@@ -1605,16 +1617,6 @@
 .formTagsInputPopup {
     composes: formSelectPopup;
 }
-
-// A cell of an editable table is the field: its control fills the cell and the table
-// lines become its border. Only direct children, so controls in popups keep their look.
-$-cell-controls: '> .formInput, > .flyout > .formInput, > .formDateTimeInput > .formInput';
-
-// The field takes over the cell's inline padding, which is larger in the edge columns of a
-// table in a pane or an application layout. Its text starts and its buttons and icons end
-// where the content of a normal cell would.
-$-cell-padding-start: var(--flux-table-cell-padding-start);
-$-cell-padding-end: var(--flux-table-cell-padding-end);
 
 .formCell {
     &:has(#{$-cell-controls}) {

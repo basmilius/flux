@@ -49,7 +49,8 @@
     const {
         disabled: componentDisabled,
         isActive,
-        tabindex
+        tabindex,
+        type = 'button'
     } = defineProps<{
         readonly type?: FluxPressableType;
         readonly disabled?: boolean;

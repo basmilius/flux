@@ -28,11 +28,13 @@
                         <FluxMenuItem
                             v-if="canReset(name)"
                             :class="$style.filterAction"
+                            :aria-label="translate('flux.filterReset')"
                             icon-leading="rotate-left"
                             @click="reset(name)"/>
 
                         <FluxMenuItem
                             :class="$style.filterAction"
+                            :aria-label="translate('flux.filterRemove')"
                             icon-leading="trash"
                             is-destructive
                             @click="clear(name)"/>

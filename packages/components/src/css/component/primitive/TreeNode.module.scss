@@ -16,7 +16,7 @@
     font-family: inherit;
     gap: 15px;
     outline: 0;
-    transition: 150ms var(--swift-out);
+    transition: 150ms var(--swift-out-curve);
     transition-property: background, color;
     user-select: none;
 }

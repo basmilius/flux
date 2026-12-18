@@ -5,6 +5,7 @@ export { elasticResistance, useElasticOverdrag, type ElasticResistanceOptions } 
 export { createFaderAnimator, faderBarLeft, faderBarStateClass, FADER_BAR_INSET, faderClampPark, type FaderBarState, faderFillEdgePx, faderRoundToDecimals, useFormFader } from './useFormFader';
 export { default as useFormSelect } from './useFormSelect';
 export { useKanban } from './useKanban';
+export { default as useKeyboardGrabMessages } from './useKeyboardGrabMessages';
 export { findKanbanSwimlaneTarget, toKanbanCellId, useKanbanLayout, useKanbanLayoutInjection, useKanbanSwimlaneInjection, type FluxKanbanSwimlaneTarget } from './useKanbanSwimlane';
 export { default as useMenuFlyout, useMenuFlyoutContext, useMenuFlyoutProvider, type UseMenuFlyoutOptions, type UseMenuFlyoutProviderOptions, type UseMenuFlyoutReturn } from './useMenuFlyout';
 export { MENU_PANE_SELECTOR, onMenuPaneKeydown } from './useMenuPane';
@@ -13,6 +14,7 @@ export { useSplitView, type SplitViewPane, type UseSplitViewOptions, type UseSpl
 export { countColumns, getColumnSpan, resolveColumnIndex, useTableColumnIndex } from './useTableColumnIndex';
 export { useTableDrag } from './useTableDrag';
 export { useTableTree, TREE_STEP, TREE_MARKER_SIZE } from './useTableTree';
+export { default as useTeleportTarget, type TeleportTarget } from './useTeleportTarget';
 export { useTimeline } from './useTimeline';
 export { default as useTranslate } from './useTranslate';
 export { useCommandPalette, type CommandPaletteGroup, type CommandPaletteResultItem } from './useCommandPalette';

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { unwrapElement } from '@basmilius/common';
+    import { unwrapElement, useResizeObserver } from '@basmilius/common';
     import { clsx } from 'clsx';
-    import { computed, defineComponent, h, provide, ref, unref, watch } from 'vue';
+    import { computed, defineComponent, h, provide, ref, unref, type VNodeArrayChildren, watch } from 'vue';
     import { FluxTooltipInjectionKey, removeTooltip, useFluxStore } from '~flux/components/data';
     import { FluxTooltipTransition } from '~flux/components/transition';
     import $style from '~flux/components/css/component/Tooltip.module.scss';
@@ -24,7 +24,7 @@
         const hostRef = ref<HTMLElement | null>(null);
         const position = ref<PositionData | null>(null);
 
-        const content = computed(() => unref(tooltip) ? unref(tooltip)!.contentSlot?.() ?? [unref(tooltip)!.content] : null);
+        const content = computed(() => unref(tooltip) ? (unref(tooltip)!.contentSlot?.() as VNodeArrayChildren | undefined) ?? [unref(tooltip)!.content] : null);
         const has = computed(() => !!unref(tooltip));
 
         function calculate(): void {
@@ -64,6 +64,8 @@
         provide(FluxTooltipInjectionKey, {
             calculate
         });
+
+        useResizeObserver(elementRef, () => calculate());
 
         watch(content, () => requestAnimationFrame(calculate));
 
@@ -126,6 +128,8 @@
 
                     return h('div', {
                         ref: elementRef,
+                        id: `flux-tooltip-${unref(tooltip)?.id}`,
+                        role: 'tooltip',
                         class: pos
                             ? clsx(
                                 pos.transition === 'above' && $style.tooltipAbove,
@@ -141,7 +145,7 @@
                             '--arrowX': pos?.arrowX ?? undefined,
                             '--arrowY': pos?.arrowY ?? undefined
                         }
-                    }, unref(content));
+                    }, unref(content) ?? undefined);
                 }
             })
         ]);

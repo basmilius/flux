@@ -1,6 +1,6 @@
 <template>
     <div
-        :class="[$style.treeNodeLineArea, expanded && node.hasChildren && $style.hasDropLine]"
+        :class="[$style.treeNodeLineArea, isExpanded && node.hasChildren && $style.hasDropLine]"
         :style="lineAreaStyle">
         <span
             v-for="(showLine, guideIndex) in node.lineGuides"
@@ -14,10 +14,10 @@
         <button
             v-if="node.hasChildren"
             type="button"
-            :class="clsx($style.treeNodeMarker, markerColorClass, $style.isToggle, expanded && $style.isExpanded)"
+            :class="clsx($style.treeNodeMarker, markerColorClass, $style.isToggle, isExpanded && $style.isExpanded)"
             :style="markerStyle"
-            :aria-expanded="expanded"
-            :aria-label="expanded ? translate('flux.collapseRow') : translate('flux.expandRow')"
+            :aria-expanded="isExpanded"
+            :aria-label="isExpanded ?translate('flux.collapseRow') : translate('flux.expandRow')"
             tabindex="-1"
             @click="onExpandClick($event)">
             <FluxIcon
@@ -69,7 +69,7 @@
         node
     } = defineProps<{
         readonly node: TreeFlatNode<TOption>;
-        readonly expanded: boolean;
+        readonly isExpanded: boolean;
         readonly levelColors?: (FluxColor | string)[];
     }>();
 

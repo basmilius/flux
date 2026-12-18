@@ -100,11 +100,16 @@
 
     watch(buttons, definitions => {
         const state = unref(modelValue);
+        const defaults: FluxFilterState = {};
 
         for (const definition of Object.values(definitions)) {
             if (definition.defaultValue !== undefined && state[definition.name] === undefined) {
-                modelValue.value[definition.name] = definition.defaultValue as FluxFilterValue;
+                defaults[definition.name] = definition.defaultValue as FluxFilterValue;
             }
+        }
+
+        if (Object.keys(defaults).length > 0) {
+            modelValue.value = {...state, ...defaults};
         }
     }, {immediate: true});
 
@@ -122,7 +127,7 @@
         const definition = unref(buttons)[name];
 
         back();
-        delete modelValue.value[name];
+        removeValue(name);
         definition?.onClear?.();
         emit('clear', name);
     }
@@ -135,10 +140,10 @@
         if (definition?.defaultValue !== undefined) {
             const defaultValue = definition.defaultValue as FluxFilterValue;
 
-            modelValue.value[name] = defaultValue;
+            modelValue.value = {...unref(modelValue), [name]: defaultValue};
             definition.onChange?.(defaultValue);
         } else {
-            delete modelValue.value[name];
+            removeValue(name);
             definition?.onClear?.();
         }
 
@@ -163,8 +168,14 @@
         return value !== null && value !== undefined;
     }
 
+    function removeValue(name: string): void {
+        const {[name]: _, ...state} = unref(modelValue);
+
+        modelValue.value = state;
+    }
+
     function setValue(name: string, value: FluxFilterValue): void {
-        modelValue.value[name] = value;
+        modelValue.value = {...unref(modelValue), [name]: value};
         unref(buttons)[name]?.onChange?.(value);
     }
 

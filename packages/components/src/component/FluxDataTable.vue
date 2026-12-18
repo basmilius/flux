@@ -29,6 +29,7 @@
                     :class="$style.tableCellSelection">
                     <FluxFormCheckbox
                         v-if="selectionMode === 'multiple'"
+                        :aria-label="translate('flux.tableSelectAll')"
                         :model-value="selectAllState"
                         @update:model-value="onSelectAll"/>
                 </FluxTableHeader>
@@ -66,8 +67,8 @@
                     :page="page"
                     :per-page="perPage"
                     :total="total"
-                    @limit="emit('limit', $event)"
-                    @navigate="emit('navigate', $event)"/>
+                    @limit="onLimit"
+                    @navigate="onNavigate"/>
             </slot>
         </template>
 
@@ -108,6 +109,7 @@
                         v-if="selectionMode"
                         :class="$style.tableCellSelection">
                         <FluxFormCheckbox
+                            :aria-label="translate('flux.tableSelectRow')"
                             :model-value="rowStates.get(entry.key)?.isSelected"
                             @update:model-value="onSelectRow(entry.item)"/>
                     </FluxTableCell>
@@ -197,8 +199,9 @@
     lang="ts"
     setup
     generic="T extends Record<string, any>">
-    import type { FluxColor, FluxTo } from '@flux-ui/types';
     import { useInView } from '@basmilius/common';
+    import { warn } from '@flux-ui/internals';
+    import type { FluxColor, FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, getCurrentInstance, onBeforeUnmount, Transition, unref, useTemplateRef, type VNode, watch } from 'vue';
     import FluxTableActions from './table/FluxTableActions.vue';
@@ -247,6 +250,8 @@
         loadMore: [];
         rowClick: [item: T, columnIndex: number, event: MouseEvent];
         rowIntent: [item: T];
+        'update:page': [number];
+        'update:perPage': [number];
     }>();
 
     const selected = defineModel<SelectionValue>('selected');
@@ -547,14 +552,15 @@
         return null;
     });
 
-    watch(() => items, () => {
+    watch(() => page, () => {
         if (pagination === 'pages') {
             unref(table)?.$el.scrollTo(0, 0);
         }
     });
 
-    // Also after a page arrived, since a short page can leave the end in view.
-    watch([isAtEnd, () => items.length], () => {
+    // Also after a page arrived, since a short page can leave the end in view, and
+    // after a load that failed or came back empty, since the end never left the view.
+    watch([isAtEnd, () => items.length, () => hasMore, () => isLoading, () => isLoadingMore], () => {
         if (pagination === 'infinite' && isAtEnd.value && hasMore && !isLoading && !isLoadingMore) {
             emit('loadMore');
         }
@@ -586,6 +592,16 @@
         }
 
         return unref(selectedSet).has(id);
+    }
+
+    function onLimit(limit: number): void {
+        emit('limit', limit);
+        emit('update:perPage', limit);
+    }
+
+    function onNavigate(target: number): void {
+        emit('navigate', target);
+        emit('update:page', target);
     }
 
     function onRowPointerEnter(item: T): void {
@@ -747,10 +763,10 @@
     }
 
     if (import.meta.env.DEV && selectionMode && !uniqueKey) {
-        console.warn('[FluxDataTable] `uniqueKey` is required when `selectionMode` is set, otherwise rows cannot be tracked across renders.');
+        warn('[FluxDataTable] `uniqueKey` is required when `selectionMode` is set, otherwise rows cannot be tracked across renders.');
     }
 
     if (import.meta.env.DEV && unref(hasExpandable) && !uniqueKey) {
-        console.warn('[FluxDataTable] `uniqueKey` is required when the `expandable` slot is used, otherwise rows cannot be tracked across renders.');
+        warn('[FluxDataTable] `uniqueKey` is required when the `expandable` slot is used, otherwise rows cannot be tracked across renders.');
     }
 </script>

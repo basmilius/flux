@@ -124,7 +124,7 @@
 }
 
 .staggerTransitionMove {
-    transition: transform 240ms var(--swift-out);
+    transition: transform 240ms var(--swift-out-curve);
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -143,7 +143,7 @@
 
 .tooltipTransitionEnterActive,
 .tooltipTransitionLeaveActive {
-    transition: 180ms var(--swift-out);
+    transition: 180ms var(--swift-out-curve);
     transition-property: opacity, scale;
 }
 

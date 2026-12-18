@@ -6,7 +6,7 @@
             disabled ? $style.formTextAreaDisabled : $style.formTextAreaEnabled,
             isCondensed && $style.isCondensed,
             isSecondary && $style.isSecondary,
-            error && $style.isInvalid
+            (error || isInvalid) && $style.isInvalid
         )"
         :id="id"
         :name="name"

@@ -9,7 +9,6 @@
         :is-readonly="isReadonly"
         is-searchable
         :is-secondary="isSecondary"
-        :name="name"
         :options="options"
         :placeholder="placeholder"/>
 </template>
@@ -33,7 +32,7 @@
 
     const {
         disabled: componentDisabled
-    } = defineProps<FluxFormInputBaseProps>();
+    } = defineProps<Omit<FluxFormInputBaseProps, 'name'>>();
 
     const disabled = useDisabled(toRef(() => componentDisabled));
     const translate = useTranslate();

@@ -15,7 +15,7 @@
                 :style="markerStyle"
                 :aria-expanded="isExpanded"
                 :aria-label="isExpanded ? translate('flux.collapseRow') : translate('flux.expandRow')"
-                @click="emit('toggle')">
+                @click="isExpanded = !isExpanded">
                 <FluxIcon
                     name="angle-right"
                     :size="12"/>
@@ -44,19 +44,17 @@
     import FluxTableDragHandle from './FluxTableDragHandle.vue';
     import $style from '~flux/components/css/component/Table.module.scss';
 
-    const emit = defineEmits<{
-        toggle: [];
-    }>();
+    const isExpanded = defineModel<boolean>('isExpanded', {
+        default: false
+    });
 
     const {
         color = 'gray',
         isExpandable = false,
-        isExpanded = false,
         level
     } = defineProps<{
         readonly color?: FluxColor | string;
         readonly isExpandable?: boolean;
-        readonly isExpanded?: boolean;
         readonly level: number;
     }>();
 

@@ -5,6 +5,7 @@
         :role="hasRows ? 'presentation' : undefined">
         <div
             :class="clsx($style.tableRow, $style.tableGroupRow)"
+            data-flux-table-group-row
             role="row">
             <div
                 :class="clsx(

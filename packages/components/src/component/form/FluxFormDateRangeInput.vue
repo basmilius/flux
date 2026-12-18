@@ -1,19 +1,20 @@
 <template>
     <FluxFlyout
         ref="flyout"
+        :label="translate('flux.selectDateRange')"
         :width="300">
         <template #opener="{open}">
             <FluxFormInputGroup
                 :aria-disabled="disabled ? true : undefined"
                 :aria-readonly="isReadonly ? true : undefined"
-                :aria-invalid="error ? true : undefined">
+                :aria-invalid="error || isInvalid ? true : undefined">
                 <div
                     :class="clsx(
                         $style.formDateRangeInput,
                         disabled && $style.isDisabled,
                         isCondensed && $style.isCondensed,
                         isSecondary && $style.isSecondary,
-                        error && $style.isInvalid
+                        (error || isInvalid) && $style.isInvalid
                     )"
                     role="presentation">
                     <span v-if="label">{{ label }}</span>
@@ -25,6 +26,9 @@
                 </div>
 
                 <FluxSecondaryButton
+                    :aria-describedby="describedBy"
+                    :aria-label="translate('flux.selectDateRange')"
+                    :aria-labelledby="labelledBy"
                     :disabled="disabled || isReadonly"
                     icon-leading="calendar"
                     @click.prevent="open"/>
@@ -46,8 +50,8 @@
     import { clsx } from 'clsx';
     import type { DateTime } from 'luxon';
     import { computed, toRef, unref, useTemplateRef } from 'vue';
-    import { useDisabled } from '~flux/components/composable';
-    import { useDateFlyout } from '~flux/components/composable/private';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
+    import { useDateFlyout, useTranslate } from '~flux/components/composable/private';
     import { createLabelForDateRange } from '~flux/components/util';
     import FluxDatePicker from '../FluxDatePicker.vue';
     import FluxFlyout from '../FluxFlyout.vue';
@@ -62,7 +66,7 @@
     const {
         disabled: componentDisabled,
         rangeMode = 'range'
-    } = defineProps<FluxFormInputBaseProps & {
+    } = defineProps<Omit<FluxFormInputBaseProps, 'autoFocus' | 'isLoading' | 'name'> & {
         readonly max?: DateTime;
         readonly min?: DateTime;
         readonly rangeMode?: 'range' | 'week' | 'month';
@@ -71,6 +75,8 @@
     const flyoutRef = useTemplateRef('flyout');
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const {describedBy, isInvalid, labelledBy} = useFormFieldInjection({isLabelable: false});
+    const translate = useTranslate();
     const localValue = useDateFlyout(modelValue, flyoutRef);
 
     const label = computed(() => {

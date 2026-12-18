@@ -18,6 +18,8 @@
     --foreground: var(--foreground-inverse);
     --foreground-prominent: var(--foreground-inverse-prominent);
     --foreground-secondary: var(--foreground-inverse-secondary);
+    --x: 0;
+    --y: 0;
 
     @include mixin.text(small);
 

@@ -5,9 +5,8 @@
             disabled ? $style.formTagsInputDisabled : $style.formTagsInputEnabled,
             isCondensed && $style.isCondensed,
             isSecondary && $style.isSecondary,
-            error && $style.isInvalid
+            (error || isInvalid) && $style.isInvalid
         )"
-        :id="id"
         role="group"
         tag-name="div"
         @click="focusInput">
@@ -15,7 +14,7 @@
             v-for="(tag, index) of modelValue"
             :key="`${tag}-${index}`"
             :color="tagColor"
-            :dot="!!tagColor"
+            :has-dot="!!tagColor"
             :label="tag"
             :is-deletable="!disabled && !isReadonly"
             @delete="removeAt(index)"/>
@@ -24,6 +23,7 @@
             ref="input"
             v-model="query"
             :class="$style.formTagsInputField"
+            :id="id"
             :name="name"
             autocomplete="off"
             :disabled="disabled"
@@ -43,7 +43,9 @@
             @paste="onPaste">
     </Anchor>
 
-    <Teleport to="body">
+    <Teleport
+        :key="teleport.key"
+        :to="teleport.to">
         <FluxFadeTransition>
             <AnchorPopup
                 v-if="isOpen && filteredSuggestions.length > 0"
@@ -54,7 +56,7 @@
                 direction="vertical"
                 :margin="6"
                 use-anchor-width>
-                <FluxMenu>
+                <FluxMenu is-persistent>
                     <FluxMenuItem
                         v-for="(suggestion, index) of filteredSuggestions"
                         :key="suggestion.value ?? index"
@@ -79,6 +81,7 @@
     import { type ComponentPublicInstance, computed, nextTick, ref, toRef, useId, useTemplateRef } from 'vue';
     import { Anchor, AnchorPopup } from '~flux/components/component/primitive';
     import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
+    import { useTeleportTarget } from '~flux/components/composable/private';
     import { FluxFadeTransition } from '~flux/components/transition';
     import FluxTag from '../FluxTag.vue';
     import FluxMenu from '../menu/FluxMenu.vue';
@@ -99,17 +102,17 @@
     });
 
     const {
-        allowDuplicates,
         delimiters = ['Enter', ','],
         disabled: componentDisabled,
+        isDuplicatesAllowed,
         isReadonly,
         max,
         suggestions,
         tagColor,
         validate
     } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isCondensed' | 'isReadonly' | 'isSecondary' | 'name' | 'placeholder'> & {
-        readonly allowDuplicates?: boolean;
         readonly delimiters?: string[];
+        readonly isDuplicatesAllowed?: boolean;
         readonly max?: number;
         readonly suggestions?: FluxFormSelectOption[];
         readonly tagColor?: FluxColor;
@@ -126,6 +129,7 @@
     const disabled = useDisabled(toRef(() => componentDisabled));
     const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
     const popupId = useId();
+    const teleport = useTeleportTarget(anchorRef, isOpen);
 
     if (typeof window !== 'undefined') {
         useClickOutside([anchorRef, popupRef], isOpen, () => isOpen.value = false);
@@ -160,7 +164,7 @@
             return;
         }
 
-        if (!allowDuplicates && modelValue.value.includes(value)) {
+        if (!isDuplicatesAllowed && modelValue.value.includes(value)) {
             query.value = '';
             return;
         }

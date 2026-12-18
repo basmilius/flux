@@ -52,7 +52,7 @@
         stroke: var(--dz-stroke);
         stroke-dasharray: 6px 6px;
         stroke-width: 2px;
-        transition: 270ms var(--swift-out);
+        transition: 270ms var(--swift-out-curve);
         transition-property: fill, stroke;
     }
 }
@@ -80,7 +80,11 @@
     }
 
     .dropZoneBorder rect {
-        animation: dropZoneBorderAnimation 480ms linear infinite both;
+        animation: fluxDropZoneBorder 480ms linear infinite both;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
     }
 }
 
@@ -96,7 +100,7 @@
     z-index: 100;
 }
 
-@keyframes dropZoneBorderAnimation {
+@keyframes fluxDropZoneBorder {
     to {
         stroke-dashoffset: -12px;
     }

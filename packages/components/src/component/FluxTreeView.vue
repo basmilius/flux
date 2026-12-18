@@ -28,7 +28,7 @@
 
             <TreeNodeRenderer
                 :node="node"
-                :expanded="expandedIds.has(node.id)"
+                :is-expanded="expandedIds.has(node.id)"
                 :level-colors="levelColors"
                 @expand-click="onExpandClick(node, $event)">
 
@@ -57,7 +57,7 @@
     type FlatNode = TreeFlatNode<FluxTreeViewOption>;
 
     const emit = defineEmits<{
-        click: [option: FluxTreeViewOption];
+        select: [option: FluxTreeViewOption];
         dblclick: [option: FluxTreeViewOption];
     }>();
 
@@ -132,7 +132,7 @@
         const index = unref(visibleNodes).findIndex(n => n.id === node.id);
         highlightedIndex.value = index;
 
-        emit('click', toOption(node));
+        emit('select', toOption(node));
     }
 
     function onNodeDblClick(node: FlatNode): void {

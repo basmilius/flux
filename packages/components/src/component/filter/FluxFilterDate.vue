@@ -63,7 +63,7 @@
         return value;
     });
 
-    function onDatePicked(date: DateTime | DateTime[] | null): void {
+    function onDatePicked(date: DateTime | [DateTime, DateTime] | null): void {
         if (!DateTime.isDateTime(date)) {
             return;
         }

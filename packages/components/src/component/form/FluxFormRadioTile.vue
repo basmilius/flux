@@ -4,7 +4,7 @@
             $style.formRadioTile,
             disabled && $style.isDisabled,
             isReadonly && $style.isReadonly,
-            error && $style.isInvalid
+            isInvalid && $style.isInvalid
         )"
         :for="id">
         <input
@@ -16,7 +16,7 @@
             :disabled="disabled"
             :aria-disabled="disabled ? true : undefined"
             :aria-readonly="isReadonly ? true : undefined"
-            :aria-invalid="error ? true : undefined"
+            :aria-invalid="isInvalid ? true : undefined"
             @change="onChange"
             @click="onClick">
 
@@ -71,12 +71,12 @@
     }>();
 
     const group = useFormRadioGroupInjection();
-    const {id} = useFormFieldInjection();
+    const {id, isInvalid: isFieldInvalid} = useFormFieldInjection();
     const disabled = useDisabled(toRef(() => componentDisabled || unref(group.disabled)));
 
     const isChecked = computed(() => unref(group.modelValue) === value);
     const isReadonly = computed(() => unref(group.isReadonly));
-    const error = computed(() => unref(group.error));
+    const isInvalid = computed(() => !!unref(group.error) || unref(isFieldInvalid));
 
     function onChange(): void {
         if (unref(isReadonly) || unref(disabled)) {

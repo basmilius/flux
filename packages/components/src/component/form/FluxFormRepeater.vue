@@ -102,9 +102,9 @@
 
     const {
         addLabel,
-        canAdd = true,
-        canRemove = true,
         disabled: componentDisabled,
+        isAddable = true,
+        isRemovable = true,
         isReorderable = false,
         max,
         min,
@@ -112,9 +112,9 @@
         rowLabel
     } = defineProps<{
         readonly addLabel?: string;
-        readonly canAdd?: boolean;
-        readonly canRemove?: boolean;
         readonly disabled?: boolean;
+        readonly isAddable?: boolean;
+        readonly isRemovable?: boolean;
         readonly isReorderable?: boolean;
         readonly max?: number;
         readonly min?: number;
@@ -195,8 +195,8 @@
     })));
 
     const rowNoun = computed(() => rowLabel ?? translate('flux.repeaterRowLabel'));
-    const canAddRow = computed(() => canAdd && !disabled.value && (max === undefined || modelValue.value.length < max));
-    const canRemoveRow = computed(() => canRemove && !disabled.value && modelValue.value.length > (min ?? 0));
+    const canAddRow = computed(() => isAddable && !disabled.value && (max === undefined || modelValue.value.length < max));
+    const canRemoveRow = computed(() => isRemovable && !disabled.value && modelValue.value.length > (min ?? 0));
 
     const activeDropIndex = computed(() => {
         const from = dragIndex.value;

@@ -9,7 +9,7 @@
             :class="$style.formFieldHeader">
             <span
                 v-if="label"
-                :id="isGroup ? labelId : undefined"
+                :id="labelId"
                 :class="$style.formFieldLabel">
                 {{ label }}
             </span>
@@ -68,7 +68,8 @@
     const {
         as = 'field',
         error,
-        hint
+        hint,
+        label
     } = defineProps<{
         readonly as?: 'field' | 'group';
         readonly currentLength?: number;
@@ -112,16 +113,20 @@
     const isGroup = computed(() => as === 'group');
     const errorId = computed(() => error ? errorBaseId : undefined);
     const hintId = computed(() => hint ? hintBaseId : undefined);
+    const isInvalid = computed(() => !!error);
 
     let controlCount = 0;
 
     provide(FluxFormFieldInjectionKey, {
         id,
-        labelId,
         errorId,
         hintId,
+        isInvalid,
         get isGroup() {
             return isGroup.value;
+        },
+        get labelId() {
+            return label ? labelId : undefined;
         },
         registerControl: () => controlCount++ === 0 ? id : `${id}-${controlCount - 1}`
     });

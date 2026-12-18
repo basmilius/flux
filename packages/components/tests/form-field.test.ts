@@ -6,12 +6,12 @@ import { type FluxFormFieldInjection, FluxFormFieldInjectionKey } from '../src/d
 
 type Result = ReturnType<typeof useFormFieldInjection>;
 
-async function resolve(field: FluxFormFieldInjection | null, attrs: Record<string, string> = {}): Promise<Result> {
+async function resolve(field: FluxFormFieldInjection | null, attrs: Record<string, string> = {}, isLabelable = true): Promise<Result> {
     let result!: Result;
 
     const Control = defineComponent({
         setup() {
-            result = useFormFieldInjection();
+            result = useFormFieldInjection({isLabelable});
 
             return () => null;
         }
@@ -58,5 +58,17 @@ describe('form field injection', () => {
 
         expect(labelledBy.value).toBeUndefined();
         expect(isInvalid.value).toBe(false);
+    });
+
+    test('labels a control that a label element cannot reach by the field label', async () => {
+        const {labelledBy} = await resolve({id: 'field', labelId: 'label'}, {}, false);
+
+        expect(labelledBy.value).toBe('label');
+    });
+
+    test('keeps the aria-label of a control that a label element cannot reach', async () => {
+        const {labelledBy} = await resolve({id: 'field', labelId: 'label'}, {'aria-label': 'Rating'}, false);
+
+        expect(labelledBy.value).toBeUndefined();
     });
 });

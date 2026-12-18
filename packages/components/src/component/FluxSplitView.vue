@@ -18,7 +18,7 @@
                 :class="direction === 'horizontal' ? $style.splitViewHandle : $style.splitViewHandleVertical"
                 type="button"
                 role="separator"
-                :aria-label="`Resize ${direction === 'horizontal' ? 'columns' : 'rows'} ${index + 1} and ${index + 2}`"
+                :aria-label="translate(direction === 'horizontal' ? 'flux.splitViewResizeColumns' : 'flux.splitViewResizeRows', {first: index + 1, second: index + 2})"
                 :aria-orientation="direction === 'horizontal' ? 'vertical' : 'horizontal'"
                 :aria-valuemin="0"
                 :aria-valuemax="100"
@@ -38,7 +38,7 @@
     import type { FluxDirection } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, toRef, useTemplateRef, type VNode } from 'vue';
-    import { type SplitViewPane, useSplitView } from '~flux/components/composable/private';
+    import { type SplitViewPane, useSplitView, useTranslate } from '~flux/components/composable/private';
     import FluxSplitViewPane from './FluxSplitViewPane.vue';
     import $style from '~flux/components/css/component/SplitView.module.scss';
 
@@ -60,6 +60,8 @@
     }>();
 
     const containerRef = useTemplateRef<HTMLElement>('container');
+
+    const translate = useTranslate();
 
     const panes = computed<readonly ParsedPane[]>(() => {
         const vnodes = flattenVNodeTree(slots.default?.() ?? []);

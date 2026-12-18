@@ -1,12 +1,13 @@
 <template>
     <div
+        v-bind="$attrs"
         ref="bar"
         :class="[
             direction === 'horizontal' && $style.overflowBarHorizontal,
             direction === 'vertical' && $style.overflowBarVertical,
-            alignment === 'start' && $style.alignStart,
-            alignment === 'center' && $style.alignCenter,
-            alignment === 'end' && $style.alignEnd
+            align === 'start' && $style.alignStart,
+            align === 'center' && $style.alignCenter,
+            align === 'end' && $style.alignEnd
         ]"
         :style="{
             gap: `${gap}px`
@@ -45,12 +46,16 @@
     import FluxDynamicView from './FluxDynamicView.vue';
     import $style from '~flux/components/css/component/OverflowBar.module.scss';
 
+    defineOptions({
+        inheritAttrs: false
+    });
+
     const {
-        alignment = 'center',
+        align = 'center',
         direction = 'horizontal',
         gap = 9
     } = defineProps<{
-        readonly alignment?: FluxAlignment;
+        readonly align?: FluxAlignment;
         readonly direction?: FluxDirection;
         readonly gap?: number;
     }>();

@@ -83,7 +83,7 @@
     setup>
     import type { FluxColor, FluxIconName, FluxSnackbarObject } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { computed, onBeforeUnmount, ref, watch, watchEffect } from 'vue';
+    import { computed, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue';
     import { addSnackbar, pauseSnackbar, removeSnackbar, resumeSnackbar, updateSnackbar } from '~flux/components/data';
     import FluxAction from './FluxAction.vue';
     import FluxIcon from './FluxIcon.vue';
@@ -151,13 +151,22 @@
         if (isRendered) {
             if (id.value) {
                 removeSnackbar(id.value);
+                id.value = null;
             }
 
             return;
         }
 
         id.value = addSnackbar(buildSpec());
-    }, {immediate: true});
+    });
+
+    // The store is module state shared by every request on the server, so a declarative
+    // snackbar only joins it once it mounts in the browser.
+    onMounted(() => {
+        if (!isRendered) {
+            id.value = addSnackbar(buildSpec());
+        }
+    });
 
     onBeforeUnmount(() => {
         if (id.value) {

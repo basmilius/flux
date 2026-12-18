@@ -1,7 +1,7 @@
 <template>
     <FluxFlyout
         :direction="flyoutDirection"
-        :is-auto-width="flyoutIsAutoWidth"
+        :is-auto-width="isFlyoutAutoWidth"
         :margin="flyoutMargin"
         :width="flyoutWidth">
         <template #opener="{close, isOpen, open, toggle}">
@@ -44,9 +44,9 @@
         readonly buttonIcon?: FluxIconName;
         readonly disabled?: boolean;
         readonly flyoutDirection?: FluxDirection;
-        readonly flyoutIsAutoWidth?: boolean;
         readonly flyoutMargin?: number;
         readonly flyoutWidth?: number | string;
+        readonly isFlyoutAutoWidth?: boolean;
     }>();
 
     defineSlots<{

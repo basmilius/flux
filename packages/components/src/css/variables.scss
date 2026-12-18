@@ -3,13 +3,12 @@
     --acceleration-curve: cubic-bezier(0.4, 0, 1, 1);
     --deceleration-curve: cubic-bezier(0, 0, 0.2, 1);
     --standard-curve: cubic-bezier(0.4, 0, 0.2, 1);
-    --swift-out: cubic-bezier(0.55, 0, 0.1, 1);
+    --swift-out-curve: cubic-bezier(0.55, 0, 0.1, 1);
 }
 
 @mixin defaults {
     --font-monospace: jetbrains-mono, monospace;
     --font-sans: inter-variable, sans-serif;
-    --font-serif: serif;
     --radius: 12px;
     --radius-double: 24px;
     --radius-full: 9999px;
@@ -33,8 +32,8 @@
     --control-height-small: 30px;
     --control-height-medium: 36px;
     --control-height-large: 42px;
-    --control-height-xl: 48px;
+    --control-height-xlarge: 48px;
     --pane-padding: 15px;
 
-    --transition-default: 180ms var(--swift-out);
+    --transition-default: 180ms var(--swift-out-curve);
 }

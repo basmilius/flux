@@ -2,13 +2,13 @@
     <div
         :class="$style.galleryItem"
         @mouseenter="isDeleteVisible = true"
-        @mouseleave="isDeleteVisible = false"
+        @mouseleave="hideDelete"
         @focusin="isDeleteVisible = true"
-        @focusout="isDeleteVisible = false">
+        @focusout="hideDelete">
         <FluxFocalPointImage
             :class="$style.galleryItemImage"
             :focal-point="focalPoint"
-            :src="url"/>
+            :src="src"/>
 
         <FluxRemove
             v-if="isDeletable"
@@ -43,14 +43,21 @@
         readonly focalPoint?: FluxFocalPointObject;
         readonly isDeletable?: boolean;
         readonly isPending?: boolean;
-        readonly url: string;
+        readonly src: string;
     }>();
 
-    // The delete button reveals on hover/focus, but touch devices can't hover, so show it from the
-    // start there (mouseenter/mouseleave never fire on touch, keeping it visible).
+    // Touch devices cannot hover to reveal the delete button, so it stays visible there.
+    const canHover = ref(true);
     const isDeleteVisible = ref(false);
 
     onMounted(() => {
-        isDeleteVisible.value = !matchMedia('(hover: hover)').matches;
+        canHover.value = matchMedia('(hover: hover)').matches;
+        isDeleteVisible.value = !canHover.value;
     });
+
+    function hideDelete(): void {
+        if (canHover.value) {
+            isDeleteVisible.value = false;
+        }
+    }
 </script>

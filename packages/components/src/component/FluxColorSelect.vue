@@ -1,7 +1,9 @@
 <template>
     <div
         :class="$style.colorSelect"
-        role="radiogroup">
+        role="radiogroup"
+        :aria-describedby="describedBy"
+        :aria-labelledby="labelledBy">
         <button
             v-for="(color, index) of colors"
             :key="color"
@@ -65,7 +67,7 @@
     setup>
     import { amber500, blue500, cyan500, emerald500, fuchsia500, green500, indigo500, lime500, orange500, pink500, purple500, red500, rose500, sky500, teal500, violet500, yellow500 } from '@flux-ui/internals';
     import { ref, toRef, unref, useTemplateRef, watch } from 'vue';
-    import { useDisabled } from '~flux/components/composable';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
     import { useTranslate } from '~flux/components/composable/private';
     import FluxColorPicker from './FluxColorPicker.vue';
     import FluxFlyout from './FluxFlyout.vue';
@@ -93,6 +95,7 @@
     const focusedIndex = ref(0);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const {describedBy, labelledBy} = useFormFieldInjection({isLabelable: false});
     const translate = useTranslate();
 
     watch(modelValue, value => {

@@ -8,7 +8,7 @@
             isPopupOpen && $formStyle.isFocused,
             isCondensed && $formStyle.isCondensed,
             isSecondary && $formStyle.isSecondary,
-            error && $formStyle.isInvalid
+            (error || isInvalid) && $formStyle.isInvalid
         )"
         :id="isSearchOpen ? undefined : id"
         :role="isSearchOpen ? undefined : 'combobox'"
@@ -81,7 +81,9 @@
             :size="12"/>
     </Anchor>
 
-    <Teleport to="body">
+    <Teleport
+        :key="teleport.key"
+        :to="teleport.to">
         <FluxFadeTransition>
             <AnchorPopup
                 v-if="isPopupOpen && !disabled"
@@ -125,7 +127,7 @@
 
                             <TreeNodeRenderer
                                 :node="node"
-                                :expanded="isSearching || expandedIds.has(node.id)"
+                                :is-expanded="isSearching || expandedIds.has(node.id)"
                                 :level-colors="levelColors"
                                 @expand-click="onExpandClick(node, $event)">
                                 <template #trailing>
@@ -163,7 +165,7 @@
     import { clsx } from 'clsx';
     import { type ComponentPublicInstance, computed, type InputHTMLAttributes, nextTick, provide, ref, toRef, unref, useId, useTemplateRef, watch } from 'vue';
     import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
-    import { collectExpandedIds, flattenAll, flattenSearch, flattenVisible, INITIAL_HIGHLIGHTED_INDEX, type TreeFlatNode, useDropdownPopup, useTranslate, useTreeView } from '~flux/components/composable/private';
+    import { collectExpandedIds, flattenAll, flattenSearch, flattenVisible, INITIAL_HIGHLIGHTED_INDEX, type TreeFlatNode, useDropdownPopup, useTeleportTarget, useTranslate, useTreeView } from '~flux/components/composable/private';
     import { type FluxFormRadioGroupValue, FluxFormRadioGroupInjectionKey, FluxItemControlInjectionKey } from '~flux/components/data';
     import { FluxFadeTransition } from '~flux/components/transition';
     import FluxIcon from '../FluxIcon.vue';
@@ -194,7 +196,7 @@
         levelColors,
         options,
         placeholder
-    } = defineProps<Pick<FluxFormInputBaseProps, 'autoFocus' | 'disabled' | 'error' | 'isCondensed' | 'isLoading' | 'isReadonly' | 'isSecondary' | 'name' | 'placeholder'> & {
+    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isCondensed' | 'isLoading' | 'isReadonly' | 'isSecondary' | 'placeholder'> & {
         readonly expandedDepth?: number;
         readonly isCascading?: boolean;
         readonly isMultiple?: boolean;
@@ -212,7 +214,7 @@
     const searchQuery = ref('');
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection({isLabelable: false});
     const translate = useTranslate();
     const listId = useId();
     const radioName = useId();
@@ -259,6 +261,7 @@
         readonly: toRef(() => !!isReadonly)
     });
 
+    const teleport = useTeleportTarget(anchorRef, isPopupOpen);
     const isSearchOpen = computed(() => isSearchable && unref(isPopupOpen) && !unref(disabled));
 
     // While searching, the input is the combobox and takes over the field's id, so the label names it.
@@ -418,7 +421,8 @@
         }
 
         if (!unref(isPopupOpen)) {
-            if ((evt.key === 'Enter' || evt.key === ' ') && !unref(disabled) && !isReadonly) {
+            // The delete button of a selected tag handles its own Enter and Space.
+            if (evt.target === evt.currentTarget && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(evt.key) && !unref(disabled) && !isReadonly) {
                 evt.preventDefault();
                 isPopupOpen.value = true;
             }

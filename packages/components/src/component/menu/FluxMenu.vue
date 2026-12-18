@@ -12,16 +12,14 @@
     lang="ts"
     setup>
     import { useFocusZone } from '@flux-ui/internals';
-    import { computed, inject, provide, toRef, useTemplateRef, type VNode } from 'vue';
+    import { computed, inject, provide, useTemplateRef, type VNode } from 'vue';
     import { MENU_PANE_SELECTOR, useMenuFlyoutContext } from '~flux/components/composable/private';
     import { FluxFlyoutInjectionKey, FluxMenuPersistentInjectionKey } from '~flux/components/data';
     import $style from '~flux/components/css/component/Menu.module.scss';
 
     const {
-        debugCone = false,
         isPersistent
     } = defineProps<{
-        readonly debugCone?: boolean;
         readonly isLarge?: boolean;
         readonly isPersistent?: boolean;
     }>();
@@ -40,7 +38,6 @@
     });
 
     const menuFlyout = useMenuFlyoutContext({
-        debugCone: toRef(() => debugCone),
         onCloseAll: flyout ? () => flyout.close() : undefined
     });
 

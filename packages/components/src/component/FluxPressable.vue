@@ -30,6 +30,7 @@
 
     <button
         v-else-if="componentType === 'button'"
+        type="button"
         v-bind="$attrs"
         v-on="hoverListeners"
         @click="onClick($event)">
@@ -38,12 +39,9 @@
 
     <div
         v-else
-        role="button"
-        :tabindex="noneTabindex"
         v-bind="$attrs"
         v-on="hoverListeners"
-        @click="onClick($event)"
-        @keydown="onKeyDown">
+        @click="onClick($event)">
         <slot/>
     </div>
 </template>
@@ -77,7 +75,6 @@
 
     const safeHref = computed(() => isDangerousUrl(href) ? undefined : href);
     const isHrefBlocked = computed(() => href != null && href !== '' && safeHref.value === undefined);
-    const noneTabindex = computed(() => (attrs.tabindex as number | string | undefined) ?? 0);
     const linkTabindex = computed(() => isHrefBlocked.value ? -1 : attrs.tabindex as number | string | undefined);
     const linkAriaDisabled = computed(() => isHrefBlocked.value ? true : attrs['aria-disabled'] as boolean | 'true' | 'false' | undefined);
 
@@ -108,14 +105,5 @@
         }
 
         navigate?.(evt);
-    }
-
-    function onKeyDown(evt: KeyboardEvent): void {
-        if (evt.key !== 'Enter' && evt.key !== ' ') {
-            return;
-        }
-
-        evt.preventDefault();
-        (evt.currentTarget as HTMLElement).click();
     }
 </script>

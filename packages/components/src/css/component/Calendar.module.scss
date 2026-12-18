@@ -132,7 +132,7 @@
     padding-top: 33px;
     outline: 2px dashed transparent;
     outline-offset: -2px;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, outline-color, z-index;
     z-index: 0;
 

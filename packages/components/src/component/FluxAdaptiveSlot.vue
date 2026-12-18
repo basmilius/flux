@@ -1,5 +1,6 @@
 <template>
     <div
+        v-bind="$attrs"
         ref="element"
         :class="$style.adaptiveSlot"
         :style="group ? 'flex-shrink: 0' : undefined">
@@ -32,6 +33,10 @@
     import { getCurrentInstance, onMounted, onUnmounted, ref, toRef, useTemplateRef, watch } from 'vue';
     import { useAdaptiveGroupInjection } from '~flux/components/composable';
     import $style from '~flux/components/css/component/AdaptiveSlot.module.scss';
+
+    defineOptions({
+        inheritAttrs: false
+    });
 
     const {
         priority = 1

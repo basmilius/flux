@@ -4,7 +4,7 @@
             $style.formCheckboxTile,
             disabled && $style.isDisabled,
             isReadonly && $style.isReadonly,
-            error && $style.isInvalid
+            isInvalid && $style.isInvalid
         )"
         :for="id">
         <input
@@ -15,7 +15,7 @@
             :disabled="disabled"
             :aria-disabled="disabled ? true : undefined"
             :aria-readonly="isReadonly ? true : undefined"
-            :aria-invalid="error ? true : undefined"
+            :aria-invalid="isInvalid ? true : undefined"
             @change="onChange"
             @click="onClick"/>
 
@@ -74,12 +74,12 @@
     }>();
 
     const group = useFormCheckboxGroupInjection();
-    const {id} = useFormFieldInjection();
+    const {id, isInvalid: isFieldInvalid} = useFormFieldInjection();
     const disabled = useDisabled(toRef(() => componentDisabled || (group?.disabled.value ?? false)));
 
     const isChecked = computed(() => group?.has(value) ?? false);
     const isReadonly = computed(() => group?.isReadonly.value ?? false);
-    const error = computed(() => group?.error.value);
+    const isInvalid = computed(() => !!group?.error.value || unref(isFieldInvalid));
 
     function onChange(): void {
         if (unref(isReadonly) || unref(disabled)) {

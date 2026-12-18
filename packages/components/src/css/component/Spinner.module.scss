@@ -8,7 +8,7 @@
     height: 1em;
     width: 1em;
     flex: 0 0 1em;
-    animation: spinner 5s linear infinite;
+    animation: fluxSpinner 5s linear infinite;
     font-size: 20px;
 }
 
@@ -26,7 +26,7 @@
 .spinnerValue {
     stroke: var(--value);
     transform-origin: center;
-    animation: spinner 1.2s var(--swift-out) infinite;
+    animation: fluxSpinner 1.2s var(--swift-out-curve) infinite;
 }
 
 .spinnerEffect {
@@ -34,7 +34,7 @@
     animation-delay: -1.05s;
 }
 
-@keyframes spinner {
+@keyframes fluxSpinner {
     from {
         transform: rotate(0deg);
     }

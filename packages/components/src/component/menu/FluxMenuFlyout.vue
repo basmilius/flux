@@ -15,13 +15,15 @@
         @click="onTriggerClick"
         @keydown="onTriggerKeydown">
         <template
-            v-if="$slots.trigger"
+            v-if="$slots.opener"
             #label>
-            <slot name="trigger"/>
+            <slot name="opener"/>
         </template>
     </FluxMenuItem>
 
-    <Teleport to="body">
+    <Teleport
+        :key="teleport.key"
+        :to="teleport.to">
         <AnchorPopup
             v-if="isOpen"
             :id="popupId"
@@ -69,7 +71,7 @@
     import { clsx } from 'clsx';
     import { type ComponentPublicInstance, computed, toRef, useId, useTemplateRef, type VNode } from 'vue';
     import { AnchorPopup } from '~flux/components/component/primitive';
-    import { useMenuFlyout, useTranslate } from '~flux/components/composable/private';
+    import { useMenuFlyout, useTeleportTarget, useTranslate } from '~flux/components/composable/private';
     import FluxMenuItem from './FluxMenuItem.vue';
     import $style from '~flux/components/css/component/MenuFlyout.module.scss';
 
@@ -91,8 +93,11 @@
 
     defineSlots<{
         default(): VNode[];
-        trigger(): VNode[];
+        opener(): VNode[];
     }>();
+
+    // Draws the prediction cone while developing the submenu behavior.
+    const DEBUG_CONE = false;
 
     // The top chrome of a menu inside a pane: 1px pane border + 9px menu margin
     // (see `.basePane > .menu` in Menu.module.scss). Subtracting it aligns the first
@@ -122,7 +127,6 @@
     } as unknown as ComponentPublicInstance;
 
     const {
-        context,
         cone,
         isOpen,
         onPopupKeydown,
@@ -130,7 +134,9 @@
         onTriggerKeydown
     } = useMenuFlyout({triggerRef, popupRef, disabled: toRef(() => disabled)});
 
-    const showDebugCone = computed(() => !!context && context.debugCone.value && isOpen.value && !!cone.value);
+    const teleport = useTeleportTarget(triggerRef, isOpen);
+
+    const showDebugCone = computed(() => DEBUG_CONE && isOpen.value && !!cone.value);
     const conePoints = computed(() => {
         const value = cone.value;
 

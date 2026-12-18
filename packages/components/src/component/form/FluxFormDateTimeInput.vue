@@ -15,10 +15,12 @@
 
             <FluxFlyout
                 ref="flyout"
+                :label="translate('flux.selectDate')"
                 :width="300">
                 <template #opener="{open}">
                     <FluxSecondaryButton
                         :class="$style.formDateInputButton"
+                        :aria-label="translate('flux.selectDate')"
                         :disabled="disabled || isReadonly"
                         icon-leading="calendar"
                         @click.prevent="open"/>
@@ -32,7 +34,7 @@
             </FluxFlyout>
         </FluxFormInputGroup>
 
-        <FluxFormTime
+        <FluxFormTimeInput
             :="{ariaLabel, error, isCondensed, isLoading, isReadonly, isSecondary, placeholder}"
             :disabled="disabled"
             :name="name ? `${name}-time` : undefined"
@@ -49,7 +51,7 @@
     import { DateTime } from 'luxon';
     import { toRef, unref, useTemplateRef, watch } from 'vue';
     import { useDisabled } from '~flux/components/composable';
-    import { useDateFlyout } from '~flux/components/composable/private';
+    import { useDateFlyout, useTranslate } from '~flux/components/composable/private';
     import { parseTime } from '~flux/components/util';
     import FluxDatePicker from '../FluxDatePicker.vue';
     import FluxFlex from '../FluxFlex.vue';
@@ -57,7 +59,7 @@
     import FluxSecondaryButton from '../FluxSecondaryButton.vue';
     import FluxFormInput from './FluxFormInput.vue';
     import FluxFormInputGroup from './FluxFormInputGroup.vue';
-    import FluxFormTime from './FluxFormTime.vue';
+    import FluxFormTimeInput from './FluxFormTimeInput.vue';
     import $style from '~flux/components/css/component/Form.module.scss';
 
     const modelValue = defineModel<DateTime | null>({
@@ -77,6 +79,7 @@
 
     const flyoutRef = useTemplateRef('flyout');
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const translate = useTranslate();
 
     const localValue = useDateFlyout(modelValue, flyoutRef, {
         compareKey: value => value?.toISO(),
@@ -91,7 +94,12 @@
         localValue.value = unref(localValue)?.startOf('hour') ?? null;
     }, {immediate: true});
 
-    function setDate(dateTime: DateTime | object | string | number | null): void {
+    function setDate(dateTime: DateTime | [DateTime, DateTime] | string | number | null): void {
+        if (dateTime === null) {
+            localValue.value = null;
+            return;
+        }
+
         if (!DateTime.isDateTime(dateTime)) {
             return;
         }
@@ -104,7 +112,13 @@
         });
     }
 
+    // A date and time without a time is not a value, so an emptied time falls back to the start of the day.
     function setTime(time: DateTime | string | null): void {
+        if (time === null) {
+            localValue.value = unref(localValue)?.startOf('day') ?? null;
+            return;
+        }
+
         const parts = parseTime(time);
 
         if (!parts) {

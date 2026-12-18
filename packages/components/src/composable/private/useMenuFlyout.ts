@@ -32,7 +32,6 @@ type FluxMenuFlyoutConeGeometry = {
 let flyoutId = 0;
 
 export type UseMenuFlyoutProviderOptions = {
-    readonly debugCone: Ref<boolean>;
     readonly onCloseAll?: () => void;
 };
 
@@ -60,7 +59,7 @@ export type UseMenuFlyoutReturn = {
  * click-outside and close-all can reason about the whole tree.
  */
 export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): FluxMenuFlyoutInjection {
-    const {debugCone, onCloseAll} = options;
+    const {onCloseAll} = options;
     const entries = new Set<FluxMenuFlyoutEntry>();
 
     const pointer = ref<FluxMenuFlyoutPointer>({x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, speed: 0});
@@ -163,8 +162,8 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
     }
 
     // Finds the open flyout whose popup directly contains `node` — i.e. node's parent flyout. Used to
-    // climb the ancestor chain across teleported popups (each submenu popup is portalled to <body>, so
-    // a grandparent popup never DOM-contains a grandchild trigger).
+    // climb the ancestor chain across teleported popups (each submenu popup is portalled to <body> or
+    // the modal dialog around it, so a grandparent popup never DOM-contains a grandchild trigger).
     function parentFlyoutOf(node: Node): FluxMenuFlyoutEntry | null {
         for (const entry of entries) {
             if (!entry.isOpen.value) {
@@ -182,7 +181,6 @@ export function useMenuFlyoutProvider(options: UseMenuFlyoutProviderOptions): Fl
     }
 
     const context: FluxMenuFlyoutInjection = {
-        debugCone,
         pointer,
         pointerType,
         activeCone,

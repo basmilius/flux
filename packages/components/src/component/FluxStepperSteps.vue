@@ -5,21 +5,22 @@
             '--progress': progress
         }">
         <template
-            v-for="step of amount"
+            v-for="(step, index) of amount"
             :key="step">
             <button
                 :class="clsx(
                     $style.stepperStepsItem,
-                    current > step && $style.stepperStepsItemComplete,
-                    current === step && $style.stepperStepsItemCurrent,
-                    current < step && $style.stepperStepsItemIdle
+                    current > index && $style.stepperStepsItemComplete,
+                    current === index && $style.stepperStepsItemCurrent,
+                    current < index && $style.stepperStepsItemIdle
                 )"
-                tabindex="-1"
                 type="button"
-                @click="activate(step - 1)">
+                :aria-current="current === index ? 'step' : undefined"
+                :aria-label="translate('flux.stepOfTotal', {step, total: amount})"
+                @click="activate(index)">
                 <FluxFadeTransition>
                     <FluxIcon
-                        v-if="current > step"
+                        v-if="current > index"
                         name="check"
                         :size="12"/>
 
@@ -37,6 +38,7 @@
     setup>
     import { clsx } from 'clsx';
     import { computed } from 'vue';
+    import { useTranslate } from '~flux/components/composable/private';
     import { FluxFadeTransition } from '~flux/components/transition';
     import FluxIcon from './FluxIcon.vue';
     import $style from '~flux/components/css/component/Stepper.module.scss';
@@ -53,7 +55,9 @@
         readonly current: number;
     }>();
 
-    const progress = computed(() => amount <= 1 ? 1 : (current - 1) / (amount - 1));
+    const translate = useTranslate();
+
+    const progress = computed(() => amount <= 1 ? 1 : current / (amount - 1));
 
     function activate(index: number): void {
         emit('activate', index);

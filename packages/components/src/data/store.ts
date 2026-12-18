@@ -41,10 +41,17 @@ export type FluxStore = FluxState & {
     showAlert(spec: Omit<FluxAlertObject, 'id' | 'onClose'>): Promise<void>;
     showConfirm(spec: Omit<FluxConfirmObject, 'id' | 'onCancel' | 'onConfirm'>): Promise<boolean>;
     showPrompt(spec: Omit<FluxPromptObject, 'id' | 'onCancel' | 'onConfirm'>): Promise<string | false>;
-    showSnackbar({duration, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; }): Promise<void> | void;
+    showSnackbar(options: FluxSnackbarOptions): Promise<void>;
     updateSnackbar(id: number, spec: Partial<Omit<FluxSnackbarObject, 'id'>>): void;
     updateTooltip(id: number, spec: Partial<Omit<FluxTooltipObject, 'id'>>): void;
-    showSnackbarSync({duration, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; }): void;
+};
+
+export type FluxSnackbarOptions = Omit<FluxSnackbarObject, 'id'> & {
+    /** Milliseconds before the snackbar closes itself; zero or `Infinity` keeps it open. */
+    readonly duration?: number;
+
+    /** Aborting it closes the snackbar, the way its close button does. */
+    readonly signal?: AbortSignal;
 };
 
 const DEFAULT_SNACKBAR_DURATION = 6000;
@@ -308,9 +315,7 @@ export function resumeSnackbar(id: number): void {
     timer.timeout = setTimeout(timer.finish, timer.remaining);
 }
 
-export function showSnackbar({duration, signal, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; readonly signal?: AbortSignal; }): void;
-
-export async function showSnackbar({duration, signal, ...spec}: Omit<FluxSnackbarObject, 'id'> & { readonly duration?: number; readonly signal?: AbortSignal; }): Promise<void> {
+export async function showSnackbar({duration, signal, ...spec}: FluxSnackbarOptions): Promise<void> {
     if (signal?.aborted) {
         return;
     }
@@ -340,15 +345,18 @@ export async function showSnackbar({duration, signal, ...spec}: Omit<FluxSnackba
 
         const totalDuration = duration ?? DEFAULT_SNACKBAR_DURATION;
 
-        const timer: SnackbarTimer = {
-            finish,
-            remaining: totalDuration,
-            startedAt: Date.now(),
-            timeout: null
-        };
+        // setTimeout fires at once for Infinity, so a snackbar that stays open gets no timer at all.
+        if (Number.isFinite(totalDuration) && totalDuration > 0) {
+            const timer: SnackbarTimer = {
+                finish,
+                remaining: totalDuration,
+                startedAt: Date.now(),
+                timeout: null
+            };
 
-        snackbarTimers.set(id, timer);
-        timer.timeout = setTimeout(finish, totalDuration);
+            snackbarTimers.set(id, timer);
+            timer.timeout = setTimeout(finish, totalDuration);
+        }
 
         // Aborting the signal closes the snackbar from outside, like its close button does.
         signal?.addEventListener('abort', finish, {once: true});
@@ -399,15 +407,6 @@ export function useFluxStore(): FluxStore {
         showPrompt,
         showSnackbar,
         updateSnackbar,
-        updateTooltip,
-        showSnackbarSync: promiseToVoidFunction(showSnackbar)
-    };
-}
-
-type Fn = (...args: never[]) => unknown;
-
-function promiseToVoidFunction<T extends Fn>(fn: T): (...args: Parameters<T>) => void {
-    return (...args) => {
-        fn(...args);
+        updateTooltip
     };
 }

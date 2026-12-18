@@ -18,7 +18,7 @@
     box-shadow: 0 0 0 9999px var(--overlay);
     pointer-events: none;
     translate: var(--x) var(--y);
-    transition: translate .25s var(--swift-out), width .25s var(--swift-out), height .25s var(--swift-out);
+    transition: translate .25s var(--swift-out-curve), width .25s var(--swift-out-curve), height .25s var(--swift-out-curve);
 }
 
 .tourPopover {
@@ -31,7 +31,7 @@
     z-index: 1;
 
     &.isStepping {
-        transition: translate .25s var(--swift-out);
+        transition: translate .25s var(--swift-out-curve);
     }
 }
 
@@ -42,7 +42,7 @@
 .tourBodyViewport {
     position: relative;
     overflow: hidden;
-    transition: height .25s var(--swift-out);
+    transition: height .25s var(--swift-out-curve);
 }
 
 .tourBody {
@@ -50,7 +50,7 @@
     padding: var(--pane-padding);
     flex-flow: column;
     gap: 6px;
-    transition: opacity .15s var(--swift-out);
+    transition: opacity .15s var(--swift-out-curve);
 
     &:global(.v-leave-active) {
         position: absolute;
@@ -98,7 +98,7 @@
     margin-right: 12px;
     padding: 0;
     cursor: pointer;
-    transition: color .15s var(--swift-out);
+    transition: color .15s var(--swift-out-curve);
     color: var(--foreground-secondary);
     border: 0;
     background: none;

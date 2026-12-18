@@ -34,21 +34,21 @@
     }
 
     &.isClosing {
-        animation: close 210ms var(--swift-out) both;
+        animation: fluxFlyoutClose 210ms var(--swift-out-curve) both;
     }
 
     &.isOpening {
-        animation: open 210ms var(--swift-out) both;
+        animation: fluxFlyoutOpen 210ms var(--swift-out-curve) both;
     }
 }
 
-@keyframes close {
+@keyframes fluxFlyoutClose {
     to {
         opacity: 0;
     }
 }
 
-@keyframes open {
+@keyframes fluxFlyoutOpen {
     from {
         opacity: 0;
         transform: translate3d(0, 0, 0)

@@ -46,7 +46,7 @@
         disabled: componentDisabled,
         isMultiple,
         options
-    } = defineProps<Pick<FluxFormInputBaseProps, 'autoFocus' | 'disabled' | 'error' | 'isCondensed' | 'isLoading' | 'isReadonly' | 'isSecondary' | 'name' | 'placeholder'> & {
+    } = defineProps<Pick<FluxFormInputBaseProps, 'autoFocus' | 'disabled' | 'error' | 'isCondensed' | 'isLoading' | 'isReadonly' | 'isSecondary' | 'placeholder'> & {
         readonly isCreatable?: boolean;
         readonly isMultiple?: boolean;
         readonly options: FluxFormSelectEntry[];
@@ -73,7 +73,7 @@
         });
     });
 
-    const {groups, selected, values} = useFormSelect(modelValue, isMultiple, allOptions, modelSearch);
+    const {groups, selected, values} = useFormSelect(modelValue, () => isMultiple, allOptions, modelSearch);
 
     function onDeselect(id: string | number | null): void {
         if (isMultiple) {

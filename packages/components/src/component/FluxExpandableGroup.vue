@@ -24,7 +24,7 @@
     const expandables: { [key: string]: ComponentInternalInstance; } = {};
 
     // Go through the exposed close()/open() functions instead of writing to the exposed
-    // isOpen ref, so the expandable's own toggle emit fires when the group changes it.
+    // isExpanded model, so a sibling that is opening can keep itself open.
     function closeAll(): void {
         Object.values(expandables).forEach(expandable => {
             (expandable.exposed?.close as (() => void) | undefined)?.();

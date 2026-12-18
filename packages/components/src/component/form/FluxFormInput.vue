@@ -4,7 +4,7 @@
             disabled ? $style.formInputDisabled : $style.formInputEnabled,
             isCondensed && $style.isCondensed,
             isSecondary && $style.isSecondary,
-            error && $style.isInvalid
+            (error || isInvalid) && $style.isInvalid
         )"
         :aria-disabled="disabled ? true : undefined">
         <input
@@ -91,7 +91,7 @@
         showPicker: [];
     }>();
 
-    const modelValue = defineModel<object | string | number | null>({
+    const modelValue = defineModel<DateTime | string | number | null>({
         default: ''
     });
 
@@ -148,8 +148,16 @@
                     localValue.value = iso.substring(0, 16);
                     break;
 
+                case 'month':
+                    localValue.value = modelValue.toFormat('yyyy-MM');
+                    break;
+
                 case 'time':
                     localValue.value = iso.substring(11, 16);
+                    break;
+
+                case 'week':
+                    localValue.value = modelValue.toFormat(`kkkk-'W'WW`);
                     break;
 
                 default:

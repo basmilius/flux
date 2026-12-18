@@ -43,7 +43,7 @@
     position: relative;
     background: color-mix(in srgb, var(--surface-sunken) 50%, var(--surface));
     border-bottom: 1px solid var(--surface-stroke-muted);
-    transition: margin 280ms var(--swift-out), border-radius 280ms var(--swift-out), box-shadow 280ms var(--swift-out);
+    transition: margin 280ms var(--swift-out-curve), border-radius 280ms var(--swift-out-curve), box-shadow 280ms var(--swift-out-curve);
 
     &.isExpanded {
         margin: 9px var(--card-list-inset);
@@ -73,7 +73,7 @@
     padding: 9px 24px;
     background: var(--card-list-item-fill, transparent);
     outline: 0;
-    transition: padding 280ms var(--swift-out), background 150ms var(--swift-out);
+    transition: padding 280ms var(--swift-out-curve), background 150ms var(--swift-out-curve);
 
     &.isExpandable {
         cursor: pointer;
@@ -97,7 +97,7 @@
 
 // Collapses with the card on close as well; with v-if alone the content vanished at once.
 .cardListItemBody {
-    transition: height 280ms var(--swift-out), opacity 280ms var(--swift-out);
+    transition: height 280ms var(--swift-out-curve), opacity 280ms var(--swift-out-curve);
 
     &:global(.v-enter-from),
     &:global(.v-leave-to) {
@@ -166,7 +166,7 @@
 button.cardListGroupHeader {
     cursor: pointer;
     outline: 0;
-    transition: background 150ms var(--swift-out);
+    transition: background 150ms var(--swift-out-curve);
     user-select: none;
 
     &:hover {
@@ -180,7 +180,7 @@ button.cardListGroupHeader {
 
 .cardListGroupToggle {
     margin-left: auto;
-    transition: rotate 200ms var(--swift-out);
+    transition: rotate 200ms var(--swift-out-curve);
 
     &.isExpanded {
         rotate: 180deg;

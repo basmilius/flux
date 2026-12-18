@@ -79,7 +79,7 @@
                         type="button"
                         @click="setActiveTab(null)"
                         @mousedown.prevent>
-                        All
+                        {{ translate('flux.all') }}
                     </button>
 
                     <button

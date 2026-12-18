@@ -28,7 +28,7 @@
     display: flex;
     overflow: hidden;
     touch-action: pan-y;
-    transition: 480ms var(--swift-out);
+    transition: 480ms var(--swift-out-curve);
     transition-property: filter, scale;
 
     @media (prefers-reduced-motion: reduce) {
@@ -210,7 +210,7 @@
 
 .sheetTransitionEnterActive > .sheetSurface:not(.isSprung),
 .sheetTransitionLeaveActive > .sheetSurface {
-    transition: translate 480ms var(--swift-out);
+    transition: translate 480ms var(--swift-out-curve);
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;

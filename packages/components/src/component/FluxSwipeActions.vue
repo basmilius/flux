@@ -52,7 +52,7 @@
 
     export type FluxSwipeActionsSide = 'start' | 'end';
 
-    const openSide = defineModel<FluxSwipeActionsSide | null>('open', {
+    const openSide = defineModel<FluxSwipeActionsSide | null>('openSide', {
         default: null
     });
 

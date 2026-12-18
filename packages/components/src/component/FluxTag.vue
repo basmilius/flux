@@ -26,7 +26,7 @@
             :size="iconSize"/>
 
         <span
-            v-else-if="dot"
+            v-else-if="hasDot"
             :class="$style.tagDot"/>
 
         <FluxIcon
@@ -72,7 +72,7 @@
         type = 'none'
     } = defineProps<{
         readonly color?: FluxColor;
-        readonly dot?: boolean;
+        readonly hasDot?: boolean;
         readonly icon?: FluxIconName;
         readonly isDeletable?: boolean;
         readonly isKeyboardShortcut?: boolean;

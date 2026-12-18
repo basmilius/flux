@@ -99,6 +99,8 @@ $-stagger-step: 45ms;
 }
 
 .speedDialActions > * {
+    --index: #{$-stagger-count - 1};
+
     opacity: 0;
     scale: .85;
     translate: 0 var(--fan-y, 0);
@@ -112,7 +114,7 @@ $-stagger-step: 45ms;
     translate: none;
     transition: $-open-duration var(--deceleration-curve);
     transition-property: opacity, scale, translate;
-    transition-delay: calc(var(--index, #{$-stagger-count - 1}) * #{$-stagger-step});
+    transition-delay: calc(var(--index) * #{$-stagger-step});
 }
 
 @for $-index from 1 through $-stagger-count {

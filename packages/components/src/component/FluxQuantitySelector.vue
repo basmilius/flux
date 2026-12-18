@@ -15,13 +15,16 @@
         <input
             ref="input"
             :class="$style.formQuantitySelectorInput"
+            :id="id"
             :style="{
                 width: `${width}px`
             }"
             :disabled="disabled"
             tabindex="0"
             type="number"
+            :aria-describedby="describedBy"
             :aria-label="ariaLabel"
+            :aria-labelledby="ariaLabel ? undefined : labelledBy"
             :max="max"
             :min="min"
             :step="step"
@@ -45,7 +48,7 @@
     import { unwrapElement } from '@basmilius/common';
     import { clamp } from '@basmilius/utils';
     import { onMounted, ref, toRef, unref, useTemplateRef, watch } from 'vue';
-    import { useDisabled } from '~flux/components/composable';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
     import { useTranslate } from '~flux/components/composable/private';
     import FluxButtonGroup from './FluxButtonGroup.vue';
     import FluxSecondaryButton from './FluxSecondaryButton.vue';
@@ -72,6 +75,7 @@
     const width = ref(0);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const {id, describedBy, labelledBy} = useFormFieldInjection();
     const translate = useTranslate();
 
     watch(modelValue, value => {

@@ -5,21 +5,33 @@
             :style="shadeStyle"/>
     </div>
 
-    <FluxOverlay size="medium">
+    <FluxOverlay
+        is-closeable
+        role="alertdialog"
+        size="medium"
+        @close="alerts.at(-1)?.onClose()">
         <FluxAlert
             v-for="alert of alerts"
             :key="alert.id"
             :alert="alert"/>
     </FluxOverlay>
 
-    <FluxOverlay size="medium">
+    <FluxOverlay
+        is-closeable
+        role="alertdialog"
+        size="medium"
+        @close="confirms.at(-1)?.onCancel()">
         <FluxConfirm
             v-for="confirm of confirms"
             :key="confirm.id"
             :confirm="confirm"/>
     </FluxOverlay>
 
-    <FluxOverlay size="medium">
+    <FluxOverlay
+        is-closeable
+        role="alertdialog"
+        size="medium"
+        @close="prompts.at(-1)?.onCancel()">
         <FluxPrompt
             v-for="prompt of prompts"
             :key="prompt.id"

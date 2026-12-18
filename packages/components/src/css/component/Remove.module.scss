@@ -14,7 +14,7 @@
     border-radius: var(--radius-full);
     color: var(--danger-on-solid);
     cursor: pointer;
-    transition: 300ms var(--swift-out);
+    transition: 300ms var(--swift-out-curve);
     transition-property: background, opacity, scale;
 
     @include mixin.hover {

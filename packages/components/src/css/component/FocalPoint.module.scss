@@ -56,10 +56,15 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
     transform: translate3d(-50%, -50%, 0);
-    animation: focalPointPreview 6s var(--swift-out) infinite;
+    animation: fluxFocalPointPreview 6s var(--swift-out-curve) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        aspect-ratio: var(--aspect-ratio);
+        animation: none;
+    }
 }
 
-@keyframes focalPointPreview {
+@keyframes fluxFocalPointPreview {
     0% {
         aspect-ratio: var(--aspect-ratio);
     }

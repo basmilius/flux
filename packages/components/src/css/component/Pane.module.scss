@@ -35,7 +35,7 @@
 
 :is(.paneDefault, .paneFlat, .paneWell):is(a, button) {
     cursor: pointer;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border-color, box-shadow;
 
     @include mixin.hover {
@@ -113,7 +113,7 @@
     color: inherit;
     cursor: pointer;
     text-decoration: none;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, mixin.focus-ring-transition-properties();
 
     @include mixin.focus-ring(-2px);
@@ -145,7 +145,7 @@
     margin-top: 3px;
     flex-shrink: 0;
     color: var(--foreground-secondary);
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: color, transform;
 }
 

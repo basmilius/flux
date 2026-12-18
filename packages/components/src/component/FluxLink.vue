@@ -38,7 +38,7 @@
     setup>
     import type { FluxIconName, FluxPressableType, FluxTo } from '@flux-ui/types';
     import { clsx } from 'clsx';
-    import { toRef, unref } from 'vue';
+    import { toRef, unref, type VNode } from 'vue';
     import { useDisabled } from '~flux/components/composable';
     import FluxIcon from './FluxIcon.vue';
     import FluxPressable from './FluxPressable.vue';
@@ -67,9 +67,9 @@
     }>();
 
     defineSlots<{
-        default(): any;
-        iconLeading(): any;
-        iconTrailing(): any;
+        default(): VNode[];
+        iconLeading(): VNode[];
+        iconTrailing(): VNode[];
     }>();
 
     const isDisabled = useDisabled(toRef(() => componentDisabled));

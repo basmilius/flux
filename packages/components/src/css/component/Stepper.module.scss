@@ -36,7 +36,7 @@
     &::after {
         width: calc(min(1, var(--progress)) * var(--max));
         background: var(--primary-solid);
-        transition: width 300ms var(--swift-out);
+        transition: width 300ms var(--swift-out-curve);
     }
 }
 
@@ -57,7 +57,7 @@
     font-weight: 700;
     outline: 6px solid transparent;
     outline-offset: -2px;
-    transition: 300ms var(--swift-out);
+    transition: 300ms var(--swift-out-curve);
     transition-property: background, color, outline;
 
     .icon {

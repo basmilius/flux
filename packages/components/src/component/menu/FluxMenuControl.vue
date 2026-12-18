@@ -1,6 +1,6 @@
 <template>
     <div
-        :class="clsx($style.menuControl, isFill && $style.menuControlFill, isDisabled && $style.menuControlDisabled)"
+        :class="clsx($style.menuControl, isFilled && $style.menuControlFill, isDisabled && $style.menuControlDisabled)"
         data-flux-menu-pane
         role="group"
         :aria-labelledby="hasLabel ? labelId : undefined"
@@ -41,7 +41,7 @@
     } = defineProps<{
         readonly disabled?: boolean;
         readonly iconLeading?: FluxIconName;
-        readonly isFill?: boolean;
+        readonly isFilled?: boolean;
         readonly label?: string;
     }>();
 

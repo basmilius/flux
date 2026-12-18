@@ -5,7 +5,7 @@
             $style.formCheckbox,
             disabled && $style.isDisabled,
             isReadonlyResolved && $style.isReadonly,
-            errorResolved && $style.isInvalid
+            (errorResolved || isInvalid) && $style.isInvalid
         )"
         :for="isBareControl ? undefined : id">
         <input
@@ -19,7 +19,8 @@
             :aria-disabled="disabled ? true : undefined"
             :aria-readonly="isReadonlyResolved ? true : undefined"
             :aria-invalid="errorResolved || isInvalid ? true : undefined"
-            :aria-labelledby="label || $slots.label ? undefined : labelledBy"
+            :aria-label="ariaLabel"
+            :aria-labelledby="label || $slots.label || ariaLabel ? undefined : labelledBy"
             @change="onChange"
             @click="onClick"/>
 
@@ -78,6 +79,7 @@
         isReadonly,
         value
     } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isReadonly'> & {
+        readonly ariaLabel?: string;
         readonly label?: string;
         readonly subLabel?: string;
         readonly value?: FluxFormCheckboxGroupValue;

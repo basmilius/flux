@@ -12,11 +12,11 @@
 
     const {
         asChild,
-        container,
+        isContained,
         tag
     } = defineProps<{
         readonly asChild?: boolean;
-        readonly container?: boolean;
+        readonly isContained?: boolean;
         readonly tag?: keyof HTMLElementTagNameMap;
     }>();
 
@@ -29,7 +29,7 @@
     const rendered = computed(() => {
         const children = flattenVNodeTree(slots.default?.() ?? []);
         const extra = {
-            class: clsx($style.prose, container && $style.proseContainer),
+            class: clsx($style.prose, isContained && $style.proseContainer),
             'data-prose': ''
         };
 

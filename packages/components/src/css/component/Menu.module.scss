@@ -214,7 +214,7 @@
 .menuCollapsibleBody {
     position: relative;
     min-height: 0;
-    transition: height 300ms var(--swift-out), opacity 200ms var(--swift-out);
+    transition: height 300ms var(--swift-out-curve), opacity 200ms var(--swift-out-curve);
 
     &::before {
         content: '';

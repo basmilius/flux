@@ -123,11 +123,16 @@
     display: flex;
     flex-flow: column;
     gap: 15px;
+    pointer-events: none;
     z-index: 100000;
+
+    > * {
+        pointer-events: auto;
+    }
 
     @include mixin.breakpoint-down(sm) {
         inset-inline: 15px;
-        bottom: 15px;
+        bottom: var(--snackbar-offset, calc(15px + env(safe-area-inset-bottom)));
     }
 
     @include mixin.breakpoint-up(md) {
@@ -140,7 +145,7 @@
 .snackbarsEnterActive,
 .snackbarsLeaveActive,
 .snackbarsMove {
-    transition: 420ms var(--swift-out);
+    transition: 420ms var(--swift-out-curve);
 }
 
 .snackbarsLeaveActive {

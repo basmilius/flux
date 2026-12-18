@@ -4,7 +4,7 @@
         name="steps">
         <FluxStepperSteps
             :amount="steps"
-            :current="modelValue + 1"
+            :current="modelValue"
             @activate="activate"/>
     </slot>
 

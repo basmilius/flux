@@ -110,7 +110,8 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
     let observer: ResizeObserver | null = null;
 
     // Reordering rows moves cells without resizing the row group, so the
-    // resize observer alone would leave the lines where the rows used to be.
+    // resize observer alone would leave the lines where the rows used to be. The
+    // rows of a FluxTableGroup sit one level deeper, hence the subtree.
     let mutationObserver: MutationObserver | null = null;
 
     onMounted(() => {
@@ -126,7 +127,7 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
             mutationObserver = new MutationObserver(measure);
 
             if (container.value) {
-                mutationObserver.observe(container.value, {childList: true});
+                mutationObserver.observe(container.value, {childList: true, subtree: true});
             }
         }
 
@@ -147,7 +148,7 @@ export function useTableTree(container: Readonly<Ref<HTMLElement | null>>) {
         }
 
         if (mutationObserver && element) {
-            mutationObserver.observe(element, {childList: true});
+            mutationObserver.observe(element, {childList: true, subtree: true});
         }
     });
 

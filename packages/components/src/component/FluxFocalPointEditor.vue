@@ -65,6 +65,7 @@
     lang="ts"
     setup>
     import { clamp } from '@basmilius/utils';
+    import type { FluxFocalPointObject } from '@flux-ui/types';
     import { computed, nextTick, onMounted, onUnmounted, ref, unref, useTemplateRef, watch } from 'vue';
     import { useTranslate } from '~flux/components/composable/private';
     import { FluxFadeTransition } from '~flux/components/transition';
@@ -75,7 +76,7 @@
     import FluxSpacer from './FluxSpacer.vue';
     import $style from '~flux/components/css/component/FocalPoint.module.scss';
 
-    const modelValue = defineModel<[number, number]>({
+    const modelValue = defineModel<FluxFocalPointObject>({
         required: true
     });
 
@@ -89,14 +90,14 @@
     const imageRef = useTemplateRef('image');
 
     const aspectRatio = ref(1);
-    const dragging = ref<[number, number] | null>(null);
+    const dragging = ref<FluxFocalPointObject | null>(null);
     const isPreviewing = ref(false);
     const pointerId = ref<number | null>(null);
 
     const translate = useTranslate();
 
-    const focalPointX = computed(() => unref(dragging) ? unref(dragging)![0] : unref(modelValue)[0]);
-    const focalPointY = computed(() => unref(dragging) ? unref(dragging)![1] : unref(modelValue)[1]);
+    const focalPointX = computed(() => (unref(dragging) ?? unref(modelValue)).x);
+    const focalPointY = computed(() => (unref(dragging) ?? unref(modelValue)).y);
 
     watch(() => src, async () => {
         isPreviewing.value = false;
@@ -141,7 +142,7 @@
 
         pointerId.value = evt.pointerId;
         editor?.setPointerCapture?.(evt.pointerId);
-        dragging.value = [0, 0];
+        dragging.value = {x: 0, y: 0};
         onPointerMove(evt);
     }
 
@@ -155,10 +156,10 @@
         const {top, left, width, height} = image.getBoundingClientRect();
         const {clientX, clientY} = evt;
 
-        dragging.value = [
-            clamp((clientX - left) / width, 0, 1) * 100,
-            clamp((clientY - top) / height, 0, 1) * 100
-        ];
+        dragging.value = {
+            x: clamp((clientX - left) / width, 0, 1) * 100,
+            y: clamp((clientY - top) / height, 0, 1) * 100
+        };
     }
 
     function onPointerUp(): void {
@@ -173,7 +174,7 @@
             return;
         }
 
-        modelValue.value = dragging.value!;
+        modelValue.value = dragging.value;
         dragging.value = null;
     }
 
@@ -192,7 +193,7 @@
 
     function onKeyDown(evt: KeyboardEvent): void {
         const step = evt.shiftKey ? 10 : 1;
-        let [x, y] = unref(modelValue);
+        let {x, y} = unref(modelValue);
 
         switch (evt.key) {
             case 'ArrowLeft':
@@ -227,10 +228,10 @@
 
         evt.preventDefault();
 
-        modelValue.value = [
-            Math.max(0, Math.min(100, x)),
-            Math.max(0, Math.min(100, y))
-        ];
+        modelValue.value = {
+            x: clamp(x, 0, 100),
+            y: clamp(y, 0, 100)
+        };
     }
 
     function onShowPreviewClicked(): void {

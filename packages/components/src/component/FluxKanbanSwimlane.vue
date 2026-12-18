@@ -2,9 +2,9 @@
     <div
         data-kanban-swimlane
         role="group"
-        aria-roledescription="Kanban swimlane"
+        :aria-roledescription="translate('flux.kanbanSwimlane')"
         :aria-label="label"
-        :data-kanban-swimlane-collapsed="isCollapsed ? '' : undefined"
+        :data-kanban-swimlane-collapsed="isExpanded ? undefined : ''"
         :class="clsx(
             color === 'gray' && $style.kanbanSwimlaneGray,
             color === 'primary' && $style.kanbanSwimlanePrimary,
@@ -12,18 +12,18 @@
             color === 'info' && $style.kanbanSwimlaneInfo,
             color === 'success' && $style.kanbanSwimlaneSuccess,
             color === 'warning' && $style.kanbanSwimlaneWarning,
-            isCollapsed && $style.isCollapsed
+            !isExpanded && $style.isCollapsed
         )">
         <header :class="$style.kanbanSwimlaneHeader">
             <div :class="$style.kanbanSwimlaneCaption">
                 <button
                     :class="$style.kanbanSwimlaneToggle"
                     type="button"
-                    :aria-expanded="!isCollapsed"
+                    :aria-expanded="isExpanded"
                     :aria-label="toggleLabel"
-                    @click="isCollapsed = !isCollapsed">
+                    @click="isExpanded = !isExpanded">
                     <FluxIcon
-                        :class="clsx($style.kanbanSwimlaneChevron, !isCollapsed && $style.isExpanded)"
+                        :class="clsx($style.kanbanSwimlaneChevron, isExpanded && $style.isExpanded)"
                         name="angle-right"
                         :size="16"/>
 
@@ -53,8 +53,8 @@
     import FluxIcon from './FluxIcon.vue';
     import $style from '~flux/components/css/component/Kanban.module.scss';
 
-    const isCollapsed = defineModel<boolean>('isCollapsed', {
-        default: false
+    const isExpanded = defineModel<boolean>('isExpanded', {
+        default: true
     });
 
     const {
@@ -76,7 +76,7 @@
 
     const fallbackId = useId();
 
-    const toggleLabel = computed(() => isCollapsed.value ? translate('flux.expandGroup') : translate('flux.collapseGroup'));
+    const toggleLabel = computed(() => isExpanded.value ? translate('flux.collapseGroup') : translate('flux.expandGroup'));
 
     provide(FluxKanbanSwimlaneInjectionKey, {
         swimlaneId: toRef(() => swimlaneId ?? fallbackId)

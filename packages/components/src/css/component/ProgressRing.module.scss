@@ -38,10 +38,10 @@
     composes: progressRingValue;
 
     transform-origin: center;
-    animation: progress-ring-spin 1.2s var(--swift-out) infinite;
+    animation: fluxProgressRingSpin 1.2s var(--swift-out-curve) infinite;
 
     @media (prefers-reduced-motion: reduce) {
-        animation: progress-ring-pulse 1.6s ease-in-out infinite;
+        animation: fluxProgressRingPulse 1.6s ease-in-out infinite;
     }
 }
 
@@ -55,7 +55,7 @@
     text-align: center;
 }
 
-@keyframes progress-ring-spin {
+@keyframes fluxProgressRingSpin {
     from {
         transform: rotate(0deg);
     }
@@ -65,7 +65,7 @@
     }
 }
 
-@keyframes progress-ring-pulse {
+@keyframes fluxProgressRingPulse {
     50% {
         opacity: .5;
     }

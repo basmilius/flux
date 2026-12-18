@@ -14,7 +14,10 @@
             :percentage-upper="percentageUpper">
             <SliderThumb
                 ref="lowerThumb"
+                :id="lowerThumbId"
+                :aria-describedby="describedBy"
                 :aria-label="translate('flux.lowerBound')"
+                :aria-labelledby="labelledBy && `${labelledBy} ${lowerThumbId}`"
                 :aria-valuemax="max"
                 :aria-valuemin="min"
                 :aria-valuenow="modelValue[0]"
@@ -28,7 +31,10 @@
 
             <SliderThumb
                 ref="upperThumb"
+                :id="upperThumbId"
+                :aria-describedby="describedBy"
                 :aria-label="translate('flux.upperBound')"
+                :aria-labelledby="labelledBy && `${labelledBy} ${upperThumbId}`"
                 :aria-valuemax="max"
                 :aria-valuemin="min"
                 :aria-valuenow="modelValue[1]"
@@ -48,8 +54,8 @@
     setup>
     import { countDecimals, formatNumber, roundStep } from '@basmilius/utils';
     import type { FluxDirection, FluxFormInputBaseProps } from '@flux-ui/types';
-    import { computed, onUnmounted, ref, toRef, unref, useTemplateRef, watch } from 'vue';
-    import { useDisabled } from '~flux/components/composable';
+    import { computed, onUnmounted, ref, toRef, unref, useId, useTemplateRef, watch } from 'vue';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
     import { useTranslate } from '~flux/components/composable/private';
     import { addTooltip, removeTooltip, updateTooltip } from '~flux/components/data';
     import { SliderBase, SliderThumb, SliderTrack } from '../primitive';
@@ -68,7 +74,7 @@
         min = 0,
         minDistance = 0,
         step = 1
-    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isLoading' | 'isReadonly' | 'name'> & {
+    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'isReadonly'> & {
         readonly formatter?: (value: number, decimals?: number) => string;
 
         readonly direction?: FluxDirection;
@@ -88,7 +94,10 @@
     const tooltipId = ref<number | null>(null);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const {describedBy, labelledBy} = useFormFieldInjection({isLabelable: false});
     const translate = useTranslate();
+    const lowerThumbId = useId();
+    const upperThumbId = useId();
 
     const span = computed(() => max - min);
     const isRangeValid = computed(() => unref(span) > 0);

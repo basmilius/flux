@@ -41,7 +41,7 @@
 }
 
 .expandableBody {
-    transition: height 390ms var(--swift-out), translate 300ms var(--swift-out) 120ms, opacity 300ms var(--swift-out) 120ms;
+    transition: height 390ms var(--swift-out-curve), translate 300ms var(--swift-out-curve) 120ms, opacity 300ms var(--swift-out-curve) 120ms;
 
     &:global(.v-enter-from),
     &:global(.v-leave-to) {
@@ -107,7 +107,7 @@
 }
 
 .expandablePane .expandablePaneHeaderChevron {
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: color, rotate, transform;
 }
 
@@ -116,7 +116,7 @@
 }
 
 .expandablePaneBody {
-    transition: height 390ms var(--swift-out), opacity 300ms var(--swift-out) 120ms;
+    transition: height 390ms var(--swift-out-curve), opacity 300ms var(--swift-out-curve) 120ms;
 
     &:global(.v-enter-from),
     &:global(.v-leave-to) {

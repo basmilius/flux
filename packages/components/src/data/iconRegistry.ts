@@ -1,35 +1,35 @@
 import type { FluxIconName, FluxIconStyle } from '@flux-ui/types';
 import type { IconDefinition, IconPathData } from '@fortawesome/fontawesome-common-types';
-import { reactive } from 'vue';
+import { reactive, shallowReactive, type ShallowReactive } from 'vue';
 
-export type Icon = [number, number, string[], string, IconPathData];
-export type IconRegistry = Partial<{ [key in FluxIconName]: Icon; }>;
-export type Icons = Record<string, IconDefinition>;
+export type FluxIconDefinition = [number, number, string[], string, IconPathData];
+export type FluxIconRegistry = Partial<{ [key in FluxIconName]: FluxIconDefinition; }>;
+export type FluxIconDefinitions = Record<string, IconDefinition>;
 
-export type IconRenderMode = 'svg' | 'font';
+export type FluxIconRenderMode = 'svg' | 'font';
 
-export type IconConfig = {
-    renderMode: IconRenderMode;
+export type FluxIconConfig = {
+    renderMode: FluxIconRenderMode;
     defaultStyle: FluxIconStyle;
     styleOverrides: Partial<Record<FluxIconName, FluxIconStyle>>;
 };
 
-export type ConfigureIconsOptions = {
-    readonly renderMode?: IconRenderMode;
+export type FluxConfigureIconsOptions = {
+    readonly renderMode?: FluxIconRenderMode;
     readonly defaultStyle?: FluxIconStyle;
     readonly styleOverrides?: Partial<Record<FluxIconName, FluxIconStyle>>;
-    readonly icons?: Icons | readonly IconDefinition[];
+    readonly icons?: FluxIconDefinitions | readonly IconDefinition[];
 };
 
-export let iconRegistry: IconRegistry = {};
+export const iconRegistry: ShallowReactive<FluxIconRegistry> = shallowReactive({});
 
-export const iconConfig: IconConfig = reactive({
+export const iconConfig: FluxIconConfig = reactive({
     renderMode: 'svg',
     defaultStyle: 'solid',
     styleOverrides: {}
 });
 
-export function configureIcons(options: ConfigureIconsOptions): void {
+export function configureIcons(options: FluxConfigureIconsOptions): void {
     if (options.renderMode) {
         iconConfig.renderMode = options.renderMode;
     }
@@ -47,28 +47,23 @@ export function configureIcons(options: ConfigureIconsOptions): void {
     }
 }
 
-/**
- * @deprecated Use {@link configureIcons} instead: `configureIcons({icons})`.
- */
-export function fluxRegisterIcons(icons: Icons | readonly IconDefinition[]): void {
-    registerIcons(icons);
+export function getIcon(name: FluxIconName): FluxIconDefinition | undefined {
+    return iconRegistry[name];
 }
 
-function registerIcons(icons: Icons | readonly IconDefinition[]): void {
-    iconRegistry = Object.values(icons).reduce((registry: IconRegistry, definition: IconDefinition) => {
+function registerIcons(icons: FluxIconDefinitions | readonly IconDefinition[]): void {
+    Object.values(icons).forEach((definition: IconDefinition) => {
         if (!definition) {
-            return registry;
+            return;
         }
 
         const {icon, iconName} = definition;
-        registry[iconName as FluxIconName] = icon;
+        iconRegistry[iconName as FluxIconName] = icon;
 
         if (Array.isArray(icon[2])) {
             icon[2].forEach((alias: string) => {
-                registry[alias as FluxIconName] = icon;
+                iconRegistry[alias as FluxIconName] = icon;
             });
         }
-
-        return registry;
-    }, {...iconRegistry});
+    });
 }

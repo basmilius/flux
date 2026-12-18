@@ -8,7 +8,7 @@
     lang="ts"
     setup>
     import type { DateTime } from 'luxon';
-    import { computed, getCurrentInstance, onBeforeUnmount, onMounted, type VNode, watch } from 'vue';
+    import { computed, getCurrentInstance, onBeforeUnmount, onMounted, useId, type VNode, watch } from 'vue';
     import { useCalendarInjection } from '~flux/components/composable';
 
     const emit = defineEmits<{
@@ -19,7 +19,7 @@
         readonly date: DateTime;
         readonly id?: string | number;
         readonly duration?: number;
-        readonly allDay?: boolean;
+        readonly isAllDay?: boolean;
     }>();
 
     const slots = defineSlots<{
@@ -28,49 +28,40 @@
 
     const dragContext = useCalendarInjection();
     const instance = getCurrentInstance();
+    const fallbackId = useId();
+    const itemId = computed(() => props.id ?? fallbackId);
     const isClickable = computed(() => !!instance?.vnode?.props?.onClick);
 
-    watch(() => props.id, (newId, oldId) => {
+    watch(itemId, (newId, oldId) => {
         if (!dragContext) {
             return;
         }
 
-        if (oldId != null) {
-            dragContext.unregisterItem(oldId);
-        }
-
-        if (newId != null) {
-            dragContext.registerItem(newId, buildData());
-        }
+        dragContext.unregisterItem(oldId);
+        dragContext.registerItem(newId, buildData());
     });
 
     watch(
-        () => [props.date, props.duration, props.allDay, isClickable.value],
+        () => [props.date, props.duration, props.isAllDay, isClickable.value],
         () => {
-            if (dragContext && props.id != null) {
-                dragContext.registerItem(props.id, buildData());
-            }
+            dragContext?.registerItem(itemId.value, buildData());
         }
     );
 
     onMounted(() => {
-        if (dragContext && props.id != null) {
-            dragContext.registerItem(props.id, buildData());
-        }
+        dragContext?.registerItem(itemId.value, buildData());
     });
 
     onBeforeUnmount(() => {
-        if (dragContext && props.id != null) {
-            dragContext.unregisterItem(props.id);
-        }
+        dragContext?.unregisterItem(itemId.value);
     });
 
     function buildData() {
         return {
-            id: props.id as string | number,
+            id: itemId.value,
             date: props.date,
             duration: props.duration,
-            allDay: props.allDay ?? false,
+            allDay: props.isAllDay ?? false,
             isClickable: isClickable.value,
             renderContent: () => slots.default?.() ?? [],
             handleClick: (evt: MouseEvent) => emit('click', evt)

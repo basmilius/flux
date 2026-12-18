@@ -49,7 +49,7 @@
         fetchSearch: fetchSearchProp,
         disabled: componentDisabled,
         isMultiple
-    } = defineProps<Pick<FluxFormInputBaseProps, 'autoFocus' | 'disabled' | 'error' | 'isCondensed' | 'isLoading' | 'isReadonly' | 'isSecondary' | 'name' | 'placeholder'> & {
+    } = defineProps<Pick<FluxFormInputBaseProps, 'autoFocus' | 'disabled' | 'error' | 'isCondensed' | 'isLoading' | 'isReadonly' | 'isSecondary' | 'placeholder'> & {
         readonly fetchOptions: (ids: FluxFormSelectValueSingle[]) => Promise<FluxFormSelectEntry[]>;
         readonly fetchRelevant: () => Promise<FluxFormSelectEntry[]>;
         readonly fetchSearch: (searchQuery: string) => Promise<FluxFormSelectEntry[]>;
@@ -91,7 +91,7 @@
             || option.label.toLowerCase().includes(search));
     });
 
-    const {groups, selected, values} = useFormSelect(modelValue, isMultiple, searchOptions, undefined, options);
+    const {groups, selected, values} = useFormSelect(modelValue, () => isMultiple, searchOptions, undefined, options);
     const {isLoading: isFetchingLoading, loaded} = useLoaded();
     const debouncedModelSearch = useDebouncedRef(modelSearch, 300) as unknown as Ref<string>;
 

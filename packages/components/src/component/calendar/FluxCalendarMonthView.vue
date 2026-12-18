@@ -21,12 +21,12 @@
                         viewDate.month !== date.month && $style.isDisabled,
                         isToday(date) && $style.isToday,
                         focusedDate && date.toSQLDate() === focusedDate.toSQLDate() && $style.isFocused,
-                        draggable && dropTargetDate === date.toSQLDate() && $style.isDropTarget
+                        isDraggable && dropTargetDate === date.toSQLDate() && $style.isDropTarget
                     )"
                     role="gridcell"
-                    @dragover="draggable ? onCellDragOver(date, $event) : undefined"
-                    @dragleave="draggable ? onCellDragLeave(date) : undefined"
-                    @drop="draggable ? onCellDrop(date, $event) : undefined">
+                    @dragover="isDraggable ? onCellDragOver(date, $event) : undefined"
+                    @dragleave="isDraggable ? onCellDragLeave(date) : undefined"
+                    @drop="isDraggable ? onCellDrop(date, $event) : undefined">
                     <div :class="$style.calendarEvents">
                         <FluxCalendarItemDisplay
                             v-for="item of getItemsForDate(date)"
@@ -66,7 +66,7 @@
         readonly days: string[];
         readonly viewDate: DateTime;
         readonly isTransitioningToPast: boolean;
-        readonly draggable: boolean;
+        readonly isDraggable: boolean;
         readonly items: FluxCalendarItemData[];
         readonly hasActiveDrag: boolean;
         readonly focusedDate?: DateTime | null;

@@ -20,6 +20,7 @@
     import { clsx } from 'clsx';
     import { computed, defineComponent, onBeforeUnmount, onMounted, ref, toRef, useTemplateRef, watch } from 'vue';
     import { useCalendarInjection } from '~flux/components/composable';
+    import { useKeyboardGrabMessages } from '~flux/components/composable/private';
     import type { FluxCalendarItemData } from '~flux/components/data';
     import $style from '~flux/components/css/component/Calendar.module.scss';
 
@@ -51,6 +52,7 @@
         isDraggable: canDrag,
         itemId: toRef(() => data.id),
         grabbedId: dragContext?.grabbedId ?? ref<string | number | null>(null),
+        messages: useKeyboardGrabMessages(),
         onGrab() {
             dragContext?.onItemKeyboardGrab(data.id, data.date);
             return data.date;

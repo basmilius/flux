@@ -112,7 +112,7 @@
     justify-content: center;
     border-radius: 15px;
     cursor: pointer;
-    transition: 150ms var(--swift-out);
+    transition: 150ms var(--swift-out-curve);
     transition-property: background, border, scale;
 
     .icon {

@@ -54,7 +54,7 @@
         width: 1px;
         content: '';
         background: var(--surface-stroke);
-        transition: background .15s var(--swift-out);
+        transition: background .15s var(--swift-out-curve);
     }
 
     // The bar is the focus indicator, since the handle drops its own outline below.

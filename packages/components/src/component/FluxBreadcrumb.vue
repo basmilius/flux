@@ -1,7 +1,7 @@
 <template>
     <nav
         :class="$style.breadcrumb"
-        :aria-label="ariaLabel">
+        :aria-label="ariaLabel ?? translate('flux.breadcrumb')">
         <ol
             ref="list"
             :class="clsx(
@@ -21,7 +21,7 @@
                 <FluxBreadcrumbCollapsed
                     v-if="hasCollapse"
                     :items="collapsedItems()"
-                    :label="collapseLabel"/>
+                    :label="collapseLabel ?? translate('flux.showMore')"/>
 
                 <FluxDynamicView
                     v-for="(vnode, index) in visibleEndItems()"
@@ -45,7 +45,7 @@
             aria-hidden="true">
             <FluxBreadcrumbCollapsed
                 :items="[]"
-                :label="collapseLabel"/>
+                :label="collapseLabel ?? translate('flux.showMore')"/>
 
             <li :class="$style.breadcrumbItem"/>
         </ol>
@@ -61,15 +61,14 @@
     import type { FluxIconName } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { onUpdated, provide, ref, toRef, useTemplateRef, type VNode, watch } from 'vue';
+    import { useTranslate } from '~flux/components/composable/private';
     import { FluxBreadcrumbSeparatorInjectionKey } from '~flux/components/data';
     import FluxBreadcrumbCollapsed from './FluxBreadcrumbCollapsed.vue';
     import FluxDynamicView from './FluxDynamicView.vue';
     import $style from '~flux/components/css/component/Breadcrumb.module.scss';
 
     const {
-        ariaLabel = 'Breadcrumb',
         collapse = 'none',
-        collapseLabel = 'Show more',
         separator = 'angle-right'
     } = defineProps<{
         readonly ariaLabel?: string;
@@ -90,6 +89,8 @@
     const listRef = useTemplateRef('list');
     const measurerRef = useTemplateRef('measurer');
     const ellipsisMeasurerRef = useTemplateRef('ellipsisMeasurer');
+
+    const translate = useTranslate();
 
     const hasCollapse = ref(false);
     const tailStart = ref(0);

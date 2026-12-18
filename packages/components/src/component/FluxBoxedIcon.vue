@@ -8,7 +8,7 @@
             color === 'info' && $style.iconBoxedInfo,
             color === 'success' && $style.iconBoxedSuccess,
             color === 'warning' && $style.iconBoxedWarning,
-            rounded && $style.isRounded
+            isRounded && $style.isRounded
         )"
         :style="{
             fontSize: size && `${size}px`
@@ -27,8 +27,8 @@
 
     defineProps<{
         readonly color?: FluxColor;
+        readonly isRounded?: boolean;
         readonly name: FluxIconName;
-        readonly rounded?: boolean;
         readonly size?: number;
     }>();
 </script>

@@ -6,7 +6,7 @@
     display: flex;
     flex-flow: column;
     contain: paint;
-    transition: 210ms var(--swift-out);
+    transition: 210ms var(--swift-out-curve);
     transition-property: background, border;
 }
 

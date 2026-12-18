@@ -1,7 +1,7 @@
 .dateScrubber {
     --tl-text: var(--foreground-prominent);
     --tl-secondary: var(--foreground-secondary);
-    --tl-hot: light-dark(#ff9500, #ff9f0a);
+    --tl-hot: var(--palette-warning-500);
     --tl-glow: light-dark(oklch(.4 .17 65), oklch(.9 .17 65));
 
     position: relative;

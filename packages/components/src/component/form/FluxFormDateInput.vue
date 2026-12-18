@@ -14,10 +14,12 @@
 
         <FluxFlyout
             ref="flyout"
+            :label="translate('flux.selectDate')"
             :width="300">
             <template #opener="{open}">
                 <FluxSecondaryButton
                     :class="$style.formDateInputButton"
+                    :aria-label="translate('flux.selectDate')"
                     :disabled="disabled || isReadonly"
                     icon-leading="calendar"
                     @click.prevent="open"/>
@@ -38,7 +40,7 @@
     import type { DateTime } from 'luxon';
     import { toRef, useTemplateRef } from 'vue';
     import { useDisabled } from '~flux/components/composable';
-    import { useDateFlyout } from '~flux/components/composable/private';
+    import { useDateFlyout, useTranslate } from '~flux/components/composable/private';
     import FluxDatePicker from '../FluxDatePicker.vue';
     import FluxFlyout from '../FluxFlyout.vue';
     import FluxSecondaryButton from '../FluxSecondaryButton.vue';
@@ -67,6 +69,7 @@
     const flyoutRef = useTemplateRef('flyout');
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const translate = useTranslate();
     const localValue = useDateFlyout(modelValue, flyoutRef, {
         compareKey: value => value?.toISODate()
     });

@@ -10,8 +10,10 @@
         )"
         role="group"
         :style="colorVars"
+        :aria-describedby="describedBy"
         :aria-disabled="disabled ? true : undefined"
         :aria-label="label ?? ariaLabel"
+        :aria-labelledby="label ?? ariaLabel ? undefined : labelledBy"
         @pointerdown="onPointerDown">
         <div
             :class="$style.formFaderTrack"
@@ -112,7 +114,7 @@
     import type { FluxColor, FluxDirection, FluxFormInputBaseProps, FluxIconName } from '@flux-ui/types';
     import { clsx } from 'clsx';
     import { computed, type CSSProperties, nextTick, onBeforeUnmount, ref, toRef, unref, useTemplateRef, watch } from 'vue';
-    import { useDisabled } from '~flux/components/composable';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
     import { createFaderAnimator, FADER_BAR_INSET, faderBarLeft, faderBarStateClass, faderClampPark, faderRoundToDecimals, useFormFader, useTranslate } from '~flux/components/composable/private';
     import FluxIcon from '../FluxIcon.vue';
     import $style from '~flux/components/css/component/FormFader.module.scss';
@@ -134,7 +136,7 @@
         min = 0,
         minDistance = 0,
         step = 1
-    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isLoading' | 'isReadonly' | 'name'> & {
+    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'isReadonly'> & {
         readonly formatter?: (value: number, decimals?: number) => string;
 
         readonly ariaLabel?: string;
@@ -172,6 +174,7 @@
     const upperAnimator = createFaderAnimator(animatedUpper);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const {describedBy, labelledBy} = useFormFieldInjection({isLabelable: false});
     const translate = useTranslate();
 
     const {

@@ -4,7 +4,7 @@
             disabled ? $style.formInputDisabled : $style.formInputEnabled,
             isCondensed && $style.isCondensed,
             isSecondary && $style.isSecondary,
-            error && $style.isInvalid
+            (error || isInvalid) && $style.isInvalid
         )"
         :aria-disabled="disabled ? true : undefined">
         <input
@@ -18,7 +18,8 @@
             :aria-describedby="describedBy"
             :aria-disabled="disabled ? true : undefined"
             :aria-invalid="error || isInvalid ? true : undefined"
-            :aria-labelledby="labelledBy"
+            :aria-label="ariaLabel"
+            :aria-labelledby="ariaLabel ? undefined : labelledBy"
             :disabled="disabled"
             :max="max"
             :min="min"
@@ -86,6 +87,7 @@
         min,
         step = 1
     } = defineProps<FluxFormInputBaseProps & {
+        readonly ariaLabel?: string;
         readonly max?: number;
         readonly min?: number;
         readonly step?: number;

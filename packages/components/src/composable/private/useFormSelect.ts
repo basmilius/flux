@@ -1,8 +1,8 @@
 import type { FluxFormSelectEntry, FluxFormSelectOption, FluxFormSelectOptions, FluxFormSelectValue } from '@flux-ui/types';
-import { computed, type Ref, unref } from 'vue';
+import { computed, type MaybeRefOrGetter, type Ref, toValue, unref } from 'vue';
 import { isFluxFormSelectGroup, isFluxFormSelectOption } from '~flux/components/data';
 
-export default function (modelValue: Ref<FluxFormSelectValue>, isMultiple: boolean, options: Ref<FluxFormSelectEntry[]>, searchQuery?: Ref<string>, selectionOptions: Ref<FluxFormSelectEntry[]> = options) {
+export default function (modelValue: Ref<FluxFormSelectValue>, isMultiple: MaybeRefOrGetter<boolean | undefined>, options: Ref<FluxFormSelectEntry[]>, searchQuery?: Ref<string>, selectionOptions: Ref<FluxFormSelectEntry[]> = options) {
     const values = computed(() => {
         const model = unref(modelValue);
         return Array.isArray(model) ? model : [model];
@@ -27,7 +27,7 @@ export default function (modelValue: Ref<FluxFormSelectValue>, isMultiple: boole
 
         const available = unref(options)
             .filter(o => isFluxFormSelectGroup(o) || (!search || o.label.toLowerCase().includes(search)))
-            .filter(o => isFluxFormSelectGroup(o) || !isMultiple || !unref(selectedValues).has(o.value));
+            .filter(o => isFluxFormSelectGroup(o) || !toValue(isMultiple) || !unref(selectedValues).has(o.value));
 
         if (available.length === 0) {
             return [];

@@ -14,7 +14,9 @@
             :percentage-upper="percentage">
             <SliderThumb
                 ref="thumb"
+                :aria-describedby="describedBy"
                 :aria-label="ariaLabel"
+                :aria-labelledby="ariaLabel ? undefined : labelledBy"
                 :aria-valuemax="max"
                 :aria-valuemin="min"
                 :aria-valuenow="modelValue"
@@ -34,7 +36,7 @@
     import { countDecimals, formatNumber, roundStep } from '@basmilius/utils';
     import type { FluxDirection, FluxFormInputBaseProps } from '@flux-ui/types';
     import { computed, onUnmounted, ref, toRef, unref, useTemplateRef } from 'vue';
-    import { useDisabled } from '~flux/components/composable';
+    import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
     import { addTooltip, removeTooltip, updateTooltip } from '~flux/components/data';
     import { SliderBase, SliderThumb, SliderTrack } from '../primitive';
 
@@ -52,7 +54,7 @@
         max = 100,
         min = 0,
         step = 1
-    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isLoading' | 'isReadonly' | 'name'> & {
+    } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'isReadonly'> & {
         readonly ariaLabel?: string;
         readonly direction?: FluxDirection;
         readonly formatter?: (value: number, decimals?: number) => string;
@@ -68,6 +70,7 @@
     const tooltipId = ref<number | null>(null);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const {describedBy, labelledBy} = useFormFieldInjection({isLabelable: false});
 
     const span = computed(() => max - min);
     const isRangeValid = computed(() => unref(span) > 0);

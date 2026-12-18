@@ -124,7 +124,7 @@
                 :days="monthDays"
                 :view-date="monthViewDate"
                 :is-transitioning-to-past="monthIsTransitioningToPast"
-                :draggable="draggable"
+                :is-draggable="isDraggable"
                 :items="items"
                 :has-active-drag="dragState !== null"
                 :focused-date="monthFocusedDate"
@@ -134,7 +134,7 @@
                 v-else
                 :view-dates="timeGridViewDates"
                 :is-transitioning-to-past="timeGridIsTransitioningToPast"
-                :draggable="draggable"
+                :is-draggable="isDraggable"
                 :items="items"
                 :has-active-drag="dragState !== null"
                 :hour-range="effectiveHourRange"
@@ -194,14 +194,14 @@
 
     const {
         initialDate = DateTime.now(),
-        draggable = false,
+        isDraggable = false,
         view,
         hourRange = [0, 24],
         pixelsPerMinute = 0.8
     } = defineProps<{
         readonly initialDate?: DateTime;
         readonly isLoading?: boolean;
-        readonly draggable?: boolean;
+        readonly isDraggable?: boolean;
         readonly view?: FluxCalendarView;
         readonly hourRange?: readonly [number, number];
         readonly pixelsPerMinute?: number;
@@ -319,7 +319,7 @@
     const datePickerValue = computed<DateTime | null>(() => unref(timeGridViewDate));
 
     provide(FluxCalendarInjectionKey, {
-        isDraggable: computed(() => draggable),
+        isDraggable: computed(() => isDraggable),
         resolvedView,
         hourRange: effectiveHourRange,
         pixelsPerMinute: computed(() => pixelsPerMinute),
@@ -434,7 +434,7 @@
         cancelNavHoverTimer();
     });
 
-    function onDatePicked(value: DateTime | DateTime[] | null): void {
+    function onDatePicked(value: DateTime | [DateTime, DateTime] | null): void {
         if (!value || Array.isArray(value)) {
             return;
         }

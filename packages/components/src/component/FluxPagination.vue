@@ -4,7 +4,7 @@
         role="navigation"
         :aria-label="translate('flux.pagination')">
         <FluxPaginationButton
-            v-if="arrows || isCompact"
+            v-if="hasArrows || isCompact"
             :disabled="isPreviousDisabled"
             icon-leading="angle-left"
             is-arrow
@@ -47,7 +47,7 @@
         </template>
 
         <FluxPaginationButton
-            v-if="arrows || isCompact"
+            v-if="hasArrows || isCompact"
             :disabled="isNextDisabled"
             icon-leading="angle-right"
             is-arrow
@@ -67,6 +67,7 @@
 
     const emit = defineEmits<{
         navigate: [number];
+        'update:page': [number];
     }>();
 
     const {
@@ -74,7 +75,7 @@
         perPage,
         total
     } = defineProps<{
-        readonly arrows?: boolean;
+        readonly hasArrows?: boolean;
         readonly isCompact?: boolean;
         readonly page: number;
         readonly perPage: number;
@@ -129,6 +130,7 @@
 
     function navigate(page: number): void {
         emit('navigate', page);
+        emit('update:page', page);
     }
 
     function next(): void {

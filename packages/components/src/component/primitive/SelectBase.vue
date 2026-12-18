@@ -5,6 +5,7 @@
         :class="clsx(
             $style.formSelect,
             disabled && $style.isDisabled,
+            isInvalid && $style.isInvalid,
             isPopupOpen && $style.isFocused
         )"
         :id="isSearchOpen ? undefined : id"
@@ -94,7 +95,9 @@
             :size="12"/>
     </Anchor>
 
-    <Teleport to="body">
+    <Teleport
+        :key="teleport.key"
+        :to="teleport.to">
         <FluxFadeTransition>
             <AnchorPopup
                 v-if="isPopupOpen && !disabled"
@@ -108,7 +111,9 @@
                 direction="vertical"
                 :margin="6"
                 use-anchor-width>
-                <FluxMenu v-if="canCreate">
+                <FluxMenu
+                    v-if="canCreate"
+                    is-persistent>
                     <FluxMenuItem
                         :is-highlighted="highlightedIndex === INITIAL_HIGHLIGHTED_INDEX"
                         icon-leading="plus"
@@ -121,7 +126,9 @@
                     <FluxMenuSubHeader :label="translate('flux.noItems')"/>
                 </FluxMenu>
 
-                <FluxMenu v-else-if="options.length > 0">
+                <FluxMenu
+                    v-else-if="options.length > 0"
+                    is-persistent>
                     <template
                         v-for="([item, subItems], index) of options"
                         :key="`group-${index}`">
@@ -199,7 +206,7 @@
     import { clsx } from 'clsx';
     import { type ComponentPublicInstance, computed, type InputHTMLAttributes, nextTick, onMounted, ref, toRef, unref, useId, useTemplateRef, watch } from 'vue';
     import { useDisabled, useFormFieldInjection } from '~flux/components/composable';
-    import { INITIAL_HIGHLIGHTED_INDEX, useDropdownPopup, useTranslate } from '~flux/components/composable/private';
+    import { INITIAL_HIGHLIGHTED_INDEX, useDropdownPopup, useTeleportTarget, useTranslate } from '~flux/components/composable/private';
     import { isFluxFormSelectGroup, isFluxFormSelectOption } from '~flux/components/data';
     import { FluxFadeTransition } from '~flux/components/transition';
     import { tagColor } from '~flux/components/util';
@@ -265,7 +272,7 @@
     const navigatedValue = ref<string | number | null>();
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection({isLabelable: false});
     const translate = useTranslate();
     const popupId = useId();
 
@@ -295,6 +302,7 @@
         readonly: toRef(() => !!isReadonly)
     });
 
+    const teleport = useTeleportTarget(anchorRef, isPopupOpen);
     const isSearchOpen = computed(() => isSearchable && unref(isPopupOpen) && !unref(disabled));
 
     // While searching, the input is the combobox and takes over the field's id, so the label names it.
@@ -433,7 +441,9 @@
         }
 
         if (!unref(isPopupOpen)) {
-            if (evt.key === 'Enter' && !unref(disabled) && !isReadonly) {
+            // The delete button of a selected tag handles its own Enter and Space.
+            if (evt.target === evt.currentTarget && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(evt.key) && !unref(disabled) && !isReadonly) {
+                evt.preventDefault();
                 isPopupOpen.value = true;
             }
 

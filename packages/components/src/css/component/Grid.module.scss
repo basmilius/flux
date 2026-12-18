@@ -1,5 +1,7 @@
 @use '~flux/components/css/mixin';
 
+$-breakpoints: xl, lg, md, sm, xs;
+
 .grid {
     display: grid;
     gap: var(--gap);
@@ -12,8 +14,6 @@
     flex-flow: column;
     gap: var(--gap);
 }
-
-$-breakpoints: xl, lg, md, sm, xs;
 
 @each $-breakpoint in $-breakpoints {
     @include mixin.container-breakpoint-down(grid, $-breakpoint) {

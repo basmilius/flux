@@ -50,7 +50,7 @@
 
     const {back, state, setValue} = useFilterInjection();
 
-    const currentValue = computed(() => {
+    const currentValue = computed<[DateTime, DateTime] | null>(() => {
         const value = unref(state)[name];
 
         if (!value || !Array.isArray(value)) {
@@ -66,7 +66,7 @@
         return [start, end];
     });
 
-    function onDatePicked(date: DateTime | DateTime[] | null): void {
+    function onDatePicked(date: DateTime | [DateTime, DateTime] | null): void {
         if (date === null || !Array.isArray(date)) {
             return;
         }

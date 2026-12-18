@@ -51,7 +51,7 @@
         intent: [];
     }>();
 
-    const expanded = defineModel<boolean>('expanded', {
+    const expanded = defineModel<boolean>('isExpanded', {
         default: false
     });
 

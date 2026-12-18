@@ -3,7 +3,7 @@
         ref="root"
         data-kanban-item
         role="listitem"
-        aria-roledescription="Kanban item"
+        :aria-roledescription="translate('flux.kanbanItem')"
         :aria-disabled="disabledState ? true : undefined"
         :class="[
             $style.kanbanItem,
@@ -16,6 +16,7 @@
         @dragstart="onDragStart"
         @dragend="onDragEnd"
         @dragover.stop="onDragOver"
+        @blur="onBlur"
         @focus="onFocus"
         @keydown="handleKeyDown">
         <slot/>
@@ -28,7 +29,7 @@
     import { useKeyboardGrab } from '@flux-ui/internals';
     import { computed, onBeforeUnmount, onMounted, toRef, unref, useTemplateRef, watch } from 'vue';
     import { useDisabled, useKanbanInjection } from '~flux/components/composable';
-    import { findKanbanSwimlaneTarget, toKanbanCellId, useKanbanSwimlaneInjection } from '~flux/components/composable/private';
+    import { findKanbanSwimlaneTarget, toKanbanCellId, useKanbanSwimlaneInjection, useTranslate } from '~flux/components/composable/private';
     import type { FluxKanbanKeyboardDirection } from '~flux/components/data';
     import $style from '~flux/components/css/component/Kanban.module.scss';
 
@@ -51,6 +52,7 @@
     const kanban = useKanbanInjection();
     const swimlane = useKanbanSwimlaneInjection();
     const disabledState = useDisabled(toRef(() => disabled));
+    const translate = useTranslate();
 
     const cellId = computed(() => toKanbanCellId(columnId, swimlane ? unref(swimlane.swimlaneId) : undefined));
 
@@ -147,6 +149,28 @@
         }
 
         kanban.moveKeyboardTo(target.cellId, target.beforeItemId);
+    }
+
+    function onBlur(): void {
+        if (!isGrabbed.value) {
+            return;
+        }
+
+        // A keyboard move re-renders the card and refocuses it a frame later, so only commit once focus really left it.
+        requestAnimationFrame(() => {
+            if (!kanban.isItemGrabbed(itemId)) {
+                return;
+            }
+
+            const active = document.activeElement;
+
+            if (active && kanban.getItemInfo(active)?.itemId === itemId) {
+                return;
+            }
+
+            kanban.commitKeyboardDrop();
+            release();
+        });
     }
 
     function onFocus(): void {

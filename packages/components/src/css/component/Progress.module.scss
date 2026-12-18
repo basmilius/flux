@@ -41,7 +41,11 @@
 
     background: var(--progress-fill) linear-gradient(-45deg, transparent 20%, color-mix(in srgb, var(--progress-fill-soft) 50%, transparent), transparent 80%);
     background-size: 150px 100%;
-    animation: progressBarValue 1s linear infinite;
+    animation: fluxProgressBarValue 1s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
 }
 
 .progressBarTrackIndeterminate {
@@ -50,7 +54,7 @@
     .progressBarValue {
         background: var(--progress-fill) linear-gradient(-45deg, transparent 20%, color-mix(in srgb, var(--progress-fill-soft) 50%, transparent), transparent 80%);
         background-size: 90px 100%;
-        animation: progressBarIndeterminate 1s linear infinite;
+        animation: fluxProgressBarIndeterminate 1s linear infinite;
     }
 }
 
@@ -87,7 +91,7 @@
     width: 100%;
 }
 
-@keyframes progressBarIndeterminate {
+@keyframes fluxProgressBarIndeterminate {
     from {
         background-position-x: 90px;
     }
@@ -97,7 +101,7 @@
     }
 }
 
-@keyframes progressBarValue {
+@keyframes fluxProgressBarValue {
     from {
         background-position-x: -150px;
     }

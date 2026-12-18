@@ -59,7 +59,7 @@
     border-radius: 12px;
     color: currentColor;
     cursor: pointer;
-    transition: background 150ms var(--swift-out);
+    transition: background 150ms var(--swift-out-curve);
 
     > .icon {
         font-size: 12px;

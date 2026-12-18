@@ -2,7 +2,7 @@
     <div
         ref="root"
         role="list"
-        aria-roledescription="Kanban column"
+        :aria-roledescription="translate('flux.kanbanColumn')"
         :data-kanban-cell="cellId"
         :data-kanban-column="columnId"
         :aria-label="label"
@@ -21,7 +21,7 @@
             :class="$style.kanbanColumnHeader"
             :draggable="isReorderable"
             :tabindex="isReorderable ? 0 : undefined"
-            :aria-roledescription="isReorderable ? 'Draggable column' : undefined"
+            :aria-roledescription="isReorderable ? translate('flux.kanbanDraggableColumn') : undefined"
             :aria-keyshortcuts="isReorderable ? 'ArrowLeft ArrowRight' : undefined"
             @dragstart="onColumnDragStart"
             @dragend="onColumnDragEnd"
@@ -83,7 +83,7 @@
     import type { FluxIconName } from '@flux-ui/types';
     import { Comment, computed, onBeforeUnmount, onMounted, provide, Text, toRef, unref, useSlots, useTemplateRef, watch } from 'vue';
     import { useDisabled, useKanbanInjection } from '~flux/components/composable';
-    import { toKanbanCellId, useKanbanLayoutInjection, useKanbanSwimlaneInjection } from '~flux/components/composable/private';
+    import { toKanbanCellId, useKanbanLayoutInjection, useKanbanSwimlaneInjection, useTranslate } from '~flux/components/composable/private';
     import { FluxDisabledInjectionKey } from '~flux/components/data';
     import FluxBadge from './FluxBadge.vue';
     import FluxIcon from './FluxIcon.vue';
@@ -116,6 +116,7 @@
     const layout = useKanbanLayoutInjection();
     const swimlane = useKanbanSwimlaneInjection();
     const slots = useSlots();
+    const translate = useTranslate();
 
     const disabledState = useDisabled(toRef(() => disabled));
     provide(FluxDisabledInjectionKey, disabledState);

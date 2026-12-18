@@ -1,12 +1,14 @@
 <template>
-    <div :class="$style.datePicker">
+    <div
+        ref="root"
+        :class="$style.datePicker">
         <div :class="$style.datePickerHeader">
             <FluxFadeTransition>
                 <FluxSecondaryButton
                     v-if="viewMode === 'date'"
                     :disabled="!isWithinBoundary(viewDatePrevious, 'month')"
                     icon-leading="angle-left"
-                    :aria-label="translate('flux.previous')"
+                    :aria-label="translate('flux.previousMonth')"
                     @click="previousMonth"/>
             </FluxFadeTransition>
 
@@ -35,7 +37,7 @@
                     v-if="viewMode === 'date'"
                     :disabled="!isWithinBoundary(viewDateNext, 'month')"
                     icon-leading="angle-right"
-                    :aria-label="translate('flux.next')"
+                    :aria-label="translate('flux.nextMonth')"
                     @click="nextMonth"/>
             </FluxFadeTransition>
         </div>
@@ -45,6 +47,7 @@
                 v-if="viewMode === 'date'"
                 key="date"
                 :class="$style.datePickerDates"
+                role="group"
                 :aria-labelledby="id">
                 <FluxWindowTransition :is-back="isTransitioningToPast">
                     <div
@@ -60,6 +63,7 @@
                             v-for="date of dates"
                             :key="date.toISODate()">
                             <button
+                                :ref="element => onDateRef(element, date)"
                                 :class="clsx(
                                     $style.datePickerDate,
                                     isDisabled(date) && $style.isDisabled,
@@ -71,9 +75,15 @@
                                     isWithinSelection(date, 'start') && $style.isSelectionStart,
                                     isSelected(date) && $style.isSelected
                                 )"
-                                tabindex="-1"
+                                :disabled="isDisabled(date)"
+                                :tabindex="date.hasSame(focusedDate, 'day') ? 0 : -1"
                                 type="button"
+                                :aria-label="date.toLocaleString(DateTime.DATE_HUGE)"
+                                :aria-pressed="isSelected(date) || isWithinRange(date)"
+                                @blur="onDateMouseOut"
                                 @click="setDate(date)"
+                                @focus="onDateMouseOver(date)"
+                                @keydown="onDateKeyDown($event, date)"
                                 @pointerenter="onDateMouseOver(date)"
                                 @pointerleave="onDateMouseOut">
                                 {{ date.toLocaleString({day: 'numeric'}) }}
@@ -93,8 +103,10 @@
                     <FluxSecondaryButton
                         :disabled="!isWithinBoundary(month.date, 'month')"
                         :label="month.label"
-                        tabindex="-1"
-                        @click="setViewMonth(month.date)"/>
+                        :tabindex="month.date.month === focusedMonth ? 0 : -1"
+                        :data-month="month.date.month"
+                        @click="setViewMonth(month.date)"
+                        @keydown="onMonthKeyDown($event, month.date.month)"/>
                 </template>
             </div>
 
@@ -104,7 +116,7 @@
                 :class="$style.datePickerYears">
                 <FluxSecondaryButton
                     icon-leading="angle-left"
-                    tabindex="-1"
+                    :aria-label="translate('flux.previousYears')"
                     @click="previousYears"
                     style="width: 100%"/>
 
@@ -113,13 +125,15 @@
                     :key="year">
                     <FluxSecondaryButton
                         :label="year.toString()"
-                        tabindex="-1"
-                        @click="setViewYear(year)"/>
+                        :tabindex="year === tabbableYear ? 0 : -1"
+                        :data-year="year"
+                        @click="setViewYear(year)"
+                        @keydown="onYearKeyDown($event, year)"/>
                 </template>
 
                 <FluxSecondaryButton
                     icon-leading="angle-right"
-                    tabindex="-1"
+                    :aria-label="translate('flux.nextYears')"
                     @click="nextYears"
                     style="width: 100%"/>
             </div>
@@ -130,16 +144,17 @@
 <script
     lang="ts"
     setup>
+    import { clamp } from '@basmilius/utils';
     import { useCalendar, useCalendarMonthSwitcher, useCalendarYearSwitcher } from '@flux-ui/internals';
     import { clsx } from 'clsx';
     import { DateTime } from 'luxon';
-    import { computed, ref, unref, useId, watch } from 'vue';
+    import { computed, nextTick, ref, unref, useId, useTemplateRef, watch } from 'vue';
     import { useTranslate } from '~flux/components/composable/private';
     import { FluxFadeTransition, FluxVerticalWindowTransition, FluxWindowTransition } from '~flux/components/transition';
     import FluxSecondaryButton from './FluxSecondaryButton.vue';
     import $style from '~flux/components/css/component/DatePicker.module.scss';
 
-    const modelValue = defineModel<DateTime | DateTime[] | null>({
+    const modelValue = defineModel<DateTime | [DateTime, DateTime] | null>({
         required: true
     });
 
@@ -153,8 +168,19 @@
         readonly rangeMode?: 'range' | 'week' | 'month';
     }>();
 
+    const GRID_COLUMNS = 3;
+
+    const rootRef = useTemplateRef('root');
+
+    const focusedDate = ref(getInitialDate());
+    const focusedMonth = ref(1);
+    const focusedYear = ref(0);
     const selection = ref<[DateTime | null, DateTime | null]>([null, null]);
     const viewMode = ref<'date' | 'month' | 'year'>('date');
+
+    // Set before a keyboard move, so the date button takes focus once it renders. With
+    // a month change that only happens after the grid transition has finished.
+    let isDateFocusPending = false;
 
     const id = useId();
     const translate = useTranslate();
@@ -185,6 +211,7 @@
 
     const maxDate = computed(() => (max ?? DateTime.now().endOf('year').plus({year: 100})).startOf('day'));
     const minDate = computed(() => (min ?? DateTime.now().startOf('year').minus({year: 100})).startOf('day'));
+    const tabbableYear = computed(() => unref(years).includes(unref(focusedYear)) ? unref(focusedYear) : unref(years)[0]);
     const normalizedSelection = computed(() => {
         const [start, end] = unref(selection);
 
@@ -200,7 +227,18 @@
     });
 
     watch(modelValue, () => {
+        focusedDate.value = getInitialDate();
         setViewDate(getInitialDate());
+    });
+
+    watch(viewDate, view => {
+        const focused = unref(focusedDate);
+
+        if (focused.hasSame(view, 'month')) {
+            return;
+        }
+
+        focusedDate.value = clampDate(view.set({day: Math.min(focused.day, view.endOf('month').day)}).startOf('day'));
     });
 
     function getInitialDate(): DateTime {
@@ -212,7 +250,7 @@
         } else if (Array.isArray(value)) {
             date = value[1];
         } else {
-            date = value as DateTime;
+            date = value;
         }
 
         return date.startOf('day');
@@ -231,7 +269,7 @@
             return false;
         }
 
-        const value = unref(modelValue) as (DateTime | DateTime[]);
+        const value = unref(modelValue);
 
         if (!value || Array.isArray(value)) {
             return false;
@@ -282,11 +320,55 @@
         return date >= selectionStart && date <= selectionEnd;
     }
 
+    function clampDate(date: DateTime): DateTime {
+        return DateTime.min(DateTime.max(date, unref(minDate)), unref(maxDate));
+    }
+
     function clampRange(start: DateTime, end: DateTime): [DateTime, DateTime] {
         return [
-            DateTime.max(start, unref(minDate)),
-            DateTime.min(end, unref(maxDate).endOf('day'))
+            DateTime.max(start.startOf('day'), unref(minDate)),
+            DateTime.min(end.endOf('day'), unref(maxDate).endOf('day'))
         ];
+    }
+
+    function focusDate(date: DateTime): void {
+        focusedDate.value = date;
+        isDateFocusPending = true;
+
+        if (!date.hasSame(unref(viewDate), 'month')) {
+            setViewDate(date);
+        }
+    }
+
+    async function focusGridButton(attribute: 'data-month' | 'data-year', value: number): Promise<void> {
+        await nextTick();
+
+        unref(rootRef)?.querySelector<HTMLElement>(`[${attribute}="${value}"]`)?.focus();
+    }
+
+    function getGridTarget(key: string, current: number, first: number, last: number): number | null {
+        switch (key) {
+            case 'ArrowLeft':
+                return current - 1;
+
+            case 'ArrowRight':
+                return current + 1;
+
+            case 'ArrowUp':
+                return current - GRID_COLUMNS;
+
+            case 'ArrowDown':
+                return current + GRID_COLUMNS;
+
+            case 'Home':
+                return first;
+
+            case 'End':
+                return last;
+
+            default:
+                return null;
+        }
     }
 
     function setDate(date: DateTime): void {
@@ -302,9 +384,9 @@
                     selection.value = [date, date];
                 } else {
                     if (date >= start) {
-                        modelValue.value = [start, date];
+                        modelValue.value = clampRange(start, date);
                     } else {
-                        modelValue.value = [date, start];
+                        modelValue.value = clampRange(date, start);
                     }
 
                     selection.value = [null, null];
@@ -327,16 +409,126 @@
 
     function setView(view: 'date' | 'month' | 'year'): void {
         viewMode.value = unref(viewMode) === view ? 'date' : view;
+        focusedMonth.value = unref(viewDate).month;
+        focusedYear.value = unref(viewDate).year;
     }
 
     function setViewMonth(month: DateTime): void {
+        isDateFocusPending = true;
         setView('date');
         setViewDate(month);
     }
 
     function setViewYear(year: number): void {
+        isDateFocusPending = true;
         setView('date');
         setViewDate(unref(viewDate).set({year}));
+    }
+
+    function onDateKeyDown(evt: KeyboardEvent, date: DateTime): void {
+        let target: DateTime;
+
+        switch (evt.key) {
+            case 'ArrowLeft':
+                target = date.minus({day: 1});
+                break;
+
+            case 'ArrowRight':
+                target = date.plus({day: 1});
+                break;
+
+            case 'ArrowUp':
+                target = date.minus({week: 1});
+                break;
+
+            case 'ArrowDown':
+                target = date.plus({week: 1});
+                break;
+
+            case 'Home':
+                target = date.startOf('week');
+                break;
+
+            case 'End':
+                target = date.endOf('week').startOf('day');
+                break;
+
+            case 'PageUp':
+                target = date.minus(evt.shiftKey ? {year: 1} : {month: 1});
+                break;
+
+            case 'PageDown':
+                target = date.plus(evt.shiftKey ? {year: 1} : {month: 1});
+                break;
+
+            default:
+                return;
+        }
+
+        evt.preventDefault();
+        focusDate(clampDate(target));
+    }
+
+    function onDateRef(element: unknown, date: DateTime): void {
+        if (!isDateFocusPending || !(element instanceof HTMLElement) || !date.hasSame(unref(focusedDate), 'day') || isDisabled(date)) {
+            return;
+        }
+
+        isDateFocusPending = false;
+        element.focus();
+    }
+
+    function onMonthKeyDown(evt: KeyboardEvent, month: number): void {
+        const target = getGridTarget(evt.key, month, 1, 12);
+
+        if (target === null) {
+            return;
+        }
+
+        evt.preventDefault();
+
+        const clamped = clamp(target, 1, 12);
+
+        if (!isWithinBoundary(unref(viewDate).set({month: clamped}), 'month')) {
+            return;
+        }
+
+        focusedMonth.value = clamped;
+        focusGridButton('data-month', clamped);
+    }
+
+    function onYearKeyDown(evt: KeyboardEvent, year: number): void {
+        const visibleYears = unref(years);
+        let target: number | null;
+
+        switch (evt.key) {
+            case 'PageUp':
+                target = year - visibleYears.length;
+                break;
+
+            case 'PageDown':
+                target = year + visibleYears.length;
+                break;
+
+            default:
+                target = getGridTarget(evt.key, year, visibleYears[0], visibleYears[visibleYears.length - 1]);
+                break;
+        }
+
+        if (target === null) {
+            return;
+        }
+
+        evt.preventDefault();
+
+        if (target < visibleYears[0]) {
+            previousYears();
+        } else if (target > visibleYears[visibleYears.length - 1]) {
+            nextYears();
+        }
+
+        focusedYear.value = target;
+        focusGridButton('data-year', target);
     }
 
     function onDateMouseOver(date: DateTime): void {

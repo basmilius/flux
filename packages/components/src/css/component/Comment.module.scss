@@ -71,7 +71,13 @@
     height: 6px;
     width: 6px;
     border-radius: 6px;
-    animation: commentTyping 1s linear infinite both;
+    animation: fluxCommentTyping 1s linear infinite both;
+
+    @media (prefers-reduced-motion: reduce) {
+        background: var(--surface-stroke);
+        box-shadow: -9px 0 var(--surface-stroke), 9px 0 var(--surface-stroke);
+        animation: none;
+    }
 }
 
 .commentFooter {
@@ -92,7 +98,7 @@
     }
 }
 
-@keyframes commentTyping {
+@keyframes fluxCommentTyping {
     0%,
     80%,
     100% {

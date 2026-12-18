@@ -168,7 +168,7 @@
     padding: 0 12px;
     gap: 6px;
     border-radius: calc(var(--radius) - 2px);
-    transition: color 300ms var(--swift-out);
+    transition: color 300ms var(--swift-out-curve);
     z-index: 1;
 
     &::before {
@@ -190,7 +190,7 @@
 .baseTabBarHighlight {
     position: absolute;
     pointer-events: none;
-    transition: 300ms var(--swift-out);
+    transition: 300ms var(--swift-out-curve);
     transition-property: left, width;
 }
 

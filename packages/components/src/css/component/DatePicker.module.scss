@@ -71,9 +71,10 @@
     border-radius: var(--radius);
     color: var(--foreground-prominent);
     cursor: pointer;
-    outline: 0;
     transition: var(--transition-default);
-    transition-property: background, border-radius, color;
+    transition-property: background, border-radius, color, mixin.focus-ring-transition-properties();
+
+    @include mixin.focus-ring;
 
     @include mixin.hover {
         background: var(--surface-active);

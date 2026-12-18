@@ -5,11 +5,11 @@
     inset: 0;
     background: var(--overlay);
     backdrop-filter: blur(3px) saturate(180%);
-    animation: commandPaletteBackdropIn 300ms var(--swift-out) both;
+    animation: fluxCommandPaletteBackdropIn 300ms var(--swift-out-curve) both;
     z-index: 99000;
 
     &.isClosing {
-        animation: commandPaletteBackdropOut 210ms var(--swift-out) both;
+        animation: fluxCommandPaletteBackdropOut 210ms var(--swift-out-curve) both;
     }
 }
 
@@ -20,11 +20,11 @@
     padding-top: clamp(60px, 15vh, 159px);
     align-items: flex-start;
     justify-content: center;
-    animation: commandPaletteIn 300ms var(--swift-out) both;
+    animation: fluxCommandPaletteIn 300ms var(--swift-out-curve) both;
     z-index: 99001;
 
     &.isClosing {
-        animation: commandPaletteOut 210ms var(--swift-out) both;
+        animation: fluxCommandPaletteOut 210ms var(--swift-out-curve) both;
         pointer-events: none;
     }
 }
@@ -281,7 +281,7 @@
     color: var(--primary-text);
 }
 
-@keyframes commandPaletteIn {
+@keyframes fluxCommandPaletteIn {
     from {
         opacity: 0;
         scale: 1.05;
@@ -293,7 +293,7 @@
     }
 }
 
-@keyframes commandPaletteOut {
+@keyframes fluxCommandPaletteOut {
     from {
         opacity: 1;
     }
@@ -303,7 +303,7 @@
     }
 }
 
-@keyframes commandPaletteBackdropIn {
+@keyframes fluxCommandPaletteBackdropIn {
     from {
         opacity: 0;
     }
@@ -313,7 +313,7 @@
     }
 }
 
-@keyframes commandPaletteBackdropOut {
+@keyframes fluxCommandPaletteBackdropOut {
     from {
         opacity: 1;
     }

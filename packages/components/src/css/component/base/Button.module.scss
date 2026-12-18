@@ -1,11 +1,12 @@
 @use 'sass:map';
+@use '~flux/components/css/layers';
 @use '~flux/components/css/mixin';
 
 $-sizes: (
     isSmall: (height: var(--control-height-small), padding: 9px),
     isMedium: (height: var(--control-height-medium), padding: 12px),
     isLarge: (height: var(--control-height-large), padding: 15px),
-    isXl: (height: var(--control-height-xl), padding: 18px)
+    isXl: (height: var(--control-height-xlarge), padding: 18px)
 );
 
 @layer flux-base {
@@ -113,7 +114,7 @@ $-sizes: (
     }
 }
 
-// The spinner's unlayered default would override the button icon size in flux-base.
+// The spinner's flux-component default would override the button icon size in flux-base.
 .button > :local(.spinner) {
     font-size: var(--button-icon-size, 15px);
 }

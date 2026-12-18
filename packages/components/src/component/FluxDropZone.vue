@@ -68,7 +68,7 @@
     const emit = defineEmits<{
         reject: [File[]];
         select: [File];
-        selectMultiple: [FileList];
+        selectMultiple: [File[]];
     }>();
 
     const {
@@ -206,7 +206,11 @@
         emitFiles(evt.dataTransfer.files);
     }
 
-    function onWindowDragEnd(): void {
+    function onWindowDragEnd(evt: DragEvent): void {
+        if (evt.relatedTarget !== null) {
+            return;
+        }
+
         dragDepth = 0;
         isDragging.value = false;
         isDraggingOver.value = false;
@@ -276,9 +280,7 @@
         }
 
         if (isMultiple) {
-            const dataTransfer = new DataTransfer();
-            accepted.forEach(file => dataTransfer.items.add(file));
-            emit('selectMultiple', dataTransfer.files);
+            emit('selectMultiple', accepted);
         } else {
             emit('select', accepted[0]);
         }

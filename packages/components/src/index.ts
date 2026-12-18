@@ -6,9 +6,7 @@ export * from './transition';
 
 export {
     configureIcons,
-    fluxRegisterIcons,
-    iconConfig,
-    iconRegistry,
+    getIcon,
     isFluxFormSelectGroup,
     isFluxFormSelectOption,
     showAlert,
@@ -21,13 +19,14 @@ export {
 export type { FluxTranslate, FluxTranslation } from './data';
 
 export type {
-    ConfigureIconsOptions,
+    FluxConfigureIconsOptions,
     FluxDialogRegistration,
-    Icon,
-    IconConfig,
-    IconRegistry,
-    IconRenderMode,
-    Icons
+    FluxIconConfig,
+    FluxIconDefinition,
+    FluxIconDefinitions,
+    FluxIconRegistry,
+    FluxIconRenderMode,
+    FluxSnackbarOptions
 } from './data';
 
 export type {

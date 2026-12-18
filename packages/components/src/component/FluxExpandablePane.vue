@@ -1,17 +1,16 @@
 <template>
     <FluxLayerPane
-        :class="isOpen ? $style.expandablePaneOpened : $style.expandablePane"
+        :class="isExpanded ? $style.expandablePaneOpened : $style.expandablePane"
         :color="color">
         <slot
-            v-bind="{contentId, headerId, subtitle, title, isOpen, close, open, toggle}"
+            v-bind="{contentId, headerId, subtitle, title, isExpanded, close, open, toggle}"
             name="header">
             <FluxPressable
                 :class="$style.expandablePaneHeader"
                 :id="headerId"
                 component-type="button"
-                type="button"
                 :aria-controls="contentId"
-                :aria-expanded="isOpen"
+                :aria-expanded="isExpanded"
                 @click="toggle">
                 <slot name="before"/>
 
@@ -42,7 +41,7 @@
 
         <FluxAutoHeightTransition>
             <FluxPane
-                v-if="isOpen"
+                v-if="isExpanded"
                 :class="$style.expandablePaneBody"
                 :id="contentId"
                 role="region"
@@ -63,7 +62,7 @@
     lang="ts"
     setup>
     import type { FluxColor, FluxIconName } from '@flux-ui/types';
-    import { getCurrentInstance, onBeforeMount, onUnmounted, ref, useId, type VNode, watch } from 'vue';
+    import { getCurrentInstance, onUnmounted, useId, type VNode, watch } from 'vue';
     import { useExpandableGroupInjection } from '~flux/components/composable';
     import { FluxAutoHeightTransition } from '~flux/components/transition';
     import FluxIcon from './FluxIcon.vue';
@@ -73,16 +72,11 @@
     import FluxPressable from './FluxPressable.vue';
     import $style from '~flux/components/css/component/Expandable.module.scss';
 
-    const emit = defineEmits<{
-        toggle: [boolean];
-    }>();
+    const isExpanded = defineModel<boolean>('isExpanded', {default: false});
 
-    const {
-        isOpened
-    } = defineProps<{
+    defineProps<{
         readonly color?: FluxColor;
         readonly icon?: FluxIconName;
-        readonly isOpened?: boolean;
         readonly subtitle?: string;
         readonly title?: string;
     }>();
@@ -109,7 +103,7 @@
             readonly headerId: string;
             readonly subtitle?: string;
             readonly title?: string;
-            readonly isOpen: boolean;
+            readonly isExpanded: boolean;
             close(): void;
             open(): void;
             toggle(): void;
@@ -120,42 +114,37 @@
     const contentId = useId();
     const headerId = useId();
     const instance = getCurrentInstance()!;
-    const isOpen = ref(false);
+
+    let isClosingOthers = false;
 
     const {closeAll, register, unregister} = useExpandableGroupInjection();
 
-    watch(() => isOpened, () => {
-        if (isOpened) {
-            open();
-        } else {
-            close();
+    watch(isExpanded, expanded => {
+        if (!expanded) {
+            return;
         }
+
+        isClosingOthers = true;
+        closeAll?.();
+        isClosingOthers = false;
     }, {immediate: true});
 
-    onBeforeMount(() => register?.(componentId, instance));
     onUnmounted(() => unregister?.(componentId));
 
     function close(): void {
-        if (!isOpen.value) {
+        if (isClosingOthers || !isExpanded.value) {
             return;
         }
 
-        isOpen.value = false;
-        emit('toggle', isOpen.value);
+        isExpanded.value = false;
     }
 
     function open(): void {
-        if (isOpen.value) {
-            return;
-        }
-
-        closeAll?.();
-        isOpen.value = true;
-        emit('toggle', isOpen.value);
+        isExpanded.value = true;
     }
 
     function toggle(): void {
-        if (isOpen.value) {
+        if (isExpanded.value) {
             close();
         } else {
             open();
@@ -165,9 +154,13 @@
     defineExpose({
         contentId,
         headerId,
-        isOpen,
+        isExpanded,
         close,
         open,
         toggle
     });
+
+    // Registers during setup, after the expose, so the group can open the first
+    // item on the server as well; onBeforeMount does not run during SSR.
+    register?.(componentId, instance);
 </script>

@@ -21,7 +21,7 @@
                         v-if="typeof item === 'string'"
                         :is-deletable="isEditable"
                         :key="item"
-                        :url="item"
+                        :src="item"
                         @delete="$emit('delete', index)"/>
 
                     <FluxGalleryItem
@@ -29,7 +29,7 @@
                         :is-deletable="isEditable"
                         :key="item.url"
                         :focal-point="item"
-                        :url="item.url"
+                        :src="item.url"
                         @delete="$emit('delete', index)"/>
                 </template>
 
@@ -39,7 +39,7 @@
                     v-for="item of pendingItems"
                     is-pending
                     :key="item"
-                    :url="item"/>
+                    :src="item"/>
 
                 <button
                     v-if="isEditable"
@@ -83,19 +83,7 @@
 
     const translate = useTranslate();
 
-    function onFilesSelected(files: FileList): void {
-        const images: File[] = [];
-
-        for (let i = 0; i < files.length; ++i) {
-            const file = files.item(i);
-
-            if (!file || !file.type.startsWith('image/')) {
-                continue;
-            }
-
-            images.push(file);
-        }
-
-        emit('upload', images);
+    function onFilesSelected(files: File[]): void {
+        emit('upload', files.filter(file => file.type.startsWith('image/')));
     }
 </script>

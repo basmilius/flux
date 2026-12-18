@@ -3,7 +3,7 @@
         :class="clsx(
             $style.formRating,
             disabled && $style.isDisabled,
-            error && $style.isInvalid
+            (error || isInvalid) && $style.isInvalid
         )"
         :id="id"
         ref="root"
@@ -67,26 +67,22 @@
     import FluxIcon from '../FluxIcon.vue';
     import $style from '~flux/components/css/component/FormRating.module.scss';
 
-    const emit = defineEmits<{
-        change: [number | null];
-    }>();
-
     const modelValue = defineModel<number | null>({
         default: null
     });
 
     const {
-        allowHalf = false,
-        clearable = false,
         count = 5,
         disabled: componentDisabled,
         icon = 'star',
+        isClearable = false,
+        isHalfAllowed = false,
         isReadonly
     } = defineProps<Pick<FluxFormInputBaseProps, 'disabled' | 'error' | 'isReadonly' | 'name'> & {
-        readonly allowHalf?: boolean;
-        readonly clearable?: boolean;
         readonly count?: number;
         readonly icon?: FluxIconName;
+        readonly isClearable?: boolean;
+        readonly isHalfAllowed?: boolean;
         readonly size?: number;
     }>();
 
@@ -94,7 +90,7 @@
     const hoverValue = ref<number | null>(null);
 
     const disabled = useDisabled(toRef(() => componentDisabled));
-    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection();
+    const {id, describedBy, isInvalid, labelledBy} = useFormFieldInjection({isLabelable: false});
 
     const isInteractive = computed(() => !disabled.value && !isReadonly);
     const displayValue = computed(() => hoverValue.value ?? modelValue.value ?? 0);
@@ -104,7 +100,7 @@
     }
 
     function resolveStarValue(star: number, evt: MouseEvent): number {
-        if (!allowHalf) {
+        if (!isHalfAllowed) {
             return star;
         }
 
@@ -114,7 +110,6 @@
 
     function commit(value: number | null): void {
         modelValue.value = value;
-        emit('change', value);
     }
 
     // The stars are aria-hidden mouse targets; keep focus on the role="slider" root so
@@ -138,7 +133,7 @@
         }
 
         const value = resolveStarValue(star, evt);
-        commit(clearable && modelValue.value === value ? null : value);
+        commit(isClearable && modelValue.value === value ? null : value);
     }
 
     function onKeyDown(evt: KeyboardEvent): void {
@@ -146,7 +141,7 @@
             return;
         }
 
-        const step = allowHalf ? 0.5 : 1;
+        const step = isHalfAllowed ? 0.5 : 1;
         const current = modelValue.value ?? 0;
 
         switch (evt.key) {
@@ -174,7 +169,7 @@
 
             case 'Delete':
             case 'Backspace':
-                if (clearable) {
+                if (isClearable) {
                     evt.preventDefault();
                     commit(null);
                 }

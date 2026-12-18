@@ -25,12 +25,10 @@
 <script
     lang="ts"
     setup>
-    import { computed, onScopeDispose, provide, ref, shallowReactive, unref, watch } from 'vue';
+    import { computed, onScopeDispose, provide, ref, shallowReactive, unref, type VNode, watch } from 'vue';
     import $style from '~flux/components/css/component/Fader.module.scss';
 
-    const emit = defineEmits<{
-        update: [number];
-    }>();
+    const current = defineModel<number>('current', {default: 0});
 
     const {
         autoplay = true,
@@ -50,10 +48,9 @@
             previous(): void;
 
             readonly current: number;
-        }): any;
+        }): VNode[];
     }>();
 
-    const current = ref(0);
     const isHovering = ref(false);
 
     // Track items by id so removing a middle slide re-indexes the remaining ones,
@@ -89,14 +86,6 @@
     });
 
     watch([isActive, () => interval], start, {immediate: true});
-
-    watch(current, value => {
-        if (value < 0 || value >= count.value) {
-            return;
-        }
-
-        emit('update', value);
-    });
 
     onScopeDispose(stop);
 

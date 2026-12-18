@@ -15,12 +15,12 @@
     lang="ts"
     setup>
     import { clsx } from 'clsx';
-    import { computed, inject, onUnmounted, unref } from 'vue';
+    import { computed, inject, onUnmounted, unref, type VNode } from 'vue';
     import { FluxFaderInjectionKey } from './FluxFader.vue';
     import $style from '~flux/components/css/component/Fader.module.scss';
 
     defineSlots<{
-        default(): any;
+        default(): VNode[];
     }>();
 
     const id = Symbol('FluxFaderItem');

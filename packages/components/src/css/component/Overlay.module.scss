@@ -19,7 +19,7 @@
     backdrop-filter: blur(3px) grayscale(.5) saturate(180%);
     opacity: var(--overlay-shade-opacity, 1);
     pointer-events: none;
-    transition: opacity 600ms var(--swift-out);
+    transition: opacity 600ms var(--swift-out-curve);
 }
 
 .overlayProvider:not(:has(.overlay:not(.overlayTransitionLeaveActive):not(.slideOverTransitionLeaveActive))) .overlayShade {
@@ -37,21 +37,24 @@
     > .basePaneStructure {
         display: flex;
         margin: auto;
-        max-height: min(840px, 100dvh - 180px);
+        max-height: min(var(--overlay-max-height, 840px), 100dvh - 180px);
         width: calc(100dvw - 90px);
         flex-flow: column nowrap;
         box-shadow: var(--shadow-lg);
         overflow: auto;
-        transition: 420ms var(--swift-out);
+        transition: 420ms var(--swift-out-curve);
         transition-property: filter, scale;
 
         > .paneHeader,
-        > .paneFooter {
+        > .paneFooter,
+        > .form > .paneHeader,
+        > .form > .paneFooter {
             position: sticky;
             z-index: 100;
         }
 
-        > .paneHeader {
+        > .paneHeader,
+        > .form > .paneHeader {
             top: 0;
             padding-bottom: 18px;
             border-bottom: 1px solid var(--surface-stroke-muted);
@@ -69,13 +72,16 @@
         }
 
         > .paneHeader + .tabBarDefault,
-        > .paneHeader + .tabs > .tabBarDefault {
+        > .paneHeader + .tabs > .tabBarDefault,
+        > .form > .paneHeader + .tabBarDefault,
+        > .form > .paneHeader + .tabs > .tabBarDefault {
             position: sticky;
             top: var(--flux-pane-header-height, 60px);
             z-index: 100;
         }
 
-        > .paneFooter {
+        > .paneFooter,
+        > .form > .paneFooter {
             bottom: 0;
             margin-top: auto;
         }
@@ -88,7 +94,7 @@
             background: var(--overlay-secondary);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 600ms var(--swift-out);
+            transition: opacity 600ms var(--swift-out-curve);
             z-index: 1000;
         }
     }
@@ -111,7 +117,7 @@
     composes: overlay;
 
     > .basePaneStructure {
-        max-width: 420px;
+        max-width: var(--overlay-width, 420px);
     }
 }
 
@@ -119,7 +125,7 @@
     composes: overlay;
 
     > .basePaneStructure {
-        max-width: 540px;
+        max-width: var(--overlay-width, 540px);
     }
 }
 
@@ -127,7 +133,7 @@
     composes: overlay;
 
     > .basePaneStructure {
-        max-width: 720px;
+        max-width: var(--overlay-width, 720px);
     }
 }
 
@@ -148,10 +154,10 @@
 
 .overlayTransitionEnterActive,
 .overlayTransitionLeaveActive {
-    transition: opacity 300ms var(--swift-out);
+    transition: opacity 300ms var(--swift-out-curve);
 
     > .basePaneStructure {
-        transition: 300ms var(--swift-out);
+        transition: 300ms var(--swift-out-curve);
         transition-property: opacity, scale;
     }
 }
@@ -176,10 +182,10 @@
 
 .slideOverTransitionEnterActive,
 .slideOverTransitionLeaveActive {
-    transition: opacity 480ms var(--swift-out);
+    transition: opacity 480ms var(--swift-out-curve);
 
     > .basePaneStructure {
-        transition: 480ms var(--swift-out);
+        transition: 480ms var(--swift-out-curve);
         transition-property: opacity, transform;
     }
 }

@@ -94,7 +94,7 @@ export default function (attrs: object, props: Props, emit: Emit, slots: Slots, 
                 style: {
                     zIndex: registration.getPosition() + 1000
                 },
-                role: 'dialog',
+                role: (attrs as {readonly role?: string}).role ?? 'dialog',
                 'aria-modal': 'true',
                 'aria-labelledby': labelledBy.value,
                 'aria-label': labelledBy.value ? undefined : label.value,

@@ -1,11 +1,14 @@
 <template>
     <div
+        ref="root"
         :class="$style.contextMenu"
         @contextmenu="onContextMenu"
         @pointerdown="onPointerDown">
         <slot/>
 
-        <Teleport to="body">
+        <Teleport
+            :key="teleport.key"
+            :to="teleport.to">
             <FluxFadeTransition>
                 <AnchorPopup
                     v-if="isOpen"
@@ -34,7 +37,7 @@
     import { type ComponentPublicInstance, computed, onUnmounted, provide, reactive, ref, toRef, useTemplateRef, type VNode } from 'vue';
     import { AnchorPopup } from '~flux/components/component/primitive';
     import { useDisabled } from '~flux/components/composable';
-    import { useMenuFlyoutProvider } from '~flux/components/composable/private';
+    import { useMenuFlyoutProvider, useTeleportTarget } from '~flux/components/composable/private';
     import { FluxMenuPersistentInjectionKey } from '~flux/components/data';
     import { FluxFadeTransition } from '~flux/components/transition';
     import $style from '~flux/components/css/component/ContextMenu.module.scss';
@@ -45,12 +48,10 @@
     }>();
 
     const {
-        debugCone = false,
         disabled: componentDisabled,
         isPersistent,
         position = 'bottom-left'
     } = defineProps<{
-        readonly debugCone?: boolean;
         readonly disabled?: boolean;
         readonly isPersistent?: boolean;
         readonly label?: string;
@@ -72,6 +73,7 @@
     const MOVE_TOLERANCE = 10;
 
     const popupRef = useTemplateRef<ComponentPublicInstance>('popup');
+    const rootRef = useTemplateRef('root');
 
     const isOpen = ref(false);
     const cursor = reactive({x: 0, y: 0});
@@ -87,9 +89,9 @@
     } as unknown as ComponentPublicInstance;
 
     const disabled = useDisabled(toRef(() => componentDisabled));
+    const teleport = useTeleportTarget(rootRef, isOpen);
 
     const menuFlyout = useMenuFlyoutProvider({
-        debugCone: toRef(() => debugCone),
         onCloseAll: () => close()
     });
 

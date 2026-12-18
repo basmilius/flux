@@ -1,8 +1,10 @@
 <template>
     <div
         ref="control"
-        :class="isFill ? $style.segmentedControlFill : $style.segmentedControlInline"
+        :class="isFilled ? $style.segmentedControlFill : $style.segmentedControlInline"
         role="radiogroup"
+        :aria-describedby="describedBy"
+        :aria-labelledby="labelledBy"
         @keydown="onKeyDown">
         <div
             v-if="activeItemWidth > 0"
@@ -22,13 +24,14 @@
     import { useMutationObserver, useResizeObserver } from '@basmilius/common';
     import type { FluxSize } from '@flux-ui/types';
     import { onMounted, provide, ref, toRef, useTemplateRef, type VNode, watch } from 'vue';
+    import { useFormFieldInjection } from '~flux/components/composable';
     import { FluxSegmentedControlInjectionKey, type FluxSegmentedControlValue } from '~flux/components/data';
     import $style from '~flux/components/css/component/SegmentedControl.module.scss';
 
     const modelValue = defineModel<FluxSegmentedControlValue>();
 
     const {size = 'medium'} = defineProps<{
-        readonly isFill?: boolean;
+        readonly isFilled?: boolean;
         readonly size?: FluxSize;
     }>();
 
@@ -42,6 +45,8 @@
     const activeItemWidth = ref(0);
 
     const items = new Map<HTMLElement, FluxSegmentedControlValue>();
+
+    const {describedBy, labelledBy} = useFormFieldInjection({isLabelable: false});
 
     provide(FluxSegmentedControlInjectionKey, {
         modelValue,
