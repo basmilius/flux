@@ -19,9 +19,10 @@ export type FluxApplicationContextInfo = {
 export type FluxApplicationInjection = {
     readonly activeContext: ComputedRef<FluxApplicationContextInfo | undefined>;
     readonly contexts: ComputedRef<readonly FluxApplicationContextInfo[]>;
+    readonly isDesktopMenuToggleVisible: Ref<boolean>;
     readonly isMenuCollapsed: Ref<boolean>;
+    readonly isMenuOpen: Ref<boolean>;
     readonly layout: Ref<FluxApplicationLayout>;
-    readonly showDesktopMenuToggle: Ref<boolean>;
     readonly totalLevels: ComputedRef<number>;
     readonly viewIndex: Ref<number>;
     goToChild(): void;

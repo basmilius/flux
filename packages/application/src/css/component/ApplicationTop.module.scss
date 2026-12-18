@@ -8,7 +8,7 @@
     background-clip: padding-box;
     backdrop-filter: blur(3px) saturate(180%);
     border-bottom: 1px solid transparent;
-    transition: 300ms var(--swift-out);
+    transition: 300ms var(--swift-out-curve);
     transition-property: border-color, box-shadow;
     z-index: 400;
 }
@@ -104,6 +104,7 @@
     }
 }
 
+.applicationTop:has(+ .applicationContentBounded),
 .applicationTop:has(+ .applicationContentFull > :is(:local(.calendar), :local(.table))) {
     border-bottom-color: var(--surface-stroke-out);
 }

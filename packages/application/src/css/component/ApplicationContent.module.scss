@@ -41,6 +41,12 @@
     width: min(840px, 100% - 36px);
 }
 
+.applicationContentBounded {
+    min-height: 0;
+    contain: paint;
+    overflow: hidden;
+}
+
 .applicationContentFull {
     &:has(> :is(:local(.calendar), :local(.table))) {
         min-height: 0;

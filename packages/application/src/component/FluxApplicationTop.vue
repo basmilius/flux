@@ -1,7 +1,7 @@
 <template>
     <header :class="isScrolled ? $style.applicationTopScrolled : $style.applicationTop">
         <div :class="$style.applicationTopBar">
-            <FluxApplicationMenuToggle :class="!showDesktopMenuToggle && $style.applicationTopMenuToggleHidden"/>
+            <FluxApplicationMenuToggle :class="!isDesktopMenuToggleVisible &&$style.applicationTopMenuToggleHidden"/>
 
             <slot name="start"/>
 
@@ -69,7 +69,7 @@
         tabs?(): VNode;
     }>();
 
-    const {layout, showDesktopMenuToggle} = useApplicationInjection();
+    const {isDesktopMenuToggleVisible, layout} = useApplicationInjection();
     const {y} = useScrollPosition();
 
     const isScrolled = computed(() => y.value > 1);

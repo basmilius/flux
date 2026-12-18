@@ -12,7 +12,7 @@
             type="button"
             :aria-label="translate('flux.application.closeMenu')"
             :class="$style.applicationMenuBackdrop"
-            @click="isMenuCollapsed = true"/>
+            @click="isMenuOpen = false"/>
     </div>
 </template>
 
@@ -29,10 +29,10 @@
 
     const {
         contextMenuName = 'menu',
-        showDesktopMenuToggle = false
+        isDesktopMenuToggleVisible = false
     } = defineProps<{
         readonly contextMenuName?: string;
-        readonly showDesktopMenuToggle?: boolean;
+        readonly isDesktopMenuToggleVisible?: boolean;
     }>();
 
     defineSlots<{
@@ -50,10 +50,14 @@
     const layout = ref<FluxApplicationLayout>('default');
     const viewIndex = ref(0);
 
-    const isMenuCollapsed = useRemembered('application-menu-collapsed', true);
+    // The server cannot read the remembered value, so the first render uses the default and onMounted applies it.
+    const isMenuCollapsed = ref(true);
+    const isMenuOpen = ref(false);
+
+    const rememberedMenuCollapsed = useRemembered('application-menu-collapsed', true);
     const matchedMenuRoutes = useNamedRoutes(toRef(() => contextMenuName));
     const route = useRoute();
-    const {lg, xl} = useBreakpoints();
+    const {lg} = useBreakpoints();
 
     const activeContext = computed(() => contextStack.value.at(-1));
     const contexts = computed(() => contextStack.value);
@@ -63,12 +67,19 @@
     if (route) {
         watch(() => route.fullPath, () => {
             viewIndex.value = totalLevels.value - 1;
-
-            if (!lg.value && !xl.value) {
-                isMenuCollapsed.value = true;
-            }
+            isMenuOpen.value = false;
         });
     }
+
+    watch(lg, isLarge => {
+        if (isLarge) {
+            isMenuOpen.value = false;
+        }
+    });
+
+    watch(isMenuCollapsed, collapsed => {
+        rememberedMenuCollapsed.value = collapsed;
+    });
 
     watch(totalLevels, (next) => {
         viewIndex.value = clampViewIndex(viewIndex.value);
@@ -81,23 +92,22 @@
         }
     }, {immediate: true});
 
-    watch(isMenuCollapsed, collapsed => {
+    watch(isMenuOpen, open => {
         if (typeof document === 'undefined') {
             return;
         }
 
-        if (collapsed) {
-            delete document.documentElement.dataset.applicationMenuOpen;
-        } else {
+        if (open) {
             document.documentElement.dataset.applicationMenuOpen = '';
+        } else {
+            delete document.documentElement.dataset.applicationMenuOpen;
         }
     }, {immediate: true});
 
     onMounted(() => {
-        if (typeof window === 'undefined') {
-            return;
-        }
+        isMenuCollapsed.value = rememberedMenuCollapsed.value;
 
+        window.addEventListener('keydown', onKeyDown);
         window.addEventListener('resize', onResize, {passive: true});
 
         // Restore the remembered menu state before enabling sub-header transitions.
@@ -111,6 +121,7 @@
 
     onUnmounted(() => {
         if (typeof window !== 'undefined') {
+            window.removeEventListener('keydown', onKeyDown);
             window.removeEventListener('resize', onResize);
         }
 
@@ -162,6 +173,14 @@
         viewIndex.value = clampViewIndex(viewIndex.value + 1);
     }
 
+    function onKeyDown(evt: KeyboardEvent): void {
+        if (evt.key !== 'Escape' || evt.defaultPrevented || !isMenuOpen.value) {
+            return;
+        }
+
+        isMenuOpen.value = false;
+    }
+
     function onResize(): void {
         if (typeof document === 'undefined') {
             return;
@@ -202,9 +221,10 @@
     provide(FluxApplicationInjectionKey, {
         activeContext,
         contexts,
+        isDesktopMenuToggleVisible: toRef(() => isDesktopMenuToggleVisible),
         isMenuCollapsed,
+        isMenuOpen,
         layout,
-        showDesktopMenuToggle: toRef(() => showDesktopMenuToggle),
         totalLevels,
         viewIndex,
         goToChild,

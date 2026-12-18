@@ -5,9 +5,10 @@
         :leave-active-class="$style.applicationMenuPanelLeaveActive"
         :leave-to-class="$style.applicationMenuPanelLeaveTo">
         <FluxMenu
-            v-for="match in matches"
+            v-for="(match, index) in matches"
             :key="match.record.path"
-            :class="$style.applicationMenuPanel">
+            :class="$style.applicationMenuPanel"
+            :inert="index + 1 === viewIndex ? undefined : true">
             <ScopedRouterView
                 :depth="match.depth"
                 :view-name="name"/>
@@ -21,6 +22,7 @@
     import { FluxMenu } from '@flux-ui/components';
     import { computed, defineComponent, h, provide, toRef, type VNode } from 'vue';
     import { RouterView, viewDepthKey } from 'vue-router';
+    import { useApplicationMenu } from '../composable';
     import { useNamedRoutes } from '../routing';
     import $style from '~flux/application/css/component/ApplicationMenu.module.scss';
 
@@ -31,6 +33,7 @@
     }>();
 
     const matches = useNamedRoutes(toRef(() => name));
+    const {viewIndex} = useApplicationMenu();
 
     const ScopedRouterView = defineComponent({
         name: 'FluxApplicationMenuScopedRouterView',

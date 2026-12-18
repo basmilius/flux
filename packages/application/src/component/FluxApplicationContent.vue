@@ -5,7 +5,8 @@
             layout === 'dashboard' && $style.applicationContentDashboard,
             layout === 'full' && $style.applicationContentFull,
             layout === 'medium' && $style.applicationContentMedium,
-            layout === 'narrow' && $style.applicationContentNarrow
+            layout === 'narrow' && $style.applicationContentNarrow,
+            isBounded && $style.applicationContentBounded
         )">
         <slot/>
     </main>
@@ -23,6 +24,7 @@
     const {
         layout = 'default'
     } = defineProps<{
+        readonly isBounded?: boolean;
         readonly layout?: FluxApplicationLayout;
     }>();
 

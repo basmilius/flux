@@ -10,7 +10,7 @@
     height: var(--application-height);
     width: var(--application-menu-width);
     flex-flow: column;
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: translate, width;
     background: var(--surface-current);
     border-right: 1px solid var(--application-menu-surface-stroke);
@@ -44,13 +44,13 @@
 .applicationMenuFooter {
     max-height: 50vh;
     padding-bottom: max(12px, env(safe-area-inset-bottom));
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: max-height, opacity, padding-top, padding-bottom;
 
     &::before {
         bottom: 100%;
         background: linear-gradient(to top, var(--application-menu-surface), transparent);
-        transition: opacity var(--application-duration) var(--swift-out);
+        transition: opacity var(--application-duration) var(--swift-out-curve);
     }
 }
 
@@ -59,7 +59,7 @@
     flex-shrink: 0;
     border-bottom: 1px solid var(--application-menu-surface-stroke);
     overflow: hidden;
-    transition: height var(--application-duration) var(--swift-out);
+    transition: height var(--application-duration) var(--swift-out-curve);
 
     &::before {
         top: calc(100% + 1px);
@@ -79,7 +79,7 @@
     flex-flow: row nowrap;
     height: 100%;
     transform: translateX(calc(var(--view-index, 0) * -100%));
-    transition: transform var(--application-duration) var(--swift-out);
+    transition: transform var(--application-duration) var(--swift-out-curve);
     will-change: transform;
 }
 
@@ -96,7 +96,7 @@
 .applicationMenuPanelEnterFrom,
 .applicationMenuPanelLeaveActive,
 .applicationMenuPanelLeaveTo {
-    transition: opacity var(--application-duration) var(--swift-out);
+    transition: opacity var(--application-duration) var(--swift-out-curve);
 }
 
 .applicationMenuPanelLeaveActive {
@@ -117,7 +117,7 @@
     height: auto;
     overflow: hidden;
     interpolate-size: allow-keywords;
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: height, margin, opacity, padding, visibility;
 }
 
@@ -147,7 +147,7 @@
         background: var(--foreground-secondary);
         border-radius: var(--radius);
         opacity: 0;
-        transition: 300ms var(--swift-out);
+        transition: 300ms var(--swift-out-curve);
         transition-property: height, opacity;
         translate: 8px -50%;
     }
@@ -158,7 +158,7 @@
 }
 
 .applicationMenu :local(.menuItemLabel) {
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: filter, opacity, translate;
     white-space: nowrap;
 }
@@ -235,7 +235,7 @@
     flex: 1;
     align-self: center;
     grid-template-rows: 1fr;
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: filter, grid-template-rows, opacity, translate;
 }
 
@@ -265,7 +265,7 @@
     background: var(--surface);
     border: 1px solid var(--application-menu-surface-stroke);
     border-radius: var(--radius);
-    transition: opacity var(--application-duration) var(--swift-out);
+    transition: opacity var(--application-duration) var(--swift-out-curve);
 }
 
 .applicationMenuPromo > :local(.icon) {
@@ -366,7 +366,7 @@
         z-index: 2000;
     }
 
-    .applicationMenu[data-collapsed] {
+    .applicationMenu:not([data-open]) {
         translate: -100% 0;
     }
 
@@ -375,10 +375,7 @@
     }
 }
 
-html:not([data-application-ready]) .applicationMenu :local(.menuSubHeader) {
-    transition: none;
-}
-
+html:not([data-application-ready]),
 html[data-application-resizing] {
     .applicationMenu,
     .applicationMenuFooter,

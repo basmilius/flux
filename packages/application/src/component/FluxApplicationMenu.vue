@@ -2,7 +2,9 @@
     <aside
         :class="$style.applicationMenu"
         :data-collapsed="isMenuCollapsed ? '' : undefined"
-        :data-collapsible="showDesktopMenuToggle ? '' : undefined">
+        :data-collapsible="isDesktopMenuToggleVisible ? '' : undefined"
+        :data-open="isMenuOpen ? '' : undefined"
+        :inert="lg || isMenuOpen ? undefined : true">
         <FluxMenu
             v-if="slots.header"
             v-height-transition
@@ -14,7 +16,9 @@
             <div
                 :class="$style.applicationMenuTrack"
                 :style="{'--view-index': viewIndex}">
-                <FluxMenu :class="$style.applicationMenuPanel">
+                <FluxMenu
+                    :class="$style.applicationMenuPanel"
+                    :inert="isMainMenuVisible ? undefined : true">
                     <slot/>
                 </FluxMenu>
 
@@ -35,7 +39,7 @@
 <script
     lang="ts"
     setup>
-    import { FluxFadeTransition, FluxMenu } from '@flux-ui/components';
+    import { FluxFadeTransition, FluxMenu, useBreakpoints } from '@flux-ui/components';
     import { vHeightTransition } from '@flux-ui/internals';
     import type { VNode } from 'vue';
     import { useApplicationInjection, useApplicationMenu } from '../composable';
@@ -48,6 +52,7 @@
         header?(): VNode;
     }>();
 
-    const {isMenuCollapsed, showDesktopMenuToggle} = useApplicationInjection();
-    const {isMainMenuVisible, viewIndex} = useApplicationMenu();
+    const {isDesktopMenuToggleVisible} = useApplicationInjection();
+    const {isMainMenuVisible, isMenuCollapsed, isMenuOpen, viewIndex} = useApplicationMenu();
+    const {lg} = useBreakpoints();
 </script>

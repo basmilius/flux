@@ -5,6 +5,7 @@ export const english = {
     'flux.application.back': 'Back',
     'flux.application.closeMenu': 'Close menu',
     'flux.application.closePanel': 'Close panel',
+    'flux.application.mainMenu': 'Main menu',
     'flux.application.statusErrorDescription': 'We could not load this page. Try again in a moment.',
     'flux.application.statusErrorTitle': 'Something went wrong',
     'flux.application.statusMaintenanceDescription': 'We are making some improvements. Please check back shortly.',

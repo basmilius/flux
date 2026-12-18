@@ -1,3 +1,4 @@
+import { useBreakpoints } from '@flux-ui/components';
 import { computed, type ComputedRef, type Ref } from 'vue';
 import type { FluxApplicationContextInfo, FluxApplicationLayout } from '../data';
 import useApplicationInjection from './useApplicationInjection';
@@ -7,6 +8,7 @@ export default function (): UseApplicationMenu {
         activeContext,
         contexts,
         isMenuCollapsed,
+        isMenuOpen,
         layout,
         totalLevels,
         viewIndex,
@@ -16,6 +18,20 @@ export default function (): UseApplicationMenu {
         goToMain,
         goToParent
     } = useApplicationInjection();
+
+    const {lg} = useBreakpoints();
+
+    // Below lg the menu is an offcanvas that opens, from lg up it is a rail that collapses.
+    const isMenuExpanded = computed({
+        get: () => lg.value ? !isMenuCollapsed.value : isMenuOpen.value,
+        set: expanded => {
+            if (lg.value) {
+                isMenuCollapsed.value = !expanded;
+            } else {
+                isMenuOpen.value = expanded;
+            }
+        }
+    });
 
     const isMainMenuVisible = computed(() => viewIndex.value === 0);
     const canGoBack = computed(() => viewIndex.value > 0);
@@ -28,6 +44,8 @@ export default function (): UseApplicationMenu {
         contexts,
         isMainMenuVisible,
         isMenuCollapsed,
+        isMenuExpanded,
+        isMenuOpen,
         layout,
         totalLevels,
         viewIndex,
@@ -38,9 +56,9 @@ export default function (): UseApplicationMenu {
         goToMain,
         goToParent,
 
-        close: () => isMenuCollapsed.value = true,
-        open: () => isMenuCollapsed.value = false,
-        toggle: () => isMenuCollapsed.value = !isMenuCollapsed.value,
+        close: () => isMenuExpanded.value = false,
+        open: () => isMenuExpanded.value = true,
+        toggle: () => isMenuExpanded.value = !isMenuExpanded.value,
 
         // Convenience aliases mapping onto the viewIndex model.
         showMainMenu: goToMain,
@@ -62,6 +80,8 @@ type UseApplicationMenu = {
     readonly contexts: ComputedRef<readonly FluxApplicationContextInfo[]>;
     readonly isMainMenuVisible: ComputedRef<boolean>;
     readonly isMenuCollapsed: Ref<boolean>;
+    readonly isMenuExpanded: Ref<boolean>;
+    readonly isMenuOpen: Ref<boolean>;
     readonly layout: Ref<FluxApplicationLayout>;
     readonly totalLevels: ComputedRef<number>;
     readonly viewIndex: Ref<number>;

@@ -11,7 +11,7 @@
     background: var(--surface);
     border-left: 1px solid var(--surface-stroke);
     overflow: hidden;
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: translate, visibility;
     z-index: 500;
 
@@ -30,7 +30,7 @@
     border: 0;
     background: var(--overlay);
     backdrop-filter: blur(3px) saturate(180%);
-    transition: var(--application-duration) var(--swift-out);
+    transition: var(--application-duration) var(--swift-out-curve);
     transition-property: background, backdrop-filter, opacity, visibility;
     z-index: 1900;
 }

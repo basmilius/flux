@@ -1,6 +1,7 @@
 <template>
     <div :class="$style.applicationMenuContext">
         <FluxSecondaryButton
+            :aria-label="translate('flux.application.back')"
             icon-leading="angle-left"
             size="small"
             :tabindex="tabindex"
@@ -28,6 +29,7 @@
     import { computed, inject } from 'vue';
     import { matchedRouteKey } from 'vue-router';
     import { useApplicationContextRegistration } from '../composable';
+    import { useTranslate } from '../composable/private';
     import { FluxApplicationInjectionKey } from '../data';
     import $style from '~flux/application/css/component/ApplicationMenu.module.scss';
 
@@ -43,6 +45,8 @@
         readonly icon?: FluxIconName;
         readonly type?: FluxPressableType;
     }>();
+
+    const translate = useTranslate();
 
     const injection = inject(FluxApplicationInjectionKey, null);
     const matchedRoute = inject(matchedRouteKey, null);

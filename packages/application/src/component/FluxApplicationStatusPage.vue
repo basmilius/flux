@@ -16,7 +16,7 @@
             v-else
             :color="preset.color"
             :name="icon ?? preset.icon"
-            rounded/>
+            is-rounded/>
 
         <div :class="$style.applicationStatusPageBody">
             <span
