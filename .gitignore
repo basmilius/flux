@@ -29,10 +29,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Editor Icon
-!.idea/icon.svg
-!.idea/.name
-
 # Claude
 .claude/*
 !.claude/skills/

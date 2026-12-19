@@ -59,11 +59,6 @@
         "dist",
         "node_modules"
     ],
-    "references": [
-        {
-            "path": "./tsconfig.node.json"
-        }
-    ],
     "vueCompilerOptions": {
         "target": 3.5,
         "strictTemplates": false

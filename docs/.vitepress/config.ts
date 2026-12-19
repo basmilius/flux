@@ -531,15 +531,6 @@ export default defineConfig({
                         {text: 'Color palette', link: '/internals/data/color'}
                     ]
                 }
-            ],
-            '/showcase/': [
-                {
-                    text: 'Showcase',
-                    items: [
-                        {text: 'Overview', link: '/showcase/'},
-                        {text: 'Performance checks', link: '/showcase/performance'}
-                    ]
-                }
             ]
         },
 
